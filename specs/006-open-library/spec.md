@@ -4,7 +4,8 @@
 
 **Created**: 2026-11-26
 
-**Status**: Locked (owner, 2026-11-27; amended to follow DR-0005)
+**Status**: Locked (owner, 2026-11-27; amended to follow DR-0005). Amendment drafted 2026-11-28
+(title and author fallback, FR-002, FR-004, SC-001), awaiting the owner's lock.
 
 **Input**: User description: "Enrich library data with Open Library: author details Calibre can't hold (birth and death dates, short bio, photo, other works not in the library) and the first publication year of each work beside the edition's year. Gaps in Calibre's own fields are filled in Calibre with its built-in metadata download, not here (owner, 2026-11-26: option B). Author photos are kept (owner, 2026-11-26). The author service lives in the cloud: the app must not depend on the owner's laptop, which only syncs the library (owner, 2026-11-26)." Amended (owner, 2026-11-26): author content keeps DR-0005's sources (Wikipedia and Wikidata); Open Library is used to match authors through the owner's books and for first-published years.
 
@@ -107,8 +108,11 @@ done. Turn the service off, see author details leave the app, turn it on, see th
   wrong one (FR-004).
 - A book has no ISBN (about 89 books): it is not looked up in this spec. Its author can still
   be matched through another of their books that has one.
-- An ISBN is unknown to Open Library, or the author has no Wikidata entry: the author keeps
-  the simpler page, and is not retried until the refresh period passes.
+- An ISBN is unknown to Open Library: the book's title and first author are tried instead
+  (FR-004). If that also misses, or the author has no Wikidata entry, the author keeps the
+  simpler page, and is not retried until the refresh period passes.
+- A title search finds the wrong work: the author still needs a name that agrees (FR-004), so
+  the risk is mainly a wrong first-published year. The hand check covers both (SC-002).
 - The Wikipedia photo has no clear free licence: no photo is shown (DR-0005).
 - A source is slow, down or rate-limits the mirror: lookups pause and continue on a later run;
   nothing already fetched is lost.
@@ -124,13 +128,15 @@ done. Turn the service off, see author details leave the app, turn it on, see th
 - **FR-001**: Lookups MUST run in the mirror, started by uploads and by a schedule. They MUST
   NOT need the owner's computer or any device to be on. The owner's devices, the app's pages
   and dev mode MUST NOT contact any source.
-- **FR-002**: Requests MUST carry only ISBNs and the sources' own IDs and article names. Nothing
-  about the owner or their reading is sent; the requests come from the mirror, not the
+- **FR-002**: Requests MUST carry only ISBNs, the sources' own IDs and article names, and, for a
+  book whose ISBN the source doesn't know, that book's title and first author's name. Nothing
+  else about the owner or their reading is sent; the requests come from the mirror, not the
   owner's connection.
 - **FR-003**: Lookups MUST stay within each source's published rate limits and MUST identify
   the app by name.
 - **FR-004**: An author MUST be matched only through a book in the library: the book's ISBN
-  leads to an Open Library work, the Calibre author is paired with the work's author whose
+  leads to an Open Library work (or, when Open Library doesn't know the ISBN, the book's title
+  and first author lead to one), the Calibre author is paired with the work's author whose
   name agrees, and that Open Library author ID leads to the Wikidata entry. A name match
   without a shared book MUST NOT count.
 - **FR-005**: Author content MUST follow DR-0005: bio from Wikipedia's introduction, photo
@@ -166,10 +172,11 @@ done. Turn the service off, see author details leave the app, turn it on, see th
 
 ### Measurable Outcomes
 
-- **SC-001**: Once the first fill is done, at least 40% of the library's authors show details
-  in the app. (Amended by the owner on 2026-11-28 from 60%, after the planning spike measured 43%:
-  147 of 341 authors. Most of the gap is ISBNs Open Library doesn't know.)
-- **SC-002**: In a hand check of 30 matched authors, none is the wrong person.
+- **SC-001**: Once the first fill is done, at least 50% of the library's authors show details
+  in the app. (Amended 2026-11-28 from 60%. The planning spike measured 43% by ISBN alone and
+  55% with the title and author fallback: 187 of 341 authors.)
+- **SC-002**: In a hand check of 30 matched authors, none is the wrong person; and in a check of
+  20 first-published years found by title, none belongs to a different work.
 - **SC-003**: The first fill of the owner's library finishes within a day of turning the
   service on, with the owner's computer switched off after the upload.
 - **SC-004**: A newly uploaded book's details appear in the app within an hour.
@@ -184,7 +191,9 @@ done. Turn the service off, see author details leave the app, turn it on, see th
 - About 2,500 requests fill the owner's library once, across the three sources; after that, a
   few a month. (Estimate, to be checked in the spike.)
 - The sources see ISBNs, IDs and article names coming from the mirror. The owner judged this
-  acceptable (2026-11-26).
+  acceptable (2026-11-26). Open Library also sees the title and first author of the books whose
+  ISBN it doesn't know (about 170 in the spike); this reveals no more than the ISBN would
+  (amendment drafted 2026-11-28).
 - Licences, from DR-0005: Wikipedia text is CC BY-SA 4.0, shown with a link; photos are used
   only with a clear free licence, shown with their credit. Open Library supplies IDs and years
   only.

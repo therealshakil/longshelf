@@ -54,5 +54,6 @@ Not an API we serve, but a contract we keep (FR-002, FR-003):
 
 - Every request carries `User-Agent: Longshelf/<version> (+<contact URL>)`.
   The contact defaults to the project's repository URL; a deployment can override it.
-- Request bodies and URLs hold only ISBNs, Open Library and Wikidata IDs, and Wikipedia and Commons titles.
+- Request bodies and URLs hold only ISBNs, Open Library and Wikidata IDs, Wikipedia and Commons titles,
+  and, to Open Library only, the title and first author of a book whose ISBN it doesn't know.
 - One request at a time per source; 1 a second for Open Library; 429 and `Retry-After` honoured.

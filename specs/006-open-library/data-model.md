@@ -20,6 +20,7 @@ One row per book that has been looked up, hit or miss.
 | `book_id` | TEXT PK | Calibre book UUID, as in `book.id` |
 | `isbn` | TEXT NOT NULL | The ISBN it was looked up with; a changed ISBN means look again |
 | `ol_work` | TEXT | e.g. `OL66554W`; NULL when Open Library had no match |
+| `matched_by` | TEXT | `isbn` or `title`; NULL with no match. Lets the year check (SC-002) sample title matches |
 | `first_year` | INTEGER | NULL when unknown |
 | `ol_authors` | TEXT | JSON `[{ "key": "OL21594A", "name": "Jane Austen" }]` |
 | `fetched_at` | TEXT NOT NULL | ISO time; refresh after the refresh period |
