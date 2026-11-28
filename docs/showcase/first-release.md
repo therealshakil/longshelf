@@ -3,11 +3,7 @@
 The books for the first public release of the showcase (spec 007, FR-014).
 Built 2026-11-28 from [`african-descent-candidates.csv`](african-descent-candidates.csv)
 with [`scripts/first_release.py`](scripts/first_release.py).
-Every book is in `first-release.csv`, which the script writes and git ignores:
-
-```sh
-python3 -I docs/showcase/scripts/first_release.py docs/showcase/african-descent-candidates.csv docs/showcase/first-release.csv
-```
+Every book: [`first-release.csv`](first-release.csv).
 
 ## The rule
 
