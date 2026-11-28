@@ -15,7 +15,7 @@ What it might involve:
 - Follows spec 006: books not on the device are marked "Needs a connection", as in search results.
 - Calm to watch: no flashing, and the list doesn't jump or reorder while you type.
 
-Open questions for the owner:
+Owner's answers (2026-11-28):
 
-- Suggest books only, or also authors and tags?
-- Show small covers beside suggestions, or text alone?
+- Suggest books, authors and tags.
+- Show small covers beside book suggestions (the spec 006 cover stand-in where there's none).
