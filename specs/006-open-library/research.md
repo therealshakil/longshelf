@@ -71,7 +71,7 @@ That gives the work, its first-published year and its authors' IDs and names in 
 - The contact is the project's public repository URL, not the owner's email.
   A deployment can set its own contact in config.
 
-**Title and author fallback (amendment drafted 2026-11-28):** when the ISBN search returns nothing,
+**Title and author fallback (owner, 2026-11-28):** when the ISBN search returns nothing,
 `/search.json?title=<title>&author=<first author>&fields=…&limit=1`, with the title cut at the first
 `:`, `;` or `(`. In the spike it found a work for 146 of 168 misses and lifted coverage from 43% to 55%.
 

@@ -18,7 +18,7 @@ Real Calibre authors have only a name, and the lookup must run without the owner
   The app's SvelteKit adapter can't take a scheduled handler (spec 006 research R1).
 - **Delivery:** one details document in R2, served at `/api/details`; photos copied into R2.
 
-Proposed update (2026-11-28, from the coverage spike; locks with the spec 006 amendment): when Open
+Update (owner, 2026-11-28, from the coverage spike, with the spec 006 amendment): when Open
 Library doesn't know an ISBN, the book's title and first author find the work instead. Coverage rose
 from 43% to 55% of authors. A name must still agree, so this changes the risk of a wrong year more
 than of a wrong person.

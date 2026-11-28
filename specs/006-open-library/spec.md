@@ -4,8 +4,8 @@
 
 **Created**: 2026-11-26
 
-**Status**: Locked (owner, 2026-11-27; amended to follow DR-0005). Amendment drafted 2026-11-28
-(title and author fallback, FR-002, FR-004, SC-001), awaiting the owner's lock.
+**Status**: Locked (owner, 2026-11-27; amended to follow DR-0005). Amended and locked by the owner
+2026-11-28 (title and author fallback: FR-002, FR-004, SC-001, SC-002).
 
 **Input**: User description: "Enrich library data with Open Library: author details Calibre can't hold (birth and death dates, short bio, photo, other works not in the library) and the first publication year of each work beside the edition's year. Gaps in Calibre's own fields are filled in Calibre with its built-in metadata download, not here (owner, 2026-11-26: option B). Author photos are kept (owner, 2026-11-26). The author service lives in the cloud: the app must not depend on the owner's laptop, which only syncs the library (owner, 2026-11-26)." Amended (owner, 2026-11-26): author content keeps DR-0005's sources (Wikipedia and Wikidata); Open Library is used to match authors through the owner's books and for first-published years.
 
@@ -193,7 +193,7 @@ done. Turn the service off, see author details leave the app, turn it on, see th
 - The sources see ISBNs, IDs and article names coming from the mirror. The owner judged this
   acceptable (2026-11-26). Open Library also sees the title and first author of the books whose
   ISBN it doesn't know (about 170 in the spike); this reveals no more than the ISBN would
-  (amendment drafted 2026-11-28).
+  (owner, 2026-11-28).
 - Licences, from DR-0005: Wikipedia text is CC BY-SA 4.0, shown with a link; photos are used
   only with a clear free licence, shown with their credit. Open Library supplies IDs and years
   only.

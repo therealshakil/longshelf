@@ -17,7 +17,7 @@ Keep runs targeted: the tests for the files touched, not the full suite.
 - Use `#lib/...` imports.
 - Fixtures and mocks use public-domain authors and Standard Ebooks titles only, never the owner's Calibre data.
 - Nothing calls an outside source from the app Worker, the browser, sample mode or `pnpm dev:calibre` (FR-001).
-- Outbound requests carry only ISBNs, Open Library and Wikidata IDs, and Wikipedia and Commons titles, plus a book's title and first author to Open Library when its ISBN misses (FR-002, amendment awaiting lock).
+- Outbound requests carry only ISBNs, Open Library and Wikidata IDs, and Wikipedia and Commons titles, plus a book's title and first author to Open Library when its ISBN misses (FR-002).
 - A task is done when its code, any doc it changes, and its `docs/JOURNAL.md` line land together.
 - Commit after each task or logical group, and push the branch after each commit.
 
