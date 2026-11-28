@@ -92,10 +92,10 @@
 		<h1>Library</h1>
 		<span class="text-sm text-text-muted">{data.total} books</span>
 	</div>
-	<OfflineNote />
 
 	<LibraryTabs current={tab} onSelect={select}>
 		{#snippet panel(id)}
+			<OfflineNote />
 			{#if id === 'recent'}
 				{#if data.recent.thisWeek.length}
 					<h2 class="group-h">This week</h2>
@@ -152,7 +152,7 @@
 					<h2 class="letter" id="title-{letter}">{letter}</h2>
 					<BookGrid {books} statuses={data.statuses} />
 				{/each}
-				<LetterRail {present} idPrefix="title-" />
+				<LetterRail {present} idPrefix="title-" clearOf="[role='tablist']" />
 			{:else if id === 'downloaded'}
 				{#if mine && mine.count}
 					<p class="mine">

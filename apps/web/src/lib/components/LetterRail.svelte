@@ -2,11 +2,41 @@
 	A vertical A–Z rail for long lists (approved in live review): press and drag along it to jump
 	through the letters; a large letter shows where you are. Letters with no entries are dimmed and
 	skipped. Each letter is also an ordinary link for keyboard and single taps.
+	On a phone the rail is nearly screen-high, so with `clearOf` it waits until that element (the
+	Library's tab row) has scrolled away, and never covers it (spec 006 finish review).
 -->
 <script lang="ts">
 	import { LETTERS, letterAt } from '#lib/library/letter-rail.ts';
 
-	let { present, idPrefix }: { present: Set<string>; idPrefix: string } = $props();
+	let {
+		present,
+		idPrefix,
+		clearOf
+	}: {
+		present: Set<string>;
+		idPrefix: string;
+		/** A selector for an element the rail must not cover on a phone. */
+		clearOf?: string;
+	} = $props();
+
+	let covering = $state(false);
+	$effect(() => {
+		const target = clearOf ? document.querySelector(clearOf) : null;
+		if (!target) return;
+		const phone = matchMedia('(max-width: 40rem)');
+		let inView = false;
+		const update = () => (covering = phone.matches && inView);
+		const io = new IntersectionObserver(([e]) => {
+			inView = e.isIntersecting;
+			update();
+		});
+		io.observe(target);
+		phone.addEventListener('change', update);
+		return () => {
+			io.disconnect();
+			phone.removeEventListener('change', update);
+		};
+	});
 
 	let rail: HTMLElement | undefined = $state();
 	let scrubbing = $state(false);
@@ -29,6 +59,8 @@
 <nav
 	class="rail"
 	class:scrubbing
+	class:covering
+	inert={covering}
 	aria-label="Jump to letter"
 	bind:this={rail}
 	onpointerdown={(e) => {
@@ -66,6 +98,9 @@
 		touch-action: none;
 		user-select: none;
 		cursor: ns-resize;
+	}
+	.rail.covering {
+		visibility: hidden;
 	}
 	.rail.scrubbing {
 		background: color-mix(in oklab, var(--r-bg), var(--r-ink) 6%);

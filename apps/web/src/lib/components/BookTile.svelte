@@ -134,11 +134,15 @@
 	}
 	.line {
 		display: inline-flex;
-		align-items: center;
+		align-items: flex-start;
 		gap: 0.35rem;
 		margin-top: 0.15rem;
 		font-size: var(--r-text-xs);
 		color: var(--r-text-muted);
+	}
+	.line :global(svg) {
+		flex: none;
+		margin-top: 0.15rem;
 	}
 	.here-line {
 		color: var(--r-ink);

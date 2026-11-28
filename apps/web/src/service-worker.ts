@@ -161,7 +161,9 @@ self.addEventListener('fetch', (event) => {
 	const path = url.pathname;
 	const keep: KeepAlive = (work) => event.waitUntil(work);
 
-	if (path.startsWith('/api/covers/')) event.respondWith(coverFirst(request));
+	// Sample covers behave like the mirror's, so the sample build shows offline covers truly.
+	if (path.startsWith('/api/covers/') || path.startsWith('/sample/covers/'))
+		event.respondWith(coverFirst(request));
 	else if (path === '/api/catalog' || path === '/api/progress')
 		event.respondWith(lastCopy(request, path, keep));
 	else if (path.startsWith('/api/files/') || path.startsWith('/sample/books/'))

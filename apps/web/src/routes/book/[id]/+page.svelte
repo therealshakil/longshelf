@@ -9,9 +9,21 @@
 	import GenreChips from '#lib/components/GenreChips.svelte';
 	import ReadNextShelf from '#lib/components/ReadNextShelf.svelte';
 	import { fileSize } from '#lib/library/format.ts';
+	import { downloads, entryFor } from '#lib/offline/downloads.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
+
+	// The File row's size: the library's, else the downloaded copy's (spec 006 FR-006).
+	let keptSize = $state<number | undefined>();
+	$effect(() => {
+		const id = data.book.book.id;
+		const read = async () => (keptSize = (await entryFor(id))?.size);
+		void read();
+		downloads.addEventListener('change', read);
+		return () => downloads.removeEventListener('change', read);
+	});
+	const fileBytes = $derived(data.file?.size ?? keptSize);
 	const item = $derived(data.book);
 	const author = $derived(item.book.authors[0]);
 	const paras = $derived((item.book.description ?? '').split(/\n\s*\n/).filter(Boolean));
@@ -63,6 +75,13 @@
 								<span class="size">{fileSize(f.size)}</span>
 							</span>
 						{/each}
+					</dd>
+				{/if}
+				{#if !data.files.length && data.file}
+					<!-- Spec 006 FR-006: the sample library lists no files, so show the readable one. -->
+					<dt>File</dt>
+					<dd>
+						{data.file.format}{#if fileBytes}&nbsp;· {fileSize(fileBytes)}{/if}
 					</dd>
 				{/if}
 				{#each item.details as d (d.label)}
