@@ -85,7 +85,9 @@ ol,ul{list-style:none}
 /* Downloaded: last, set apart on the right after a hairline, with the download mark. On a phone it stays in view while the other tabs scroll under it. */
 .tabs .tab-dl{position:sticky;right:0;margin-left:auto;display:inline-flex;align-items:center;gap:.4rem;padding-left:1.25rem;background:var(--bg)}
 .tabs .tab-dl::before{content:"";position:absolute;left:0;top:50%;height:1.25rem;margin-top:-.625rem;border-left:1px solid var(--border)}
-.tabs .tab-dl svg{width:1.125rem;height:1.125rem}
+.tabs .tab-dl svg{width:1.375rem;height:1.375rem}
+.tabs .tab-dl{min-width:4rem;justify-content:center;color:var(--muted)}
+.tabs .tab-dl[aria-selected=true]{color:var(--ink)}
 .tabs .tab-dl[aria-selected=true]{box-shadow:none}
 .tabs .tab-dl[aria-selected=true]::after{content:"";position:absolute;left:1.25rem;right:0;bottom:0;height:2px;background:var(--accent)}
 .note{font-size:.875rem;color:var(--muted);margin-bottom:1.5rem;display:flex;flex-wrap:wrap;gap:.25rem .75rem;align-items:baseline}
@@ -201,10 +203,10 @@ ol,ul{list-style:none}
 
 <!-- 2. Downloaded tab -->
 <section class="part" aria-labelledby="p2"><h2 id="p2">2. Library: a Downloaded tab</h2>
-<p class="why">Like Apple Music's Downloaded section: every book on this device in one place. <b>It sits last, on its own at the right of the tab row</b>, after a hairline and with the download mark, so it reads as your device rather than another way to browse. It never moves, online or off, and on a phone it stays in view while the other tabs scroll. No tick marks here, since everything on this tab is downloaded; each book shows its size instead.</p>
+<p class="why">Like Apple Music's Downloaded section: every book on this device in one place. <b>It sits last, on its own at the right of the tab row</b>, after a hairline, as the download mark alone (its name is spoken, and shown on hover), so it reads as your device rather than another way to browse. It never moves, online or off, and on a phone it stays in view while the other tabs scroll. No tick marks here, since everything on this tab is downloaded; each book shows its size instead.</p>
 <div class="frame">
 <div class="lib-h"><h3>Library</h3><span class="cnt">96 books</span></div>
-<nav class="tabs" role="tablist"><a href="#" role="tab">Recently added</a><a href="#" role="tab">Authors</a><a href="#" role="tab">Genres</a><a href="#" role="tab">Collections</a><a href="#" role="tab">News &amp; magazines</a><a href="#" role="tab">All Books</a><a href="#" role="tab" aria-selected="true" class="tab-dl"><svg class="i"><use href="#dl"/></svg>Downloaded</a></nav>
+<nav class="tabs" role="tablist"><a href="#" role="tab">Recently added</a><a href="#" role="tab">Authors</a><a href="#" role="tab">Genres</a><a href="#" role="tab">Collections</a><a href="#" role="tab">News &amp; magazines</a><a href="#" role="tab">All Books</a><a href="#" role="tab" aria-selected="true" class="tab-dl" aria-label="Downloaded" title="Downloaded"><svg class="i" aria-hidden="true"><use href="#dl"/></svg></a></nav>
 <p class="note"><span>4 books · 5.2 MB on this device. Most recently read first.</span><a href="#">Manage storage</a></p>
 <ol class="grid">
  <li class="tile"><a class="cvl" href="#"><img class="cv" src="se-covers/george-eliot_middlemarch.jpg" alt=""></a><a class="tt" href="#">Middlemarch</a><span class="au">George Eliot</span><span class="pr">42% read</span><span class="sz">1.4 MB</span></li>
@@ -223,7 +225,7 @@ ol,ul{list-style:none}
 <div class="frame">
 <header class="hd"><a class="wm" href="#" aria-label="Longshelf, home"><svg viewBox="0 0 256 256" aria-hidden="true"><path class="sh" d="M16 16H64V192H240V240H16Z"/><path class="bk" d="M117.27 176.00L186.82 157.37L149.55 18.27L80.00 36.91Z"/></svg>Longshelf</a><nav class="nav" aria-label="Main"><a href="#">Home</a><a href="#" aria-current="page">Library</a></nav><span class="srch"><svg class="i"><use href="#srch"/></svg>Search your library</span><span class="sync"><svg class="i"><use href="#off"/></svg>Offline</span></header>
 <div class="lib-h"><h3>Library</h3><span class="cnt">96 books</span></div>
-<nav class="tabs" role="tablist"><a href="#" role="tab">Recently added</a><a href="#" role="tab">Authors</a><a href="#" role="tab">Genres</a><a href="#" role="tab">Collections</a><a href="#" role="tab">News &amp; magazines</a><a href="#" role="tab" aria-selected="true">All Books</a><a href="#" role="tab" class="tab-dl"><svg class="i"><use href="#dl"/></svg>Downloaded</a></nav>
+<nav class="tabs" role="tablist"><a href="#" role="tab">Recently added</a><a href="#" role="tab">Authors</a><a href="#" role="tab">Genres</a><a href="#" role="tab">Collections</a><a href="#" role="tab">News &amp; magazines</a><a href="#" role="tab" aria-selected="true">All Books</a><a href="#" role="tab" class="tab-dl" aria-label="Downloaded" title="Downloaded"><svg class="i" aria-hidden="true"><use href="#dl"/></svg></a></nav>
 <p class="off" role="status"><svg class="i"><use href="#off"/></svg><span><b>Offline.</b> 4 books are on this device and open now. <a href="#">See downloaded books</a></span></p>
 <ol class="grid">
  <li class="tile"><a class="cvl" href="#"><img class="cv" src="se-covers/leo-tolstoy_anna-karenina_constance-garnett.jpg" alt=""></a><a class="tt" href="#">Anna Karenina</a><span class="au">Leo Tolstoy</span><span class="ok"><svg class="i"><use href="#chk"/></svg>On this device</span></li>

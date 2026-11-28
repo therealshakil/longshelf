@@ -801,6 +801,6 @@
 
 ## 2026-11-28: Offline mode design pass (mock for approval)
 
-- **Owner's choices:** a Downloaded tab in the Library (last, set apart on the right after a hairline with the download mark, kept in view on phones); offline, books not on the device are dimmed and labelled "Needs a connection", in shelves and search; a monochrome typeset binding where a cover isn't available; a quieter, icon-only Download on the book page, like music apps.
+- **Owner's choices:** a Downloaded tab in the Library (last, icon only, set apart on the right after a hairline, kept in view on phones); offline, books not on the device are dimmed and labelled "Needs a connection", in shelves and search; a monochrome typeset binding where a cover isn't available; a quieter, icon-only Download on the book page, like music apps.
 - **Mock:** `design-mocks/offline-mode.html`, made with impeccable, light and dark, phone and desktop. Waiting on the owner's approval; no app code yet.
 - **Research:** web.dev offline UX guidelines; Kindle's All / Downloaded split; Apple Music's Downloaded section; Spotify's and Apple Music's single download icon.
