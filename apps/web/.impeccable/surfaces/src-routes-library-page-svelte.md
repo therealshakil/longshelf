@@ -11,6 +11,7 @@ Scope: the library page (`/library`, Operate) plus the author page and the shelf
 Audience and job: the owner finding a book that is not in progress, by recency, author, genre, collection or title, plus news issues fetched by Calibre.
 Constraints: WCAG 2.2 AA, 3px focus ring, light and dark, no decorative motion, sizes in rem.
 Approved design (owner, 2026-11-18, live review): `design-mocks/library.html`, `design-mocks/author.html`, `design-mocks/shelf.html`, and the book page `design-mocks/book.html` (route `/library/book/[id]`).
+Offline mode (owner approved 2026-11-28): `design-mocks/offline-mode.html`. Icon-only Download on the book page (ring while downloading, filled tick when on the device, menu to remove); a Downloaded tab, last and icon only, after a hairline, sticky at the right on phones; offline, books not on the device keep their place with a faded cover and "Needs a connection", in shelves and search; a monochrome typeset binding where no cover is available (first letter at small sizes).
 
 ## Direction contract
 
