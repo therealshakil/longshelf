@@ -166,9 +166,9 @@ done. Turn the service off, see author details leave the app, turn it on, see th
 
 ### Measurable Outcomes
 
-- **SC-001**: Once the first fill is done, at least 60% of the library's authors show details
-  in the app. (Assumption: the sample authors were all public domain; coverage of living
-  authors is checked against the real library in the planning spike.)
+- **SC-001**: Once the first fill is done, at least 40% of the library's authors show details
+  in the app. (Amended by the owner on 2026-11-28 from 60%, after the planning spike measured 43%:
+  147 of 341 authors. Most of the gap is ISBNs Open Library doesn't know.)
 - **SC-002**: In a hand check of 30 matched authors, none is the wrong person.
 - **SC-003**: The first fill of the owner's library finishes within a day of turning the
   service on, with the owner's computer switched off after the upload.

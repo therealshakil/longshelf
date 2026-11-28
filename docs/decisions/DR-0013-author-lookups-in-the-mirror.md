@@ -18,6 +18,9 @@ Real Calibre authors have only a name, and the lookup must run without the owner
   The app's SvelteKit adapter can't take a scheduled handler (spec 006 research R1).
 - **Delivery:** one details document in R2, served at `/api/details`; photos copied into R2.
 
+Update (2026-11-28, from the T001 spike): the cron runs every 5 minutes, 10 requests a run,
+because each request costs about 0.85 ms of the Free plan's 10 ms CPU. The decision is otherwise unchanged.
+
 ## Options for the runner
 
 | Option | Verdict |

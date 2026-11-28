@@ -9,7 +9,7 @@
 Fill the real library's author pages, and show first-published years, from public sources,
 with the work done in the cloud:
 
-- **Lookups:** a second, small Worker (`longshelf-lookups`) runs every 10 minutes on the Free plan.
+- **Lookups:** a second, small Worker (`longshelf-lookups`) runs every 5 minutes on the Free plan, 10 requests a run.
   It matches each book's ISBN to an Open Library work, pairs the Calibre author with the work's author by name,
   follows that Open Library ID to Wikidata, then reads Wikipedia and Commons, as DR-0005 sets out.
   Its state lives in D1, so every run picks up where the last stopped.
@@ -50,7 +50,7 @@ Evergreen browsers. The CLI on Linux and macOS.
 
 **Performance Goals**:
 - SC-003: first fill within a day (estimate under 6 hours, research R7).
-- SC-004: a new book's details within an hour (runs every 10 minutes).
+- SC-004: a new book's details within an hour (runs every 5 minutes).
 - SC-005: author and book pages make no request outside the app.
 
 **Constraints**:
@@ -118,7 +118,7 @@ packages/sync-cli/src/
 
 apps/web/
 ├── wrangler.jsonc            # unchanged bindings
-├── wrangler.lookups.jsonc    # NEW: longshelf-lookups, cron */10, same D1 and R2, no routes
+├── wrangler.lookups.jsonc    # NEW: longshelf-lookups, cron */5, same D1 and R2, no routes
 ├── lookups-worker.ts         # NEW: scheduled() entry, calls lib/server/lookups
 ├── migrations/0005_lookups.sql
 └── src/

@@ -22,7 +22,7 @@ curl "http://localhost:8787/cdn-cgi/handler/scheduled"
 
 Run against the licence-free test library seeded by `pnpm test:e2e:mirror`'s setup.
 Expect: `work_detail` and `author_detail` rows in local D1, a `details/` object in local R2,
-and fewer than 40 outside requests in the log.
+and no more than 10 outside requests a run in the log.
 
 ## 3. App shows details (US1, US2)
 

@@ -45,7 +45,7 @@ Body `{ "enabled": false }` or `{ "enabled": true }`.
 
 - Off removes fetched details and photos (data-model.md, Off and on), then answers
   `200 { "enabled": false, "removed": { "authors": 231, "photos": 198 } }`.
-- On answers `200 { "enabled": true }`; lookups start at the next run, within 10 minutes.
+- On answers `200 { "enabled": true }`; lookups start at the next run, within 5 minutes.
 - The confirmation is in the UI, before the request (FR-010).
 
 ## Outbound requests (lookups Worker → sources)

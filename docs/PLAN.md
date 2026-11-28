@@ -86,6 +86,29 @@ licence-free synthetic one: 670 records, 1.2 MB.
     redirected to sign-in like an anonymous request.
   - The library is served at `library.longshelf.app` only, with workers.dev off.
 
+## Spike log: spec 006 T001 (deployed lookups Worker, 2026-11-28)
+
+- A second Worker with a cron, sharing the app's D1 and R2: works. It read 670 books, and wrote and deleted an R2 object.
+- 40 paced Open Library requests in one run: 34 ms CPU, 44 s wall time, outcome `ok`.
+  That's over the Free plan's 10 ms, and Cloudflare didn't stop it, but that isn't something to rely on.
+- **Result:** 10 requests a run, cron every 5 minutes (DR-0013 update). The spike Worker was deleted.
+
+## Spike log: spec 006 T002 (owner's library, read-only, 2026-11-28)
+
+Run from the laptop with a throwaway script: Open Library search by ISBN, then one Wikidata query per
+25 Open Library author IDs (P648). 544 requests in all. Counts only:
+
+- 341 authors; 292 have at least one book with an ISBN (535 ISBNs).
+- Open Library knew 367 of the 535 ISBNs; 365 of those have a first-published year.
+- 188 authors paired by name with a work's author; no conflicts.
+- 143 of them have one Wikidata item, 142 an English Wikipedia article; 79 of the 143 are living.
+- **Authors with details: 142 of 341, 42%**, under SC-001's 60%. Taken to the owner.
+- Where authors drop out: Open Library not knowing the ISBN, and 45 paired Open Library IDs
+  with no P648 on Wikidata.
+- **Fallback tried (owner's choice):** the Open Library author record's `remote_ids.wikidata`, for the
+  58 Open Library IDs without P648. It recovered 6, so 147 of 341 authors, **43%**. 70 more requests.
+  The bigger gap is the ISBNs Open Library doesn't know (168 of 535).
+
 ## Starting scope per spec
 
 ### Phase 1: mirror → spec 003 (does not depend on the spike)

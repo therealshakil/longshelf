@@ -6,7 +6,7 @@ Each item ends with what the spike (plan, delivery step 1) must confirm.
 
 ## R1. Where the lookups run
 
-**Decision:** a second, small Worker, `longshelf-lookups`, with a Cron Trigger every 10 minutes.
+**Decision:** a second, small Worker, `longshelf-lookups`, with a Cron Trigger every 5 minutes (10 before the T001 spike).
 It shares the app's D1 database and R2 bucket, and has no routes.
 
 **Rationale:**
@@ -39,13 +39,16 @@ measure CPU per run with `wrangler tail`.
 
 ## R2. Pacing inside the Free plan
 
-**Decision:** each run does at most 40 outside requests and stops at 8 ms of measured CPU or
-10 minutes wall time, whichever comes first.
+**Decision:** each run does at most 10 outside requests and stops at 4 minutes wall time,
+so runs never overlap.
+
+**T001 result (2026-11-28):** 40 paced Open Library requests used 34 ms CPU in one run, about 0.85 ms each.
+Cloudflare didn't stop the run, but that isn't something to rely on, so the cap is 10.
+288 runs a day × 10 is about 2,900 requests, so the first fill (R7) fits in about 11 hours.
 Requests to one source go one at a time, with a gap that keeps under its limit (R3–R5).
 A 429 or 5xx pauses that source until the next run, or until `Retry-After`.
 
-**Rationale:** 144 runs a day × 40 requests is far more than the ~1,500 the first fill needs (R7),
-so a run can be small and still meet SC-003 (a day) and SC-004 (an hour).
+**Rationale:** small runs still meet SC-003 (a day) and SC-004 (an hour).
 The 10 ms CPU limit is the tight one. JSON parsing is the main cost,
 so responses are kept small (R4 asks Wikidata only for the fields we use).
 
@@ -100,6 +103,9 @@ The Wikibase REST API per property: small, but 5+ requests per author.
 Kept as the fallback if the query service is down (it rate-limited during DR-0005's test).
 The query service is moving to a new backend in 2026–27; the query is plain SPARQL, so it should carry over.
 
+**Fallback (owner, 2026-11-28):** the T002 spike found 45 of 188 paired Open Library IDs with no P648 on Wikidata.
+For those, the Open Library author record's `remote_ids.wikidata` is read, one request each.
+
 **Spike:** run the batched query for the authors matched in R3: how many Open Library IDs have a
 Wikidata item. This is the check on SC-001's 60% for living authors.
 
@@ -144,7 +150,8 @@ folding details into the catalogue (the catalogue is the CLI's, and the CLI must
 
 ASSUMPTION, checked by the spike: 542 Open Library searches, about 15 Wikidata queries,
 and up to 3 Wikimedia requests for each of about 250 matched authors, so about 1,300 requests.
-That's under the spec's 2,500 estimate, and under a day at 40 a run (about 33 runs, under 6 hours).
+That's under the spec's 2,500 estimate. At 10 a run every 5 minutes it takes about 11 hours.
+The T002 spike made 614 requests for the Open Library and Wikidata part alone.
 
 ## R8. ISBNs into the mirror
 

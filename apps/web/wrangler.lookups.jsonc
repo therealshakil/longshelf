@@ -1,0 +1,19 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	// Spec 006 (DR-0013): the lookups Worker. Runs on a schedule, has no routes, and shares the
+	// app's D1 and R2. Nothing can reach it from outside, so it needs no Access policy.
+	"name": "longshelf-lookups",
+	"main": "lookups-worker.ts",
+	"compatibility_date": "2026-11-14",
+	"workers_dev": false,
+	"preview_urls": false,
+	"triggers": { "crons": ["*/5 * * * *"] },
+	"r2_buckets": [{ "binding": "BUCKET", "bucket_name": "longshelf" }],
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "longshelf",
+			"database_id": "eca9151d-869c-43aa-869e-9fbf5c09bd50"
+		}
+	]
+}
