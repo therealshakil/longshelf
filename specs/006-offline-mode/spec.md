@@ -4,7 +4,7 @@
 
 **Created**: 2026-11-28
 
-**Status**: Draft
+**Status**: Locked by the owner 2026-11-28
 
 **Input**: User description: "Offline mode for the Longshelf web app (number it 006; 005 is reserved for device progress). Build the owner-approved design in design-mocks/offline-mode.html (approved 2026-11-28). (1) A quieter, icon-only Download control on the book page, like music apps. (2) A Downloaded tab in the Library: last, icon only, set apart on the right. (3) Offline, books not on this device keep their place in shelves and search, faded and labelled 'Needs a connection'. (4) A monochrome typeset binding wherever a cover isn't available. Builds on spec 004 and DR-0008. No new dependencies."
 

@@ -35,4 +35,4 @@
 
 - The design choices were settled with the owner in the mock round (2026-11-28), so no clarifications were needed.
 - WCAG 2.2 AA, 44px targets and the 3px focus ring are product requirements from DESIGN.md and PRODUCT.md, not implementation choices.
-- FR-021 (keep a downloaded book's cover) is a small addition beyond the mock, so a downloaded book never shows the binding offline. Flagged for the owner to confirm.
+- FR-021 (keep a downloaded book's cover) is a small addition beyond the mock; accepted when the owner locked the spec, 2026-11-28.
