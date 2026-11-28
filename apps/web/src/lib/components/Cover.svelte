@@ -96,10 +96,23 @@
 	.large .bind {
 		box-shadow: var(--r-shadow-cover);
 	}
-	.away img,
-	.away .bind {
+	.away img {
 		opacity: var(--r-cover-away);
 		filter: grayscale(1);
+	}
+	/* The stand-in is real text, so it steps back without losing contrast: paler paper, no lift,
+	   words in the muted grey (which meets 4.5:1 on it). */
+	.away .bind {
+		background: color-mix(in oklab, var(--r-surface), var(--r-bg) 60%);
+		box-shadow: none;
+	}
+	.away .bt,
+	.away .ba,
+	.away .bi {
+		color: var(--r-text-muted);
+	}
+	.away .br {
+		background: var(--r-border);
 	}
 	.bind {
 		position: relative;

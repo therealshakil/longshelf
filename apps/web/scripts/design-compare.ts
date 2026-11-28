@@ -50,6 +50,14 @@ const TARGETS: Target[] = [
 		mock: 'storage.html',
 		download: '/book/bram-stoker_dracula',
 		ready: 'Dracula'
+	},
+	// Spec 006: the Downloaded tab beside the offline mode mock (sections 1 to 5 sit on one page).
+	{
+		id: 'downloaded',
+		route: '/library?tab=downloaded',
+		mock: 'offline-mode.html',
+		download: '/book/bram-stoker_dracula',
+		ready: 'Dracula'
 	}
 ];
 
