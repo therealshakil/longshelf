@@ -1,6 +1,10 @@
-<!-- A collection or genre as three fanned covers, its name and how many books it holds. -->
+<!--
+	A collection or genre as three fanned covers, its name and how many books it holds. A missing
+	cover shows the typeset binding (spec 006).
+-->
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import Cover from '#lib/components/Cover.svelte';
 	import type { ShelfSummary } from '@longshelf/shared/library';
 
 	let { shelf }: { shelf: ShelfSummary } = $props();
@@ -9,7 +13,7 @@
 <a class="stack" href={resolve('/library/shelf/[kind]/[id]', { kind: shelf.kind, id: shelf.id })}>
 	<span class="spread" aria-hidden="true">
 		{#each shelf.sample as b (b.id)}
-			{#if b.cover}<img src={b.cover.url} alt="" loading="lazy" />{/if}
+			<span class="fan"><Cover book={b} /></span>
 		{/each}
 	</span>
 	<b>{shelf.name}</b>
@@ -29,15 +33,11 @@
 		height: 10.5rem;
 		margin-bottom: 0.7rem;
 	}
-	img {
+	.fan {
+		display: block;
 		width: 7rem;
-		aspect-ratio: 2 / 3;
-		object-fit: cover;
-		border-radius: var(--r-radius-cover);
-		box-shadow: var(--r-shadow-tile);
-		background: var(--r-surface);
 	}
-	img + img {
+	.fan + .fan {
 		margin-left: -3.5rem;
 	}
 	b {

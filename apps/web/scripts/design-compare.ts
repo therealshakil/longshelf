@@ -167,7 +167,9 @@ async function runJob(browser: Browser, job: Job, appUrl: string, mockUrl: strin
 		if (target.download) {
 			await app.goto(appUrl + target.download, { waitUntil: 'load' });
 			await app.getByRole('button', { name: /^Download/ }).click();
-			await app.getByText(/^On this device/).waitFor({ timeout: 15000 });
+			await app
+				.getByRole('button', { name: 'On this device. Options' })
+				.waitFor({ timeout: 15000 });
 		}
 		await app.goto(appUrl + target.route, { waitUntil: 'load' });
 		if (target.ready) await app.getByText(target.ready).first().waitFor({ timeout: 15000 });

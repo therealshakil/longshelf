@@ -2,48 +2,77 @@
 	A book in a grid: cover (fixed 2:3, so nothing shifts while it loads), title clamped to two
 	lines, author, read status (FR-005), and an optional reason line for suggestions. A ✓ on the
 	cover when the book is downloaded on this device (spec 004).
-	A book without a cover gets a plain binding with its title.
+	Spec 006: a missing cover gets the typeset binding (Cover). Offline, a book that isn't on this
+	device keeps its place with a faded cover and "Needs a connection"; one that is says "On this
+	device". The Downloaded tab shows each book's size instead of the ✓.
 -->
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import type { Book, ReadStatus } from '@longshelf/shared/library';
 	import { statusLabel } from '@longshelf/shared/library';
 	import Check from '@lucide/svelte/icons/check';
+	import CloudOff from '@lucide/svelte/icons/cloud-off';
+	import Cover from '#lib/components/Cover.svelte';
 	import { onDevice } from '#lib/offline/on-device.svelte.ts';
+	import { connection } from '#lib/offline/connection.svelte.ts';
+	import { fileSize } from '#lib/library/format.ts';
 
 	let {
 		book,
 		status,
 		reason,
-		size = 'md'
-	}: { book: Book; status?: ReadStatus; reason?: string; size?: 'sm' | 'md' } = $props();
+		size = 'md',
+		fileBytes,
+		hideHere = false
+	}: {
+		book: Book;
+		status?: ReadStatus;
+		reason?: string;
+		size?: 'sm' | 'md';
+		/** The downloaded file's size, shown on the Downloaded tab. */
+		fileBytes?: number;
+		/** The Downloaded tab: everything is on this device, so no ✓. */
+		hideHere?: boolean;
+	} = $props();
 
 	const href = $derived(resolve('/book/[id]', { id: book.id }));
 	const label = $derived(status ? statusLabel(status) : null);
 	const author = $derived(book.authors[0]?.name ?? 'Unknown author');
 	const here = $derived(onDevice().has(book.id));
+	const offline = $derived(connection().offline);
+	const away = $derived(offline && !here);
+	const small = $derived(size === 'sm' ? 'text-xs' : 'text-sm');
 </script>
 
-<div class="tile flex flex-col gap-0.5" class:tile-sm={size === 'sm'}>
+<div class="tile flex flex-col gap-0.5" class:tile-sm={size === 'sm'} class:away>
 	<a {href} class="cover mb-2 block no-underline" tabindex="-1" aria-hidden="true">
-		{#if book.cover}
-			<img src={book.cover.url} alt="" loading="lazy" />
-		{:else}
-			<span class="binding">{book.title}</span>
-		{/if}
-		{#if here}<span class="here" title="On this device"
+		<Cover {book} {away} />
+		{#if here && !hideHere && !offline}<span class="here" title="On this device"
 				><Check class="size-4" aria-hidden="true" /></span
 			>{/if}
 	</a>
 	<a {href} class="title"
-		>{book.title}{#if here}<span class="sr-only"> (on this device)</span>{/if}</a
+		>{book.title}{#if here && !hideHere}<span class="sr-only">
+				(on this device)</span
+			>{/if}{#if away}<span class="sr-only">. Needs a connection</span>{/if}</a
 	>
-	<span class="{size === 'sm' ? 'text-xs' : 'text-sm'} text-text-muted">{author}</span>
+	<span class="{small} text-text-muted">{author}</span>
 	{#if label}
 		<span class="status" class:status-done={status?.kind === 'finished'}>{label}</span>
 	{/if}
 	{#if reason}
-		<span class="mt-1 {size === 'sm' ? 'text-xs' : 'text-sm'} text-accent">{reason}</span>
+		<span class="mt-1 {small} {away ? 'text-text-muted' : 'text-accent'}">{reason}</span>
+	{/if}
+	{#if fileBytes}
+		<span class="bytes">{fileSize(fileBytes)}</span>
+	{/if}
+	{#if offline && !hideHere}
+		{#if away}
+			<span class="line" aria-hidden="true"><CloudOff class="size-3.5" />Needs a connection</span>
+		{:else}
+			<span class="line here-line" aria-hidden="true"><Check class="size-3.5" />On this device</span
+			>
+		{/if}
 	{/if}
 </div>
 
@@ -64,25 +93,6 @@
 		color: var(--r-ink);
 		box-shadow: var(--r-shadow-tile);
 	}
-	.cover img,
-	.binding {
-		display: block;
-		width: 100%;
-		aspect-ratio: 2 / 3;
-		object-fit: cover;
-		border-radius: var(--r-radius-cover);
-		background: var(--r-surface);
-		box-shadow: var(--r-shadow-tile);
-	}
-	.binding {
-		display: grid;
-		place-items: center;
-		padding: 0.75rem;
-		text-align: center;
-		font-family: var(--r-font-reading);
-		font-weight: var(--r-weight-title);
-		color: var(--r-ink);
-	}
 	.title {
 		font-family: var(--r-font-reading);
 		font-weight: var(--r-weight-title);
@@ -94,6 +104,9 @@
 		line-clamp: 2;
 		-webkit-box-orient: vertical;
 		overflow: hidden;
+	}
+	.away .title {
+		color: var(--r-text-muted);
 	}
 	.title:hover {
 		text-decoration: underline;
@@ -113,5 +126,21 @@
 	.status-done {
 		font-weight: var(--r-weight-regular);
 		color: var(--r-text);
+	}
+	.bytes {
+		font-size: var(--r-text-xs);
+		color: var(--r-text-muted);
+		font-variant-numeric: tabular-nums;
+	}
+	.line {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		margin-top: 0.15rem;
+		font-size: var(--r-text-xs);
+		color: var(--r-text-muted);
+	}
+	.here-line {
+		color: var(--r-ink);
 	}
 </style>

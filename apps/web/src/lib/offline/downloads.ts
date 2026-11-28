@@ -8,6 +8,8 @@
  * Chromium and WebKit), and the byte count is checked against the expected size.
  */
 export const BOOKS_CACHE = 'books-v1';
+/** The service worker's cover cache (spec 003); a downloaded book keeps its cover here (spec 006 FR-021). */
+export const COVERS_CACHE = 'covers-v1';
 export const PERSISTED_KEY = 'longshelf.storage.persisted';
 
 const H = {
@@ -47,6 +49,8 @@ export interface DownloadRequest {
 	fileUrl: string;
 	/** Expected size from the catalogue, when known. */
 	size?: number;
+	/** The book's cover, kept with the download so it shows offline (spec 006 FR-021). */
+	coverUrl?: string;
 }
 
 export type DownloadStatus = 'none' | 'downloaded' | 'update';
@@ -124,6 +128,7 @@ export async function download(
 			throw new DownloadError('failed');
 		}
 		if (!req.size) await rewriteSize(cache, key, received);
+		await keepCover(req.coverUrl);
 		await askToKeep();
 		changed();
 		return {
@@ -141,6 +146,17 @@ export async function download(
 		if (name === 'AbortError') throw new DownloadError('cancelled');
 		if (name === 'QuotaExceededError') throw new DownloadError('no-space', req.size ?? received);
 		throw new DownloadError(isOnline() ? 'failed' : 'offline');
+	}
+}
+
+/** Keep the cover with the book. A cover that can't be saved never fails the download. */
+async function keepCover(url?: string) {
+	if (!url) return;
+	try {
+		const covers = await caches.open(COVERS_CACHE);
+		if (!(await covers.match(url))) await covers.add(url);
+	} catch {
+		// The book is what matters; the cover stand-in covers the gap.
 	}
 }
 

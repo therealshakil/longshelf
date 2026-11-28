@@ -1,6 +1,7 @@
 <!--
-	Library (spec 002 US3, FR-003): six tabs in a fixed order. Matches design-mocks/library.html.
+	Library (spec 002 US3, FR-003): tabs in a fixed order. Matches design-mocks/library.html.
 	Notes about where data comes from sit quietly at the bottom of their tab.
+	Downloaded (spec 006 US1): this device's books, read in the browser from its own storage.
 -->
 <script lang="ts">
 	import { page } from '$app/state';
@@ -17,6 +18,10 @@
 	import EmptyState from '#lib/components/EmptyState.svelte';
 	import OfflineNote from '#lib/components/OfflineNote.svelte';
 	import { headingLetter } from '#lib/library/letter-rail.ts';
+	import { library } from '#lib/library/index.ts';
+	import { downloads, list } from '#lib/offline/downloads.ts';
+	import { downloadedItems, type DownloadedItem } from '#lib/offline/downloaded.ts';
+	import { fileSize } from '#lib/library/format.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -42,6 +47,40 @@
 		)
 	);
 	const present = $derived(new Set(byLetter.map(([l]) => l)));
+
+	// The Downloaded tab: what this device holds, joined to the library (research R2).
+	let mine = $state<{ items: DownloadedItem[]; count: number; totalSize: number } | null>(null);
+	const mineLine = $derived(
+		mine
+			? `${mine.count} ${mine.count === 1 ? 'book' : 'books'} · ${fileSize(mine.totalSize)} on this device. Most recently read first.`
+			: ''
+	);
+	$effect(() => {
+		const books = new Map(data.all.map((b) => [b.id, b]));
+		let live = true;
+		const load = async () => {
+			const entries = await list();
+			const lastRead = new Map(
+				await Promise.all(
+					entries.map(async (e) => {
+						const positions = await library.positions(e.bookId).catch(() => []);
+						const latest = positions.reduce<string | null>(
+							(m, p) => (!m || p.readAt > m ? p.readAt : m),
+							null
+						);
+						return [e.bookId, latest] as const;
+					})
+				)
+			);
+			if (live) mine = downloadedItems(entries, books, lastRead);
+		};
+		void load();
+		downloads.addEventListener('change', load);
+		return () => {
+			live = false;
+			downloads.removeEventListener('change', load);
+		};
+	});
 </script>
 
 <svelte:head>
@@ -114,6 +153,27 @@
 					<BookGrid {books} statuses={data.statuses} />
 				{/each}
 				<LetterRail {present} idPrefix="title-" />
+			{:else if id === 'downloaded'}
+				{#if mine && mine.count}
+					<p class="mine">
+						<span>{mineLine}</span>
+						<a href={resolve('/settings/storage')}>Manage storage</a>
+					</p>
+					<BookGrid
+						books={mine.items.map((i) => i.book)}
+						statuses={data.statuses}
+						bytes={Object.fromEntries(mine.items.map((i) => [i.book.id, i.entry.size]))}
+						downloadedTab
+						label="Books on this device"
+					/>
+				{:else if mine}
+					<div class="empty">
+						<p class="lead">Nothing on this device yet.</p>
+						<p>
+							Tap the arrow on a book’s page and it’ll be here, ready to read with no connection.
+						</p>
+					</div>
+				{/if}
 			{/if}
 		{/snippet}
 	</LibraryTabs>
@@ -187,6 +247,35 @@
 	.pub-h h2 {
 		font-size: var(--r-text-xl);
 		font-weight: var(--r-weight-title);
+	}
+	.mine {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.25rem 0.75rem;
+		margin-bottom: 1.5rem;
+		font-size: var(--r-text-sm);
+		color: var(--r-text-muted);
+		font-variant-numeric: tabular-nums;
+	}
+	.mine a {
+		color: var(--r-accent);
+		font-weight: var(--r-weight-strong);
+		text-underline-offset: 0.15em;
+	}
+	.empty {
+		max-width: 32rem;
+		padding: 0.5rem 0;
+	}
+	.empty .lead {
+		font-family: var(--r-font-reading);
+		font-size: var(--r-text-lg);
+		line-height: 1.4;
+		color: var(--r-ink);
+		margin-bottom: 0.35rem;
+	}
+	.empty p:not(.lead) {
+		color: var(--r-text-muted);
 	}
 	.note {
 		margin-top: 2rem;

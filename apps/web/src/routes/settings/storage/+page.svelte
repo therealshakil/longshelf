@@ -21,6 +21,7 @@
 	import { renameDevice, thisDevice } from '#lib/offline/device.ts';
 	import { library } from '#lib/library/index.ts';
 	import { fileSize } from '#lib/library/format.ts';
+	import Cover from '#lib/components/Cover.svelte';
 
 	let entries = $state<DownloadEntry[]>([]);
 	let info = $state<StorageInfo | null>(null);
@@ -111,10 +112,15 @@
 				{#each entries as e (e.fileUrl)}
 					{@const k = known[e.bookId]}
 					<li>
-						{#if k?.cover}<img src={k.cover} alt="" loading="lazy" />{:else}<span
-								class="blank"
-								aria-hidden="true"
-							></span>{/if}
+						<span class="cv" aria-hidden="true"
+							><Cover
+								book={{
+									title: e.title,
+									authors: k?.author ? [{ name: k.author }] : [],
+									cover: k?.cover ? { url: k.cover } : null
+								}}
+							/></span
+						>
 						<div>
 							<p class="t">
 								<a href={resolve('/read/[id]', { id: e.bookId })}>{e.title}</a>
@@ -276,14 +282,9 @@
 	.dl li:last-child {
 		border-bottom: 1px solid var(--r-border);
 	}
-	.dl img,
-	.blank {
+	.cv {
 		display: block;
 		width: 2.75rem;
-		aspect-ratio: 2 / 3;
-		object-fit: cover;
-		border-radius: var(--r-radius-cover);
-		background: var(--r-surface);
 	}
 	.t {
 		font-family: var(--r-font-reading);

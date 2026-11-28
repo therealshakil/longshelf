@@ -124,6 +124,7 @@ components:
 # Design System: Longshelf
 
 <!-- impeccable:design-map -->
+
 Name: Longshelf
 Colors: primary: accent oklch(0.413 0.106 13); neutral: bg oklch(0.976 0.003 106); primary: accent-surface oklch(0.934 0.012 17); primary: focus oklch(0.413 0.106 13) (+9 more in the sidecar)
 Fonts: Literata (display, page, heading, title, reading); Atkinson Hyperlegible Next (body, label, meta)
@@ -131,6 +132,7 @@ Spacing: 1 0.25rem, 2 0.5rem, 3 0.75rem, 4 1rem, 6 1.5rem, 8 2rem, 12 3rem, 16 4
 Radius: cover 0.125rem, sm 0.375rem, md 0.75rem, pill 999rem
 North Star: "The Bedside Page"
 Rules:
+
 - The One Oxblood Rule. Oxblood means your place, a way onward, or the current state.
 - The Other Device Is Grey Rule. This device's progress is oxblood.
 - The Night Is Quieter Rule. Night removes the grain and lowers contrast from pure white while keeping reading text comfortably legible.
@@ -141,10 +143,10 @@ Rules:
 - The Book Leads Rule. On Home, the current book comes first.
 - The Same Place Rule. Navigation, tabs and reader tools keep their order and position on every device and visit.
 - The Only Books Lift Rule. Do not use shadows on content sections or rows.
-Elevation:
+  Elevation:
 - Cover: --r-shadow-cover
 - Tile: --r-shadow-tile
-Don't:
+  Don't:
 - Don't add a second accent or use oxblood as decoration.
 - Don't put a small label above a heading, in the reader or anywhere else.
 - Don't wrap books or page sections in content cards.
@@ -152,9 +154,9 @@ Don't:
 - Don't add decorative or automatic motion; the reader-bar reveal is the only animated transition.
 - Don't float notices or controls over book text.
 - Don't overwrite a reading position silently.
-Do:
+  Do:
 - Do use the semantic `--r-` tokens for all color, type, radius and shadow values, so light, dark and Night stay correct.
 - Do keep the 3px focus ring at a 2px offset visible on every interactive element.
 - Do keep primary controls at least 44px, and never let any target fall below the 24px product floor.
 - (+4 more)
-Full: .impeccable/design-full.md (read a section when you need its detail)
+  Full: .impeccable/design-full.md (read a section when you need its detail)

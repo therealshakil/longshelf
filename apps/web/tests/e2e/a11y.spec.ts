@@ -74,7 +74,9 @@ for (const [width, height] of WIDTHS)
 			await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' });
 			await page.goto(DOWNLOAD);
 			await page.getByRole('button', { name: /^Download/ }).click();
-			await expect(page.getByText(/^On this device/)).toBeVisible({ timeout: 15_000 });
+			await expect(page.getByRole('button', { name: 'On this device. Options' })).toBeVisible({
+				timeout: 15_000
+			});
 			const found = await violations(page, DOWNLOAD);
 			await page.goto('/settings/storage');
 			await expect(page.getByText('Dracula').first()).toBeVisible();

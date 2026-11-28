@@ -6,13 +6,29 @@
 	let {
 		books,
 		statuses = {},
-		label
-	}: { books: Book[]; statuses?: Record<string, ReadStatus>; label?: string } = $props();
+		label,
+		bytes,
+		downloadedTab = false
+	}: {
+		books: Book[];
+		statuses?: Record<string, ReadStatus>;
+		label?: string;
+		/** File sizes by book id, for the Downloaded tab (spec 006). */
+		bytes?: Record<string, number>;
+		downloadedTab?: boolean;
+	} = $props();
 </script>
 
 <ul class="grid" aria-label={label}>
 	{#each books as book (book.id)}
-		<li><BookTile {book} status={statuses[book.id]} /></li>
+		<li>
+			<BookTile
+				{book}
+				status={statuses[book.id]}
+				fileBytes={bytes?.[book.id]}
+				hideHere={downloadedTab}
+			/>
+		</li>
 	{/each}
 </ul>
 

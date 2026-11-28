@@ -45,3 +45,13 @@ export function splitPositions(positions: ReadingPosition[]) {
 /** A device by its own name (spec 004 FR-013), Kobo as "Kobo", anything else by its id. */
 export const deviceName = (p: Pick<ReadingPosition, 'source' | 'deviceName'>) =>
 	p.deviceName ?? DEVICE_NAMES[p.source] ?? p.source;
+
+/**
+ * The letter a cover stand-in shows at small sizes (spec 006 FR-019): the title's first letter
+ * after a leading "The", "A" or "An", upper case.
+ */
+export function coverInitial(title: string): string {
+	const t = title.trim();
+	const rest = t.replace(/^(the|an|a)\s+/i, '');
+	return (rest || t).charAt(0).toUpperCase();
+}
