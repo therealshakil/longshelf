@@ -108,6 +108,12 @@ Run from the laptop with a throwaway script: Open Library search by ISBN, then o
 - **Fallback tried (owner's choice):** the Open Library author record's `remote_ids.wikidata`, for the
   58 Open Library IDs without P648. It recovered 6, so 147 of 341 authors, **43%**. 70 more requests.
   The bigger gap is the ISBNs Open Library doesn't know (168 of 535).
+- **Title and author tried (owner's request):** when the ISBN misses, search Open Library by title (up to
+  any `:`, `;` or `(`) and the first Calibre author, `limit=1`. 146 of the 168 misses found a work.
+  Open Library hits 513 of 535; 245 authors paired by name; still no conflicts.
+  **Authors with details: 187 of 341, 55%.** 267 requests with the ISBN answers cached.
+  Not yet checked: whether `limit=1` picks the right work, which matters more for first-published years than
+  for authors, since names must still agree. Sending titles and author names goes beyond FR-002 as written.
 
 ## Starting scope per spec
 
