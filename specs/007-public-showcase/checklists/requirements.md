@@ -13,7 +13,7 @@
 
 ## Requirement Completeness
 
-- [ ] No [NEEDS CLARIFICATION] markers remain
+- [x] No [NEEDS CLARIFICATION] markers remain
 - [x] Requirements are testable and unambiguous
 - [x] Success criteria are measurable
 - [x] Success criteria are technology-agnostic (no implementation details)
@@ -31,4 +31,5 @@
 
 ## Notes
 
-- Two markers wait on the owner: FR-009 (AI off or capped) and FR-014 (first batch of books).
+- Owner answers, 2026-11-28: FR-009 AI off entirely; FR-014 as many books as possible
+  (`docs/showcase/first-release.md`).

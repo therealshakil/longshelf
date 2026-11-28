@@ -788,3 +788,11 @@
 - **Tests:** 15 unit tests for downloads (partial body, size mismatch, quota, offline, update keeps the old copy until the new one is stored); the FR-016 smoke test passes in the full e2e run (53 passed).
 - **Known limit (spec 003 behaviour):** offline, a full page load of a deep address gets the cached start page; moving around inside the app works. The installed app always starts at Home, so reading offline works as intended.
 - **Found by the checks:** the token-only rule (no raw radius, no transitions) and the catalogue rule (every component has a design page): added `design/download-button` and `design/offline-note`.
+
+## 2026-11-28: Spec 007 drafted (public showcase), first release chosen
+
+- **Spec 007:** a second, public deployment from the same code, with its own data and upload key; reading open, writes locked; no visitor tracking or place sync; About page with takedown contact; a cost check before going public.
+- **Owner answers:** AI off entirely (FR-009). The first release holds as many books as possible, as a resource and to test the platform (FR-014).
+- **First release:** `docs/showcase/first-release.md`, built by `scripts/first_release.py`. 453 ready-to-read books by 123 authors in nine languages, one edition per work; 135 flagged notable from diaspora canons (Norton, Schomburg, Literafro and others). 1,232 HathiTrust scans wait for OCR.
+- **Gaps:** Africa has one book. Notable missing works (Casely Hayford, Blyden, Firmin, Maria Firmina dos Reis, Luiz Gama, Delany's *Blake*) are listed to find. Gutenberg was down for maintenance, so they weren't rechecked there.
+- **OPDS (owner):** would be great for the public libraries; considered again after spec 007 (`docs/PLAN.md` spike).

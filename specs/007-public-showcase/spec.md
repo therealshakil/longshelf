@@ -174,8 +174,8 @@ showcase.
   offers from other devices, and anything that shows the owner's own reading.
 
 **AI**
-- **FR-009**: AI features MUST be [NEEDS CLARIFICATION: off entirely, or on with a hard daily
-  cap? See Q2]. Whatever is chosen, no visitor action MUST be able to create a cost.
+- **FR-009**: AI features MUST be off entirely (owner, 2026-11-28). Search is the plain search of
+  DR-0008. No visitor action MUST be able to create a cost.
 
 **Collection and credit**
 - **FR-010**: Only public-domain books MUST be listed or hosted, under DR-0011. There MUST be no
@@ -186,8 +186,14 @@ showcase.
   DocSouth) and, where the source asks for it, its licence and credit.
 - **FR-013**: An About page, reachable from every page, MUST describe the collection, state the
   US public-domain rule, and give a takedown contact.
-- **FR-014**: The first release MUST hold [NEEDS CLARIFICATION: which first batch of books? See
-  Q1].
+- **FR-014**: The first release MUST hold as many books as possible (owner, 2026-11-28), both as a
+  resource and to test what the platform can do:
+  - every cleared book that is ready to read (Standard Ebooks, Gutenberg, DocSouth), with one
+    edition per work, the best edition first;
+  - the notable and important works in `docs/showcase/first-release.md`, including obscure ones,
+    chosen from diaspora-curated sources;
+  - books in other languages (French, Portuguese, Russian, Spanish), poetry, plays and
+    multi-volume works, so the library and reader are tested on them.
 - **FR-015**: A candidate check MUST list books that become eligible when the cutoff year moves
   on 1 January, leaving out books already in the showcase. The owner picks; nothing is added on
   its own.
@@ -254,3 +260,5 @@ showcase.
 - OCR or EPUB-making for page scans.
 - Collections beyond the first (the design should allow more, but none is built here).
 - Changes to the private mirror, other than what both share.
+- An OPDS catalogue, so reading apps can browse the public libraries. The owner wants it; it is
+  considered again once this spec is done (owner, 2026-11-28).

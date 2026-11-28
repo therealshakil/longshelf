@@ -28,6 +28,9 @@ exists, its `tasks.md` is the source of truth and the list here is not updated.
 ## Spike: OPDS (parked 2026-11-24: future nice-to-have, to be specced another time)
 Nothing below has been tested. Pick it up from the first unchecked item.
 
+Owner, 2026-11-28: OPDS would be great for the public libraries (spec 007). Consider it again once
+spec 007 is done. A public feed needs no sign-in, so the Basic-auth problem below doesn't apply there.
+
 Question: could an OPDS feed served by the Worker replace USB for getting books onto the e-reader, and
 does KOReader's own progress sync change the plan for spec 005?
 
