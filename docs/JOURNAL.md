@@ -818,3 +818,11 @@
 - **Not changed:** periodical issues keep their own approved binding (publication and date). Details already listed file sizes (spec 003).
 - **Tests:** 2 new unit files (cover initial, Downloaded order), cover-keeping in `downloads.test.ts`, `offline-mode.spec.ts` (download, tab, offline marking, cover fallback), and the new states in the a11y matrix. Unit, lint, typecheck, everyday e2e and the new a11y checks pass.
 - **Left:** impeccable finish review (T029), docs (T028), the owner's phone check (T030).
+
+## 2026-11-29 · Spec 006 finished and merged
+
+- **Finish review:** fix 4 closed by giving the sample EPUBs their sizes, so a sample book page lists its file like a mirror does. Verdict: ship.
+- **Docs:** DESIGN.md records Cover, the icon Download, the Downloaded tab and offline marking, from the shipped build (T028).
+- **Phone check (T030):** the owner checked the PR preview on a phone and approved PR #3; merged to main. It brings the offline startup fix with it.
+- **Noted:** the owner looked for Download on Home's current book; it lives on the book page only. Adding it to Home would be new design, mocked first.
+- **Left:** deploy.

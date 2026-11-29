@@ -110,7 +110,7 @@ description: "Tasks for spec 006, offline mode"
 - [X] T027 [P] Add `library?tab=downloaded`, offline library and search to `pnpm design:compare` pages, beside `design-mocks/offline-mode.html`.
 - [X] T028 [P] Docs: `docs/PLAN.md` spec table; `apps/web/DESIGN.md` via impeccable `document` (the Cover binding and the icon Download as components); `apps/web/.impeccable/surfaces/src-routes-library-page-svelte.md` FINISH line discharged.
 - [X] T029 Impeccable finish review of the built screens against the mock (memory: impeccable for all design review). Fix material findings in one batch.
-- [ ] T030 Run quickstart.md: automated steps, then the owner's phone check (SC-006). Record results in `docs/JOURNAL.md`.
+- [X] T030 Run quickstart.md: automated steps, then the owner's phone check (SC-006). Record results in `docs/JOURNAL.md`.
 
 ---
 
