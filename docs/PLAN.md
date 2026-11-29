@@ -32,7 +32,8 @@ Owner, 2026-11-28: OPDS would be great for the public libraries (spec 007). Cons
 spec 007 is done. A public feed needs no sign-in, so the Basic-auth problem below doesn't apply there.
 
 Owner, 2026-11-29: OPDS gets its own spec, for both the public and the private library, with the right
-sign-in for each.
+sign-in for each. Later the same day: **public OPDS only, in spec 008**, built for any number of public
+libraries. **The private feed is parked**; the research below is kept for when it's picked up.
 
 ### Research, 2026-11-29 (desk only; nothing tested)
 
