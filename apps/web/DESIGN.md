@@ -119,6 +119,14 @@ components:
     rounded: '{rounded.pill}'
     padding: '0.35rem 0.9rem'
     height: '2.25rem'
+  cover-binding:
+    backgroundColor: '{colors.surface}'
+    textColor: '{colors.ink}'
+    typography: '{typography.title}'
+    rounded: '{rounded.cover}'
+  cover-binding-away:
+    textColor: '{colors.text-muted}'
+    rounded: '{rounded.cover}'
 ---
 
 # Design System: Longshelf
@@ -143,9 +151,11 @@ Rules:
 - The Book Leads Rule. On Home, the current book comes first.
 - The Same Place Rule. Navigation, tabs and reader tools keep their order and position on every device and visit.
 - The Only Books Lift Rule. Do not use shadows on content sections or rows.
+- The Cover Steps Back Rule. Offline, a cover that cannot open fades and turns grey; its words stay readable at 4.5:1 and a line says why.
   Elevation:
 - Cover: --r-shadow-cover
 - Tile: --r-shadow-tile
+- Cover away: --r-cover-away
   Don't:
 - Don't add a second accent or use oxblood as decoration.
 - Don't put a small label above a heading, in the reader or anywhere else.
@@ -158,5 +168,5 @@ Rules:
 - Do use the semantic `--r-` tokens for all color, type, radius and shadow values, so light, dark and Night stay correct.
 - Do keep the 3px focus ring at a 2px offset visible on every interactive element.
 - Do keep primary controls at least 44px, and never let any target fall below the 24px product floor.
-- (+4 more)
+- (+5 more)
   Full: .impeccable/design-full.md (read a section when you need its detail)

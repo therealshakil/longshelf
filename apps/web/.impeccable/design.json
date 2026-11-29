@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-28T16:40:29.817Z",
+  "generatedAt": "2026-11-29T12:00:00.000Z",
   "title": "Design System: Longshelf",
   "extensions": {
     "colorMeta": {
@@ -313,6 +313,13 @@
         "dark": "0 1px 1px #0004, 0 8px 14px -10px #000a",
         "night": "0 1px 1px #000, 0 8px 14px -10px #000",
         "purpose": "Small covers in grids, ledgers and stacks."
+      },
+      {
+        "name": "cover-away",
+        "value": "opacity 0.38, grayscale(1)",
+        "dark": "opacity 0.32, grayscale(1)",
+        "night": "opacity 0.32, grayscale(1)",
+        "purpose": "Not a shadow: offline, the cover of a book not on this device steps back. Text never fades."
       }
     ],
     "motion": [
@@ -414,6 +421,22 @@
       "description": "This device in oxblood and another device as a neutral line.",
       "html": "<div class=\"ds-progress\"><p><b>63%</b> Chapter 12</p><span class=\"ds-track\"><i style=\"width:63%\"></i></span><span class=\"ds-track ds-other\"><i style=\"width:71%\"></i></span><small>Kobo 71%</small></div>",
       "css": ".ds-progress{width:min(100%,20rem);color:var(--r-text-muted);font:var(--r-text-sm)/1.5 var(--r-font-ui);font-variant-numeric:tabular-nums}.ds-progress p{margin:0 0 .5rem}.ds-progress b{margin-right:.5rem;color:var(--r-accent);font-size:var(--r-text-lg)}.ds-track{display:block;height:.1875rem;margin-bottom:.35rem;background:var(--r-border)}.ds-track i{display:block;height:100%;background:var(--r-accent)}.ds-other i{background:var(--r-control)}.ds-progress small{font-size:var(--r-text-xs)}"
+    },
+    {
+      "name": "Cover Binding",
+      "kind": "custom",
+      "refersTo": "cover-binding",
+      "description": "The monochrome typeset binding for a missing cover, and its offline away state.",
+      "html": "<div class=\"ds-binds\"><span class=\"ds-bind\"><span class=\"ds-bind-t\">Great Expectations</span><span class=\"ds-bind-r\"></span><span class=\"ds-bind-a\">Charles Dickens</span></span><span class=\"ds-bind ds-bind-away\"><span class=\"ds-bind-t\">To the Lighthouse</span><span class=\"ds-bind-r\"></span><span class=\"ds-bind-a\">Virginia Woolf</span></span></div>",
+      "css": ".ds-binds{display:flex;gap:1rem;align-items:flex-start}.ds-bind{position:relative;display:flex;flex-direction:column;justify-content:center;width:8.5rem;aspect-ratio:2/3;padding:1.2rem 1rem;border-radius:var(--r-radius-cover);background:var(--r-surface);box-shadow:var(--r-shadow-tile);color:var(--r-ink)}.ds-bind::before{content:'';position:absolute;inset:.45rem;border:1px solid color-mix(in oklab,var(--r-ink) 16%,transparent);border-radius:1px}.ds-bind-t{font-family:var(--r-font-reading);font-weight:var(--r-weight-title);font-size:.95rem;line-height:1.12;text-wrap:balance}.ds-bind-r{display:block;width:1.9rem;height:1px;margin:.7rem 0 .6rem;background:color-mix(in oklab,var(--r-ink) 35%,transparent)}.ds-bind-a{font-family:var(--r-font-ui);font-size:.72rem;font-weight:500;line-height:1.25;color:var(--r-text-muted)}.ds-bind-away{background:color-mix(in oklab,var(--r-surface),var(--r-bg) 60%);box-shadow:none}.ds-bind-away .ds-bind-t,.ds-bind-away .ds-bind-a{color:var(--r-text-muted)}.ds-bind-away .ds-bind-r{background:var(--r-border)}"
+    },
+    {
+      "name": "Download Button",
+      "kind": "button",
+      "refersTo": "button-icon",
+      "description": "Icon-only download beside Continue reading: arrow, oxblood progress ring with stop square, filled ink tick with a newer-copy dot.",
+      "html": "<div class=\"ds-dl\"><button class=\"ds-dl-btn\" type=\"button\" aria-label=\"Download Middlemarch, 1.4 MB\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 8v8\"/><path d=\"m8 12 4 4 4-4\"/></svg></button><button class=\"ds-dl-btn\" type=\"button\" aria-label=\"Downloading Middlemarch, 46%. Tap to stop\"><span class=\"ds-dl-meter\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle class=\"ds-dl-track\" cx=\"12\" cy=\"12\" r=\"10\"/><circle class=\"ds-dl-arc\" cx=\"12\" cy=\"12\" r=\"10\" stroke-dasharray=\"62.83\" stroke-dashoffset=\"33.93\"/></svg><span class=\"ds-dl-stop\"></span></span></button><button class=\"ds-dl-btn\" type=\"button\" aria-label=\"On this device. A newer copy is ready. Options\" aria-haspopup=\"true\" aria-expanded=\"false\"><span class=\"ds-dl-done\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg></span><span class=\"ds-dl-newer\"></span></button></div>",
+      "css": ".ds-dl{display:flex;gap:.5rem}.ds-dl-btn{position:relative;display:grid;place-items:center;width:var(--r-target);height:var(--r-target);border:0;border-radius:50%;background:transparent;color:var(--r-text);cursor:pointer}.ds-dl-btn:hover{background:var(--r-surface)}.ds-dl-btn:focus-visible{outline:var(--r-focus-width) solid var(--r-focus);outline-offset:var(--r-focus-offset);}.ds-dl-meter{position:relative;display:grid;place-items:center;width:1.6rem;height:1.6rem}.ds-dl-meter svg{position:absolute;inset:0;transform:rotate(-90deg)}.ds-dl-meter circle{fill:none;stroke-width:2.5}.ds-dl-track{stroke:var(--r-border)}.ds-dl-arc{stroke:var(--r-accent);stroke-linecap:round}.ds-dl-stop{width:.5rem;height:.5rem;border-radius:1px;background:var(--r-ink)}.ds-dl-done{display:grid;place-items:center;width:1.5rem;height:1.5rem;border-radius:50%;background:var(--r-ink);color:var(--r-bg)}.ds-dl-newer{position:absolute;top:.45rem;right:.45rem;width:.55rem;height:.55rem;border-radius:50%;background:var(--r-accent);box-shadow:0 0 0 .125rem var(--r-bg)}"
     }
   ],
   "narrative": {
@@ -477,6 +500,11 @@
         "name": "The Only Books Lift Rule",
         "body": "Do not use shadows on content sections or rows. If it is not a cover or a temporary overlay, it stays on the paper.",
         "section": "elevation"
+      },
+      {
+        "name": "The Cover Steps Back Rule",
+        "body": "Offline, a cover that cannot open fades and turns grey; its words stay readable at 4.5:1 and a line says why. Opacity never touches text.",
+        "section": "elevation"
       }
     ],
     "dos": [
@@ -486,7 +514,8 @@
       "Do underline links in running text so they are not identified by color alone.",
       "Do show another device's place as a neutral mark and offer it as a choice.",
       "Do let the book's own italics, epigraphs and verse render inside the reader.",
-      "Do keep book text ragged right with no automatic hyphenation."
+      "Do keep book text ragged right with no automatic hyphenation.",
+      "Do keep a book that cannot open offline in its place, with a stepped-back cover and a \"Needs a connection\" line."
     ],
     "donts": [
       "Don't add a second accent or use oxblood as decoration.",

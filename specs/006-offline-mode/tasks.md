@@ -108,8 +108,8 @@ description: "Tasks for spec 006, offline mode"
 
 - [X] T026 Add the new states to the a11y matrix in `apps/web/tests/e2e/a11y.spec.ts`: the Downloaded tab (full and empty), offline All Books and search, the book page in each Download state; light, dark and Night; 390px and 1440px. Checks the Night contrast ASSUMPTION in research.md R7.
 - [X] T027 [P] Add `library?tab=downloaded`, offline library and search to `pnpm design:compare` pages, beside `design-mocks/offline-mode.html`.
-- [ ] T028 [P] Docs: `docs/PLAN.md` spec table; `apps/web/DESIGN.md` via impeccable `document` (the Cover binding and the icon Download as components); `apps/web/.impeccable/surfaces/src-routes-library-page-svelte.md` FINISH line discharged.
-- [ ] T029 Impeccable finish review of the built screens against the mock (memory: impeccable for all design review). Fix material findings in one batch.
+- [X] T028 [P] Docs: `docs/PLAN.md` spec table; `apps/web/DESIGN.md` via impeccable `document` (the Cover binding and the icon Download as components); `apps/web/.impeccable/surfaces/src-routes-library-page-svelte.md` FINISH line discharged.
+- [X] T029 Impeccable finish review of the built screens against the mock (memory: impeccable for all design review). Fix material findings in one batch.
 - [ ] T030 Run quickstart.md: automated steps, then the owner's phone check (SC-006). Record results in `docs/JOURNAL.md`.
 
 ---

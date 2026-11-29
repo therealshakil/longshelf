@@ -119,6 +119,14 @@ components:
     rounded: '{rounded.pill}'
     padding: '0.35rem 0.9rem'
     height: '2.25rem'
+  cover-binding:
+    backgroundColor: '{colors.surface}'
+    textColor: '{colors.ink}'
+    typography: '{typography.title}'
+    rounded: '{rounded.cover}'
+  cover-binding-away:
+    textColor: '{colors.text-muted}'
+    rounded: '{rounded.cover}'
 ---
 
 # Design System: Longshelf
@@ -205,7 +213,7 @@ A warm, almost colorless paper-and-ink palette, with one oxblood voice for place
 
 Pages sit in a centered column up to 90rem wide, with a fluid side gutter from 1rem to 3.5rem. Spacing draws on a 0.25rem-based scale, with larger gaps separating page sections and hairlines marking the major divisions.
 
-Home runs in reading order: the current book as a spread (a 15rem cover beside its title, place table and Continue reading), the Also reading ledger, Read next, then latest news and magazines. Library keeps six tabs in a fixed order. Book grids use six columns on wide Home shelves and four below 64rem; at 40rem they become sideways-scrolling rows of 7.5rem tiles.
+Home runs in reading order: the current book as a spread (a 15rem cover beside its title, place table and Continue reading), the Also reading ledger, Read next, then latest news and magazines. Library keeps seven tabs in a fixed order, with Downloaded last. Book grids use six columns on wide Home shelves and four below 64rem; at 40rem they become sideways-scrolling rows of 7.5rem tiles.
 
 At 40rem and below, the header search takes its own row, tables stack and primary actions fill the width. At 22rem and below, the header keeps only the Bookend. Sizes are in rem so browser zoom and text size work everywhere.
 
@@ -223,16 +231,21 @@ The system is flat paper with one physical exception: book covers. Tonal paper s
 
 - **Cover** (`--r-shadow-cover`): a large book resting on the page, as in the current-book spread and book header.
 - **Tile** (`--r-shadow-tile`): small covers in grids, ledgers and collection stacks, light enough that a grid stays calm.
+- **Cover away** (`--r-cover-away`): not a shadow but the one depth step backwards. Offline, the cover of a book that is not on this device drops to this opacity (0.38 in light, 0.32 in dark and Night) in greyscale.
 
 ### Named Rules
 
 **The Only Books Lift Rule.** Do not use shadows on content sections or rows. If it is not a cover or a temporary overlay, it stays on the paper.
+
+**The Cover Steps Back Rule.** Offline, a cover that cannot open fades and turns grey; its words stay readable at 4.5:1 and a line says why. Opacity never touches text.
 
 ## Shapes
 
 Covers are almost square (0.125rem), like a real board. Interactive controls are fully rounded pills, including primary actions, search, segmented controls and icon buttons. Small rows use softened corners (0.375rem), and overlays and status panels use 0.75rem. The Bookend is an L-shaped shelf holding a leaning book, in ink and oxblood in the header; the app icon is a paper-colored mark on oxblood.
 
 Progress is a thin, square-ended line from 2px to 3px. Rules are 1px hairlines.
+
+The typeset binding keeps the cover's near-square corner and adds a faint inner frame, a 1px ink line at 16%, like the blind-stamped border of a clothbound board. The download progress ring is the one circular progress shape, kept to the icon button.
 
 ## Components
 
@@ -267,15 +280,42 @@ Longshelf does not put books or sections in content cards. Quiet status panels u
 - **Header:** Bookend and wordmark, Home and Library, search, then sync status. The reader replaces it with its own bars.
 - **Current page:** Ink text with a 2px oxblood underline; other items are Faded Ink.
 - **Library tabs:** real links with the tab in the URL, so they work before hydration, keep Back and reload, and follow the arrow-key tab pattern.
+- **Downloaded tab:** last, as a download icon with the spoken name Downloaded, set apart after a short hairline. It is sticky at the right edge, so when the tab row scrolls, as it does on phones, it stays in view on the page's own grained paper rather than a lighter box. Its oxblood line sits under the icon, not the gap.
 - **Letter rail:** a fixed, scrubbable A to Z rail for All Books. Letters with no entries stay visible in Control Grey unless the screen is short.
 
 ### Book Tile
 
-A fixed 2:3 cover, a two-line Literata title, author and read status. Nothing shows at 0%, in-progress books show "N% read" in oxblood, and finished books say "Finished" plainly. Read next tiles add a templated reason in oxblood. A book without a cover gets a plain binding with its title.
+A fixed 2:3 cover, a two-line Literata title, author and read status. Nothing shows at 0%, in-progress books show "N% read" in oxblood, and finished books say "Finished" plainly. Read next tiles add a templated reason in oxblood. A book without a cover, or whose cover cannot load, gets the typeset binding (see Cover).
 
 ### Ledger Row
 
 One whole-row target for one book: cover, title, author, percentage and chapter, then a full-width oxblood line. A second grey line appears when another device has a place.
+
+### Cover
+
+The book's cover at a fixed 2:3, or a monochrome typeset binding when there is none or it cannot load. Swapping one for the other never moves the layout.
+
+- **Binding:** Shaded Paper with the faint inner frame. The title in Literata semibold, sized to fit its longest word across the binding so no word is split (at most 11.5% of the cover's width, up to five lines), then a short hairline rule and the author in Faded Ink. No colour, so oxblood keeps its one meaning.
+- **Small sizes:** at 5.5rem wide and below, only the title's first letter shows, large and centred, skipping a leading The, A or An.
+- **Large:** the current book and the book page use the Cover shadow; everywhere else uses the Tile shadow.
+- **Away:** offline, the cover of a book not on this device fades to `--r-cover-away` in greyscale. A binding is real text, so it does not fade: it moves to paler paper with no shadow, and its words and rule step to Faded Ink and Hairline, which keep 4.5:1.
+- **Names:** only the book page's large cover is described; elsewhere the cover is decorative and the title beside it names the book.
+
+### Download Button
+
+One quiet round icon beside Continue reading on the book page.
+
+- **Shape:** a transparent 44px circle (2.75rem) in Body Ink, with a Shaded Paper hover.
+- **States:** an outline down arrow to start. While downloading, an oxblood ring that follows real progress over a Hairline track, with a small ink square to stop. On this device, a filled Ink circle with a paper tick. A small oxblood dot ringed in paper when a newer copy is ready. Offline and not downloaded, the cloud-off mark in Control Grey, inert.
+- **Menu:** a tap on the tick never removes. It opens a Raised Paper disclosure menu (0.75rem radius, hairline, Tile shadow) headed "On this device · size", then Update · size when a newer copy is ready, Remove from this device, and All downloads. Escape or a click outside closes it.
+- **Messages:** a failure is a plain status line on its own row under the actions, never a toast. It says what happened, that nothing was saved, and what to do next.
+- **Names:** every state has a spoken name, such as "Download Middlemarch, 1.4 MB", "Downloading Middlemarch, 46%. Tap to stop" or "On this device. Options".
+
+### Offline Marking
+
+Offline, nothing vanishes. A book that is not on this device keeps its place in tiles, ledger rows and search results, with its cover stepped back (see Cover), its title and reason in Faded Ink, and a small line with the cloud-off mark: "Needs a connection". Screen readers hear the same words after the title. Where it helps, a downloaded book says "On this device" with a tick in Ink instead.
+
+- **Offline note:** one plain line, not a panel: the cloud-off mark, **Offline.**, then what opens now. Under the Library tabs it counts the books on this device and links to the Downloaded tab; above search results it says which results open.
 
 ### Reader Bars
 
@@ -296,6 +336,7 @@ When another device is further on, a compact pill in the top bar names it and of
 - **Do** show another device's place as a neutral mark and offer it as a choice.
 - **Do** let the book's own italics, epigraphs and verse render inside the reader.
 - **Do** keep book text ragged right with no automatic hyphenation.
+- **Do** keep a book that cannot open offline in its place, with a stepped-back cover and a "Needs a connection" line.
 
 ### Don't:
 
