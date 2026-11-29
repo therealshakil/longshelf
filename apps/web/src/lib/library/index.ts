@@ -4,10 +4,22 @@ import { createSampleLibrary } from '@longshelf/shared/sample';
 import localCalibre from 'virtual:longshelf/calibre';
 import { fetchMirror, lazyLibrary } from './mirror.ts';
 
-/** Set at build time: `mirror` for a deployment (`pnpm run deploy`), `sample` otherwise. */
-export const LIBRARY_MODE: 'sample' | 'mirror' = __LIBRARY_MODE__;
+/**
+ * Set at build time: `mirror` for the private deployment (`pnpm run deploy`), `public` for a
+ * public library (spec 008), `sample` otherwise.
+ */
+export const LIBRARY_MODE: 'sample' | 'mirror' | 'public' = __LIBRARY_MODE__;
 
-/** Reading places go to the mirror only when there is one (spec 004 US2). */
+/** A public library: anyone reads it, and nothing personal shows (spec 008 FR-004, FR-008). */
+export const IS_PUBLIC = LIBRARY_MODE === 'public';
+
+/** Library data comes from a mirror deployment's catalogue, private or public (spec 003). */
+export const READS_MIRROR = LIBRARY_MODE === 'mirror' || LIBRARY_MODE === 'public';
+
+/**
+ * Reading places go to the mirror only on the private one (spec 004 US2). On a public library the
+ * place stays in the visitor's browser and is never sent (spec 008 FR-007).
+ */
 export const SYNCS_PLACES = !localCalibre && LIBRARY_MODE === 'mirror';
 
 /**
@@ -19,7 +31,7 @@ export const library: LibrarySource = localCalibre
 	? createSnapshotLibrary(localCalibre, {
 			fileUrl: (b) => (b.formats.includes('EPUB') ? `/__calibre/book/${b.id}.epub` : null)
 		})
-	: LIBRARY_MODE === 'mirror'
+	: READS_MIRROR
 		? lazyLibrary(() => fetchMirror())
 		: createSampleLibrary();
 

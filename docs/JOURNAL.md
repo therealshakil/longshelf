@@ -891,3 +891,11 @@
 - **Design:** a `public` build mode and `PUBLIC_READING="1"` open reading, failing closed; its own wrangler config, D1 and R2; Calibre identifiers carry each book's source; named CLI targets and a mirror identity check (migration 0007).
 - **Artifacts:** `specs/008-public-showcase/` plan, research, data model, contracts, quickstart. Next: tasks.
 - **Tasks:** 40 in `specs/008-public-showcase/tasks.md`: setup (free-plan checks, mock, dependency, resources), foundation (identity table, source type, public mode, gate, showcase config), then the four stories and a cost and polish phase. MVP: a public build anyone can read safely, on the test library.
+
+## 2026-11-29: Spec 008 build, foundation
+
+- **Dependency:** `@xmldom/xmldom` 0.9.12, exact, in the CLI (T003; owner ruling R8).
+- **Migration `0007_mirror_identity.sql`:** the one-row table of the Calibre library each mirror was first filled from (T005).
+- **Book source:** `Book.source` (`standardebooks`, `gutenberg`, `docsouth`) and `sourceInfo()` with each source's name, link, licence and the UNC credit for DocSouth (T006).
+- **Public build mode:** `LONGSHELF_LIBRARY=public` reads the mirror catalogue like `mirror` but never syncs places and never asks for AI (T007).
+- **Gate:** three outcomes now: allow, refuse (403) and not here (404). With `PUBLIC_READING` exactly "1", pages, the catalogue, covers and files are open to anyone; uploads still need the CLI token; progress, AI, details and portraits answer 404; any other API path is refused. Local runs of a public build get the public rules too, so tests see what visitors see (T008). 10 gate tests.
