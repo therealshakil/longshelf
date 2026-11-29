@@ -882,3 +882,11 @@
 
 - **Clash:** author details merged to main as spec 007 (PR #4), with DR-0014. The showcase had used both numbers on its own branch, unmerged.
 - **Renumbered:** the showcase is now spec 008 (`specs/008-public-showcase/`) and its name decision DR-0015. Public OPDS, planned as spec 008, becomes spec 009. Journal entries above from the showcase branch were renumbered at the same time.
+
+## 2026-11-29: Spec 008 planned (public showcase)
+
+- **Shared allowances:** Cloudflare's free limits are per account, so the public library shares the private one's 100,000 requests a day. **Owner ruling:** same account, caching only, with alerts. Book files go through the Worker so R2 can't bill past its daily limit; the app shows its own resting page at the limit.
+- **Alerts:** no documented Free-plan alert for the daily limit was found. The owner checks the dashboard first; if there's nothing, an hourly usage check emails at 60,000 and 85,000.
+- **Fill command in TypeScript (owner ruling):** "much better a TypeScript dep than a whole different language". New dependency `@xmldom/xmldom` for DocSouth's TEI.
+- **Design:** a `public` build mode and `PUBLIC_READING="1"` open reading, failing closed; its own wrangler config, D1 and R2; Calibre identifiers carry each book's source; named CLI targets and a mirror identity check (migration 0007).
+- **Artifacts:** `specs/008-public-showcase/` plan, research, data model, contracts, quickstart. Next: tasks.

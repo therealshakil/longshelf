@@ -3,7 +3,11 @@
 Phase 0 of the plan. Each item: decision, why, what else was weighed. Items marked **Owner** wait on
 the owner's ruling. Sources at the end; anything unsourced is marked ASSUMPTION.
 
-## R1. Isolating the public library's free allowances (**Owner**)
+## R1. Isolating the public library's free allowances
+
+**Owner ruling (2026-11-29): same account, caching only, with alerts on in case of need.** The
+second-account and rate-limiter options below were declined. Caching (R5) carries the load; alerts
+(R11) warn the owner before the shared daily limit is reached.
 
 **Finding.** On the Workers Free plan, the daily limit is 100,000 requests per account, reset at
 00:00 UTC. Past it, a fail-closed route shows Cloudflare's own Error 1027 page ([limits][wl]). R2's
@@ -21,8 +25,8 @@ page, not the calm resting message FR-017 asks for.
 | B. Same account, a ceiling in the public Worker | The rate-limiting binding (open beta, 10 or 60 second windows, counted per Cloudflare location) caps public requests | Approximate by design: per-location counts mean the real total can pass the ceiling ([rate limit][rl]). Shares R2 and D1 anyway |
 | C. Same account, caching only | Lean on caches and low traffic | No guarantee for the private library |
 
-**Recommendation.** A, plus caching (R5). Every allowance is then the public library's own, and
-the hard stops of the Free plan become its spending cap.
+**Recommendation at the time.** A, plus caching (R5). Not taken; the risk to the private library is
+accepted and watched by alerts (R11), and recorded in the cost check.
 
 ## R2. What visitors see at the limit (FR-017)
 
@@ -74,8 +78,7 @@ client needs to know at build time which parts to leave out.
 
 **Decision.** Its own wrangler config, `apps/web/wrangler.showcase.jsonc`: route
 `diaspora.longshelf.org`, its own D1 and R2, no AI binding, no lookups Worker, `PUBLIC_READING=1`.
-A `deploy:showcase` script beside `deploy`. If R1 goes with option A, it deploys with the second
-account's token.
+A `deploy:showcase` script beside `deploy`, in the same Cloudflare account (R1).
 
 ## R7. Upload targets and the library ID (FR-003, FR-003a)
 
@@ -91,7 +94,17 @@ account's token.
 **Why.** Two independent guards: the target names the library, and the mirror itself refuses a
 stranger even if the config is wrong.
 
-## R8. Fill command language (**Owner**)
+## R8. Fill command language
+
+**Owner ruling (2026-11-29): TypeScript, with an XML dependency.** "Much better a TypeScript dep than
+a whole different language." The fill is a `longshelf fill` command in `packages/sync-cli`.
+
+**Dependency:** `@xmldom/xmldom` 0.9.12 (MIT, no dependencies of its own, maintained, last release
+2026-08). It gives a DOM, which handles TEI's text mixed with markup the way the spike's
+ElementTree did. `fast-xml-parser` 5.12.1 was weighed: also maintained, but six dependencies of its
+own and an object model that needs `preserveOrder` for mixed text. Installed with an exact version.
+
+The options weighed before the ruling:
 
 **Finding.** The DocSouth conversion parses TEI/XML. Python's standard library does this (the spike
 used it); Node has no built-in XML parser. Principle 4 says ask before adding a dependency;
@@ -126,13 +139,32 @@ Either way, writes to Calibre go through `calibredb` and `ebook-convert` (princi
 **Why.** The spec doesn't ask for indexing, and the app renders in the browser, so indexing would be
 weak anyway. Changing it later is one header.
 
+## R11. Alerts before the shared limit (owner ruling, R1)
+
+**Finding.** No documented alert warns a Free-plan account as it nears 100,000 requests a day. A
+2021 post said Workers usage notifications were on by default for new free plans
+([usage notifications][wun]); it may be out of date. Cloudflare's current alerts are spend-based,
+for paid accounts ([budget alerts][ba]).
+
+**Decision.**
+1. First task: the owner checks the dashboard's Notifications page for a Workers usage notification
+   and turns it on if offered.
+2. If there is none: a small scheduled Worker (`wrangler.usage-watch.jsonc`) runs hourly, reads the
+   account's Workers requests for the day from Cloudflare's GraphQL Analytics API with a read-only
+   token, and emails the owner once a day when the total passes 60,000, and again past 85,000. Email
+   goes through Cloudflare Email Routing's send binding to the owner's verified address. ASSUMPTION:
+   the Analytics API and Email Routing's send binding are available on the Free plan; checked in
+   that task. The hourly run costs 24 requests a day.
+
+**Why.** It keeps the owner's ruling (one account) while giving warning before the private library
+is affected.
+
 ## Challenger
 
-**Strongest case against R1-A:** a second account is a second thing to look after, and moving the
-zone means the open-source site (`longshelf.org`) lives with the public library forever.
-**Answer:** the owner already runs Cloudflare; a second free account is a login, not a server. The
-private library's safety is worth it. If the owner rejects it, B is the fallback, with the
-risk recorded in the cost check.
+**Strongest case against the ruling (one account):** one viral link to a book could exhaust the
+shared 100,000 requests and lock the owner out of their own library until midnight UTC.
+**Ruling (owner):** accepted, with alerts (R11) and heavy caching (R5). The cost check records the
+risk and how to move the public library to its own account if it ever happens.
 
 ## Sources
 
@@ -144,8 +176,11 @@ risk recorded in the cost check.
 [pgr]: https://gutenberg.org/policy/robot_access.html
 [pgm]: https://gutenberg.org/help/mirroring.html
 [seb]: https://standardebooks.org/bulk-downloads
+[wun]: https://blog.cloudflare.com/introducing-workers-usage-notifications/
+[ba]: https://developers.cloudflare.com/billing/manage/budget-alerts/
 
 - Cloudflare, [Workers limits][wl] and [rate limiting binding][rl].
 - Cloudflare, [R2 pricing][r2], [D1 limits][d1], [Images pricing][im].
 - Project Gutenberg, [robot access][pgr] and [mirroring][pgm].
 - Standard Ebooks, [bulk downloads][seb].
+- Cloudflare, [Workers usage notifications][wun] (2021) and [budget alerts][ba].
