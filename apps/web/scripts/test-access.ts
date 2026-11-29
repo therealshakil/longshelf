@@ -26,7 +26,10 @@ const BROWSER = [
 	`/api/covers/${ANY}`,
 	`/api/files/${ANY}`,
 	'/api/ai/usage',
-	'/api/progress'
+	'/api/progress',
+	'/api/details',
+	'/api/details/status',
+	`/api/portraits/${ANY}`
 ];
 const INGEST = '/api/ingest/abort';
 
