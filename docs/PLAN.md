@@ -31,6 +31,63 @@ Nothing below has been tested. Pick it up from the first unchecked item.
 Owner, 2026-11-28: OPDS would be great for the public libraries (spec 007). Consider it again once
 spec 007 is done. A public feed needs no sign-in, so the Basic-auth problem below doesn't apply there.
 
+Owner, 2026-11-29: OPDS gets its own spec, for both the public and the private library, with the right
+sign-in for each.
+
+### Research, 2026-11-29 (desk only; nothing tested)
+
+**Clients.** OPDS 1.2 (Atom XML) is what every common reader speaks: KOReader (e-ink, Android, Linux),
+Moon+ Reader and Librera (Android), Thorium (desktop), Yomu (iOS) ([awesome-opds][ao];
+[getbookshelves guide][gb], a vendor source). No source confirms OPDS 2.0 (JSON) in KOReader; a Go
+library lists KOReader under 1.2 only ([ophymx/opds][go]). So 1.2 first, 2.0 maybe later.
+
+**Sign-in that readers support.**
+- HTTP Basic is the one method readers share. KOReader has a Basic option, but not Digest (a
+  [MobileRead post][mr], not from a KOReader developer). Standard Ebooks uses Basic for its member
+  feed, with the email as the username and an empty password ([SE help][se]).
+- [Authentication for OPDS 1.0][a4o] (draft) adds an authentication document that clients such as
+  Thorium show as a login box; it lists Basic and two OAuth flows. OAuth support in readers is thin
+  (FBReader lacks it, per [ebooks.com][eb]), so OAuth is not worth it.
+- Tokens in the URL, as Kavita does (`/api/opds/<key>`, [Kavita wiki][kv]), work with readers that
+  have no login fields, but the secret ends up in logs and history.
+- Cloudflare Access service-token headers: readers can't send them (see above). mTLS: no reader support
+  found.
+
+**Getting past Cloudflare Access on the private library.** Two Access apps on one host, with a Bypass
+on the feed's path, is the usual way. One user found that this stopped working after a month, since the
+order of checks isn't guaranteed ([community thread][cfp]). A Bypass also turns off Access logging
+([Access policies][cfa]). ASSUMPTION, to verify: a separate hostname with no Access app is more
+predictable than a path Bypass.
+
+**Existing servers, assessed (constitution V).** The Calibre content server has OPDS with Basic auth, but
+runs only where Calibre runs. Calibre-Web serves OPDS behind Basic auth ([source][cw]), but would be a
+second server to run. Kavita has per-user keys. None runs in the Worker. Building an Atom feed from the
+catalogue already in D1 is small, so we'd build it, using these as references.
+
+**Recommendation (for the spec, owner to decide):**
+1. OPDS 1.2 Atom, with search (OpenSearch), feeds by author, genre and collection, newest, covers, and
+   download links per format (EPUB, KEPUB). The same code serves both libraries.
+2. Public (`diaspora.longshelf.org/opds`): no sign-in, cached hard so reading-app traffic stays in the
+   free allowance (spec 007 cost check).
+3. Private: its own hostname (for example `opds.longshelf.app`), outside Access, where the Worker checks
+   HTTP Basic itself and fails closed. A password per device, generated long and random, named ("Kobo",
+   "Phone"), stored hashed, revocable from settings. The feed's file links go through the same check.
+   An authentication document on 401, so Thorium shows a login box.
+4. Failed sign-ins are rate-limited; the feed is read-only; nothing is logged with a credential.
+5. Not now: OPDS 2.0, OAuth, tokens in URLs, and KOReader progress sync (kosync, which belongs with
+   spec 005).
+
+[ao]: https://github.com/opds-community/awesome-opds
+[gb]: https://github.com/getbookshelves/opds-catalog
+[go]: https://pkg.go.dev/github.com/ophymx/opds
+[mr]: https://www.mobileread.com/forums/showthread.php?p=3801329
+[a4o]: https://drafts.opds.io/authentication-for-opds-1.0.html
+[eb]: https://support.ebooks.com/hc/en-gb/articles/16431840147599
+[kv]: https://wiki.kavitareader.com/guides/api/
+[cfp]: https://community.cloudflare.com/t/cloudflare-access-exclude-path-from-authentication/204893
+[cfa]: https://developers.cloudflare.com/cloudflare-one/access-controls/policies/index.md
+[cw]: https://www.github.com/janeczku/calibre-web/blob/de1bc3f9af089d324037a6cfd47eaea2f3fab793/cps/opds.py
+
 Question: could an OPDS feed served by the Worker replace USB for getting books onto the e-reader, and
 does KOReader's own progress sync change the plan for spec 005?
 
