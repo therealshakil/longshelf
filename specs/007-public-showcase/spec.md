@@ -64,9 +64,12 @@ continue.
 
 ### User Story 2 - The owner adds and changes books (Priority: P1)
 
-The owner keeps the showcase as its own Calibre library on their computer. They add a book,
-correct its metadata in Calibre, and run the same upload command they use for the private
-mirror, pointed at the showcase. The change appears on the public site.
+The owner keeps the showcase as its own Calibre library, in its own folder, apart from their
+personal library. A fill command builds it from the first-release list: it downloads each book from
+its source, makes EPUBs for DocSouth texts, and adds them with their source and licence. The owner
+can open the showcase library in Calibre to correct anything by hand. They run the same upload
+command they use for the private mirror, naming the showcase as the target. The change appears on
+the public site.
 
 **Why this priority**: Without a way to fill it, the showcase is empty. It shares P1 with
 reading because neither is useful alone.
@@ -84,6 +87,13 @@ confirm it is gone.
 3. **Given** the owner has both the private mirror and the showcase set up, **When** they run an
    upload, **Then** it is always clear which one it goes to, and a private library never goes
    to the showcase by mistake.
+4. **Given** an empty showcase folder and the first-release list, **When** the owner runs the
+   fill command, **Then** the showcase library holds every listed book with its cover, source and
+   licence, and the owner's personal library is not opened or changed.
+5. **Given** a fill that was stopped part way, **When** the owner runs it again, **Then** it
+   carries on, skipping books already in the library.
+6. **Given** Calibre has the showcase library open, **When** the owner uploads to the private
+   mirror, **Then** the personal library is uploaded, not the one Calibre has open.
 
 ---
 
@@ -147,6 +157,12 @@ showcase.
   `african-descent.md`): both are shown, with the author first.
 - **Same name, different person**: a book is only added after its author is confirmed, as in the
   research rules.
+- **A source is down** (Gutenberg was down for maintenance on 2026-11-28): the fill skips those
+  books, says so, and picks them up on the next run.
+- **Calibre is open on the showcase library** while the fill runs: the fill waits or stops with a
+  plain message, since Calibre must not be written to while the app has the library open.
+- **The owner switches Calibre to the showcase** and forgets to switch back: uploads to the private
+  mirror still use the personal library (FR-003), and the mirror refuses any other (FR-003a).
 
 ## Requirements *(mandatory)*
 
@@ -158,8 +174,29 @@ showcase.
   MUST be reachable from it, and the reverse.
 - **FR-002**: Both deployments MUST come from the same code. The differences MUST be settings
   of the deployment, not a fork, so a fix reaches both.
-- **FR-003**: The upload command MUST name its target clearly, and MUST refuse to upload a library
-  to a target set up for a different library.
+- **FR-003**: The upload command MUST name its target (for example `private` or `showcase`), and
+  each target MUST name its own library folder, mirror address and upload key. A target MUST never
+  fall back to whichever library Calibre last had open.
+- **FR-003a**: Each mirror MUST remember the Calibre library it was first filled from (Calibre's
+  library ID) and MUST refuse uploads from any other library, so even a wrong setting can't send the
+  personal library to the public site, or the showcase into the private mirror.
+
+**The showcase Calibre library** (owner, 2026-11-29)
+- **FR-020**: The showcase MUST be its own Calibre library in its own folder. The showcase tools
+  MUST NOT open, read or change the owner's personal library.
+- **FR-021**: A fill command MUST build the showcase library from `docs/showcase/first-release.csv`:
+  - Standard Ebooks: the book's own EPUB, with its cover and metadata;
+  - Gutenberg: the EPUB from a Gutenberg mirror, following Gutenberg's rules for bulk downloads;
+  - DocSouth: an EPUB made from its TEI/XML text, with the printer's errors corrected as DocSouth
+    marks them, its illustrations, the photo of the original cover as the ebook cover, and the UNC
+    credit at the back (spike, `docs/PLAN.md`, approved by the owner 2026-11-29).
+- **FR-022**: The fill MUST go one book at a time with a pause between, skip books already in the
+  library, and carry on where it stopped if interrupted. It MUST NOT overwrite a book the owner has
+  edited in Calibre.
+- **FR-023**: Each book MUST record its source, source link and licence in its Calibre metadata,
+  so the book page can show them (FR-012) and the library can be rebuilt from the repo.
+- **FR-024**: The fill MUST report what it added, skipped and could not fetch, with the reason, and
+  leave nothing half-added.
 
 **Public reading**
 - **FR-004**: Anyone MUST be able to browse, search, open book pages and read, with no sign-in.
@@ -213,8 +250,12 @@ showcase.
 
 - **Showcase deployment**: a second running copy of Longshelf with its own address, data, file
   storage and upload key, and its settings for public reading.
-- **Showcase library**: the owner's Calibre library that the showcase mirrors. Calibre stays the
-  source of truth.
+- **Showcase library**: a Calibre library in its own folder, separate from the owner's personal
+  library, that the showcase mirrors. Calibre stays the source of truth. It can be rebuilt from the
+  first-release list with the fill command.
+- **Upload target**: a named pairing of one library folder, one mirror address and one upload key.
+- **Library ID**: Calibre's own identifier for a library, which a mirror remembers so it accepts
+  uploads from that library only.
 - **Book source**: where a book's edition came from (Standard Ebooks, Gutenberg, DocSouth, and
   later others), with its licence and any credit it needs.
 - **Cutoff year**: the latest first-publication year that counts as US public domain for
@@ -232,6 +273,10 @@ showcase.
   traffic within the free allowances, and the limit behaviour is tested once.
 - **SC-004**: The owner can add a book and see it live within 5 minutes, using only Calibre and
   the upload command.
+- **SC-004a**: The fill command builds the full first release (451 books) unattended, and a second
+  run adds nothing and changes nothing.
+- **SC-004b**: In a test, uploading the personal library to the showcase target, and the showcase
+  library to the private target, are both refused, with nothing changed on either mirror.
 - **SC-005**: Every book page names its source, and every DocSouth book its CC BY credit: 100% in
   an automated check.
 - **SC-006**: The About page and its takedown contact are reachable in 1 step from every page.
@@ -242,10 +287,17 @@ showcase.
 - The showcase is the same app and upload command, deployed a second time. A separate deployment
   was chosen over a public mode on the private mirror, so a settings mistake can't expose the
   private library (`docs/PLAN.md`).
-- The showcase gets its own Calibre library on the owner's computer, which starts from the
-  spec 003 test library and grows with the books the owner picks.
-- Editions come ready to read: Standard Ebooks, Gutenberg and DocSouth. HathiTrust and
-  archive.org page scans need OCR or a made EPUB, so they wait for a later spec.
+- The showcase library lives in its own folder on the owner's computer (for example
+  `~/Calibre Showcase`). Calibre opens several libraries and switches between them from its library
+  button. The owner switches back to the personal library before syncing the Kobo.
+- The owner's personal library is pinned by path in the CLI config (done 2026-11-29). A real sync
+  tool for the personal library is planned later (owner), outside this spec.
+- Standard Ebooks and Gutenberg come as EPUBs; DocSouth texts are converted with Calibre's own
+  converter, so nothing new is installed. HathiTrust and archive.org page scans need OCR, so they
+  wait for a later spec.
+- DocSouth texts follow the CC BY 4.0 licence in DocSouth's 2014 data readme, crediting the UNC
+  University Library, over the older notice inside each file.
+- The full first release is roughly 1 GB (ASSUMPTION, measured on the first fill).
 - The subdomain and the showcase's public name are chosen with the mocks, by the owner.
 - The takedown contact is a plain email address or form the owner chooses; no ticketing.
 - Visitors are not tracked. If the owner wants visit counts later, it is a separate decision.
