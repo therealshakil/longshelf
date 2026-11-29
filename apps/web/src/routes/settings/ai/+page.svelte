@@ -1,11 +1,18 @@
 <!--
-	AI settings (operator view, constitution III): today's use against the daily ceiling, the
-	on/off switch for every AI feature, and where your content goes. Plain words, no gauges.
+	Settings (operator view, constitution III). AI: today's use against the daily ceiling, the
+	on/off switch for every AI feature, and where your content goes. Author details (spec 007),
+	on a mirror deployment only. Plain words, no gauges.
 -->
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import type { Usage } from '@longshelf/shared/ai';
 	import ErrorState from '#lib/components/ErrorState.svelte';
+	import AuthorDetailsSettings from '#lib/components/AuthorDetailsSettings.svelte';
+	import { LIBRARY_MODE } from '#lib/library/index.ts';
+	import localCalibre from 'virtual:longshelf/calibre';
+
+	/** The author service runs only beside a mirror; sample and dev:calibre have none. */
+	const detailsService = LIBRARY_MODE === 'mirror' && !localCalibre;
 	import { resolve } from '$app/paths';
 
 	let usage = $state<Usage | null>(null);
@@ -38,11 +45,11 @@
 </script>
 
 <svelte:head>
-	<title>AI settings · Longshelf</title>
+	<title>Settings · Longshelf</title>
 </svelte:head>
 
 <main class="mx-auto flex max-w-[40rem] flex-col gap-6 py-8">
-	<h1 class="text-2xl font-title">AI settings</h1>
+	<h1 class="text-2xl font-title">Settings</h1>
 
 	{#if failed}
 		<ErrorState
@@ -95,6 +102,12 @@
 		</section>
 	{:else}
 		<p class="text-text-muted" role="status">Loading…</p>
+	{/if}
+
+	{#if detailsService}
+		<div class="border-t border-border pt-6">
+			<AuthorDetailsSettings />
+		</div>
 	{/if}
 </main>
 

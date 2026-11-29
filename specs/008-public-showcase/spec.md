@@ -1,6 +1,6 @@
 # Feature Specification: Public showcase library
 
-**Feature Branch**: `007-public-showcase`
+**Feature Branch**: `007-public-showcase` (spec renumbered to 008 on 2026-11-29, after author details merged as 007)
 
 **Created**: 2026-11-28
 

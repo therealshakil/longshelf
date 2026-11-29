@@ -3,6 +3,7 @@
 	import { resolve } from '$app/paths';
 	import ArrowRight from '@lucide/svelte/icons/arrow-right';
 	import SearchResults from '#lib/components/SearchResults.svelte';
+	import OfflineNote from '#lib/components/OfflineNote.svelte';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -23,6 +24,7 @@
 	</div>
 
 	{#if data.items.length}
+		<div class="off"><OfflineNote where="search" /></div>
 		<SearchResults items={data.items} />
 	{:else}
 		<div class="empty">
@@ -59,6 +61,12 @@
 		font-size: var(--r-text-sm);
 		color: var(--r-text-muted);
 		font-variant-numeric: tabular-nums;
+	}
+	.off {
+		padding-top: 1rem;
+	}
+	.off :global(.note) {
+		margin-bottom: 0.25rem;
 	}
 	.empty {
 		max-width: 35rem;

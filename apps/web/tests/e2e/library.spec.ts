@@ -11,8 +11,10 @@ test.describe('Library', () => {
 			'Genres',
 			'Collections',
 			'News & magazines',
-			'All Books'
+			'All Books',
+			'' // Downloaded, last and icon only (spec 006)
 		]);
+		await expect(page.getByRole('tab').last()).toHaveAccessibleName('Downloaded');
 		await expect(page.getByRole('tab', { name: 'Recently added' })).toHaveAttribute(
 			'aria-selected',
 			'true'

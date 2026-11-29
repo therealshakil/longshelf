@@ -109,13 +109,16 @@ const SUBTITLES: Record<string, string> = {
 
 const PUB_YEARS: Record<string, string> = { 'george-eliot_middlemarch': '1871–72' };
 
-/** Books with a public-domain EPUB in static/sample/books (Project Gutenberg; see its README). */
-const EPUBS = new Set([
-	'george-eliot_middlemarch',
-	'herman-melville_moby-dick',
-	'bram-stoker_dracula',
-	'robert-w-chambers_the-king-in-yellow',
-	'john-milton_paradise-lost'
+/**
+ * Books with a public-domain EPUB in static/sample/books (Project Gutenberg; see its README),
+ * with each file's size in bytes, so the book page lists it like a mirror does.
+ */
+const EPUBS = new Map([
+	['george-eliot_middlemarch', 1072344],
+	['herman-melville_moby-dick', 699716],
+	['bram-stoker_dracula', 604462],
+	['robert-w-chambers_the-king-in-yellow', 249279],
+	['john-milton_paradise-lost', 289148]
 ]);
 
 const FINISHED = [
@@ -417,6 +420,10 @@ export function createSampleLibrary(opts: SampleOptions = {}): LibrarySource {
 		},
 		async bookFileUrl(bookId) {
 			return EPUBS.has(bookId) ? `${base}/books/${bookId}.epub` : null;
+		},
+		async files(bookId) {
+			const size = EPUBS.get(bookId);
+			return size ? [{ format: 'EPUB', size, url: `${base}/books/${bookId}.epub` }] : [];
 		},
 		async status(bookId) {
 			const book = byId.get(bookId);

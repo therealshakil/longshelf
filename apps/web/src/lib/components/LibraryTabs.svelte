@@ -1,7 +1,8 @@
 <!--
 	The Library's tabs, in a fixed order (FR-003). The chosen tab lives in the URL (?tab=), so Back
 	and reload keep your place. Keyboard follows the ARIA tabs pattern: arrows move, Home and End
-	jump.
+	jump. Downloaded (spec 006) is last and icon only, set apart on the right after a hairline, and
+	stays in view on a phone while the other tabs scroll.
 -->
 <script lang="ts" module>
 	export const TABS = [
@@ -10,7 +11,8 @@
 		{ id: 'genres', label: 'Genres' },
 		{ id: 'collections', label: 'Collections' },
 		{ id: 'news', label: 'News & magazines' },
-		{ id: 'all', label: 'All Books' }
+		{ id: 'all', label: 'All Books' },
+		{ id: 'downloaded', label: 'Downloaded', icon: true }
 	] as const;
 	export type TabId = (typeof TABS)[number]['id'];
 </script>
@@ -18,6 +20,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import type { Snippet } from 'svelte';
+	import CircleArrowDown from '@lucide/svelte/icons/circle-arrow-down';
 
 	let {
 		current,
@@ -65,8 +68,15 @@
 			aria-selected={current === tab.id}
 			aria-controls="panel-{tab.id}"
 			tabindex={current === tab.id ? 0 : -1}
+			class:icon-tab={'icon' in tab}
+			aria-label={'icon' in tab ? tab.label : undefined}
+			title={'icon' in tab ? tab.label : undefined}
 			onclick={(e) => click(e, tab.id, i)}
-			onkeydown={(e) => key(e, i)}>{tab.label}</a
+			onkeydown={(e) => key(e, i)}
+			>{#if 'icon' in tab}<CircleArrowDown
+					class="size-5"
+					aria-hidden="true"
+				/>{:else}{tab.label}{/if}</a
 		>
 	{/each}
 </div>
@@ -102,6 +112,42 @@
 	a[aria-selected='true'] {
 		color: var(--r-ink);
 		border-color: var(--r-accent);
+	}
+	/* Downloaded: last, apart on the right; sticky so it stays in view while the row scrolls. */
+	.icon-tab {
+		position: sticky;
+		right: 0;
+		margin-left: auto;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-width: 4rem;
+		padding-left: 1.25rem;
+		border-bottom-color: transparent;
+		/* The page's own paper, grain included, so the pinned tab doesn't show as a lighter box. */
+		background: var(--r-bg) var(--r-grain);
+	}
+	.icon-tab::before {
+		content: '';
+		position: absolute;
+		left: 0;
+		top: 50%;
+		height: 1.25rem;
+		margin-top: -0.625rem;
+		border-left: 1px solid var(--r-border);
+	}
+	/* The selected line sits under the icon, not the gap before the hairline. */
+	.icon-tab[aria-selected='true'] {
+		border-bottom-color: transparent;
+	}
+	.icon-tab[aria-selected='true']::after {
+		content: '';
+		position: absolute;
+		left: 1.25rem;
+		right: 0;
+		bottom: 0;
+		height: 0.125rem;
+		background: var(--r-accent);
 	}
 	[role='tabpanel']:focus {
 		outline: none;

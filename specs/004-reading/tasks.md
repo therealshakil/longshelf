@@ -195,13 +195,13 @@ reader opens at the right place per FR-009.
 
 ## Phase 6: Polish and production
 
-- [ ] T028 Run quickstart steps 1 to 5 on the PR preview. Fix anything found. Record the results in `docs/JOURNAL.md`.
+- [X] T028 (Approved by the owner 2026-11-28; offline start fixed, see JOURNAL.) Run quickstart steps 1 to 5 on the PR preview. Fix anything found. Record the results in `docs/JOURNAL.md`.
 - [X] T029 Update the docs:
   - `CLAUDE.md` Commands (no new commands expected; note the smoke test in `pnpm test:e2e`);
   - `docs/DEPLOY.md` (the migration runs with `pnpm run deploy`);
   - `docs/PLAN.md` Phase 2 checkboxes and spec table (004 done);
   - mark the spec 002 "Download" placeholder as resolved where it's mentioned.
-- [ ] T030 After merge, `pnpm run deploy`, then `pnpm --filter web test:access https://library.longshelf.app`. The owner runs quickstart step 6 on their devices with the real library. Record SC-001 and SC-002 in `docs/JOURNAL.md`.
+- [X] T030 After merge, `pnpm run deploy`, then `pnpm --filter web test:access https://library.longshelf.app`. The owner runs quickstart step 6 on their devices with the real library. Record SC-001 and SC-002 in `docs/JOURNAL.md`.
 
 ---
 

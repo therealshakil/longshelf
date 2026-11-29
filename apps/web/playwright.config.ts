@@ -19,24 +19,32 @@ const port = Number(process.env.E2E_PORT);
 // `pnpm test:e2e:mirror` (spec 003 T029, on demand): a mirror build seeded by the longshelf CLI
 // with the test library. Everyday `pnpm test:e2e` uses the sample build.
 const mirror = process.env.E2E_MIRROR === '1';
+// Lets a test hold the service worker's requests too, to stand in for a weak signal.
+if (mirror) process.env.PW_EXPERIMENTAL_SERVICE_WORKER_NETWORK_EVENTS ??= '1';
 
 export default defineConfig({
 	testDir: 'tests/e2e',
 	// Spread single tests, not whole files, over the workers (T043): the slowest file no longer
 	// sets the run time. Six of eight cores; the local Worker serves them all.
 	fullyParallel: true,
-	workers: 6,
+	// The mirror files each upload the test library, and uploads take a lock: one at a time.
+	workers: mirror ? 1 : 6,
 	// Under six parallel workers, hydration-driven checks can need more than the 5 s default.
 	expect: { timeout: 10_000 },
 	// Playwright empties this folder on each run, so it must not hold design-compare captures.
 	outputDir: 'test-results/playwright',
 	projects: mirror
-		? [{ name: 'mirror', testMatch: '**/mirror.spec.ts' }]
+		? [{ name: 'mirror', testMatch: ['**/mirror.spec.ts', '**/author-details.spec.ts'] }]
 		: [
 				{
 					name: 'main',
 					testMatch: '**/*.spec.ts',
-					testIgnore: ['**/ai-off.spec.ts', '**/a11y.spec.ts', '**/mirror.spec.ts'],
+					testIgnore: [
+						'**/ai-off.spec.ts',
+						'**/a11y.spec.ts',
+						'**/mirror.spec.ts',
+						'**/author-details.spec.ts'
+					],
 					teardown: 'ai-off'
 				},
 				// Switches AI off for the shared local database, so it runs alone, after everything else.

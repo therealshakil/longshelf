@@ -1,10 +1,10 @@
-# DR-0014: The public library is diaspora.longshelf.org
+# DR-0015: The public library is diaspora.longshelf.org
 
-Status: **accepted** (owner, 2026-11-29). Applies to spec 007, the public showcase.
+Status: **accepted** (owner, 2026-11-29). Applies to spec 008, the public showcase (first drafted as spec 007, with this decision as DR-0014).
 
 ## Context
 
-Spec 007 left the showcase's public name and subdomain to the owner. The owner set its scope while
+Spec 008 left the showcase's public name and subdomain to the owner. The owner set its scope while
 naming it: it is a complete library of its own for writers of African descent, with its own genres
 and collections. Nothing unrelated will be added, so it is not a general public library with one
 shelf. Names follow DR-0006: plain English, easy to spell. The owner does not want Swahili names.
@@ -30,7 +30,7 @@ diaspora, and "diaspora\*" is also an open-source social network. A visitor coul
 site holds.
 
 **Ruling:** accept. The page names it plainly. The name on the page and the line beneath it are set
-with the mocks (spec 007 FR-018), for example "Writers of African descent, in the public domain".
+with the mocks (spec 008 FR-018), for example "Writers of African descent, in the public domain".
 
 ## Sources
 

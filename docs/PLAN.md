@@ -10,8 +10,12 @@ exists, its `tasks.md` is the source of truth and the list here is not updated.
 | 001 | [Visual design](../specs/001-visual-design/spec.md): calm, ND-friendly design system + per-element design pages | calm-ds constitution | MVP built (US1+US2); US4 superseded by 002 |
 | 002 | [Redesigned screens and AI features](../specs/002-redesign-and-ai/spec.md) (DR-0002, DR-0003) | 001 | Built and design signed off 2026-11-23 on sample data. Not deployed. Story so far (T053) and AI search (T061–T063) are parked; plain search shipped instead (DR-0008) |
 | 003 | [Library mirror](../specs/003-library-mirror/spec.md) (Phase 1 below) | 002 | Done 2026-11-25. Deployed 2026-11-24; the owner's 670 books are online at library.longshelf.app |
-| 004 | [Reading offline and across devices](../specs/004-reading/spec.md) (Phase 2) | 003 | Built 2026-11-27, in review (PR #2). FR-009 revised 2026-11-27: the most recently read place wins, places further on are offered once. Left: the owner's device check (T028), deploy (T030) |
+| 004 | [Reading offline and across devices](../specs/004-reading/spec.md) (Phase 2) | 003 | Merged 2026-11-27, approved by the owner 2026-11-28. FR-009 revised 2026-11-27: the most recently read place wins, places further on are offered once. Deployed 2026-11-29 (version 09b717e6); access probe passes. Owner approved the device check 2026-11-29 (SC-001, SC-002). Done |
 | 005 | Device progress (Phase 3) | 004, spike | not started |
+| 006 | [Offline mode](../specs/006-offline-mode/spec.md): quieter Download, Downloaded tab, offline marking, cover stand-in | 004 | Design approved 2026-11-28 (`design-mocks/offline-mode.html`). Spec locked 2026-11-28; built 2026-11-28 on `006-offline-mode`. Finish review 2026-11-29: ship; DESIGN.md recorded. Owner checked it on the phone preview and approved; merged to main 2026-11-29 (PR #3). Deployed 2026-11-29 (version 09b717e6) |
+| 007 | [Richer library data from Open Library](../specs/007-open-library/spec.md) | 003 | Locked 2026-11-27, amended 2026-11-28 (title and author fallback, SC-001 50%). DR-0014 accepted. Built 2026-11-29 on `006-open-library` (PR #4), 35 of 36 [tasks](../specs/007-open-library/tasks.md); renumbered from 006 after offline mode took that number. Left: deploy and first fill with the owner (T036) |
+| 008 | [Public showcase library](../specs/008-public-showcase/spec.md): `diaspora.longshelf.org` (DR-0011, DR-0015) | 003, 004 | Locked 2026-11-29 (first drafted as 007). First release chosen: 451 books (`docs/showcase/first-release.md`). Next: plan |
+| 009 | Public OPDS catalogue, for any number of public libraries | 008 | Not started. The private feed is parked (OPDS spike below) |
 
 ## Spike (manual, on the desktop with the Kobo; record findings here)
 - [ ] Install Kobo Utilities, configure columns, confirm store and restore round-trip a position.
@@ -28,11 +32,11 @@ exists, its `tasks.md` is the source of truth and the list here is not updated.
 ## Spike: OPDS (parked 2026-11-24: future nice-to-have, to be specced another time)
 Nothing below has been tested. Pick it up from the first unchecked item.
 
-Owner, 2026-11-28: OPDS would be great for the public libraries (spec 007). Consider it again once
-spec 007 is done. A public feed needs no sign-in, so the Basic-auth problem below doesn't apply there.
+Owner, 2026-11-28: OPDS would be great for the public libraries (spec 008, the showcase). Consider it
+again once spec 008 is done. A public feed needs no sign-in, so the Basic-auth problem below doesn't apply there.
 
 Owner, 2026-11-29: OPDS gets its own spec, for both the public and the private library, with the right
-sign-in for each. Later the same day: **public OPDS only, in spec 008**, built for any number of public
+sign-in for each. Later the same day: **public OPDS only, in spec 009**, built for any number of public
 libraries. **The private feed is parked**; the research below is kept for when it's picked up.
 
 ### Research, 2026-11-29 (desk only; nothing tested)
@@ -69,7 +73,7 @@ catalogue already in D1 is small, so we'd build it, using these as references.
 1. OPDS 1.2 Atom, with search (OpenSearch), feeds by author, genre and collection, newest, covers, and
    download links per format (EPUB, KEPUB). The same code serves both libraries.
 2. Public (`diaspora.longshelf.org/opds`): no sign-in, cached hard so reading-app traffic stays in the
-   free allowance (spec 007 cost check).
+   free allowance (spec 008 cost check).
 3. Private: its own hostname (for example `opds.longshelf.app`), outside Access, where the Worker checks
    HTTP Basic itself and fails closed. A password per device, generated long and random, named ("Kobo",
    "Phone"), stored hashed, revocable from settings. The feed's file links go through the same check.
@@ -159,7 +163,7 @@ licence-free synthetic one: 670 records, 1.2 MB.
 - **(b) foliate-js and `Range`:** from the source (`vendor/foliate-js/view.js` `fetchFile`), a URL is fetched whole and read as a Blob, so it never sends `Range`. A cached full 200 response is all it needs. The smoke test (T008) proves the offline open.
 - **(c) `persist()` / `estimate()`, Chromium, fresh test origin:** `persist()` false (no interaction history, as MDN describes); quota about 10.7 GB here. The owner's phones (Android and iPhone) are read off the storage page during the preview check: it shows whether downloads are kept (T002 folded into T028).
 
-## Spike log: spec 007, DocSouth to EPUB (2026-11-29, throwaway)
+## Spike log: spec 008, DocSouth to EPUB (2026-11-29, throwaway)
 
 Can DocSouth's texts, which have no EPUBs, make good showcase ebooks? Tried on four: Henry Box Brown's
 *Narrative* (prose), Horton's *The Hope of Liberty* (poetry), Du Bois's *Morals and Manners* (tables),
@@ -180,6 +184,35 @@ Python converter) → Calibre's `ebook-convert` → EPUB 3. No new dependency.
 - **Licence:** the data readme (2014) gives CC BY 4.0; each file keeps a 2004 "personal use" notice. The
   newer readme is followed; recorded in `docs/showcase/first-release.md`.
 - Not done: a side-by-side with Gutenberg's Chesnutt (#10986), because Gutenberg was down for maintenance.
+
+## Spike log: spec 007 T001 (deployed lookups Worker, 2026-11-28)
+
+- A second Worker with a cron, sharing the app's D1 and R2: works. It read 670 books, and wrote and deleted an R2 object.
+- 40 paced Open Library requests in one run: 34 ms CPU, 44 s wall time, outcome `ok`.
+  That's over the Free plan's 10 ms, and Cloudflare didn't stop it, but that isn't something to rely on.
+- **Result:** 10 requests a run, cron every 5 minutes (DR-0014 update). The spike Worker was deleted.
+
+## Spike log: spec 007 T002 (owner's library, read-only, 2026-11-28)
+
+Run from the laptop with a throwaway script: Open Library search by ISBN, then one Wikidata query per
+25 Open Library author IDs (P648). 544 requests in all. Counts only:
+
+- 341 authors; 292 have at least one book with an ISBN (535 ISBNs).
+- Open Library knew 367 of the 535 ISBNs; 365 of those have a first-published year.
+- 188 authors paired by name with a work's author; no conflicts.
+- 143 of them have one Wikidata item, 142 an English Wikipedia article; 79 of the 143 are living.
+- **Authors with details: 142 of 341, 42%**, under SC-001's 60%. Taken to the owner.
+- Where authors drop out: Open Library not knowing the ISBN, and 45 paired Open Library IDs
+  with no P648 on Wikidata.
+- **Fallback tried (owner's choice):** the Open Library author record's `remote_ids.wikidata`, for the
+  58 Open Library IDs without P648. It recovered 6, so 147 of 341 authors, **43%**. 70 more requests.
+  The bigger gap is the ISBNs Open Library doesn't know (168 of 535).
+- **Title and author tried (owner's request):** when the ISBN misses, search Open Library by title (up to
+  any `:`, `;` or `(`) and the first Calibre author, `limit=1`. 146 of the 168 misses found a work.
+  Open Library hits 513 of 535; 245 authors paired by name; still no conflicts.
+  **Authors with details: 187 of 341, 55%.** 267 requests with the ISBN answers cached.
+  Not yet checked: whether `limit=1` picks the right work, which matters more for first-published years than
+  for authors, since names must still agree. Sending titles and author names goes beyond FR-002 as written.
 
 ## Starting scope per spec
 

@@ -69,6 +69,10 @@ v1 is layers 0 and 1. Column names are configuration, so the core contains no Ko
   spike).
 - Auth: Cloudflare Access in front of everything (owner by email, CLI by service token), and the
   Worker verifies the Access token itself, refusing anything without one (fails closed).
+- A second Worker, `longshelf-lookups`, runs on a 5-minute Cron Trigger with no routes. It looks up
+  author details (Open Library, Wikidata, Wikipedia) and first-published years, and publishes one
+  details document to R2, which the app serves at `/api/details` (spec 007, DR-0014). It exists
+  because the SvelteKit adapter can't take a scheduled handler.
 
 ## Client (PWA)
 - Svelte 5, Tailwind v4, shadcn-svelte (Bits UI), Lucide.

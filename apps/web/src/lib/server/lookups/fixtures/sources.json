@@ -1,0 +1,681 @@
+{
+	"_note": "Responses saved 2026-11-29 from Open Library, Wikidata, Wikipedia and Commons for three public-domain authors, trimmed to the fields used. Everything about John Smith, Ada Example and the unknown ISBN is invented for tests.",
+	"openlibraryIsbn": {
+		"9780141439518": {
+			"docs": [
+				{
+					"author_key": ["OL21594A"],
+					"author_name": ["Jane Austen"],
+					"first_publish_year": 1813,
+					"key": "/works/OL66554W"
+				}
+			]
+		},
+		"9780141439471": {
+			"docs": [
+				{
+					"author_key": ["OL25342A"],
+					"author_name": ["Mary Shelley"],
+					"first_publish_year": 1818,
+					"key": "/works/OL450063W"
+				}
+			]
+		},
+		"9780142437247": {
+			"docs": [
+				{
+					"author_key": ["OL29497A"],
+					"author_name": ["Herman Melville"],
+					"first_publish_year": 1851,
+					"key": "/works/OL102749W"
+				}
+			]
+		},
+		"9780141439792": {
+			"docs": []
+		},
+		"9780000000002": {
+			"docs": [
+				{
+					"key": "/works/OL9000001W",
+					"first_publish_year": 1930,
+					"author_key": ["OL9000001A"],
+					"author_name": ["John Smith"]
+				}
+			]
+		},
+		"9780000000019": {
+			"docs": [
+				{
+					"key": "/works/OL9000002W",
+					"first_publish_year": 1990,
+					"author_key": ["OL9000002A"],
+					"author_name": ["John Smith"]
+				}
+			]
+		},
+		"9780000000026": {
+			"docs": [
+				{
+					"key": "/works/OL9000003W",
+					"first_publish_year": 1935,
+					"author_key": ["OL9000003A"],
+					"author_name": ["Ada Example"]
+				}
+			]
+		}
+	},
+	"openlibraryTitle": {
+		"Northanger Abbey|Jane Austen": {
+			"docs": [
+				{
+					"author_key": ["OL21594A"],
+					"author_name": ["Jane Austen"],
+					"first_publish_year": 1818,
+					"key": "/works/OL66534W"
+				}
+			]
+		}
+	},
+	"sparql": {
+		"head": {
+			"vars": ["olid", "item", "birth", "death", "desc", "article", "work", "workLabel", "pub"]
+		},
+		"results": {
+			"bindings": [
+				{
+					"olid": {
+						"type": "literal",
+						"value": "OL21594A"
+					},
+					"item": {
+						"type": "uri",
+						"value": "http://www.wikidata.org/entity/Q36322"
+					},
+					"work": {
+						"type": "uri",
+						"value": "http://www.wikidata.org/entity/Q170583"
+					},
+					"birth": {
+						"datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+						"type": "literal",
+						"value": "1775-12-16T00:00:00Z"
+					},
+					"death": {
+						"datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+						"type": "literal",
+						"value": "1817-07-18T00:00:00Z"
+					},
+					"desc": {
+						"xml:lang": "en",
+						"type": "literal",
+						"value": "author, novelist, writer (1775–1817)"
+					},
+					"article": {
+						"type": "uri",
+						"value": "https://en.wikipedia.org/wiki/Jane_Austen"
+					},
+					"workLabel": {
+						"xml:lang": "en",
+						"type": "literal",
+						"value": "Pride and Prejudice"
+					},
+					"pub": {
+						"datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+						"type": "literal",
+						"value": "1813-01-28T00:00:00Z"
+					}
+				},
+				{
+					"olid": {
+						"type": "literal",
+						"value": "OL25342A"
+					},
+					"item": {
+						"type": "uri",
+						"value": "http://www.wikidata.org/entity/Q47152"
+					},
+					"work": {
+						"type": "uri",
+						"value": "http://www.wikidata.org/entity/Q150827"
+					},
+					"birth": {
+						"datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+						"type": "literal",
+						"value": "1797-08-30T00:00:00Z"
+					},
+					"death": {
+						"datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+						"type": "literal",
+						"value": "1851-02-01T00:00:00Z"
+					},
+					"desc": {
+						"xml:lang": "en",
+						"type": "literal",
+						"value": "English writer (1797–1851)"
+					},
+					"article": {
+						"type": "uri",
+						"value": "https://en.wikipedia.org/wiki/Mary_Shelley"
+					},
+					"workLabel": {
+						"xml:lang": "en",
+						"type": "literal",
+						"value": "Frankenstein; or, The Modern Prometheus"
+					},
+					"pub": {
+						"datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+						"type": "literal",
+						"value": "1818-01-01T00:00:00Z"
+					}
+				},
+				{
+					"olid": {
+						"type": "literal",
+						"value": "OL21594A"
+					},
+					"item": {
+						"type": "uri",
+						"value": "http://www.wikidata.org/entity/Q36322"
+					},
+					"work": {
+						"type": "uri",
+						"value": "http://www.wikidata.org/entity/Q274744"
+					},
+					"birth": {
+						"datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+						"type": "literal",
+						"value": "1775-12-16T00:00:00Z"
+					},
+					"death": {
+						"datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+						"type": "literal",
+						"value": "1817-07-18T00:00:00Z"
+					},
+					"desc": {
+						"xml:lang": "en",
+						"type": "literal",
+						"value": "author, novelist, writer (1775–1817)"
+					},
+					"article": {
+						"type": "uri",
+						"value": "https://en.wikipedia.org/wiki/Jane_Austen"
+					},
+					"workLabel": {
+						"xml:lang": "en",
+						"type": "literal",
+						"value": "Sense and Sensibility"
+					},
+					"pub": {
+						"datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+						"type": "literal",
+						"value": "1811-01-01T00:00:00Z"
+					}
+				},
+				{
+					"olid": {
+						"type": "literal",
+						"value": "OL29497A"
+					},
+					"item": {
+						"type": "uri",
+						"value": "http://www.wikidata.org/entity/Q4985"
+					},
+					"work": {
+						"type": "uri",
+						"value": "http://www.wikidata.org/entity/Q174596"
+					},
+					"birth": {
+						"datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+						"type": "literal",
+						"value": "1819-08-01T00:00:00Z"
+					},
+					"death": {
+						"datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+						"type": "literal",
+						"value": "1891-09-28T00:00:00Z"
+					},
+					"desc": {
+						"xml:lang": "en",
+						"type": "literal",
+						"value": "American writer and poet (1819–1891)"
+					},
+					"article": {
+						"type": "uri",
+						"value": "https://en.wikipedia.org/wiki/Herman_Melville"
+					},
+					"workLabel": {
+						"xml:lang": "en",
+						"type": "literal",
+						"value": "Moby-Dick"
+					},
+					"pub": {
+						"datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+						"type": "literal",
+						"value": "1851-10-18T00:00:00Z"
+					}
+				},
+				{
+					"olid": {
+						"type": "literal",
+						"value": "OL21594A"
+					},
+					"item": {
+						"type": "uri",
+						"value": "http://www.wikidata.org/entity/Q36322"
+					},
+					"work": {
+						"type": "uri",
+						"value": "http://www.wikidata.org/entity/Q223880"
+					},
+					"birth": {
+						"datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+						"type": "literal",
+						"value": "1775-12-16T00:00:00Z"
+					},
+					"death": {
+						"datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+						"type": "literal",
+						"value": "1817-07-18T00:00:00Z"
+					},
+					"desc": {
+						"xml:lang": "en",
+						"type": "literal",
+						"value": "author, novelist, writer (1775–1817)"
+					},
+					"article": {
+						"type": "uri",
+						"value": "https://en.wikipedia.org/wiki/Jane_Austen"
+					},
+					"workLabel": {
+						"xml:lang": "en",
+						"type": "literal",
+						"value": "Emma"
+					},
+					"pub": {
+						"datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+						"type": "literal",
+						"value": "1815-12-23T00:00:00Z"
+					}
+				},
+				{
+					"olid": {
+						"type": "literal",
+						"value": "OL21594A"
+					},
+					"item": {
+						"type": "uri",
+						"value": "http://www.wikidata.org/entity/Q36322"
+					},
+					"work": {
+						"type": "uri",
+						"value": "http://www.wikidata.org/entity/Q333179"
+					},
+					"birth": {
+						"datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+						"type": "literal",
+						"value": "1775-12-16T00:00:00Z"
+					},
+					"death": {
+						"datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+						"type": "literal",
+						"value": "1817-07-18T00:00:00Z"
+					},
+					"desc": {
+						"xml:lang": "en",
+						"type": "literal",
+						"value": "author, novelist, writer (1775–1817)"
+					},
+					"article": {
+						"type": "uri",
+						"value": "https://en.wikipedia.org/wiki/Jane_Austen"
+					},
+					"workLabel": {
+						"xml:lang": "en",
+						"type": "literal",
+						"value": "Persuasion"
+					},
+					"pub": {
+						"datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+						"type": "literal",
+						"value": "1817-01-01T00:00:00Z"
+					}
+				},
+				{
+					"olid": {
+						"type": "literal",
+						"value": "OL21594A"
+					},
+					"item": {
+						"type": "uri",
+						"value": "http://www.wikidata.org/entity/Q36322"
+					},
+					"work": {
+						"type": "uri",
+						"value": "http://www.wikidata.org/entity/Q469690"
+					},
+					"birth": {
+						"datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+						"type": "literal",
+						"value": "1775-12-16T00:00:00Z"
+					},
+					"death": {
+						"datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+						"type": "literal",
+						"value": "1817-07-18T00:00:00Z"
+					},
+					"desc": {
+						"xml:lang": "en",
+						"type": "literal",
+						"value": "author, novelist, writer (1775–1817)"
+					},
+					"article": {
+						"type": "uri",
+						"value": "https://en.wikipedia.org/wiki/Jane_Austen"
+					},
+					"workLabel": {
+						"xml:lang": "en",
+						"type": "literal",
+						"value": "Mansfield Park"
+					},
+					"pub": {
+						"datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+						"type": "literal",
+						"value": "1814-05-01T00:00:00Z"
+					}
+				},
+				{
+					"olid": {
+						"type": "literal",
+						"value": "OL21594A"
+					},
+					"item": {
+						"type": "uri",
+						"value": "http://www.wikidata.org/entity/Q36322"
+					},
+					"work": {
+						"type": "uri",
+						"value": "http://www.wikidata.org/entity/Q477508"
+					},
+					"birth": {
+						"datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+						"type": "literal",
+						"value": "1775-12-16T00:00:00Z"
+					},
+					"death": {
+						"datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+						"type": "literal",
+						"value": "1817-07-18T00:00:00Z"
+					},
+					"desc": {
+						"xml:lang": "en",
+						"type": "literal",
+						"value": "author, novelist, writer (1775–1817)"
+					},
+					"article": {
+						"type": "uri",
+						"value": "https://en.wikipedia.org/wiki/Jane_Austen"
+					},
+					"workLabel": {
+						"xml:lang": "en",
+						"type": "literal",
+						"value": "Northanger Abbey"
+					},
+					"pub": {
+						"datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+						"type": "literal",
+						"value": "1818-12-01T00:00:00Z"
+					}
+				},
+				{
+					"olid": {
+						"type": "literal",
+						"value": "OL25342A"
+					},
+					"item": {
+						"type": "uri",
+						"value": "http://www.wikidata.org/entity/Q47152"
+					},
+					"work": {
+						"type": "uri",
+						"value": "http://www.wikidata.org/entity/Q2323961"
+					},
+					"birth": {
+						"datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+						"type": "literal",
+						"value": "1797-08-30T00:00:00Z"
+					},
+					"death": {
+						"datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+						"type": "literal",
+						"value": "1851-02-01T00:00:00Z"
+					},
+					"desc": {
+						"xml:lang": "en",
+						"type": "literal",
+						"value": "English writer (1797–1851)"
+					},
+					"article": {
+						"type": "uri",
+						"value": "https://en.wikipedia.org/wiki/Mary_Shelley"
+					},
+					"workLabel": {
+						"xml:lang": "en",
+						"type": "literal",
+						"value": "The Last Man"
+					},
+					"pub": {
+						"datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+						"type": "literal",
+						"value": "1826-01-01T00:00:00Z"
+					}
+				},
+				{
+					"olid": {
+						"type": "literal",
+						"value": "OL9000001A"
+					},
+					"item": {
+						"type": "uri",
+						"value": "http://www.wikidata.org/entity/Q90000001"
+					},
+					"birth": {
+						"type": "literal",
+						"value": "1900-01-01T00:00:00Z"
+					},
+					"desc": {
+						"type": "literal",
+						"value": "invented test person"
+					},
+					"article": {
+						"type": "uri",
+						"value": "https://en.wikipedia.org/wiki/John_Smith_(one)"
+					}
+				},
+				{
+					"olid": {
+						"type": "literal",
+						"value": "OL9000002A"
+					},
+					"item": {
+						"type": "uri",
+						"value": "http://www.wikidata.org/entity/Q90000002"
+					},
+					"birth": {
+						"type": "literal",
+						"value": "1950-01-01T00:00:00Z"
+					},
+					"desc": {
+						"type": "literal",
+						"value": "invented test person"
+					},
+					"article": {
+						"type": "uri",
+						"value": "https://en.wikipedia.org/wiki/John_Smith_(two)"
+					}
+				},
+				{
+					"olid": {
+						"type": "literal",
+						"value": "OL9000003A"
+					},
+					"item": {
+						"type": "uri",
+						"value": "http://www.wikidata.org/entity/Q90000003"
+					},
+					"birth": {
+						"type": "literal",
+						"value": "1901-05-02T00:00:00Z"
+					},
+					"death": {
+						"type": "literal",
+						"value": "1980-03-04T00:00:00Z"
+					},
+					"desc": {
+						"type": "literal",
+						"value": "invented test writer (1901–1980)"
+					},
+					"article": {
+						"type": "uri",
+						"value": "https://en.wikipedia.org/wiki/Ada_Example"
+					}
+				}
+			]
+		}
+	},
+	"wikipedia": {
+		"Jane_Austen": {
+			"title": "Jane Austen",
+			"extract": "Jane Austen was an English writer known primarily for her six novels, which implicitly interpret, critique, and comment on the English landed gentry at the end of the 18th century.",
+			"originalimage": {
+				"source": "https://upload.wikimedia.org/wikipedia/commons/c/cc/CassandraAusten-JaneAusten%28c.1810%29_hires.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+				"width": 2400,
+				"height": 3096
+			},
+			"content_urls": {
+				"desktop": {
+					"page": "https://en.wikipedia.org/wiki/Jane_Austen"
+				}
+			}
+		},
+		"Mary_Shelley": {
+			"title": "Mary Shelley",
+			"extract": "Mary Wollstonecraft Shelley was an English novelist who wrote the Gothic novel Frankenstein; or, The Modern Prometheus (1818), which is considered an early example of science fiction. She also edited and promoted the works of her husband, the Romantic poet and philosopher Percy Bysshe Shelley. Her father was the political philosopher William Godwin and her mother was the philosopher and women's rights advocate Mary Wollstonecraft.",
+			"originalimage": {
+				"source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Mary_Wollstonecraft_Shelley_Rothwell.tif/lossy-page1-1280px-Mary_Wollstonecraft_Shelley_Rothwell.tif.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+				"width": 1733,
+				"height": 2109
+			},
+			"content_urls": {
+				"desktop": {
+					"page": "https://en.wikipedia.org/wiki/Mary_Shelley"
+				}
+			}
+		},
+		"Herman_Melville": {
+			"title": "Herman Melville",
+			"extract": "Herman Melville was an American writer of the American Renaissance period. Among his best-known works are Moby-Dick (1851), Typee (1846), a romanticized account of his experiences in Polynesia, and Billy Budd, Sailor, a posthumously published novella. At the time of his death, Melville was not well known to the public, but 1919, the centennial of his birth, was the starting point of a Melville revival. Moby-Dick would eventually be considered one of the Great American Novels.",
+			"originalimage": {
+				"source": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Herman_Melville_by_Joseph_O_Eaton.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+				"width": 1461,
+				"height": 1801
+			},
+			"content_urls": {
+				"desktop": {
+					"page": "https://en.wikipedia.org/wiki/Herman_Melville"
+				}
+			}
+		},
+		"Ada_Example": {
+			"title": "Ada Example",
+			"extract": "Ada Example is an invented writer used in tests.",
+			"originalimage": {
+				"source": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Ada_Example.jpg"
+			},
+			"content_urls": {
+				"desktop": {
+					"page": "https://en.wikipedia.org/wiki/Ada_Example"
+				}
+			}
+		}
+	},
+	"commons": [
+		{
+			"title": "File:CassandraAusten-JaneAusten(c.1810) hires.jpg",
+			"imageinfo": [
+				{
+					"thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/CassandraAusten-JaneAusten%28c.1810%29_hires.jpg/500px-CassandraAusten-JaneAusten%28c.1810%29_hires.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+					"descriptionurl": "https://commons.wikimedia.org/wiki/File:CassandraAusten-JaneAusten(c.1810)_hires.jpg",
+					"extmetadata": {
+						"Artist": {
+							"value": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Cassandra_Austen\" class=\"extiw\" title=\"w:en:Cassandra Austen\"><span title=\"amateur English watercolorist and the elder sister of Jane Austen (1773-1845)\">Cassandra Austen</span></a></bdi>",
+							"source": "commons-desc-page"
+						},
+						"LicenseShortName": {
+							"value": "Public domain",
+							"source": "commons-desc-page",
+							"hidden": ""
+						}
+					}
+				}
+			]
+		},
+		{
+			"title": "File:Mary Wollstonecraft Shelley Rothwell.tif",
+			"imageinfo": [
+				{
+					"thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Mary_Wollstonecraft_Shelley_Rothwell.tif/lossy-page1-500px-Mary_Wollstonecraft_Shelley_Rothwell.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+					"descriptionurl": "https://commons.wikimedia.org/wiki/File:Mary_Wollstonecraft_Shelley_Rothwell.tif",
+					"extmetadata": {
+						"Artist": {
+							"value": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Richard_Rothwell_(painter)\" class=\"extiw\" title=\"w:en:Richard Rothwell (painter)\"><span title=\"nineteenth-century Irish portrait and genre painter (1800-1868)\">Richard Rothwell</span></a></bdi>",
+							"source": "commons-desc-page"
+						},
+						"LicenseShortName": {
+							"value": "Public domain",
+							"source": "commons-desc-page",
+							"hidden": ""
+						}
+					}
+				}
+			]
+		},
+		{
+			"title": "File:Herman Melville by Joseph O Eaton.jpg",
+			"imageinfo": [
+				{
+					"thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Herman_Melville_by_Joseph_O_Eaton.jpg/500px-Herman_Melville_by_Joseph_O_Eaton.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+					"descriptionurl": "https://commons.wikimedia.org/wiki/File:Herman_Melville_by_Joseph_O_Eaton.jpg",
+					"extmetadata": {
+						"Artist": {
+							"value": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Joseph_Oriel_Eaton\" class=\"extiw\" title=\"w:en:Joseph Oriel Eaton\"><span title=\"American artist (1829-1875)\">Joseph Oriel Eaton</span></a></bdi>",
+							"source": "commons-desc-page"
+						},
+						"LicenseShortName": {
+							"value": "Public domain",
+							"source": "commons-desc-page",
+							"hidden": ""
+						}
+					}
+				}
+			]
+		},
+		{
+			"title": "File:Ada Example.jpg",
+			"imageinfo": [
+				{
+					"thumburl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Ada_Example.jpg/500px-Ada_Example.jpg",
+					"descriptionurl": "https://commons.wikimedia.org/wiki/File:Ada_Example.jpg",
+					"extmetadata": {
+						"LicenseShortName": {
+							"value": "All rights reserved"
+						},
+						"Artist": {
+							"value": "A Photographer"
+						}
+					}
+				}
+			]
+		}
+	]
+}
