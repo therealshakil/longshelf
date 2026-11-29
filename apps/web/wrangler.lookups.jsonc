@@ -1,6 +1,6 @@
 {
 	"$schema": "./node_modules/wrangler/config-schema.json",
-	// Spec 006 (DR-0013): the lookups Worker. Runs on a schedule, has no routes, and shares the
+	// Spec 006 (DR-0014): the lookups Worker. Runs on a schedule, has no routes, and shares the
 	// app's D1 and R2. Nothing can reach it from outside, so it needs no Access policy.
 	"name": "longshelf-lookups",
 	"main": "lookups-worker.ts",

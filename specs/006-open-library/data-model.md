@@ -1,7 +1,7 @@
 # Data model: Author details and first-published years
 
 Spec: [spec.md](spec.md) · Research: [research.md](research.md).
-New D1 tables only, in `apps/web/migrations/0005_lookups.sql`. Additive: no existing table changes.
+New D1 tables only, in `apps/web/migrations/0006_lookups.sql`. Additive: no existing table changes.
 
 ## Book metadata gains `isbn`
 

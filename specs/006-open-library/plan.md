@@ -20,7 +20,7 @@ with the work done in the cloud:
 - **Cost:** $0 a month expected; no new npm dependencies.
 
 Decisions are in [research.md](research.md) R1 to R10.
-[DR-0013](../../docs/decisions/DR-0013-author-lookups-in-the-mirror.md) (accepted 2026-11-28)
+[DR-0014](../../docs/decisions/DR-0014-author-lookups-in-the-mirror.md) (accepted 2026-11-28)
 records the runner and adds Open Library matching and first-published years to DR-0005.
 
 ## Technical Context
@@ -73,10 +73,10 @@ Evergreen browsers. The CLI on Linux and macOS.
 | I. Calm & low-load | Pass | Missing details leave no empty boxes. Settings shows plain counts, no progress bar or pressure, and a source that's down reads as "it'll try again later". The off switch is confirmed and reversible by turning it on again. |
 | II. Outcomes over ceremony | Pass | The gates are quickstart's live checks and the 30-author hand review (SC-002). |
 | III. Dual interface | Pass | Operator view: the Settings status, `wrangler tail` on the lookups Worker, and DEPLOY.md's new section. The owner view is the author and book pages. |
-| IV. What, not how | Pass | The spec names no tools. They're named here, in research.md and in DR-0013. |
+| IV. What, not how | Pass | The spec names no tools. They're named here, in research.md and in DR-0014. |
 | V. Adopt before building | Pass | Cron Triggers and D1 rather than our own scheduler. Queues, Workflows and an adapter fork were assessed (R1). The DR-0005 source route is reused. |
-| VI. Decisions recorded | Pass | DR-0013, accepted by the owner 2026-11-28, records the runner and the change to DR-0005. |
-| VII. Challenger before locking | Pass | DR-0013's challenger argued for first-published years only; the owner rejected that case on 2026-11-28. |
+| VI. Decisions recorded | Pass | DR-0014, accepted by the owner 2026-11-28, records the runner and the change to DR-0005. |
+| VII. Challenger before locking | Pass | DR-0014's challenger argued for first-published years only; the owner rejected that case on 2026-11-28. |
 | VIII. Cite or mark assumption | Pass | Limits are cited with the read date; four ASSUMPTIONs are named (document size, request count, refresh periods, living-author coverage), each with a check. |
 | IX. Economy | Pass | $0 a month expected. A second Worker is free on the Free plan. No new dependencies. |
 | X. Solo-operable | Pass | `pnpm run deploy` deploys both Workers. No manual step beyond today's. |
@@ -120,7 +120,7 @@ apps/web/
 ├── wrangler.jsonc            # unchanged bindings
 ├── wrangler.lookups.jsonc    # NEW: longshelf-lookups, cron */5, same D1 and R2, no routes
 ├── lookups-worker.ts         # NEW: scheduled() entry, calls lib/server/lookups
-├── migrations/0005_lookups.sql
+├── migrations/0006_lookups.sql
 └── src/
     ├── service-worker.ts     # /api/details network-first, portraits cache-first
     ├── lib/library/mirror.ts # fetches /api/details beside the catalogue
@@ -136,7 +136,7 @@ apps/web/
 
 docs/
 ├── DEPLOY.md                 # the second Worker
-└── decisions/DR-0013-author-lookups-in-the-mirror.md
+└── decisions/DR-0014-author-lookups-in-the-mirror.md
 ```
 
 **Structure Decision**: the existing workspace. The lookups code sits in `lib/server/lookups/`,

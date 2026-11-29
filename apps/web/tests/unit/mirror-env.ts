@@ -36,6 +36,7 @@ export async function mirrorEnv() {
 				'blob',
 				'catalog',
 				'ingest_run',
+				'reading_place',
 				'work_detail',
 				'author_detail',
 				'lookup_queue'

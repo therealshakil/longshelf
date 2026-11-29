@@ -52,7 +52,7 @@ Expect: author pages as today, and no requests to `/api/details` or any outside 
 
 1. `pnpm run deploy` (deploys both Workers).
 2. `pnpm longshelf library` once, to add ISBNs, then switch the laptop off.
-3. Next day: Settings shows the fill finished (SC-003), and at least 60% of authors have details (SC-001).
+3. Next day: Settings shows the fill finished (SC-003), and at least 50% of authors have details (SC-001, amended 2026-11-28).
 4. Hand-check 30 matched authors for the right person (SC-002). Record the result in `docs/JOURNAL.md`.
 5. Upload one new book; within an hour its details show (SC-004).
 6. A month later: the Cloudflare bill is unchanged (SC-006).
