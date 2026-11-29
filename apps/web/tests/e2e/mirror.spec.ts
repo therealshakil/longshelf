@@ -1,7 +1,8 @@
-import { execFileSync } from 'node:child_process';
-import { mkdtempSync } from 'node:fs';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { cpSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { DatabaseSync } from 'node:sqlite';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
@@ -134,4 +135,36 @@ test('the app starts offline and on a weak signal, at any page', async ({ page, 
 	// Every request hangs, the service worker's too (PW_EXPERIMENTAL_SERVICE_WORKER_NETWORK_EVENTS).
 	await context.route('**/*', () => {});
 	for (const path of ['/', book]) await opens(path);
+});
+
+// Spec 008 FR-003a, SC-004b: a mirror refuses any library but the one it was first filled from.
+test('the mirror refuses an upload from another Calibre library', async ({ page }) => {
+	const url = test.info().project.use.baseURL!;
+	const other = join(mkdtempSync(join(tmpdir(), 'longshelf-other-')), 'Other Library');
+	cpSync(LIBRARY, other, { recursive: true });
+	// A throwaway copy of the test library, given its own Calibre library id.
+	const db = new DatabaseSync(join(other, 'metadata.db'));
+	db.exec(`UPDATE library_id SET uuid = '99999999-9999-4999-8999-999999999999'`);
+	db.close();
+
+	const r = spawnSync(
+		process.execPath,
+		[join(ROOT, 'packages/sync-cli/src/main.ts'), 'library', '--library', other, '--yes'],
+		{
+			encoding: 'utf8',
+			env: {
+				...process.env,
+				XDG_CONFIG_HOME: mkdtempSync(join(tmpdir(), 'longshelf-e2e-')),
+				LONGSHELF_URL: url,
+				LONGSHELF_CLIENT_ID: 'local',
+				LONGSHELF_CLIENT_SECRET: 'local'
+			}
+		}
+	);
+	expect(r.status).toBe(5);
+	expect(r.stderr).toContain('This mirror belongs to the library "library". You sent "Other Library".');
+
+	// Nothing changed: the library still shows the test library's books.
+	await page.goto('/library?tab=all');
+	await expect(page.getByRole('link', { name: 'Dracula', exact: true })).toBeVisible();
 });

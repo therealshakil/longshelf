@@ -1,0 +1,38 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	// Spec 008: the public library at diaspora.longshelf.org (DR-0015). The same code as the private
+	// library, deployed a second time with its own D1 and R2, in the same Cloudflare account (owner
+	// ruling, research R1). Built with LONGSHELF_LIBRARY=public: `pnpm run deploy:showcase`.
+	"name": "longshelf-diaspora",
+	"compatibility_date": "2026-11-14",
+	"compatibility_flags": ["nodejs_als"],
+	"main": ".svelte-kit/cloudflare/_worker.js",
+	"assets": {
+		"binding": "ASSETS",
+		"directory": ".svelte-kit/cloudflare"
+	},
+	// Reading is open to anyone here (PUBLIC_READING below). Only /api/ingest/* sits behind Access,
+	// for the CLI's service token (docs/DEPLOY.md, spec 008 section). workers.dev stays off.
+	"routes": [{ "pattern": "diaspora.longshelf.org", "custom_domain": true }],
+	"workers_dev": false,
+	// The exact value "1" opens reading; anything else means the private rules (fail closed).
+	"vars": {
+		"PUBLIC_READING": "1",
+		// Set with the approved mock (spec 008 T002, FR-013).
+		"LIBRARY_NAME": "Longshelf Diaspora",
+		"LIBRARY_TAGLINE": "Writers of African descent, in the public domain",
+		"TAKEDOWN_CONTACT": ""
+	},
+	// No "ai" binding: AI is off on a public library (spec 008 FR-009). No lookups Worker.
+	"r2_buckets": [{ "binding": "BUCKET", "bucket_name": "longshelf-diaspora" }],
+	"images": { "binding": "IMAGES" },
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "longshelf-diaspora",
+			// From `wrangler d1 create longshelf-diaspora` (spec 008 T004).
+			"database_id": "SET-FROM-T004",
+			"migrations_dir": "migrations"
+		}
+	]
+}

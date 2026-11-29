@@ -921,3 +921,9 @@
 - **DocSouth:** the spike converter, now TypeScript with `@xmldom/xmldom`. All 34 first-release texts convert. Years in Roman numerals (Chesnutt's "MDCCCXCIX") are read. Figures and the original cover come from the Wayback Machine.
 - **Calibre:** `calibredb add` with title, author, language and the source identifier, then the KEPUB and the year; if a later step fails, the new record is removed. `--duplicates`, so the two Sojourner Truth narratives (the same short title) both go in. Long period titles are cut at their first break for the shelf.
 - **Tests:** 26 for the fill; 65 in the CLI.
+
+## 2026-11-29: Spec 008 build, showcase config and probes
+
+- **Showcase config (T009, open):** `apps/web/wrangler.showcase.jsonc` (route `diaspora.longshelf.org`, own D1 and R2, no AI, `PUBLIC_READING: "1"`) and `pnpm run deploy:showcase`. The D1 id waits for T004. A unit test keeps the private config free of `PUBLIC_READING` and the showcase's at exactly "1".
+- **Public access probe (T015):** `pnpm --filter web test:access <url> --public [--target showcase]` checks reads are open, personal routes answer 404, writes and unknown API paths are refused, and no response sets a cookie.
+- **Identity refusal e2e (T021):** the mirror suite now uploads a copy of the test library with its own library id and expects exit 5, with nothing changed.
