@@ -859,3 +859,9 @@
 - **Conflicts were side by side, not contradicting:** the service worker caches reading places, book files and author details; the mirror library takes places and details.
 - **Spec number too:** a second session built offline mode as spec 006 and merged it (PR #3) while this one was being built. Author details is now spec 007, in `specs/007-open-library/`; the branch keeps its name `006-open-library`.
 - **Weak signal:** offline mode's new e2e caught that, with every request hanging and no details kept, the service worker waited on `/api/details` forever and the library waited with it. Now the service worker answers "no details" after its 2-second patience, and the library waits at most 3 seconds for details.
+
+## 2026-11-29: Spec 007 deployed
+
+- **Merged** PR #4 and deployed from a tree identical to main: app version 868ae086, and `longshelf-lookups` version 88b30160 on its `*/5 * * * *` schedule. Migration `0006_lookups.sql` applied.
+- **Access probe passes,** now including `/api/details`, `/api/details/status` and `/api/portraits/<sha>`.
+- **Upload:** the dry run showed 14 new books, 646 updated (their ISBNs) and 10 removed.
