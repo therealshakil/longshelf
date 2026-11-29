@@ -101,6 +101,28 @@ licence-free synthetic one: 670 records, 1.2 MB.
 - **(b) foliate-js and `Range`:** from the source (`vendor/foliate-js/view.js` `fetchFile`), a URL is fetched whole and read as a Blob, so it never sends `Range`. A cached full 200 response is all it needs. The smoke test (T008) proves the offline open.
 - **(c) `persist()` / `estimate()`, Chromium, fresh test origin:** `persist()` false (no interaction history, as MDN describes); quota about 10.7 GB here. The owner's phones (Android and iPhone) are read off the storage page during the preview check: it shows whether downloads are kept (T002 folded into T028).
 
+## Spike log: spec 007, DocSouth to EPUB (2026-11-29, throwaway)
+
+Can DocSouth's texts, which have no EPUBs, make good showcase ebooks? Tried on four: Henry Box Brown's
+*Narrative* (prose), Horton's *The Hope of Liberty* (poetry), Du Bois's *Morals and Manners* (tables),
+Chesnutt's *Frederick Douglass*. Path: TEI/XML from the DocSouth Data ZIPs → XHTML (a small stdlib
+Python converter) → Calibre's `ebook-convert` → EPUB 3. No new dependency.
+
+- **Text:** good. Of the 34 first-release books, 17 were double-keyed and 17 OCR'd then spell-checked and
+  verified against the print (TEI `editorialDecl`). A scan for typical OCR errors found almost none.
+- **`<sic corr="…">`** marks the printer's errors; use the correction in a reading edition.
+- **Structure:** chapters become the contents list (20–34 entries); poems keep stanzas and line breaks;
+  tables render as tables (on a narrow page the right edge clips: set table width and a smaller size).
+- **Illustrations:** referenced by entity name, not in the ZIPs. The Wayback Machine serves them
+  (`web.archive.org/web/2026id_/https://docsouth.unc.edu/<coll>/<slug>/<entity>.jpg`, checked on
+  `brownfp` and `browncv`). The `cv` image is a photo of the original cover: use it as the EPUB cover.
+- **To fix in the real script:** the UNC credit goes at the back as a colophon, not the front; keep the
+  title page together; drop empty placeholders; set title, author and date from the TEI source header.
+- **Author-only:** both Du Bois Atlanta reports are edited (`<editor>`), so they were dropped.
+- **Licence:** the data readme (2014) gives CC BY 4.0; each file keeps a 2004 "personal use" notice. The
+  newer readme is followed; recorded in `docs/showcase/first-release.md`.
+- Not done: a side-by-side with Gutenberg's Chesnutt (#10986), because Gutenberg was down for maintenance.
+
 ## Starting scope per spec
 
 ### Phase 1: mirror → spec 003 (does not depend on the spike)

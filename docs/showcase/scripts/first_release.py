@@ -67,6 +67,13 @@ CANON = [
     ("dumas", "georges", "E"),
 ]
 
+# Books the person edited rather than wrote (owner rule, 2026-11-25), found after the candidate list was
+# built. Matched on the start of the source URL's path.
+EXCLUDE = {
+    "docsouth.unc.edu/church/morals/": "edited by Du Bois and Dill (TEI <editor>), 2026-11-29",
+    "docsouth.unc.edu/church/duboisau/": "edited by Du Bois (TEI <editor>), 2026-11-29",
+}
+
 VOLUME = re.compile(r"\b(tome|volume|vol|part|partie|book|livre|band)\.?\s*([0-9ivxlc]+)\b", re.I)
 
 
@@ -106,6 +113,7 @@ def main(src, out):
     rows = [
         r for r in csv.DictReader(open(src, encoding="utf-8"))
         if r["status"].startswith("cleared") and not fold(r["title"]).startswith("index of the project gutenberg")
+        and not any(k in r["url"] for k in EXCLUDE)
     ]
     best = {}
     for r in rows:

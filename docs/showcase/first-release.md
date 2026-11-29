@@ -20,17 +20,34 @@ Notable works are flagged so they can be featured, and none is left out for bein
 
 ## The numbers
 
-- **453 books** in the first batch, by 123 authors.
-  - 62 from Standard Ebooks, 36 from DocSouth, 355 from Gutenberg.
+- **451 books** in the first batch, by 123 authors.
+  - 62 from Standard Ebooks, 34 from DocSouth, 355 from Gutenberg.
+  - Two DocSouth reports were taken out on 2026-11-29: Du Bois edited them (author-only rule).
   - 135 are notable works named by the canons below.
 - **Nine languages**, which tests the reader and search beyond English:
-  English 321, French 61, Finnish 33, Italian 17, Portuguese 14, Spanish 3, Esperanto 2,
+  English 319, French 61, Finnish 33, Italian 17, Portuguese 14, Spanish 3, Esperanto 2,
   Russian 1, Dutch 1.
 - **Forms** the platform hasn't been tried on much: poetry collections, plays
   (Grimké's *Rachel*, Hughes and Hurston's *The Mule-Bone*, Pushkin's *Boris Godunov*)
   and multi-volume novels (Dumas in French, in four tomes).
 - **1,232 more** are HathiTrust page scans of cleared books.
   They wait for a later batch, because each needs OCR text or an EPUB first.
+
+## DocSouth editions
+
+DocSouth has no EPUBs, so its 34 books are made from its TEI/XML (checked 2026-11-29,
+`docs/PLAN.md` spike log).
+Only three have another clean edition (Gutenberg): Chesnutt's *Frederick Douglass*, Flipper's
+*The Colored Cadet at West Point* and W. W. Brown's *Three Years in Europe*.
+
+- **Text:** high quality. Half were double-keyed, half OCR'd and then proofread against the print.
+  A scan for OCR errors found almost none (for example "wouId" in Loguen).
+- **Printer's errors** are marked with corrections, so the EPUB shows the corrected word.
+- **Structure** survives: chapters, letters, poems line by line, and tables.
+- **Illustrations and original covers** aren't in the data, but the Wayback Machine has them.
+- **Licence:** the 2014 data readme says CC BY 4.0, crediting the UNC University Library.
+  Each file still carries an older 2004 notice ("free for research, teaching and personal use").
+  The newer, explicit licence is the one followed.
 
 ## How notable works were chosen
 

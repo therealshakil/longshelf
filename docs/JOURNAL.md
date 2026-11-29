@@ -796,3 +796,11 @@
 - **First release:** `docs/showcase/first-release.md`, built by `scripts/first_release.py`. 453 ready-to-read books by 123 authors in nine languages, one edition per work; 135 flagged notable from diaspora canons (Norton, Schomburg, Literafro and others). 1,232 HathiTrust scans wait for OCR.
 - **Gaps:** Africa has one book. Notable missing works (Casely Hayford, Blyden, Firmin, Maria Firmina dos Reis, Luiz Gama, Delany's *Blake*) are listed to find. Gutenberg was down for maintenance, so they weren't rechecked there.
 - **OPDS (owner):** would be great for the public libraries; considered again after spec 007 (`docs/PLAN.md` spike).
+
+## 2026-11-29: Showcase, DocSouth quality checked; private library pinned
+
+- **Owner question:** are DocSouth books, which have no EPUBs, good enough once converted? Spike in `docs/PLAN.md`: the texts are high quality (keyed, or OCR then proofread), and TEI → EPUB keeps chapters, poems and tables. Illustrations and original covers come from the Wayback Machine.
+- **Dropped:** the two Du Bois Atlanta reports, which he edited. The first release is now 451 books (34 from DocSouth).
+- **Private library pinned:** the `longshelf` CLI config now names `~/Calibre Library`. It had named none, so it used whichever library Calibre had open last. The owner plans a real sync tool later.
+- **Privacy guard:** calm spec 014 R10 (a private skip list) locked and merged, so the showcase CSVs can be committed.
+- **Spec 007:** locked locally, then reopened by the owner for how the showcase Calibre library is kept apart (its own folder, a fill script, named CLI targets with a library-ID check). Amendment pending.
