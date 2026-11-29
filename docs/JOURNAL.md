@@ -804,3 +804,5 @@
 - **Private library pinned:** the `longshelf` CLI config now names `~/Calibre Library`. It had named none, so it used whichever library Calibre had open last. The owner plans a real sync tool later.
 - **Privacy guard:** calm spec 014 R10 (a private skip list) locked and merged, so the showcase CSVs can be committed.
 - **Spec 007:** locked locally, then reopened by the owner for how the showcase Calibre library is kept apart (its own folder, a fill script, named CLI targets with a library-ID check). Amendment pending.
+- **Spec 007 locked** after the amendment (separate showcase Calibre library, fill command, named targets, library-ID check).
+- **Name (DR-0014):** the public library is `diaspora.longshelf.org`. It is a complete library of its own for writers of African descent, with its own genres and collections, not a general public library (owner). The name on the page and its line are set with the mocks.
