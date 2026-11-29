@@ -890,3 +890,4 @@
 - **Fill command in TypeScript (owner ruling):** "much better a TypeScript dep than a whole different language". New dependency `@xmldom/xmldom` for DocSouth's TEI.
 - **Design:** a `public` build mode and `PUBLIC_READING="1"` open reading, failing closed; its own wrangler config, D1 and R2; Calibre identifiers carry each book's source; named CLI targets and a mirror identity check (migration 0007).
 - **Artifacts:** `specs/008-public-showcase/` plan, research, data model, contracts, quickstart. Next: tasks.
+- **Tasks:** 40 in `specs/008-public-showcase/tasks.md`: setup (free-plan checks, mock, dependency, resources), foundation (identity table, source type, public mode, gate, showcase config), then the four stories and a cost and polish phase. MVP: a public build anyone can read safely, on the test library.
