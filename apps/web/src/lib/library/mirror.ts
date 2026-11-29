@@ -6,6 +6,7 @@ import type { Book, BookFile, LibrarySource, SyncState } from '@longshelf/shared
 import { READABLE_FORMATS } from '@longshelf/shared/library';
 import type { MirrorCatalog } from '@longshelf/shared/library/catalog';
 import { createSnapshotLibrary } from '@longshelf/shared/library/snapshot';
+import { DetailsDocumentSchema, type DetailsDocument } from '@longshelf/shared/details';
 
 export function fileUrlFor(catalog: MirrorCatalog, bookId: string): string | null {
 	const files = catalog.files[bookId] ?? [];
@@ -31,8 +32,15 @@ export function filesFor(catalog: MirrorCatalog, book: Book): BookFile[] {
 	}));
 }
 
-export function mirrorLibrary(catalog: MirrorCatalog, sync: SyncState): LibrarySource {
-	const source = createSnapshotLibrary(catalog, { fileUrl: (b) => fileUrlFor(catalog, b.id) });
+export function mirrorLibrary(
+	catalog: MirrorCatalog,
+	sync: SyncState,
+	details?: DetailsDocument
+): LibrarySource {
+	const source = createSnapshotLibrary(catalog, {
+		fileUrl: (b) => fileUrlFor(catalog, b.id),
+		details
+	});
 	return {
 		...source,
 		syncStatus: async () => sync,
@@ -46,7 +54,23 @@ export function mirrorLibrary(catalog: MirrorCatalog, sync: SyncState): LibraryS
 /** Thrown when Cloudflare Access sent us to sign in instead of answering. */
 export class SignInNeeded extends Error {}
 
+/**
+ * Author details and first-published years (spec 006). Missing, unreachable or malformed
+ * means no details and no message: the pages look as they did before.
+ */
+export async function fetchDetails(f: typeof fetch = fetch): Promise<DetailsDocument | undefined> {
+	try {
+		const res = await f('/api/details', { redirect: 'manual' });
+		if (!res.ok) return undefined;
+		const parsed = DetailsDocumentSchema.safeParse(await res.json());
+		return parsed.success ? parsed.data : undefined;
+	} catch {
+		return undefined;
+	}
+}
+
 export async function fetchMirror(f: typeof fetch = fetch): Promise<LibrarySource> {
+	const detailsReady = fetchDetails(f);
 	const res = await f('/api/catalog', { redirect: 'manual' });
 	if (
 		res.type === 'opaqueredirect' ||
@@ -69,7 +93,7 @@ export async function fetchMirror(f: typeof fetch = fetch): Promise<LibrarySourc
 			: source === 'offline'
 				? { state: 'offline', lastSync: catalog.readAt }
 				: { state: 'up-to-date', lastSync: catalog.readAt };
-	return mirrorLibrary(catalog, sync);
+	return mirrorLibrary(catalog, sync, await detailsReady);
 }
 
 /** A LibrarySource whose methods wait for the real one, so importers need no changes. */

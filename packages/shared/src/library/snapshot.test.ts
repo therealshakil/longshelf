@@ -1,0 +1,70 @@
+import { describe, expect, it } from 'vitest';
+import type { DetailsDocument } from '../details.ts';
+import { createSnapshotLibrary, type LibrarySnapshot } from './snapshot.ts';
+import type { Book } from './types.ts';
+
+const austen = { id: 'a1', name: 'Jane Austen', sort: 'Austen, Jane' };
+const book = (id: string, title: string, pubYear: string): Book => ({
+	id,
+	title,
+	authors: [austen],
+	tags: [],
+	formats: ['EPUB'],
+	addedAt: '2026-11-20',
+	pubYear
+});
+const snapshot: LibrarySnapshot = {
+	readAt: '2026-11-29T12:00:00Z',
+	books: [book('pp', 'Pride and Prejudice', '2003'), book('emma', 'Emma', '1815')],
+	news: []
+};
+const details: DetailsDocument = {
+	version: 1,
+	builtAt: '2026-11-29T12:00:00Z',
+	authors: {
+		a1: {
+			lifeDates: '1775–1817 · English novelist',
+			bio: { text: 'Jane Austen was an English novelist.', source: 'https://en.wikipedia.org/wiki/Jane_Austen' },
+			portrait: {
+				url: '/api/portraits/abc',
+				credit: 'Cassandra Austen',
+				licence: 'Public domain',
+				alt: 'Portrait of Jane Austen'
+			},
+			bibliography: [
+				{ title: 'Pride and Prejudice', year: '1813' },
+				{ title: 'Persuasion', year: '1817' }
+			]
+		}
+	},
+	works: { pp: { firstYear: '1813' } }
+};
+const fileUrl = () => null;
+
+describe('createSnapshotLibrary with details (spec 006)', () => {
+	it('fills the author page and links the works the owner has', async () => {
+		const page = await createSnapshotLibrary(snapshot, { fileUrl, details }).author('a1');
+		expect(page?.author).toMatchObject({
+			lifeDates: '1775–1817 · English novelist',
+			bio: { source: 'https://en.wikipedia.org/wiki/Jane_Austen' },
+			portrait: { url: '/api/portraits/abc' }
+		});
+		expect(page?.author.bibliography).toEqual([
+			{ title: 'Pride and Prejudice', year: '1813', ownedBookId: 'pp' },
+			{ title: 'Persuasion', year: '1817' }
+		]);
+	});
+
+	it('gives a book its first-published year', async () => {
+		const lib = createSnapshotLibrary(snapshot, { fileUrl, details });
+		expect((await lib.book('pp'))?.book.firstYear).toBe('1813');
+		expect((await lib.book('emma'))?.book.firstYear).toBeUndefined();
+	});
+
+	it('without details, pages are as before', async () => {
+		const lib = createSnapshotLibrary(snapshot, { fileUrl });
+		const page = await lib.author('a1');
+		expect(page?.author).toEqual({ ...austen, bibliography: [] });
+		expect((await lib.book('pp'))?.book.firstYear).toBeUndefined();
+	});
+});

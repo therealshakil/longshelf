@@ -39,6 +39,8 @@ export const BookSchema = z.object({
 		.string()
 		.regex(/^\d{13}$/)
 		.optional(),
+	/** The work's first-published year, from the mirror's lookups (spec 006). Browser only: never uploaded. */
+	firstYear: z.string().optional(),
 });
 export type Book = z.infer<typeof BookSchema>;
 

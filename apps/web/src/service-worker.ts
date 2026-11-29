@@ -7,6 +7,9 @@
  * - App shell (built JS/CSS, fonts, icons, the start page) is precached per version.
  * - Covers are cache-first: their URL is the image's hash, so they never change.
  * - The catalogue is network-first with the last copy as fallback.
+ * - Author details (spec 006) are network-first too, in their own cache; a 404 means the
+ *   service was turned off, so the cached copy is dropped. Author photos are cache-first,
+ *   like covers.
  * - Pages are network-first, falling back to the cached start page offline.
  * - Book files, AI and uploads are never cached here (offline books are spec 004).
  * A new version waits until every Longshelf tab is closed, so nothing open is interrupted
@@ -19,6 +22,9 @@ import { self } from '$app/service-worker';
 const SHELL = `shell-${version}`;
 const COVERS = 'covers-v1';
 const CATALOG = 'catalog-v1';
+/** Spec 006. Settings deletes this cache when the owner turns author details off. */
+export const DETAILS = 'details-v1';
+const PORTRAITS = 'portraits-v1';
 /** Tells the page a catalogue came from the cache, and why. */
 export const SOURCE_HEADER = 'x-longshelf-source';
 
@@ -56,8 +62,8 @@ self.addEventListener('activate', (event) => {
 const signInRedirect = (res: Response) =>
 	res.type === 'opaqueredirect' || (res.status >= 300 && res.status < 400);
 
-async function coverFirst(request: Request) {
-	const cache = await caches.open(COVERS);
+async function cacheFirst(request: Request, name: string) {
+	const cache = await caches.open(name);
 	const hit = await cache.match(request);
 	if (hit) return hit;
 	const res = await fetch(request);
@@ -80,6 +86,18 @@ async function catalogue(request: Request) {
 	const headers = new Headers(cached.headers);
 	headers.set(SOURCE_HEADER, reason!);
 	return new Response(cached.body, { status: 200, headers });
+}
+
+async function details(request: Request) {
+	const cache = await caches.open(DETAILS);
+	const res = await fetch(request, { redirect: 'manual' }).catch(() => null);
+	if (res?.ok) {
+		await cache.put('/api/details', res.clone());
+		return res;
+	}
+	if (res?.status === 404) await cache.delete('/api/details');
+	if (res && !signInRedirect(res)) return res;
+	return (await cache.match('/api/details')) ?? res ?? Response.error();
 }
 
 async function page(request: Request) {
@@ -106,8 +124,10 @@ self.addEventListener('fetch', (event) => {
 	if (url.origin !== self.location.origin) return;
 	const path = url.pathname;
 
-	if (path.startsWith('/api/covers/')) event.respondWith(coverFirst(request));
+	if (path.startsWith('/api/covers/')) event.respondWith(cacheFirst(request, COVERS));
+	else if (path.startsWith('/api/portraits/')) event.respondWith(cacheFirst(request, PORTRAITS));
 	else if (path === '/api/catalog') event.respondWith(catalogue(request));
+	else if (path === '/api/details') event.respondWith(details(request));
 	else if (request.mode === 'navigate') event.respondWith(page(request));
 	else if (SHELL_FILES.includes(path)) event.respondWith(shellFirst(request));
 	// Everything else (book files, AI, uploads, sample data) goes straight to the network.

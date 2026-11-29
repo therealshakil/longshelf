@@ -762,3 +762,12 @@
 - **D1:** migration `0005_lookups.sql` adds `work_detail`, `author_detail`, `lookup_queue` and `lookup_state`. CI applies it to the preview database as before.
 - **Lookups Worker:** paced requests with a budget of 10 a run, and the queue with its back-off (an hour, a day, a week).
 - **Tests use the platform proxy:** the Worker tests run on wrangler's local D1 and R2 (`tests/unit/mirror-env.ts`), as the mirror tests do, rather than `@cloudflare/vitest-pool-workers`, which the repo doesn't use.
+
+## 2026-11-29: Spec 006 build, lookups and delivery
+
+- **Lookups Worker:** Open Library by ISBN, then by title and first author; name pairing; Wikidata by P648 with the `remote_ids` fallback; Wikipedia bio; Commons licence and photo. Tested end to end on saved responses for Austen, Shelley and Melville, plus two invented cases (two John Smiths, a photo with no free licence).
+- **An author waits for all their books:** details are worked out only once none of the author's books is still waiting for Open Library, so a second person with the same name is seen before anything shows.
+- **No Zod in the lookups Worker:** it took the bundle from 805 KiB to 28 KiB. The browser and the tests validate the details document instead.
+- **Photos are `private`, not `public`:** `/api/portraits` caches like covers, because the app sits behind Access. The contract said `public`.
+- **Turning off mid-run:** a run that finds the service off at its end removes what it wrote.
+- **App:** `/api/details`, `/api/portraits/<sha>`, `/api/details/status` and `PUT /api/details/enabled`. The browser fetches details beside the catalogue; missing or malformed details mean today's pages, with no message. The service worker caches details network-first (`details-v1`) and photos cache-first (`portraits-v1`).

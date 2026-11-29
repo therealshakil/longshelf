@@ -33,16 +33,15 @@ async function addBook(id: string, isbn?: string, authorId = 'a1') {
 
 async function addWork(bookId: string, isbn: string, olWork: string | null, fetchedAt: number) {
 	await db
-		.prepare(
-			`INSERT INTO work_detail (book_id, isbn, ol_work, fetched_at) VALUES (?, ?, ?, ?)`
-		)
+		.prepare(`INSERT INTO work_detail (book_id, isbn, ol_work, fetched_at) VALUES (?, ?, ?, ?)`)
 		.bind(bookId, isbn, olWork, iso(fetchedAt))
 		.run();
 }
 
 const queued = async () =>
-	(await db.prepare('SELECT book_id FROM lookup_queue ORDER BY book_id').all<{ book_id: string }>())
-		.results.map((r) => r.book_id);
+	(
+		await db.prepare('SELECT book_id FROM lookup_queue ORDER BY book_id').all<{ book_id: string }>()
+	).results.map((r) => r.book_id);
 
 describe('reconcile', () => {
 	it('queues books with an ISBN and no current lookup', async () => {
