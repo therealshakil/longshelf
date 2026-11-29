@@ -825,4 +825,4 @@
 - **Docs:** DESIGN.md records Cover, the icon Download, the Downloaded tab and offline marking, from the shipped build (T028).
 - **Phone check (T030):** the owner checked the PR preview on a phone and approved PR #3; merged to main. It brings the offline startup fix with it.
 - **Noted:** the owner looked for Download on Home's current book; it lives on the book page only. Adding it to Home would be new design, mocked first.
-- **Deployed:** 2026-11-29, version 09b717e6, to library.longshelf.app. The access probe passes: nothing is readable without signing in. This also deploys spec 004 (its T030); its device check (SC-001, SC-002) is left for the owner.
+- **Deployed:** 2026-11-29, version 09b717e6, to library.longshelf.app. The access probe passes: nothing is readable without signing in. This also deploys spec 004 (its T030); the owner approved its device check (SC-001, SC-002) the same day, so spec 004 is done.

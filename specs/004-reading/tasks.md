@@ -201,7 +201,7 @@ reader opens at the right place per FR-009.
   - `docs/DEPLOY.md` (the migration runs with `pnpm run deploy`);
   - `docs/PLAN.md` Phase 2 checkboxes and spec table (004 done);
   - mark the spec 002 "Download" placeholder as resolved where it's mentioned.
-- [ ] T030 After merge, `pnpm run deploy`, then `pnpm --filter web test:access https://library.longshelf.app`. The owner runs quickstart step 6 on their devices with the real library. Record SC-001 and SC-002 in `docs/JOURNAL.md`.
+- [X] T030 After merge, `pnpm run deploy`, then `pnpm --filter web test:access https://library.longshelf.app`. The owner runs quickstart step 6 on their devices with the real library. Record SC-001 and SC-002 in `docs/JOURNAL.md`.
 
 ---
 
