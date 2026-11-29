@@ -83,7 +83,7 @@ mirror e2e identity refusal, the access probe's public variant).
 - [X] T018 [P] [US2] Library identity in `packages/sync-cli/src/calibre.ts`: read the one row of `library_id` and the folder name; read identifiers of type `standardebooks`, `gutenberg`, `docsouth` into `Book.source` beside `isbn` (spec 007). Update the test library fixture builder `packages/sync-cli/test/make-library.ts` and tests.
 - [X] T019 [US2] Send `library: { id, name }` with the plan request in `packages/sync-cli/src/upload.ts`; map a 409 identity refusal to exit code 5 (`EXIT.wrongLibrary = 5` in `packages/sync-cli/src/report.ts`) with the server's message.
 - [X] T020 [US2] Identity check in `plan()` in `apps/web/src/lib/server/mirror/ingest.ts` per the contract table: write the row when none; same id continues; different id → 409 with the message naming both, before the upload lock is taken; missing `library` → 400 telling the user to update the CLI. Extend the Zod plan request in `packages/shared`. Unit tests in `apps/web/tests/unit/mirror-library.test.ts`.
-- [ ] T021 [US2] Mirror e2e in `apps/web/tests/e2e/mirror.spec.ts`: after the test library's upload, an upload from a second test library is refused with exit 5 and nothing changes (SC-004b).
+- [X] T021 [US2] Mirror e2e in `apps/web/tests/e2e/mirror.spec.ts`: after the test library's upload, an upload from a second test library is refused with exit 5 and nothing changes (SC-004b).
 
 ### Fill
 

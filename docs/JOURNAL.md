@@ -927,3 +927,4 @@
 - **Showcase config (T009, open):** `apps/web/wrangler.showcase.jsonc` (route `diaspora.longshelf.org`, own D1 and R2, no AI, `PUBLIC_READING: "1"`) and `pnpm run deploy:showcase`. The D1 id waits for T004. A unit test keeps the private config free of `PUBLIC_READING` and the showcase's at exactly "1".
 - **Public access probe (T015):** `pnpm --filter web test:access <url> --public [--target showcase]` checks reads are open, personal routes answer 404, writes and unknown API paths are refused, and no response sets a cookie.
 - **Identity refusal e2e (T021):** the mirror suite now uploads a copy of the test library with its own library id and expects exit 5, with nothing changed.
+- **Mirror e2e:** 12 of 12 pass on the branch, including the new identity refusal (T021).
