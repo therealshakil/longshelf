@@ -25,6 +25,7 @@ beforeAll(() => {
 		CREATE TABLE books (id INTEGER PRIMARY KEY, uuid TEXT, title TEXT, sort TEXT, series_index REAL,
 			timestamp TEXT, pubdate TEXT, path TEXT, has_cover INTEGER);
 		CREATE TABLE ratings (id INTEGER PRIMARY KEY, rating INTEGER);
+		CREATE TABLE identifiers (id INTEGER PRIMARY KEY, book INTEGER, type TEXT, val TEXT);
 		CREATE TABLE books_ratings_link (id INTEGER PRIMARY KEY, book INTEGER, rating INTEGER);
 		CREATE TABLE authors (id INTEGER PRIMARY KEY, name TEXT, sort TEXT);
 		CREATE TABLE books_authors_link (id INTEGER PRIMARY KEY, book INTEGER, author INTEGER);

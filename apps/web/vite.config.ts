@@ -27,7 +27,11 @@ export default defineConfig({
 				runes: ({ filename }) =>
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
-			adapter: adapter({ platformProxy: { remoteBindings } })
+			adapter: adapter({ platformProxy: { remoteBindings } }),
+			// Root-relative asset paths: offline, the service worker serves the cached start page
+			// for every URL, and relative paths ("./_app/…") break on deeper pages such as
+			// /library/authors/<id> (found by spec 006's offline e2e).
+			paths: { relative: false }
 		})
 	],
 	test: {

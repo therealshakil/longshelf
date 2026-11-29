@@ -44,7 +44,8 @@ their own Access app (section 7).
 pnpm run deploy
 ```
 
-This builds the mirror app, applies D1 migrations to the live database, and deploys the Worker.
+This builds the mirror app, applies D1 migrations to the live database, and deploys the Worker,
+then the lookups Worker (below).
 Use `pnpm run deploy`, not `pnpm deploy` (a pnpm built-in). Migrations only ever add, so the
 version still serving keeps working; a failed deploy leaves it in place.
 
@@ -105,6 +106,24 @@ pnpm longshelf library
 
 Run it again whenever Calibre changes. A run with nothing changed uploads nothing. If a run would
 remove more than 10% of the mirror, it lists the books and asks first.
+
+## The lookups Worker (spec 006, DR-0013)
+
+A second, small Worker, `longshelf-lookups`, fills in author details and first-published years.
+It runs every 5 minutes, makes at most 10 outside requests a run, and shares the app's D1 and R2.
+It has no routes and workers.dev is off, so nothing can reach it from outside.
+Its config is `apps/web/wrangler.lookups.jsonc`; `pnpm run deploy` deploys it after the app.
+
+To watch a run:
+
+```sh
+pnpm --filter web exec wrangler tail -c wrangler.lookups.jsonc
+```
+
+It sends `Longshelf/<version> (+<contact>)` with every request. The contact defaults to the
+repository URL; set `LOOKUPS_CONTACT` in its config to use your own.
+Settings shows how it's doing and has its off switch, which removes what it fetched.
+PR previews and the public showcase get no lookups Worker (spec 006 FR-013).
 
 ## 7. PR previews and GitHub checks (DR-0012)
 

@@ -49,6 +49,6 @@ Run from the repo root (pnpm 12 via corepack, Node 24):
 - `pnpm typecheck`: svelte-check / tsc
 - `pnpm longshelf library [--dry-run]`: upload the Calibre library to the mirror; `pnpm longshelf config set|show` (spec 003)
 - `pnpm --filter web test:access <url>`: live probe that nothing is readable without signing in (spec 003 SC-004)
-- `pnpm run deploy`: build, apply D1 migrations remotely, deploy the Worker (DR-0010). Not `pnpm deploy`, which is a pnpm built-in. Setup steps: `docs/DEPLOY.md` (spec 003)
+- `pnpm run deploy`: build, apply D1 migrations remotely, deploy the Worker and the lookups Worker (DR-0010, DR-0013). Not `pnpm deploy`, which is a pnpm built-in. Setup steps: `docs/DEPLOY.md` (spec 003)
 
 SvelteKit 3 uses `#lib/...` imports (package.json `imports`), not `$lib`.

@@ -15,7 +15,7 @@ const UNAVAILABLE: Record<string, string> = {
 		'Couldn’t write a recap right now. Longshelf has reached today’s AI limit, and it starts again tomorrow.',
 	on_demand_paused:
 		'Couldn’t write a recap right now. Longshelf has reached today’s limit for catching up on chapters, and it starts again tomorrow.',
-	ai_off: 'AI features are switched off. You can switch them on in AI settings.'
+	ai_off: 'AI features are switched off. You can switch them on in Settings.'
 };
 const PAUSED_PARTWAY =
 	'This recap isn’t finished yet. Longshelf reached today’s AI limit while reading the earlier chapters. It keeps its place, so open Story so far tomorrow to finish.';

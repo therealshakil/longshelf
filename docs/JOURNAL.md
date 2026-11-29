@@ -771,3 +771,11 @@
 - **Photos are `private`, not `public`:** `/api/portraits` caches like covers, because the app sits behind Access. The contract said `public`.
 - **Turning off mid-run:** a run that finds the service off at its end removes what it wrote.
 - **App:** `/api/details`, `/api/portraits/<sha>`, `/api/details/status` and `PUT /api/details/enabled`. The browser fetches details beside the catalogue; missing or malformed details mean today's pages, with no message. The service worker caches details network-first (`details-v1`) and photos cache-first (`portraits-v1`).
+
+## 2026-11-29: Spec 006 build, pages and Settings
+
+- **Book page:** "First published 1897 · This edition 1995 · English · EPUB" when the work is older than the edition, otherwise "Published 2001 · English · EPUB", as approved. The old line called Calibre's edition year "First published".
+- **Settings:** the page is now titled Settings. The author details block shows on a mirror deployment only, so sample mode, `pnpm dev:calibre` and the showcase never show it. Turning it off asks in place rather than in a dialog, keeps focus on the question, then drops the cached details and reloads. It has a design catalogue page with a preview status.
+- **Offline deep links fixed (spec 003 bug):** SvelteKit wrote relative asset paths into the cached start page, so a cold offline open of any page two levels deep (such as `/library/authors/<id>`) loaded nothing. `paths.relative` is now false. The new offline e2e found it; the old one only opened `/library`.
+- **e2e:** `author-details.spec.ts` runs with the mirror suite (now one worker, since each file uploads the test library). It covers the author page with sources, an author without details, both years, offline, and Settings with the off switch. All 10 mirror tests and the 52 everyday tests pass.
+- **Deploy:** `pnpm run deploy` deploys the lookups Worker after the app. DEPLOY.md and DESIGN.md say so.

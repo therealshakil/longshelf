@@ -80,7 +80,7 @@ Keep runs targeted: the tests for the files touched, not the full suite.
 - [X] T023 [US1] Merge details in the browser. In `packages/shared/src/library/snapshot.ts`, `createSnapshotLibrary` takes an optional `details?: DetailsDocument`. `toAuthor(a)` fills `lifeDates`, `bio`, `portrait` and `bibliography` from `details.authors[a.id]` when present, with `bibliography` run through `linkOwnedWorks` against that author's books. Unit tests in `packages/shared/src/library/snapshot.test.ts`: with details, an author page has them and owned works are linked; without, the page is as today.
 - [X] T024 [US1] In `apps/web/src/lib/library/mirror.ts`, `fetchMirror` fetches `/api/details` beside `/api/catalog` (in parallel). A `404`, a network failure or a schema failure means no details and no message. Pass the document to `mirrorLibrary` and on to `createSnapshotLibrary`. Sample mode and `pnpm dev:calibre` never call it.
 - [X] T025 [US1] In `apps/web/src/service-worker.ts`, cache `/api/details` network-first with the cached copy as fallback (as the catalogue, its own cache `details-v1`), and `/api/portraits/*` cache-first (as covers, its own cache `portraits-v1`). Update the header comment.
-- [ ] T026 [US1] e2e in `apps/web/tests/e2e/author-details.spec.ts` on a mirror build with a seeded details document for a Standard Ebooks author: details and each source line show; an author without details looks as today, with no empty boxes; offline reload keeps the details; no request leaves the app's origin (SC-005); axe passes.
+- [X] T026 [US1] e2e in `apps/web/tests/e2e/author-details.spec.ts` on a mirror build with a seeded details document for a Standard Ebooks author: details and each source line show; an author without details looks as today, with no empty boxes; offline reload keeps the details; no request leaves the app's origin (SC-005); axe passes.
 
 **Checkpoint**: US1 works on its own: real authors have full pages, offline.
 
@@ -94,7 +94,7 @@ Keep runs targeted: the tests for the files touched, not the full suite.
 
 - [X] T027 [US2] **Design, with the owner.** Approved 2026-11-28 from a text sketch. When the years differ: `First published 1813 · This edition 2003 · English · EPUB`. When they match or the first year is unknown: `Published 2003 · English · EPUB`. Update `design-mocks/book.html` line 19 to match when T029 lands.
 - [X] T028 [US2] Add `firstYear?: string` to `Book` in `packages/shared/src/library/types.ts` as a browser-only field (not uploaded). In `packages/shared/src/library/snapshot.ts`, set it on each book from `details.works[book.id]`. Unit test in `snapshot.test.ts`.
-- [ ] T029 [US2] Update `apps/web/src/lib/components/BookHeader.svelte` to the approved mock: both years when `firstYear` is set, one year otherwise. Fix the "First published" label on the edition year. e2e case in `apps/web/tests/e2e/author-details.spec.ts` for a seeded reprint and a book with one year; axe passes.
+- [X] T029 [US2] Update `apps/web/src/lib/components/BookHeader.svelte` to the approved mock: both years when `firstYear` is set, one year otherwise. Fix the "First published" label on the edition year. e2e case in `apps/web/tests/e2e/author-details.spec.ts` for a seeded reprint and a book with one year; axe passes.
 
 **Checkpoint**: US1 and US2 both work on their own.
 
@@ -113,7 +113,7 @@ Keep runs targeted: the tests for the files touched, not the full suite.
   - turning off asks: "Turn off author details?" / "The details and photos it fetched are removed. You can turn it on again any time." with `Keep on` and `Turn off`.
 - [X] T031 [P] [US3] Create `apps/web/src/routes/api/details/status/+server.ts`: `GET` returns `DetailsStatusSchema` from D1 (`authorsWithDetails` = `author_detail` rows `matched`; `authorsTotal` = distinct author ids in `book` metadata; `booksWaiting` = `lookup_queue` rows; `resting` = sources in `lookup_state.paused` whose time hasn't passed).
 - [X] T032 [P] [US3] Create `apps/web/src/routes/api/details/enabled/+server.ts`: `PUT` with `EnabledRequestSchema`. Off sets `enabled = 0`, deletes all rows in `work_detail`, `author_detail` and `lookup_queue`, lists and deletes `portrait/` and `details/` in R2, clears `details_sha256` and `previous_sha256`, and returns the removed counts. On sets `enabled = 1`. Tests in `apps/web/src/routes/api/details/enabled.test.ts` (pool-workers): off removes everything and `/api/details` answers 404; on, then one `runLookups` with fixtures, refills.
-- [ ] T033 [US3] Build the approved Settings block in `apps/web/src/routes/settings/ai/+page.svelte`, reading the status endpoint and calling the switch after the confirmation. After turning it off, the app drops its cached details (delete the `details-v1` cache, reload the library). e2e in a new `apps/web/tests/e2e/details-settings.spec.ts`: counts show, off with confirmation, details gone from an author page; axe passes.
+- [X] T033 [US3] Build the approved Settings block in `apps/web/src/routes/settings/ai/+page.svelte`, reading the status endpoint and calling the switch after the confirmation. After turning it off, the app drops its cached details (delete the `details-v1` cache, reload the library). e2e in a new `apps/web/tests/e2e/details-settings.spec.ts`: counts show, off with confirmation, details gone from an author page; axe passes.
 
 **Checkpoint**: all three stories work on their own.
 
@@ -121,8 +121,8 @@ Keep runs targeted: the tests for the files touched, not the full suite.
 
 ## Phase 6: Polish and cross-cutting
 
-- [ ] T034 [P] Update `apps/web/package.json` `deploy` to also run `wrangler deploy -c wrangler.lookups.jsonc` after the app deploy. Add a "Lookups Worker" section to `docs/DEPLOY.md` (what it is, its cron, `wrangler tail -c wrangler.lookups.jsonc`, and that the showcase gets none, FR-013). Note in `docs/DESIGN.md` under "Cloud" that a second Worker runs lookups (DR-0013).
-- [ ] T035 [P] Check dev mode stays offline (quickstart step 5): `pnpm dev:calibre` shows today's author pages and makes no request to `/api/details` or any outside host. Add a unit test in `apps/web/src/lib/library/` that the local and sample sources never fetch details.
+- [X] T034 [P] Update `apps/web/package.json` `deploy` to also run `wrangler deploy -c wrangler.lookups.jsonc` after the app deploy. Add a "Lookups Worker" section to `docs/DEPLOY.md` (what it is, its cron, `wrangler tail -c wrangler.lookups.jsonc`, and that the showcase gets none, FR-013). Note in `docs/DESIGN.md` under "Cloud" that a second Worker runs lookups (DR-0013).
+- [X] T035 [P] Check dev mode stays offline (quickstart step 5): `pnpm dev:calibre` shows today's author pages and makes no request to `/api/details` or any outside host. Add a unit test in `apps/web/src/lib/library/` that the local and sample sources never fetch details.
 - [ ] T036 Run quickstart steps 1 to 5. Then, with the owner: deploy (quickstart step 6), upload once to add ISBNs, and record in `docs/JOURNAL.md` the first-fill time (SC-003), the share of authors with details (SC-001), a hand check of 30 matched authors and of 20 first-published years where `matched_by = 'title'` (SC-002), and a new book's time to details (SC-004). Update the spec 006 row in `docs/PLAN.md`.
 
 ---

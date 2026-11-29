@@ -24,15 +24,12 @@ const seed = () => seedBooks(db);
 const runner = () => makeRunner(db, bucket);
 
 const author = (id: string) =>
-	db
-		.prepare('SELECT * FROM author_detail WHERE author_id = ?')
-		.bind(id)
-		.first<{
-			state: string;
-			details: string | null;
-			photo_sha256: string | null;
-			wikidata: string | null;
-		}>();
+	db.prepare('SELECT * FROM author_detail WHERE author_id = ?').bind(id).first<{
+		state: string;
+		details: string | null;
+		photo_sha256: string | null;
+		wikidata: string | null;
+	}>();
 
 async function currentDocument() {
 	const state = await db

@@ -10,7 +10,12 @@
 	import Check from '@lucide/svelte/icons/check';
 	import Ellipsis from '@lucide/svelte/icons/ellipsis';
 	import { READABLE_FORMATS, type BookWithPositions } from '@longshelf/shared/library';
-	import { deviceName, lastReadLabel, splitPositions } from '#lib/library/format.ts';
+	import {
+		deviceName,
+		lastReadLabel,
+		publicationLine,
+		splitPositions
+	} from '#lib/library/format.ts';
 
 	let {
 		item,
@@ -43,11 +48,7 @@
 			by {#if author}<a href={resolve('/library/authors/[id]', { id: author.id })}>{author.name}</a
 				>{:else}Unknown author{/if}{#if book.subtitle}&nbsp;· <span>{book.subtitle}</span>{/if}
 		</p>
-		<p class="pub">
-			{[book.pubYear && `First published ${book.pubYear}`, 'English', book.formats.join(', ')]
-				.filter(Boolean)
-				.join(' · ')}
-		</p>
+		<p class="pub">{publicationLine(book)}</p>
 		{#if pos.here}
 			<dl class="meta">
 				<dt>Progress</dt>
