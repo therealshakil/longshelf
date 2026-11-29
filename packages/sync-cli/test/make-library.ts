@@ -29,6 +29,8 @@ export function makeLibrary(root: string) {
 		CREATE TABLE ratings (id INTEGER PRIMARY KEY, rating INTEGER);
 		CREATE TABLE books_ratings_link (id INTEGER PRIMARY KEY, book INTEGER, rating INTEGER);
 		CREATE TABLE custom_columns (id INTEGER PRIMARY KEY, label TEXT, datatype TEXT, is_multiple INTEGER);
+		CREATE TABLE identifiers (id INTEGER PRIMARY KEY, book INTEGER, type TEXT, val TEXT);
+		INSERT INTO identifiers (book, type, val) VALUES (1, 'isbn', '0-14-143960-2'), (1, 'goodreads', '1953');
 		INSERT INTO books VALUES
 			(1, '${BOOK}', 'A Tale of Two Cities', 'Tale of Two Cities, A', 1, '2026-11-20 10:00:00+00:00', '1859-01-01 00:00:00+00:00', 'Charles Dickens/A Tale of Two Cities (1)', 1),
 			(2, '${NEWS}', 'The Paper [Sat, 14 Nov 2026]', 'The Paper [Sat, 14 Nov 2026]', 1, '2026-11-14 10:00:00+00:00', '0101-01-01 00:00:00+00:00', 'calibre/The Paper (2)', 0);

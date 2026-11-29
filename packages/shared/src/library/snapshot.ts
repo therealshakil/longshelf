@@ -1,3 +1,5 @@
+import type { DetailsDocument } from '../details.ts';
+import { linkOwnedWorks } from './bibliography.ts';
 import type { LibrarySource } from './source.ts';
 import { ALSO_READING_MAX } from './source.ts';
 import { bookSortKey } from './status.ts';
@@ -25,6 +27,8 @@ export interface SnapshotOptions {
 	now?: Date;
 	/** URL of a book's readable file, or null when it has none. */
 	fileUrl: (book: Book) => string | null;
+	/** Author details and first-published years from the mirror's lookups (spec 007). */
+	details?: DetailsDocument;
 }
 
 const DAY = 86_400_000;
@@ -61,9 +65,14 @@ function frequencyOf(issues: PeriodicalIssue[]): PeriodicalIssue['frequency'] {
 
 export function createSnapshotLibrary(
 	snapshot: LibrarySnapshot,
-	{ now = new Date(), fileUrl }: SnapshotOptions
+	{ now = new Date(), fileUrl, details }: SnapshotOptions
 ): LibrarySource {
-	const { books, news } = snapshot;
+	const withFirstYear = (b: Book): Book => {
+		const firstYear = details?.works[b.id]?.firstYear;
+		return firstYear ? { ...b, firstYear } : b;
+	};
+	const books = snapshot.books.map(withFirstYear);
+	const { news } = snapshot;
 	const byId = new Map([...books, ...news].map((b) => [b.id, b]));
 
 	const authorRefs = new Map<string, AuthorRef>();
@@ -73,7 +82,17 @@ export function createSnapshotLibrary(
 			authorRefs.set(a.id, a);
 			authorBooks.set(a.id, [...(authorBooks.get(a.id) ?? []), b]);
 		}
-	const toAuthor = (a: AuthorRef): Author => ({ ...a, bibliography: [] });
+	const toAuthor = (a: AuthorRef): Author => {
+		const d = details?.authors[a.id];
+		if (!d) return { ...a, bibliography: [] };
+		return {
+			...a,
+			lifeDates: d.lifeDates,
+			bio: d.bio,
+			portrait: d.portrait,
+			bibliography: linkOwnedWorks(d.bibliography, authorBooks.get(a.id) ?? [])
+		};
+	};
 
 	const collections = new Map<string, { name: string; books: Book[] }>();
 	for (const b of books) {

@@ -55,3 +55,43 @@ export function coverInitial(title: string): string {
 	const rest = t.replace(/^(the|an|a)\s+/i, '');
 	return (rest || t).charAt(0).toUpperCase();
 }
+
+/**
+ * The book page's publication line (spec 007 T027, approved 2026-11-28):
+ * "First published 1813 · This edition 2003 · English · EPUB" when the work is older than the
+ * edition, otherwise "Published 2003 · English · EPUB".
+ */
+export function publicationLine(book: { pubYear?: string; firstYear?: string; formats: string[] }) {
+	const years =
+		book.firstYear && book.firstYear !== book.pubYear
+			? [`First published ${book.firstYear}`, book.pubYear && `This edition ${book.pubYear}`]
+			: [book.pubYear && `Published ${book.pubYear}`];
+	return [...years, 'English', book.formats.join(', ')].filter(Boolean).join(' · ');
+}
+
+/** "just now", "10 minutes ago", "3 hours ago", "2 days ago" (spec 007 Settings). */
+export function agoLabel(iso: string, now = new Date()): string {
+	const minutes = Math.floor((now.getTime() - Date.parse(iso)) / 60_000);
+	if (minutes < 1) return 'just now';
+	if (minutes < 60) return `${minutes} ${minutes === 1 ? 'minute' : 'minutes'} ago`;
+	const hours = Math.floor(minutes / 60);
+	if (hours < 24) return `${hours} ${hours === 1 ? 'hour' : 'hours'} ago`;
+	const days = Math.floor(hours / 24);
+	return `${days} ${days === 1 ? 'day' : 'days'} ago`;
+}
+
+const SOURCE_NAMES: Record<string, string> = {
+	openlibrary: 'Open Library',
+	wikidata: 'Wikidata',
+	wikipedia: 'Wikipedia',
+	commons: 'Wikimedia Commons'
+};
+
+/** "Wikidata isn't answering just now. It'll try again later." (approved 2026-11-28). */
+export function restingNote(sources: string[]): string | null {
+	if (!sources.length) return null;
+	const names = sources.map((s) => SOURCE_NAMES[s] ?? s);
+	const who =
+		names.length === 1 ? names[0] : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
+	return `${who} ${names.length === 1 ? 'isn’t' : 'aren’t'} answering just now. It’ll try again later.`;
+}

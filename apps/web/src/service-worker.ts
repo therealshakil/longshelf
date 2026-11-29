@@ -7,6 +7,9 @@
  * - App shell (built JS/CSS, fonts, icons, the start page) is precached per version.
  * - Covers are cache-first: their URL is the image's hash, so they never change.
  * - The catalogue and reading places (spec 004) are network-first with the last copy as fallback.
+ * - Author details (spec 007) are network-first too, in their own cache; a 404 means the
+ *   service was turned off, so the cached copy is dropped. Author photos are cache-first,
+ *   like covers.
  * - Pages are network-first, falling back to the cached start page offline.
  * - Book files the owner downloaded (spec 004, DR-0013) are answered from `books-v1`, which the
  *   page fills; files that weren't downloaded go to the network and are never cached here.
@@ -23,6 +26,9 @@ const COVERS = 'covers-v1';
 const CATALOG = 'catalog-v1';
 /** Filled by the page (`lib/offline/downloads.ts`); must match its BOOKS_CACHE. */
 const BOOKS = 'books-v1';
+/** Spec 007. Settings deletes this cache when the owner turns author details off. */
+export const DETAILS = 'details-v1';
+const PORTRAITS = 'portraits-v1';
 /** Tells the page a catalogue came from the cache, and why. */
 export const SOURCE_HEADER = 'x-longshelf-source';
 
@@ -78,8 +84,8 @@ type KeepAlive = (work: Promise<unknown>) => void;
 const signInRedirect = (res: Response) =>
 	res.type === 'opaqueredirect' || (res.status >= 300 && res.status < 400);
 
-async function coverFirst(request: Request) {
-	const cache = await caches.open(COVERS);
+async function cacheFirst(request: Request, name: string) {
+	const cache = await caches.open(name);
 	const hit = await cache.match(request);
 	if (hit) return hit;
 	const res = await fetch(request);
@@ -115,6 +121,25 @@ function marked(cached: Response, reason: string) {
 	const headers = new Headers(cached.headers);
 	headers.set(SOURCE_HEADER, reason);
 	return new Response(cached.body, { status: 200, headers });
+}
+
+/**
+ * Author details (spec 007): the network, else the last copy; a slow network gets the last copy
+ * at once. A 404 means the service is off or has nothing yet, so the last copy goes too.
+ */
+async function details(request: Request, keepAlive: KeepAlive) {
+	const cache = await caches.open(DETAILS);
+	const { live, first } = network(request, { redirect: 'manual' });
+	keepAlive(
+		live.then(async (res) => {
+			if (res?.ok) await cache.put('/api/details', res.clone());
+			else if (res?.status === 404) await cache.delete('/api/details');
+		})
+	);
+	const res = await first;
+	if (res && res !== 'slow' && !signInRedirect(res)) return res;
+	// Nothing kept and no answer: the pages show without details rather than wait on the signal.
+	return (await cache.match('/api/details')) ?? new Response(null, { status: 504 });
 }
 
 /**
@@ -163,7 +188,9 @@ self.addEventListener('fetch', (event) => {
 
 	// Sample covers behave like the mirror's, so the sample build shows offline covers truly.
 	if (path.startsWith('/api/covers/') || path.startsWith('/sample/covers/'))
-		event.respondWith(coverFirst(request));
+		event.respondWith(cacheFirst(request, COVERS));
+	else if (path.startsWith('/api/portraits/')) event.respondWith(cacheFirst(request, PORTRAITS));
+	else if (path === '/api/details') event.respondWith(details(request, keep));
 	else if (path === '/api/catalog' || path === '/api/progress')
 		event.respondWith(lastCopy(request, path, keep));
 	else if (path.startsWith('/api/files/') || path.startsWith('/sample/books/'))

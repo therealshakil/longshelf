@@ -826,3 +826,36 @@
 - **Phone check (T030):** the owner checked the PR preview on a phone and approved PR #3; merged to main. It brings the offline startup fix with it.
 - **Noted:** the owner looked for Download on Home's current book; it lives on the book page only. Adding it to Home would be new design, mocked first.
 - **Deployed:** 2026-11-29, version 09b717e6, to library.longshelf.app. The access probe passes: nothing is readable without signing in. This also deploys spec 004 (its T030); the owner approved its device check (SC-001, SC-002) the same day, so spec 004 is done.
+
+## 2026-11-29: Spec 007 build, foundation
+
+- **ISBNs:** the CLI reads Calibre's `identifiers` (type `isbn`), keeps only valid ones and stores them as ISBN-13 on each book. The first upload after this rewrites every book row once (research R8).
+- **Test library:** Dracula and Moby Dick now carry their Penguin Classics ISBNs.
+- **D1:** migration `0006_lookups.sql` adds `work_detail`, `author_detail`, `lookup_queue` and `lookup_state`. CI applies it to the preview database as before.
+- **Lookups Worker:** paced requests with a budget of 10 a run, and the queue with its back-off (an hour, a day, a week).
+- **Tests use the platform proxy:** the Worker tests run on wrangler's local D1 and R2 (`tests/unit/mirror-env.ts`), as the mirror tests do, rather than `@cloudflare/vitest-pool-workers`, which the repo doesn't use.
+
+## 2026-11-29: Spec 007 build, lookups and delivery
+
+- **Lookups Worker:** Open Library by ISBN, then by title and first author; name pairing; Wikidata by P648 with the `remote_ids` fallback; Wikipedia bio; Commons licence and photo. Tested end to end on saved responses for Austen, Shelley and Melville, plus two invented cases (two John Smiths, a photo with no free licence).
+- **An author waits for all their books:** details are worked out only once none of the author's books is still waiting for Open Library, so a second person with the same name is seen before anything shows.
+- **No Zod in the lookups Worker:** it took the bundle from 805 KiB to 28 KiB. The browser and the tests validate the details document instead.
+- **Photos are `private`, not `public`:** `/api/portraits` caches like covers, because the app sits behind Access. The contract said `public`.
+- **Turning off mid-run:** a run that finds the service off at its end removes what it wrote.
+- **App:** `/api/details`, `/api/portraits/<sha>`, `/api/details/status` and `PUT /api/details/enabled`. The browser fetches details beside the catalogue; missing or malformed details mean today's pages, with no message. The service worker caches details network-first (`details-v1`) and photos cache-first (`portraits-v1`).
+
+## 2026-11-29: Spec 007 build, pages and Settings
+
+- **Book page:** "First published 1897 · This edition 1995 · English · EPUB" when the work is older than the edition, otherwise "Published 2001 · English · EPUB", as approved. The old line called Calibre's edition year "First published".
+- **Settings:** the page is now titled Settings. The author details block shows on a mirror deployment only, so sample mode, `pnpm dev:calibre` and the showcase never show it. Turning it off asks in place rather than in a dialog, keeps focus on the question, then drops the cached details and reloads. It has a design catalogue page with a preview status.
+- **Offline deep links fixed (spec 003 bug):** SvelteKit wrote relative asset paths into the cached start page, so a cold offline open of any page two levels deep (such as `/library/authors/<id>`) loaded nothing. `paths.relative` is now false. The new offline e2e found it; the old one only opened `/library`.
+- **e2e:** `author-details.spec.ts` runs with the mirror suite (now one worker, since each file uploads the test library). It covers the author page with sources, an author without details, both years, offline, and Settings with the off switch. All 10 mirror tests and the 52 everyday tests pass.
+- **Deploy:** `pnpm run deploy` deploys the lookups Worker after the app. DEPLOY.md and DESIGN.md say so.
+
+## 2026-11-29: Spec 007 merged with main, renumbered
+
+- **Main had spec 004**, which this branch didn't. Deploying the branch as it stood would have removed spec 004 from production, so main was merged in first.
+- **Two numbers clashed:** spec 004 had already used DR-0013 and migration `0005`. Spec 007's decision is now [DR-0014](decisions/DR-0014-author-lookups-in-the-mirror.md) and its migration `0006_lookups.sql`. Neither had reached production.
+- **Conflicts were side by side, not contradicting:** the service worker caches reading places, book files and author details; the mirror library takes places and details.
+- **Spec number too:** a second session built offline mode as spec 006 and merged it (PR #3) while this one was being built. Author details is now spec 007, in `specs/007-open-library/`; the branch keeps its name `006-open-library`.
+- **Weak signal:** offline mode's new e2e caught that, with every request hanging and no details kept, the service worker waited on `/api/details` forever and the library waited with it. Now the service worker answers "no details" after its 2-second patience, and the library waits at most 3 seconds for details.

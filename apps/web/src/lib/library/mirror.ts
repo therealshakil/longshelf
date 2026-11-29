@@ -13,6 +13,7 @@ import { ALSO_READING_MAX, READABLE_FORMATS, statusFrom } from '@longshelf/share
 import type { MirrorCatalog } from '@longshelf/shared/library/catalog';
 import { createSnapshotLibrary } from '@longshelf/shared/library/snapshot';
 import type { Place } from '@longshelf/shared/progress';
+import { DetailsDocumentSchema, type DetailsDocument } from '@longshelf/shared/details';
 import { thisDevice } from '#lib/offline/device.ts';
 import { fetchPlaces, mergePositions } from '#lib/reader/places.ts';
 import { allPlaces, loadPlace, type SavedPlace } from '#lib/reader/settings.ts';
@@ -82,9 +83,13 @@ export function mirrorPlaces(f: typeof fetch = fetch, now = () => Date.now()): P
 export function mirrorLibrary(
 	catalog: MirrorCatalog,
 	sync: SyncState,
-	places: PlaceSource = NO_PLACES
+	places: PlaceSource = NO_PLACES,
+	details?: DetailsDocument
 ): LibrarySource {
-	const source = createSnapshotLibrary(catalog, { fileUrl: (b) => fileUrlFor(catalog, b.id) });
+	const source = createSnapshotLibrary(catalog, {
+		fileUrl: (b) => fileUrlFor(catalog, b.id),
+		details
+	});
 	const byId = new Map(catalog.books.map((b) => [b.id, b]));
 
 	const withPositions = (book: Book, rows: Place[]): BookWithPositions => {
@@ -133,7 +138,30 @@ export function mirrorLibrary(
 /** Thrown when Cloudflare Access sent us to sign in instead of answering. */
 export class SignInNeeded extends Error {}
 
+/**
+ * Author details and first-published years (spec 007). Missing, unreachable or malformed
+ * means no details and no message: the pages look as they did before.
+ */
+export async function fetchDetails(f: typeof fetch = fetch): Promise<DetailsDocument | undefined> {
+	try {
+		const res = await f('/api/details', { redirect: 'manual' });
+		if (!res.ok) return undefined;
+		const parsed = DetailsDocumentSchema.safeParse(await res.json());
+		return parsed.success ? parsed.data : undefined;
+	} catch {
+		return undefined;
+	}
+}
+
+/** How long the library waits for details before showing pages without them (spec 007). */
+export const DETAILS_WAIT_MS = 3000;
+
 export async function fetchMirror(f: typeof fetch = fetch): Promise<LibrarySource> {
+	// Details never hold up the library: after a short wait the pages show without them.
+	const detailsReady = Promise.race([
+		fetchDetails(f),
+		new Promise<undefined>((done) => setTimeout(() => done(undefined), DETAILS_WAIT_MS))
+	]);
 	const res = await f('/api/catalog', { redirect: 'manual' });
 	if (
 		res.type === 'opaqueredirect' ||
@@ -156,7 +184,7 @@ export async function fetchMirror(f: typeof fetch = fetch): Promise<LibrarySourc
 			: source === 'offline'
 				? { state: 'offline', lastSync: catalog.readAt }
 				: { state: 'up-to-date', lastSync: catalog.readAt };
-	return mirrorLibrary(catalog, sync, mirrorPlaces(f));
+	return mirrorLibrary(catalog, sync, mirrorPlaces(f), await detailsReady);
 }
 
 /** A LibrarySource whose methods wait for the real one, so importers need no changes. */
