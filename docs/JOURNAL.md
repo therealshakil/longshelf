@@ -858,3 +858,4 @@
 - **Two numbers clashed:** spec 004 had already used DR-0013 and migration `0005`. Spec 007's decision is now [DR-0014](decisions/DR-0014-author-lookups-in-the-mirror.md) and its migration `0006_lookups.sql`. Neither had reached production.
 - **Conflicts were side by side, not contradicting:** the service worker caches reading places, book files and author details; the mirror library takes places and details.
 - **Spec number too:** a second session built offline mode as spec 006 and merged it (PR #3) while this one was being built. Author details is now spec 007, in `specs/007-open-library/`; the branch keeps its name `006-open-library`.
+- **Weak signal:** offline mode's new e2e caught that, with every request hanging and no details kept, the service worker waited on `/api/details` forever and the library waited with it. Now the service worker answers "no details" after its 2-second patience, and the library waits at most 3 seconds for details.

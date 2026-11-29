@@ -138,7 +138,8 @@ async function details(request: Request, keepAlive: KeepAlive) {
 	);
 	const res = await first;
 	if (res && res !== 'slow' && !signInRedirect(res)) return res;
-	return (await cache.match('/api/details')) ?? (await live) ?? Response.error();
+	// Nothing kept and no answer: the pages show without details rather than wait on the signal.
+	return (await cache.match('/api/details')) ?? new Response(null, { status: 504 });
 }
 
 /**

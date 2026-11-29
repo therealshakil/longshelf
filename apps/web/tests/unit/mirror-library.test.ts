@@ -3,6 +3,7 @@ import type { MirrorCatalog } from '@longshelf/shared/library/catalog';
 import { createSampleLibrary } from '@longshelf/shared/sample';
 import { fileSize } from '../../src/lib/library/format.ts';
 import {
+	DETAILS_WAIT_MS,
 	downloadName,
 	fetchMirror,
 	fileUrlFor,
@@ -113,6 +114,21 @@ describe('author details (spec 007)', () => {
 			const lib = await fetchMirror(respond(Response.json(catalog), details));
 			expect((await lib.author('a1'))?.author.bibliography).toEqual([]);
 			expect((await lib.syncStatus()).state).toBe('up-to-date');
+		}
+	});
+
+	it('never waits on details that do not answer', async () => {
+		vi.useFakeTimers();
+		try {
+			const f = vi.fn(async (url: string) =>
+				url === '/api/details' ? new Promise<Response>(() => {}) : Response.json(catalog)
+			) as unknown as typeof fetch;
+			const loading = fetchMirror(f);
+			await vi.advanceTimersByTimeAsync(DETAILS_WAIT_MS);
+			const lib = await loading;
+			expect((await lib.author('a1'))?.author.bibliography).toEqual([]);
+		} finally {
+			vi.useRealTimers();
 		}
 	});
 });

@@ -153,8 +153,15 @@ export async function fetchDetails(f: typeof fetch = fetch): Promise<DetailsDocu
 	}
 }
 
+/** How long the library waits for details before showing pages without them (spec 007). */
+export const DETAILS_WAIT_MS = 3000;
+
 export async function fetchMirror(f: typeof fetch = fetch): Promise<LibrarySource> {
-	const detailsReady = fetchDetails(f);
+	// Details never hold up the library: after a short wait the pages show without them.
+	const detailsReady = Promise.race([
+		fetchDetails(f),
+		new Promise<undefined>((done) => setTimeout(() => done(undefined), DETAILS_WAIT_MS))
+	]);
 	const res = await f('/api/catalog', { redirect: 'manual' });
 	if (
 		res.type === 'opaqueredirect' ||
