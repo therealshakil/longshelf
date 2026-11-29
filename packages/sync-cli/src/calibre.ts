@@ -61,6 +61,27 @@ const yearOf = (date: string | null) => {
 
 type Row = Record<string, string | number | null>;
 
+/**
+ * An ISBN as 13 digits, or undefined when it isn't a valid ISBN-10 or ISBN-13 (spec 006).
+ * Hyphens and spaces are ignored; an ISBN-10 is converted.
+ */
+export function isbn13(raw: string): string | undefined {
+	const s = raw.replace(/[\s-]/g, '').toUpperCase();
+	if (/^\d{9}[\dX]$/.test(s)) {
+		const sum = [...s].reduce((t, c, i) => t + (c === 'X' ? 10 : Number(c)) * (10 - i), 0);
+		if (sum % 11 !== 0) return undefined;
+		const body = `978${s.slice(0, 9)}`;
+		return body + checkDigit13(body);
+	}
+	if (/^\d{13}$/.test(s) && checkDigit13(s.slice(0, 12)) === s[12]) return s;
+	return undefined;
+}
+
+function checkDigit13(twelve: string): string {
+	const sum = [...twelve].reduce((t, c, i) => t + Number(c) * (i % 2 ? 3 : 1), 0);
+	return String((10 - (sum % 10)) % 10);
+}
+
 /** Calibre stores 0 to 10 (half stars); screens use 0 to 5. No rating or 0 means unrated. */
 const ratingOf = (n: number | undefined) => (n && n > 0 ? Math.min(n, 10) / 2 : undefined);
 
@@ -117,6 +138,11 @@ export function readCalibreSnapshot(root: string): {
 			all(`SELECT l.book, s.name FROM books_series_link l JOIN series s ON s.id = l.series`),
 			(r) => String(r.name)
 		);
+		const isbns = new Map<number, string>();
+		for (const r of all(`SELECT book, val FROM identifiers WHERE type = 'isbn' ORDER BY id`)) {
+			const isbn = isbn13(String(r.val ?? ''));
+			if (isbn && !isbns.has(Number(r.book))) isbns.set(Number(r.book), isbn);
+		}
 		const column = all(`SELECT id FROM custom_columns
 			WHERE label = 'collection' AND datatype = 'text' AND is_multiple = 0`)[0];
 		const columnId = column ? Number(column.id) : null;
@@ -175,7 +201,8 @@ export function readCalibreSnapshot(root: string): {
 				pubYear: yearOf(r.pubdate === null ? null : String(r.pubdate)),
 				publisher: publishers.get(id),
 				sort: r.sort && r.sort !== r.title ? String(r.sort) : undefined,
-				rating: ratingOf(ratings.get(id))
+				rating: ratingOf(ratings.get(id)),
+				isbn: isbns.get(id)
 			};
 			(bookTags.some((t) => t.toLowerCase() === 'news') ? news : books).push(book);
 		}

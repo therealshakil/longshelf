@@ -754,3 +754,11 @@
   - A seed attempt during the secrets rollout took the upload lock and then failed. Cleared on the preview D1.
   - On workers.dev, Cloudflare sends `X-Robots-Tag: noindex` instead of the Worker's `noindex, nofollow`. `test:access` accepts that on workers.dev only.
   - One of three `test:access` runs on the preview failed without a captured cause; the next two passed.
+
+## 2026-11-29: Spec 006 build, foundation
+
+- **ISBNs:** the CLI reads Calibre's `identifiers` (type `isbn`), keeps only valid ones and stores them as ISBN-13 on each book. The first upload after this rewrites every book row once (research R8).
+- **Test library:** Dracula and Moby Dick now carry their Penguin Classics ISBNs.
+- **D1:** migration `0005_lookups.sql` adds `work_detail`, `author_detail`, `lookup_queue` and `lookup_state`. CI applies it to the preview database as before.
+- **Lookups Worker:** paced requests with a budget of 10 a run, and the queue with its back-off (an hour, a day, a week).
+- **Tests use the platform proxy:** the Worker tests run on wrangler's local D1 and R2 (`tests/unit/mirror-env.ts`), as the mirror tests do, rather than `@cloudflare/vitest-pool-workers`, which the repo doesn't use.

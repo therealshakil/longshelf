@@ -10,4 +10,7 @@ A small Calibre library for spec 003 tests (CLI, ingest and e2e), made with `cal
 | Paradise Lost                          | No cover                                       | Project Gutenberg EPUB as above, added with `calibredb add_format` to an empty record  |
 | The Evening Courier [Sat, 14 Nov 2026] | News issue (tag `News`)                        | Generated text written for these tests, converted with `ebook-convert`                 |
 
+Dracula and Moby Dick carry the ISBNs of their Penguin Classics editions, added with
+`calibredb set_metadata` on 2026-11-29 for spec 006.
+
 Nothing here comes from the owner's library.

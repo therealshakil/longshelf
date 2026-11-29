@@ -34,6 +34,11 @@ export const BookSchema = z.object({
 	sort: z.string().optional(),
 	/** 0 to 5 stars (Calibre stores 0 to 10). */
 	rating: z.number().min(0).max(5).optional(),
+	/** ISBN-13 digits only, from Calibre's identifiers (spec 006). */
+	isbn: z
+		.string()
+		.regex(/^\d{13}$/)
+		.optional(),
 });
 export type Book = z.infer<typeof BookSchema>;
 

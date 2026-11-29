@@ -29,11 +29,22 @@ export async function mirrorEnv() {
 		);
 	const store: Store = { db, bucket: proxy.env.BUCKET };
 	const reset = async () => {
-		await db.batch(
-			['book_file', 'book', 'blob', 'catalog', 'ingest_run'].map((t) =>
-				db.prepare(`DELETE FROM ${t}`)
+		await db.batch([
+			...[
+				'book_file',
+				'book',
+				'blob',
+				'catalog',
+				'ingest_run',
+				'work_detail',
+				'author_detail',
+				'lookup_queue'
+			].map((t) => db.prepare(`DELETE FROM ${t}`)),
+			db.prepare(
+				`UPDATE lookup_state SET enabled = 1, last_run_at = NULL, paused = NULL,
+				details_sha256 = NULL, previous_sha256 = NULL`
 			)
-		);
+		]);
 		const listed = await store.bucket.list();
 		if (listed.objects.length) await store.bucket.delete(listed.objects.map((o) => o.key));
 	};
