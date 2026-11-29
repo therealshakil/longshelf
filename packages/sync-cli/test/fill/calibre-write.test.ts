@@ -45,6 +45,41 @@ describe('shortTitle', () => {
 			'A Narrative of the Uncommon Sufferings, and Surprizing Deliverance of Briton Hammon, a Negro Man'
 		);
 	});
+
+	it("doesn't cut after an initial or a title (found in the first DocSouth run)", () => {
+		expect(
+			shortTitle(
+				'Life of George M. Horton. The Colored Bard of North Carolina from "The Poetical Works of George M. Horton"'
+			)
+		).toBe('Life of George M. Horton');
+		expect(
+			shortTitle(
+				'The Experience of Rev. Thomas H. Jones, Who Was a Slave for Forty-Three Years. Written by a Friend, as Related to Him by Brother Jones'
+			)
+		).toBe('The Experience of Rev. Thomas H. Jones, Who Was a Slave for Forty-Three Years');
+		expect(
+			shortTitle(
+				'The Story of Mattie J. Jackson: Her Parentage, Experience of Eighteen Years in Slavery, Incidents During the War'
+			)
+		).toBe('The Story of Mattie J. Jackson');
+	});
+});
+
+describe('addBook without a cover', () => {
+	it('adds an empty record, then the EPUB, so Calibre renders no cover', () => {
+		const calls: string[][] = [];
+		addBook(
+			'/lib',
+			{ ...BOOK, kind: 'docsouth', id: 'neh/jeajohn', noCover: true, files: [BOOK.files[0]] },
+			(args) => (
+				calls.push(args),
+				{ code: 0, stdout: args[0] === 'add' ? 'Added book ids: 3\n' : '', stderr: '' }
+			)
+		);
+		expect(calls[0]).toContain('--empty');
+		expect(calls[0]).not.toContain('/tmp/x/book.epub');
+		expect(calls[1]).toEqual(['add_format', '--with-library', '/lib', '3', '/tmp/x/book.epub']);
+	});
 });
 
 describe('addBook (spec 008 FR-021 to FR-024)', () => {

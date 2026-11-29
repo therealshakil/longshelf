@@ -108,6 +108,7 @@ export async function runFill(opts: FillOptions): Promise<FillReport> {
 					lang: item.lang,
 					year: fetched.year,
 					cover: fetched.cover,
+					noCover: item.kind === 'docsouth' && !fetched.cover,
 					files: fetched.files
 				},
 				run

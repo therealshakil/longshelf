@@ -48,10 +48,17 @@ export function shortTitle(title: string, max = 90): string {
 	const clean = title.replace(/\s+/g, ' ').trim();
 	if (clean.length <= max) return clean;
 	const breaks = ['; ', ': ', '. ', ',--', '--', ' Containing ', ' Compiled ', ' With '];
-	const cut = Math.min(
-		...breaks.map((b) => clean.indexOf(b, 15)).filter((i) => i >= 15),
-		clean.length
-	);
+	/** A full stop after an initial ("George M.") or a title ("Rev.", "Dr.") isn't a break. */
+	const abbreviation = (at: number) =>
+		/(?:^|[\s(])(?:[A-Z]|Rev|Revd|Mr|Mrs|Dr|St|Lieut|Capt|Gen|Col|Hon|Prof|Esq|Jr|Sr)$/.test(
+			clean.slice(0, at)
+		);
+	const firstBreak = (b: string) => {
+		for (let i = clean.indexOf(b, 15); i >= 0; i = clean.indexOf(b, i + 1))
+			if (b !== '. ' || !abbreviation(i)) return i;
+		return -1;
+	};
+	const cut = Math.min(...breaks.map(firstBreak).filter((i) => i >= 15), clean.length);
 	const head = clean.slice(0, cut).replace(/[,;:.\s-]+$/, '');
 	if (head.length <= max + 30) return head;
 	return clean.slice(0, clean.lastIndexOf(' ', max)).replace(/[,;:.\s-]+$/, '') + '…';
@@ -68,6 +75,11 @@ export interface NewBook {
 	year?: string;
 	/** Image to use as the cover, if the source gave one separately (DocSouth). */
 	cover?: string;
+	/**
+	 * Leave the book without a cover, so the app draws its typeset binding (spec 006). Otherwise
+	 * Calibre renders the EPUB's first page as a cover, which for DocSouth texts is a mostly blank page.
+	 */
+	noCover?: boolean;
 	files: { format: 'EPUB' | 'KEPUB'; path: string }[];
 }
 
@@ -86,10 +98,13 @@ export function addBook(library: string, book: NewBook, run: CalibreRunner = run
 	const epub = book.files.find((f) => f.format === 'EPUB');
 	if (!epub) throw new CalibreError(`no EPUB to add for "${book.title}"`);
 	const lib = ['--with-library', library];
+	// With no cover wanted, an empty record first, then the file: `add_format` takes no cover.
+	const empty = Boolean(book.noCover && !book.cover);
 	const added = run([
 		'add',
 		...lib,
 		'--duplicates',
+		...(empty ? ['--empty'] : []),
 		'--title',
 		shortTitle(book.title),
 		'--authors',
@@ -99,13 +114,13 @@ export function addBook(library: string, book: NewBook, run: CalibreRunner = run
 		'--identifier',
 		`${book.kind}:${book.id}`,
 		...(book.cover ? ['--cover', book.cover] : []),
-		epub.path
+		...(empty ? [] : [epub.path])
 	]);
 	check(added, 'calibredb add');
 	const id = Number(/Added book ids?:\s*(\d+)/i.exec(added.stdout)?.[1]);
 	if (!id) throw new CalibreError(`calibredb add didn't say which book it added: ${added.stdout.trim()}`);
 	try {
-		for (const f of book.files.filter((f) => f !== epub))
+		for (const f of book.files.filter((f) => empty || f !== epub))
 			check(run(['add_format', ...lib, String(id), f.path]), `adding the ${f.format}`);
 		if (book.year)
 			check(
