@@ -1,5 +1,5 @@
 /**
- * Spec 006 T018, T019: whole runs against a local D1 and R2 with saved source responses.
+ * Spec 007 T018, T019: whole runs against a local D1 and R2 with saved source responses.
  * No request leaves the test: `fetch` is answered from fixtures/sources.json.
  */
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';

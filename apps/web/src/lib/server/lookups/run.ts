@@ -1,5 +1,5 @@
 /**
- * One scheduled run of the lookups Worker (spec 006 data-model "Life of a lookup").
+ * One scheduled run of the lookups Worker (spec 007 data-model "Life of a lookup").
  * Each book goes through two steps: `work` (Open Library) then `author` (Wikidata, Wikipedia,
  * Commons). A run stops when its request budget is spent or after 4 minutes, and the next run
  * carries on from D1 (FR-007).

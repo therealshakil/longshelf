@@ -1,12 +1,12 @@
 # DR-0014: Author lookups run in the mirror, matched through Open Library
 
-Status: **accepted** (owner, 2026-11-28). Drafted the same day with the spec 006 plan.
-Refines: [DR-0005](DR-0005-author-data.md). Spec: [006](../../specs/006-open-library/spec.md).
+Status: **accepted** (owner, 2026-11-28). Drafted the same day with the spec 007 plan.
+Refines: [DR-0005](DR-0005-author-data.md). Spec: [007](../../specs/007-open-library/spec.md).
 
 ## Context
 
 DR-0005 chose Wikipedia and Wikidata for author content, tested on 67 sample authors gathered by hand.
-Real Calibre authors have only a name, and the lookup must run without the owner's laptop (spec 006 FR-001).
+Real Calibre authors have only a name, and the lookup must run without the owner's laptop (spec 007 FR-001).
 
 ## Decision
 
@@ -15,10 +15,10 @@ Real Calibre authors have only a name, and the lookup must run without the owner
 - **Content:** unchanged from DR-0005: Wikipedia bio and licensed photo, Wikidata dates and notable works.
 - **New:** first-published years from Open Library's search index (`first_publish_year`).
 - **Runner:** a second Worker with a 10-minute Cron Trigger, sharing the app's D1 and R2, no routes.
-  The app's SvelteKit adapter can't take a scheduled handler (spec 006 research R1).
+  The app's SvelteKit adapter can't take a scheduled handler (spec 007 research R1).
 - **Delivery:** one details document in R2, served at `/api/details`; photos copied into R2.
 
-Update (owner, 2026-11-28, from the coverage spike, with the spec 006 amendment): when Open
+Update (owner, 2026-11-28, from the coverage spike, with the spec 007 amendment): when Open
 Library doesn't know an ISBN, the book's title and first author find the work instead. Coverage rose
 from 43% to 55% of authors. A name must still agree, so this changes the risk of a wrong year more
 than of a wrong person.

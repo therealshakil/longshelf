@@ -12,14 +12,19 @@
 		size: 2_100_000
 	};
 	type Preview = NonNullable<Parameters<typeof DownloadButton>[1]['preview']>;
-	const states: { name: string; preview: Preview }[] = [
+	const states: { name: string; note?: string; preview: Preview }[] = [
 		{ name: 'Not downloaded', preview: { state: 'none' } },
 		{
 			name: 'Downloading',
 			preview: { state: 'none', progress: { received: 960_000, total: 2_100_000 } }
 		},
 		{ name: 'On this device', preview: { state: 'downloaded', size: 2_100_000 } },
-		{ name: 'Newer copy in your library', preview: { state: 'update' } },
+		{
+			name: 'Tapped when on this device',
+			note: 'its menu',
+			preview: { state: 'downloaded', size: 2_100_000, menu: true }
+		},
+		{ name: 'Newer copy in your library', preview: { state: 'update', size: 2_100_000 } },
 		{
 			name: 'Not enough space',
 			preview: { state: 'none', failure: new DownloadError('no-space', 2_100_000) }
@@ -32,7 +37,19 @@
 <EntryPage {meta}>
 	<StatesGrid {states}>
 		{#snippet children(s)}
-			<DownloadButton {book} {file} preview={s.preview} />
+			<div class="row"><DownloadButton {book} {file} preview={s.preview} /></div>
 		{/snippet}
 	</StatesGrid>
 </EntryPage>
+
+<style>
+	/* Like the book page's action row, so a message wraps onto its own line. */
+	.row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.75rem 1rem;
+		min-height: 12rem;
+		align-content: flex-start;
+	}
+</style>

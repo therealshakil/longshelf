@@ -1,5 +1,5 @@
 <!--
-	Spec 006 US3, approved 2026-11-28 (tasks T030): how the author service is doing, plain counts
+	Spec 007 US3, approved 2026-11-28 (tasks T030): how the author service is doing, plain counts
 	with no progress pressure, its switch, and what it sends where. Turning it off asks first, in
 	place, and removes what it fetched.
 -->

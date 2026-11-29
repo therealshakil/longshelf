@@ -1,6 +1,6 @@
 {
 	"$schema": "./node_modules/wrangler/config-schema.json",
-	// Spec 006 (DR-0014): the lookups Worker. Runs on a schedule, has no routes, and shares the
+	// Spec 007 (DR-0014): the lookups Worker. Runs on a schedule, has no routes, and shares the
 	// app's D1 and R2. Nothing can reach it from outside, so it needs no Access policy.
 	"name": "longshelf-lookups",
 	"main": "lookups-worker.ts",
@@ -8,7 +8,7 @@
 	"workers_dev": false,
 	"preview_urls": false,
 	"triggers": { "crons": ["*/5 * * * *"] },
-	// Sent in every request's User-Agent (spec 006 FR-003). A deployment can set its own.
+	// Sent in every request's User-Agent (spec 007 FR-003). A deployment can set its own.
 	"vars": { "LOOKUPS_CONTACT": "https://github.com/therealshakil/longshelf" },
 	"r2_buckets": [{ "binding": "BUCKET", "bucket_name": "longshelf" }],
 	"d1_databases": [

@@ -2,7 +2,7 @@ import { z } from "zod";
 import { AuthorSchema } from "./library/types.ts";
 
 /**
- * Author details and first-published years from the lookups Worker (spec 006,
+ * Author details and first-published years from the lookups Worker (spec 007,
  * contracts/details-api.md). Kept apart from the Calibre catalogue (FR-008).
  */
 

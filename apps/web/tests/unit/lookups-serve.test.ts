@@ -1,4 +1,4 @@
-/** Spec 006 T022, T031, T032: the details routes, Settings status and the off switch. */
+/** Spec 007 T022, T031, T032: the details routes, Settings status and the off switch. */
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { DetailsStatusSchema } from '@longshelf/shared/details';
 import { allowed } from '../../src/lib/server/mirror/gate.ts';

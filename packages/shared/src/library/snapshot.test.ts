@@ -41,7 +41,7 @@ const details: DetailsDocument = {
 };
 const fileUrl = () => null;
 
-describe('createSnapshotLibrary with details (spec 006)', () => {
+describe('createSnapshotLibrary with details (spec 007)', () => {
 	it('fills the author page and links the works the owner has', async () => {
 		const page = await createSnapshotLibrary(snapshot, { fileUrl, details }).author('a1');
 		expect(page?.author).toMatchObject({

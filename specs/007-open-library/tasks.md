@@ -1,10 +1,10 @@
 ---
-description: "Tasks for spec 006, author details and first-published years"
+description: "Tasks for spec 007, author details and first-published years"
 ---
 
 # Tasks: Author details and first-published years
 
-**Input**: `specs/006-open-library/` (plan.md, spec.md, research.md, data-model.md,
+**Input**: `specs/007-open-library/` (plan.md, spec.md, research.md, data-model.md,
 contracts/details-api.md, quickstart.md). Decisions: DR-0005, DR-0014.
 
 **Tests**: included, because plan.md lists them (Vitest with saved fixtures, pool-workers, Playwright + axe).
@@ -41,7 +41,7 @@ Keep runs targeted: the tests for the files touched, not the full suite.
 
 ## Phase 2: Foundational (blocks every story)
 
-- [X] T003 [P] Add `isbn: z.string().regex(/^\d{13}$/).optional()` to `BookSchema` in `packages/shared/src/library/types.ts`, documented as "ISBN-13 digits only, from Calibre's identifiers (spec 006)".
+- [X] T003 [P] Add `isbn: z.string().regex(/^\d{13}$/).optional()` to `BookSchema` in `packages/shared/src/library/types.ts`, documented as "ISBN-13 digits only, from Calibre's identifiers (spec 007)".
 - [X] T004 Read ISBNs in `packages/sync-cli/src/calibre.ts`: `SELECT book, val FROM identifiers WHERE type = 'isbn'`, normalised by a new `isbn13(raw)` in the same file (strip hyphens and spaces; convert a valid ISBN-10 to ISBN-13; drop anything that fails its check digit). Set `book.isbn`. Unit tests for `isbn13` in `packages/sync-cli/src/calibre.test.ts` (valid 10, valid 13, hyphens, bad check digit, `X` check digit). Add an ISBN to one or two books in `packages/sync-cli/test/fixtures/library/` with `calibredb set_metadata --field identifiers:isbn:<isbn>` on the fixture copy only, using the real ISBNs of public-domain editions.
 - [X] T005 [P] Create `packages/shared/src/details.ts` with Zod schemas from `contracts/details-api.md` and `data-model.md`: `DetailsDocumentSchema` (`version: z.literal(1)`, `builtAt`, `authors: z.record(z.string(), AuthorDetailsSchema)`, `works: z.record(z.string(), z.object({ firstYear: z.string() }))`), where `AuthorDetailsSchema` is `AuthorSchema.pick({ lifeDates, bio, portrait, bibliography })`; `DetailsStatusSchema` (`enabled`, `authorsWithDetails`, `authorsTotal`, `booksWaiting`, `lastRunAt` optional, `resting: z.array(z.string())`); `EnabledRequestSchema` (`{ enabled: boolean }`). Add the `./details` export to `packages/shared/package.json`.
 - [X] T006 [P] Create `apps/web/migrations/0006_lookups.sql` exactly as in `data-model.md`: `work_detail` (`book_id` TEXT PK, `isbn` TEXT NOT NULL, `ol_work`, `matched_by` TEXT CHECK in `('isbn','title')`, `first_year` INTEGER, `ol_authors` TEXT JSON, `fetched_at` TEXT NOT NULL); `author_detail` (`author_id` TEXT PK, `state` TEXT NOT NULL CHECK in `('matched','unmatched','conflict')`, `via_book_id`, `ol_author`, `wikidata`, `details` TEXT JSON, `photo_sha256`, `fetched_at` TEXT NOT NULL); `lookup_queue` (`book_id` TEXT PK, `step` TEXT NOT NULL CHECK in `('work','author')`, `tries` INTEGER NOT NULL DEFAULT 0, `next_at` TEXT NOT NULL); `lookup_state` (`id` INTEGER PK CHECK `= 1`, `enabled` INTEGER NOT NULL DEFAULT 1, `last_run_at`, `paused` TEXT JSON, `details_sha256`, `previous_sha256`) with its one row inserted. Additive only. Apply it to `wrangler.preview-migrations.jsonc`'s database as well, following DR-0012.
@@ -123,7 +123,7 @@ Keep runs targeted: the tests for the files touched, not the full suite.
 
 - [X] T034 [P] Update `apps/web/package.json` `deploy` to also run `wrangler deploy -c wrangler.lookups.jsonc` after the app deploy. Add a "Lookups Worker" section to `docs/DEPLOY.md` (what it is, its cron, `wrangler tail -c wrangler.lookups.jsonc`, and that the showcase gets none, FR-013). Note in `docs/DESIGN.md` under "Cloud" that a second Worker runs lookups (DR-0014).
 - [X] T035 [P] Check dev mode stays offline (quickstart step 5): `pnpm dev:calibre` shows today's author pages and makes no request to `/api/details` or any outside host. Add a unit test in `apps/web/src/lib/library/` that the local and sample sources never fetch details.
-- [ ] T036 Run quickstart steps 1 to 5. Then, with the owner: deploy (quickstart step 6), upload once to add ISBNs, and record in `docs/JOURNAL.md` the first-fill time (SC-003), the share of authors with details (SC-001), a hand check of 30 matched authors and of 20 first-published years where `matched_by = 'title'` (SC-002), and a new book's time to details (SC-004). Update the spec 006 row in `docs/PLAN.md`.
+- [ ] T036 Run quickstart steps 1 to 5. Then, with the owner: deploy (quickstart step 6), upload once to add ISBNs, and record in `docs/JOURNAL.md` the first-fill time (SC-003), the share of authors with details (SC-001), a hand check of 30 matched authors and of 20 first-published years where `matched_by = 'title'` (SC-002), and a new book's time to details (SC-004). Update the spec 007 row in `docs/PLAN.md`.
 
 ---
 

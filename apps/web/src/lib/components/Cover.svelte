@@ -1,0 +1,181 @@
+<!--
+	A book's cover, or a calm stand-in when there isn't one (spec 006 US4, approved mock
+	design-mocks/offline-mode.html section 5). The stand-in is a plain binding in the page's own
+	greys: title, a short rule, the author. It also shows when the cover can't load, which is how a
+	never-seen cover behaves offline. At small sizes only the title's first letter shows.
+	Fills its container's width at 2:3, so swapping image and binding never moves the layout.
+	`away` fades the cover offline for a book that isn't on this device; text is the caller's job.
+-->
+<script lang="ts">
+	import { coverInitial } from '#lib/library/format.ts';
+
+	let {
+		book,
+		away = false,
+		alt = '',
+		lazy = true,
+		large = false
+	}: {
+		book: {
+			title: string;
+			authors: { name: string }[];
+			cover?: { url: string } | null;
+		};
+		away?: boolean;
+		/** Only the book page's large cover is described; elsewhere it is decorative. */
+		alt?: string;
+		lazy?: boolean;
+		/** The current book and the book page: the larger cover shadow. */
+		large?: boolean;
+	} = $props();
+
+	let failed = $state(false);
+	let img = $state<HTMLImageElement>();
+	const url = $derived(book.cover?.url);
+	// A new cover gets a new chance to load. A server-rendered image can fail before the page is
+	// interactive, so its error event is missed: check once it is here.
+	$effect(() => {
+		void url;
+		failed = false;
+	});
+	$effect(() => {
+		if (img?.complete && img.naturalWidth === 0) failed = true;
+	});
+	const author = $derived(book.authors[0]?.name);
+	/**
+	 * The title's size, in % of the cover's width: 11.5 at most, smaller when its longest word
+	 * wouldn't fit across the binding (76% of the width; a Literata semibold letter is about
+	 * 0.68 em), so words are never split.
+	 */
+	const fit = $derived.by(() => {
+		const longest = Math.max(1, ...book.title.split(/\s+/).map((w) => w.length));
+		return Math.min(11.5, 76 / (longest * 0.68)).toFixed(2);
+	});
+</script>
+
+<span class="cover" class:away class:large lang="en">
+	{#if url && !failed}
+		<img
+			bind:this={img}
+			src={url}
+			{alt}
+			loading={lazy ? 'lazy' : undefined}
+			onerror={() => (failed = true)}
+		/>
+	{:else}
+		<span class="bind" role={alt ? 'img' : undefined} aria-label={alt || undefined}>
+			<span class="frame" aria-hidden="true">
+				<span class="bt" style:--fit="{fit}cqi">{book.title}</span>
+				<span class="br"></span>
+				{#if author}<span class="ba">{author}</span>{/if}
+				<span class="bi">{coverInitial(book.title)}</span>
+			</span>
+		</span>
+	{/if}
+</span>
+
+<style>
+	.cover {
+		display: block;
+		width: 100%;
+		container-type: inline-size;
+	}
+	img,
+	.bind {
+		display: block;
+		width: 100%;
+		aspect-ratio: 2 / 3;
+		border-radius: var(--r-radius-cover);
+		background: var(--r-surface);
+		box-shadow: var(--r-shadow-tile);
+	}
+	img {
+		object-fit: cover;
+	}
+	.large img,
+	.large .bind {
+		box-shadow: var(--r-shadow-cover);
+	}
+	.away img {
+		opacity: var(--r-cover-away);
+		filter: grayscale(1);
+	}
+	/* The stand-in is real text, so it steps back without losing contrast: paler paper, no lift,
+	   words in the muted grey (which meets 4.5:1 on it). */
+	.away .bind {
+		background: color-mix(in oklab, var(--r-surface), var(--r-bg) 60%);
+		box-shadow: none;
+	}
+	.away .bt,
+	.away .ba,
+	.away .bi {
+		color: var(--r-text-muted);
+	}
+	.away .br {
+		background: var(--r-border);
+	}
+	.bind {
+		position: relative;
+		overflow: hidden;
+		color: var(--r-ink);
+	}
+	/* Padding in percent: container units on the container itself would refer to an outer one. */
+	.frame {
+		position: absolute;
+		inset: 0;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		padding: 14% 12%;
+	}
+	.frame::before {
+		content: '';
+		position: absolute;
+		inset: 5.5cqi;
+		border: 1px solid color-mix(in oklab, var(--r-ink) 16%, transparent);
+		border-radius: 1px;
+	}
+	.bt {
+		font-family: var(--r-font-reading);
+		font-weight: var(--r-weight-title);
+		font-size: clamp(0.6rem, var(--fit), 2rem);
+		line-height: 1.12;
+		text-wrap: balance;
+		display: -webkit-box;
+		-webkit-line-clamp: 5;
+		line-clamp: 5;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+	}
+	.br {
+		display: block;
+		width: 22cqi;
+		height: 1px;
+		background: color-mix(in oklab, var(--r-ink) 35%, transparent);
+		margin: 8cqi 0 7cqi;
+	}
+	.ba {
+		font-size: clamp(0.6rem, 8.5cqi, 1.15rem);
+		font-weight: 500;
+		line-height: 1.25;
+		color: var(--r-text-muted);
+	}
+	.bi {
+		display: none;
+		font-family: var(--r-font-reading);
+		font-weight: var(--r-weight-title);
+		font-size: 52cqi;
+		line-height: 1;
+		text-align: center;
+	}
+	@container (max-width: 5.5rem) {
+		.bt,
+		.br,
+		.ba {
+			display: none;
+		}
+		.bi {
+			display: block;
+		}
+	}
+</style>

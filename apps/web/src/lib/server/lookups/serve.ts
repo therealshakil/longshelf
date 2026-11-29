@@ -1,5 +1,5 @@
 /**
- * The app Worker's side of spec 006 (contracts/details-api.md): the details document and
+ * The app Worker's side of spec 007 (contracts/details-api.md): the details document and
  * photos stream from R2, so requests stay inside 10 ms CPU, and Settings reads the service's
  * state and flips its switch. Nothing here calls an outside source (FR-001).
  */

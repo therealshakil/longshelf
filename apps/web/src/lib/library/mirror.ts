@@ -139,7 +139,7 @@ export function mirrorLibrary(
 export class SignInNeeded extends Error {}
 
 /**
- * Author details and first-published years (spec 006). Missing, unreachable or malformed
+ * Author details and first-published years (spec 007). Missing, unreachable or malformed
  * means no details and no message: the pages look as they did before.
  */
 export async function fetchDetails(f: typeof fetch = fetch): Promise<DetailsDocument | undefined> {

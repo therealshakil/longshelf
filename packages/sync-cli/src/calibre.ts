@@ -62,7 +62,7 @@ const yearOf = (date: string | null) => {
 type Row = Record<string, string | number | null>;
 
 /**
- * An ISBN as 13 digits, or undefined when it isn't a valid ISBN-10 or ISBN-13 (spec 006).
+ * An ISBN as 13 digits, or undefined when it isn't a valid ISBN-10 or ISBN-13 (spec 007).
  * Hyphens and spaces are ignored; an ISBN-10 is converted.
  */
 export function isbn13(raw: string): string | undefined {

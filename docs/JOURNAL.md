@@ -789,7 +789,45 @@
 - **Known limit (spec 003 behaviour):** offline, a full page load of a deep address gets the cached start page; moving around inside the app works. The installed app always starts at Home, so reading offline works as intended.
 - **Found by the checks:** the token-only rule (no raw radius, no transitions) and the catalogue rule (every component has a design page): added `design/download-button` and `design/offline-note`.
 
-## 2026-11-29: Spec 006 build, foundation
+## 2026-11-28: Spec 004 approved; the app starts offline
+
+- **T028:** the owner approved spec 004 on their devices. Left: deploy (T030).
+- **Owner's report:** offline, the app was blocked entirely on startup. Two causes, both on a mirror build:
+  - The cached start page used relative asset paths (`./_app/…`). Served for a deeper address offline, such as a book page or the reader, they resolved under it and the screen stayed blank. Fixed with `paths.relative: false`. This also removes the 2026-11-25 known limit: a full load of any address now works offline.
+  - On a weak signal, requests don't fail, they just never answer, and the service worker and layout waited on them with no limit. Now the network gets 2 seconds before the saved copy answers, and a slow answer still finishes and is kept for next time. The AI check is skipped offline and limited to 3 seconds; reading places to 4. Layout data loads side by side.
+- **Measured:** with every request hanging, Home, Library and a book page open in under 7 seconds (before: never).
+- **Test:** `pnpm test:e2e:mirror` gains "the app starts offline and on a weak signal, at any page".
+- **Still open:** the owner finds offline navigation and viewing saved content poor in general. Specifics to gather before any design.
+
+## 2026-11-28: Offline mode design pass (mock for approval)
+
+- **Owner's choices:** a Downloaded tab in the Library (last, icon only, set apart on the right after a hairline, kept in view on phones); offline, books not on the device are dimmed and labelled "Needs a connection", in shelves and search; a monochrome typeset binding where a cover isn't available; a quieter, icon-only Download on the book page, like music apps.
+- **Mock:** `design-mocks/offline-mode.html`, made with impeccable, light and dark, phone and desktop. **Approved by the owner 2026-11-28** (after: menu line "Opens with no connection" removed; Downloaded tab moved last, icon only).
+- **Research:** web.dev offline UX guidelines; Kindle's All / Downloaded split; Apple Music's Downloaded section; Spotify's and Apple Music's single download icon.
+
+## 2026-11-28: Spec 006 built (offline mode)
+
+- **Branch:** `006-offline-mode`, from `offline-start`, so the owner needn't merge first (T002 changed).
+- **Built:** a Downloaded tab, last and icon only, sticky on phones; offline marking ("Needs a connection", faded cover) in shelves, search and Home, from one shared offline signal the header also uses; the book page's Download as one round icon with a progress ring, a tick and a small menu; a downloaded book keeps its cover (FR-021); a `Cover` component with the typeset binding for any missing cover. New token `cover-away`.
+- **Found while building:**
+  - A class named `ring` drew a square box: it's also a Tailwind utility. Renamed.
+  - An image that fails before the page is interactive never fires `onerror`; `Cover` checks `complete` and `naturalWidth` once mounted.
+  - Long words split on the binding; the title now sizes to its longest word.
+  - axe flagged a faded binding's text. A faded photo is a picture, but the binding is real text, so it steps back with paler paper and muted words instead of opacity.
+  - Offline, a downloaded book's link still says "(on this device)" to screen readers.
+- **Not changed:** periodical issues keep their own approved binding (publication and date). Details already listed file sizes (spec 003).
+- **Tests:** 2 new unit files (cover initial, Downloaded order), cover-keeping in `downloads.test.ts`, `offline-mode.spec.ts` (download, tab, offline marking, cover fallback), and the new states in the a11y matrix. Unit, lint, typecheck, everyday e2e and the new a11y checks pass.
+- **Left:** impeccable finish review (T029), docs (T028), the owner's phone check (T030).
+
+## 2026-11-29 · Spec 006 finished and merged
+
+- **Finish review:** fix 4 closed by giving the sample EPUBs their sizes, so a sample book page lists its file like a mirror does. Verdict: ship.
+- **Docs:** DESIGN.md records Cover, the icon Download, the Downloaded tab and offline marking, from the shipped build (T028).
+- **Phone check (T030):** the owner checked the PR preview on a phone and approved PR #3; merged to main. It brings the offline startup fix with it.
+- **Noted:** the owner looked for Download on Home's current book; it lives on the book page only. Adding it to Home would be new design, mocked first.
+- **Left:** deploy.
+
+## 2026-11-29: Spec 007 build, foundation
 
 - **ISBNs:** the CLI reads Calibre's `identifiers` (type `isbn`), keeps only valid ones and stores them as ISBN-13 on each book. The first upload after this rewrites every book row once (research R8).
 - **Test library:** Dracula and Moby Dick now carry their Penguin Classics ISBNs.
@@ -797,7 +835,7 @@
 - **Lookups Worker:** paced requests with a budget of 10 a run, and the queue with its back-off (an hour, a day, a week).
 - **Tests use the platform proxy:** the Worker tests run on wrangler's local D1 and R2 (`tests/unit/mirror-env.ts`), as the mirror tests do, rather than `@cloudflare/vitest-pool-workers`, which the repo doesn't use.
 
-## 2026-11-29: Spec 006 build, lookups and delivery
+## 2026-11-29: Spec 007 build, lookups and delivery
 
 - **Lookups Worker:** Open Library by ISBN, then by title and first author; name pairing; Wikidata by P648 with the `remote_ids` fallback; Wikipedia bio; Commons licence and photo. Tested end to end on saved responses for Austen, Shelley and Melville, plus two invented cases (two John Smiths, a photo with no free licence).
 - **An author waits for all their books:** details are worked out only once none of the author's books is still waiting for Open Library, so a second person with the same name is seen before anything shows.
@@ -806,7 +844,7 @@
 - **Turning off mid-run:** a run that finds the service off at its end removes what it wrote.
 - **App:** `/api/details`, `/api/portraits/<sha>`, `/api/details/status` and `PUT /api/details/enabled`. The browser fetches details beside the catalogue; missing or malformed details mean today's pages, with no message. The service worker caches details network-first (`details-v1`) and photos cache-first (`portraits-v1`).
 
-## 2026-11-29: Spec 006 build, pages and Settings
+## 2026-11-29: Spec 007 build, pages and Settings
 
 - **Book page:** "First published 1897 · This edition 1995 · English · EPUB" when the work is older than the edition, otherwise "Published 2001 · English · EPUB", as approved. The old line called Calibre's edition year "First published".
 - **Settings:** the page is now titled Settings. The author details block shows on a mirror deployment only, so sample mode, `pnpm dev:calibre` and the showcase never show it. Turning it off asks in place rather than in a dialog, keeps focus on the question, then drops the cached details and reloads. It has a design catalogue page with a preview status.
@@ -814,8 +852,9 @@
 - **e2e:** `author-details.spec.ts` runs with the mirror suite (now one worker, since each file uploads the test library). It covers the author page with sources, an author without details, both years, offline, and Settings with the off switch. All 10 mirror tests and the 52 everyday tests pass.
 - **Deploy:** `pnpm run deploy` deploys the lookups Worker after the app. DEPLOY.md and DESIGN.md say so.
 
-## 2026-11-29: Spec 006 merged with main, renumbered
+## 2026-11-29: Spec 007 merged with main, renumbered
 
 - **Main had spec 004**, which this branch didn't. Deploying the branch as it stood would have removed spec 004 from production, so main was merged in first.
-- **Two numbers clashed:** spec 004 had already used DR-0013 and migration `0005`. Spec 006's decision is now [DR-0014](decisions/DR-0014-author-lookups-in-the-mirror.md) and its migration `0006_lookups.sql`. Neither had reached production.
+- **Two numbers clashed:** spec 004 had already used DR-0013 and migration `0005`. Spec 007's decision is now [DR-0014](decisions/DR-0014-author-lookups-in-the-mirror.md) and its migration `0006_lookups.sql`. Neither had reached production.
 - **Conflicts were side by side, not contradicting:** the service worker caches reading places, book files and author details; the mirror library takes places and details.
+- **Spec number too:** a second session built offline mode as spec 006 and merged it (PR #3) while this one was being built. Author details is now spec 007, in `specs/007-open-library/`; the branch keeps its name `006-open-library`.

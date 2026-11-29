@@ -1,5 +1,5 @@
 /**
- * Builds the details document the app serves at /api/details (spec 006 research R6,
+ * Builds the details document the app serves at /api/details (spec 007 research R6,
  * data-model "The details document"), stores it in R2 by its SHA-256, and tidies what no
  * longer belongs. The previous document is kept, so a browser mid-fetch never gets a 404.
  *

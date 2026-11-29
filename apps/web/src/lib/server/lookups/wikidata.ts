@@ -1,5 +1,5 @@
 /**
- * Wikidata: Open Library author ID to the author's entry (spec 006 research R4). One SPARQL
+ * Wikidata: Open Library author ID to the author's entry (spec 007 research R4). One SPARQL
  * query per batch of up to 25 IDs on P648, asking only for the fields the page shows, so
  * parsing stays inside the Free plan's CPU. IDs with no P648 fall back to the Open Library
  * author record's `remote_ids.wikidata` (owner, 2026-11-28).

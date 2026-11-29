@@ -27,7 +27,7 @@ export interface SnapshotOptions {
 	now?: Date;
 	/** URL of a book's readable file, or null when it has none. */
 	fileUrl: (book: Book) => string | null;
-	/** Author details and first-published years from the mirror's lookups (spec 006). */
+	/** Author details and first-published years from the mirror's lookups (spec 007). */
 	details?: DetailsDocument;
 }
 

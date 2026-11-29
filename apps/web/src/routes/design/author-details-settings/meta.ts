@@ -8,7 +8,7 @@ export const meta: CatalogueMeta = {
 	kind: 'component',
 	order: 470,
 	rationale:
-		'How the author service is doing, in plain counts, with its switch and what it sends where. Turning it off asks first, in place, and removes what it fetched (spec 006, approved 2026-11-28).',
+		'How the author service is doing, in plain counts, with its switch and what it sends where. Turning it off asks first, in place, and removes what it fetched (spec 007, approved 2026-11-28).',
 	sources: [S.approvedMocks, S.wcag22, S.coga],
 	checks: checks({
 		I: ['pass', 'Counts and a time, no progress bar.'],

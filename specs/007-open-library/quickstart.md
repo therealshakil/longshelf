@@ -1,4 +1,4 @@
-# Quickstart: checking spec 006 works
+# Quickstart: checking spec 007 works
 
 Run in order. Each step names what it proves.
 Setup and deploy are as in [docs/DEPLOY.md](../../docs/DEPLOY.md); this adds one Worker.

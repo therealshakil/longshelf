@@ -47,7 +47,17 @@ export const deviceName = (p: Pick<ReadingPosition, 'source' | 'deviceName'>) =>
 	p.deviceName ?? DEVICE_NAMES[p.source] ?? p.source;
 
 /**
- * The book page's publication line (spec 006 T027, approved 2026-11-28):
+ * The letter a cover stand-in shows at small sizes (spec 006 FR-019): the title's first letter
+ * after a leading "The", "A" or "An", upper case.
+ */
+export function coverInitial(title: string): string {
+	const t = title.trim();
+	const rest = t.replace(/^(the|an|a)\s+/i, '');
+	return (rest || t).charAt(0).toUpperCase();
+}
+
+/**
+ * The book page's publication line (spec 007 T027, approved 2026-11-28):
  * "First published 1813 · This edition 2003 · English · EPUB" when the work is older than the
  * edition, otherwise "Published 2003 · English · EPUB".
  */
@@ -59,7 +69,7 @@ export function publicationLine(book: { pubYear?: string; firstYear?: string; fo
 	return [...years, 'English', book.formats.join(', ')].filter(Boolean).join(' · ');
 }
 
-/** "just now", "10 minutes ago", "3 hours ago", "2 days ago" (spec 006 Settings). */
+/** "just now", "10 minutes ago", "3 hours ago", "2 days ago" (spec 007 Settings). */
 export function agoLabel(iso: string, now = new Date()): string {
 	const minutes = Math.floor((now.getTime() - Date.parse(iso)) / 60_000);
 	if (minutes < 1) return 'just now';

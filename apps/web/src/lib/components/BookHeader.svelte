@@ -1,13 +1,14 @@
 <!--
 	The top of a book page (approved mock design-mocks/book.html): large cover; title, author link
 	and publication line; where you are on each device; then the actions. Continue reading is the
-	one primary action. Download keeps the book on this device (spec 004, DownloadButton); the More
-	menu holds rarer actions, including Remove download.
+	one primary action. Beside it, a quiet round Download (spec 006, DownloadButton), whose own menu
+	removes a download; the More menu holds rarer actions.
 -->
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import ArrowRight from '@lucide/svelte/icons/arrow-right';
 	import DownloadButton from '#lib/components/DownloadButton.svelte';
+	import Cover from '#lib/components/Cover.svelte';
 	import Ellipsis from '@lucide/svelte/icons/ellipsis';
 	import { READABLE_FORMATS, type BookWithPositions } from '@longshelf/shared/library';
 	import {
@@ -37,13 +38,11 @@
 	/** Spec 003 US2 scenario 4: no EPUB or KEPUB means no Read action, and a plain reason. */
 	const readable = $derived(book.formats.some((f) => READABLE_FORMATS.includes(f)));
 	let menuOpen = $state(false);
-	let downloaded = $state(false);
-	let downloader = $state<ReturnType<typeof DownloadButton> | null>(null);
 </script>
 
 <div class="top">
 	<div class="cover">
-		{#if book.cover}<img src={book.cover.url} alt={book.cover.alt} />{/if}
+		<Cover {book} alt={book.cover?.alt ?? `Cover of ${book.title}`} large lazy={false} />
 	</div>
 	<div class="main">
 		<svelte:element this={`h${headingLevel}`} class="title">{book.title}</svelte:element>
@@ -81,12 +80,7 @@
 				</p>
 			{/if}
 			{#if readable}
-				<DownloadButton
-					bind:this={downloader}
-					bind:downloaded
-					book={{ id: book.id, title: book.title }}
-					{file}
-				/>
+				<DownloadButton book={{ id: book.id, title: book.title, cover: book.cover }} {file} />
 			{/if}
 			<div class="more">
 				<button
@@ -109,20 +103,6 @@
 								}}>Mark as finished</button
 							>
 						</li>
-						<li>
-							<a href={resolve('/settings/storage')}>Downloads on this device</a>
-						</li>
-						{#if downloaded}
-							<li>
-								<button
-									type="button"
-									onclick={async () => {
-										menuOpen = false;
-										await downloader?.removeDownload();
-									}}>Remove download</button
-								>
-							</li>
-						{/if}
 					</ul>
 				{/if}
 			</div>
@@ -138,13 +118,8 @@
 		align-items: start;
 		margin: 0.5rem 0 1rem;
 	}
-	.cover img {
-		width: 100%;
-		aspect-ratio: 2 / 3;
-		object-fit: cover;
-		border-radius: var(--r-radius-cover);
-		box-shadow: var(--r-shadow-cover);
-		background: var(--r-surface);
+	.cover {
+		display: block;
 	}
 	.title {
 		font-size: clamp(2.25rem, 1.6rem + 2vw, 3.25rem);
@@ -257,18 +232,6 @@
 		border: 1px solid var(--r-border);
 		border-radius: var(--r-radius-md);
 		box-shadow: var(--r-shadow-tile);
-	}
-	.menu a {
-		display: flex;
-		align-items: center;
-		min-height: var(--r-target);
-		padding: 0 0.75rem;
-		border-radius: var(--r-radius-sm);
-		color: var(--r-text);
-		text-decoration: none;
-	}
-	.menu a:hover {
-		background: var(--r-surface);
 	}
 	.menu button {
 		width: 100%;

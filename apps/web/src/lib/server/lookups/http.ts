@@ -1,5 +1,5 @@
 /**
- * Every outside request the lookups Worker makes goes through here (spec 006 FR-002, FR-003,
+ * Every outside request the lookups Worker makes goes through here (spec 007 FR-002, FR-003,
  * research R2): one at a time per source with a minimum gap, a per-run budget that keeps a run
  * inside the Free plan's 10 ms CPU, the app named in the User-Agent, and a pause after a 429 or
  * an outage.

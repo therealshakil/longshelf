@@ -109,7 +109,7 @@ pnpm longshelf library
 Run it again whenever Calibre changes. A run with nothing changed uploads nothing. If a run would
 remove more than 10% of the mirror, it lists the books and asks first.
 
-## The lookups Worker (spec 006, DR-0014)
+## The lookups Worker (spec 007, DR-0014)
 
 A second, small Worker, `longshelf-lookups`, fills in author details and first-published years.
 It runs every 5 minutes, makes at most 10 outside requests a run, and shares the app's D1 and R2.
@@ -125,7 +125,7 @@ pnpm --filter web exec wrangler tail -c wrangler.lookups.jsonc
 It sends `Longshelf/<version> (+<contact>)` with every request. The contact defaults to the
 repository URL; set `LOOKUPS_CONTACT` in its config to use your own.
 Settings shows how it's doing and has its off switch, which removes what it fetched.
-PR previews and the public showcase get no lookups Worker (spec 006 FR-013).
+PR previews and the public showcase get no lookups Worker (spec 007 FR-013).
 
 ## 7. PR previews and GitHub checks (DR-0012)
 

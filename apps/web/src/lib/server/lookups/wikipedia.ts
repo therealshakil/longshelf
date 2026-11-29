@@ -1,5 +1,5 @@
 /**
- * Wikipedia and Commons: bio and photo (spec 006 research R5, DR-0005). A photo is kept only
+ * Wikipedia and Commons: bio and photo (spec 007 research R5, DR-0005). A photo is kept only
  * with a clear free licence, and is copied into the mirror so a page never calls Wikimedia.
  */
 import { sourceFetch, type LookupCtx } from './http.ts';

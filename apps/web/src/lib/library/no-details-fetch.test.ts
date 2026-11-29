@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createSnapshotLibrary } from '@longshelf/shared/library/snapshot';
 import { createSampleLibrary } from '@longshelf/shared/sample';
 
-// Spec 006 FR-001, T035: sample mode and `pnpm dev:calibre` show today's pages and never ask
+// Spec 007 FR-001, T035: sample mode and `pnpm dev:calibre` show today's pages and never ask
 // for author details. Only the mirror library fetches /api/details.
 afterEach(() => vi.unstubAllGlobals());
 

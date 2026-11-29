@@ -34,12 +34,12 @@ export const BookSchema = z.object({
 	sort: z.string().optional(),
 	/** 0 to 5 stars (Calibre stores 0 to 10). */
 	rating: z.number().min(0).max(5).optional(),
-	/** ISBN-13 digits only, from Calibre's identifiers (spec 006). */
+	/** ISBN-13 digits only, from Calibre's identifiers (spec 007). */
 	isbn: z
 		.string()
 		.regex(/^\d{13}$/)
 		.optional(),
-	/** The work's first-published year, from the mirror's lookups (spec 006). Browser only: never uploaded. */
+	/** The work's first-published year, from the mirror's lookups (spec 007). Browser only: never uploaded. */
 	firstYear: z.string().optional(),
 });
 export type Book = z.infer<typeof BookSchema>;

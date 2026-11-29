@@ -93,7 +93,7 @@ describe('mirror library', () => {
 	});
 });
 
-describe('author details (spec 006)', () => {
+describe('author details (spec 007)', () => {
 	it('merges the details document into author and book pages', async () => {
 		const lib = await fetchMirror(respond(Response.json(catalog), Response.json(detailsDoc)));
 		const page = await lib.author('a1');

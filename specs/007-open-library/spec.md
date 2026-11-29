@@ -1,6 +1,6 @@
 # Feature Specification: Author details and first-published years for the real library
 
-**Feature Branch**: `006-open-library`
+**Feature Branch**: `007-open-library`
 
 **Created**: 2026-11-26
 

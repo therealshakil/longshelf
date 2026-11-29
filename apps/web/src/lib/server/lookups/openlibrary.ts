@@ -1,5 +1,5 @@
 /**
- * Open Library: ISBN to work, first-published year and authors (spec 006 research R3).
+ * Open Library: ISBN to work, first-published year and authors (spec 007 research R3).
  * One small search request per book; the title and first author only when the ISBN misses.
  */
 import { sourceFetch, type LookupCtx } from './http.ts';

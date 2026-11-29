@@ -1,4 +1,4 @@
--- Spec 006 author lookups (specs/006-open-library/data-model.md, DR-0014). Additive only.
+-- Spec 007 author lookups (specs/007-open-library/data-model.md, DR-0014). Additive only.
 -- Written by the lookups Worker; the app reads them for /api/details/status.
 
 -- One row per book looked up, hit or miss.

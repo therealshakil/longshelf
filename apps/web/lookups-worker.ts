@@ -1,5 +1,5 @@
 /**
- * The lookups Worker (spec 006, DR-0014): runs every 5 minutes, has no routes, and shares the
+ * The lookups Worker (spec 007, DR-0014): runs every 5 minutes, has no routes, and shares the
  * app's D1 and R2. The app's SvelteKit adapter can't take a scheduled handler, so this is its
  * own small Worker (research R1). Deployed with `wrangler deploy -c wrangler.lookups.jsonc`.
  */

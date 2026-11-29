@@ -1,5 +1,5 @@
 /**
- * Saved source responses and a seeded library for the spec 006 lookups tests. `fetch` is
+ * Saved source responses and a seeded library for the spec 007 lookups tests. `fetch` is
  * answered from fixtures/sources.json, so no request leaves a test.
  */
 import { readFileSync } from 'node:fs';

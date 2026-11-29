@@ -1,5 +1,5 @@
 /**
- * The lookup queue in D1 (spec 006 data-model "Life of a lookup"). State lives here, so a run
+ * The lookup queue in D1 (spec 007 data-model "Life of a lookup"). State lives here, so a run
  * that stops halfway loses nothing (FR-007).
  */
 

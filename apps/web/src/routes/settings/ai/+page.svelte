@@ -1,6 +1,6 @@
 <!--
 	Settings (operator view, constitution III). AI: today's use against the daily ceiling, the
-	on/off switch for every AI feature, and where your content goes. Author details (spec 006),
+	on/off switch for every AI feature, and where your content goes. Author details (spec 007),
 	on a mirror deployment only. Plain words, no gauges.
 -->
 <script lang="ts">

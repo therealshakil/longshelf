@@ -28,9 +28,8 @@ export default defineConfig({
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
 			adapter: adapter({ platformProxy: { remoteBindings } }),
-			// Root-relative asset paths: offline, the service worker serves the cached start page
-			// for every URL, and relative paths ("./_app/…") break on deeper pages such as
-			// /library/authors/<id> (found by spec 006's offline e2e).
+			// Offline, every page is answered with the cached start page. Relative asset paths in it
+			// ("./_app/…") would resolve under the deeper address and leave a blank screen.
 			paths: { relative: false }
 		})
 	],

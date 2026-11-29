@@ -10,9 +10,10 @@ exists, its `tasks.md` is the source of truth and the list here is not updated.
 | 001 | [Visual design](../specs/001-visual-design/spec.md): calm, ND-friendly design system + per-element design pages | calm-ds constitution | MVP built (US1+US2); US4 superseded by 002 |
 | 002 | [Redesigned screens and AI features](../specs/002-redesign-and-ai/spec.md) (DR-0002, DR-0003) | 001 | Built and design signed off 2026-11-23 on sample data. Not deployed. Story so far (T053) and AI search (T061–T063) are parked; plain search shipped instead (DR-0008) |
 | 003 | [Library mirror](../specs/003-library-mirror/spec.md) (Phase 1 below) | 002 | Done 2026-11-25. Deployed 2026-11-24; the owner's 670 books are online at library.longshelf.app |
-| 004 | [Reading offline and across devices](../specs/004-reading/spec.md) (Phase 2) | 003 | Built 2026-11-27, in review (PR #2). FR-009 revised 2026-11-27: the most recently read place wins, places further on are offered once. Left: the owner's device check (T028), deploy (T030) |
+| 004 | [Reading offline and across devices](../specs/004-reading/spec.md) (Phase 2) | 003 | Merged 2026-11-27, approved by the owner 2026-11-28. FR-009 revised 2026-11-27: the most recently read place wins, places further on are offered once. Left: deploy (T030) |
 | 005 | Device progress (Phase 3) | 004, spike | not started |
-| 006 | [Richer library data from Open Library](../specs/006-open-library/spec.md) | 003 | Locked 2026-11-27 (Wikipedia and Wikidata content per DR-0005, Open Library matching, runs in the mirror). Plan drafted 2026-11-28; DR-0014 accepted by the owner the same day; [tasks](../specs/006-open-library/tasks.md) ready, starting with the T001–T002 spike |
+| 006 | [Offline mode](../specs/006-offline-mode/spec.md): quieter Download, Downloaded tab, offline marking, cover stand-in | 004 | Design approved 2026-11-28 (`design-mocks/offline-mode.html`). Spec locked 2026-11-28; built 2026-11-28 on `006-offline-mode`. Finish review 2026-11-29: ship; DESIGN.md recorded. Owner checked it on the phone preview and approved; merged to main 2026-11-29 (PR #3). Not yet deployed |
+| 007 | [Richer library data from Open Library](../specs/007-open-library/spec.md) | 003 | Locked 2026-11-27, amended 2026-11-28 (title and author fallback, SC-001 50%). DR-0014 accepted. Built 2026-11-29 on `006-open-library` (PR #4), 35 of 36 [tasks](../specs/007-open-library/tasks.md); renumbered from 006 after offline mode took that number. Left: deploy and first fill with the owner (T036) |
 
 ## Spike (manual, on the desktop with the Kobo; record findings here)
 - [ ] Install Kobo Utilities, configure columns, confirm store and restore round-trip a position.
@@ -99,14 +100,14 @@ licence-free synthetic one: 670 records, 1.2 MB.
 - **(b) foliate-js and `Range`:** from the source (`vendor/foliate-js/view.js` `fetchFile`), a URL is fetched whole and read as a Blob, so it never sends `Range`. A cached full 200 response is all it needs. The smoke test (T008) proves the offline open.
 - **(c) `persist()` / `estimate()`, Chromium, fresh test origin:** `persist()` false (no interaction history, as MDN describes); quota about 10.7 GB here. The owner's phones (Android and iPhone) are read off the storage page during the preview check: it shows whether downloads are kept (T002 folded into T028).
 
-## Spike log: spec 006 T001 (deployed lookups Worker, 2026-11-28)
+## Spike log: spec 007 T001 (deployed lookups Worker, 2026-11-28)
 
 - A second Worker with a cron, sharing the app's D1 and R2: works. It read 670 books, and wrote and deleted an R2 object.
 - 40 paced Open Library requests in one run: 34 ms CPU, 44 s wall time, outcome `ok`.
   That's over the Free plan's 10 ms, and Cloudflare didn't stop it, but that isn't something to rely on.
 - **Result:** 10 requests a run, cron every 5 minutes (DR-0014 update). The spike Worker was deleted.
 
-## Spike log: spec 006 T002 (owner's library, read-only, 2026-11-28)
+## Spike log: spec 007 T002 (owner's library, read-only, 2026-11-28)
 
 Run from the laptop with a throwaway script: Open Library search by ISBN, then one Wikidata query per
 25 Open Library author IDs (P648). 544 requests in all. Counts only:

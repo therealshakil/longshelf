@@ -1,5 +1,5 @@
 /**
- * Pairs a Calibre author with an Open Library author on the same work (spec 006 FR-004,
+ * Pairs a Calibre author with an Open Library author on the same work (spec 007 FR-004,
  * research R9). Only names on a shared book are compared; no match is better than a wrong one.
  */
 

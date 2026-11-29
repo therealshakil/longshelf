@@ -1,8 +1,8 @@
 # Implementation Plan: Author details and first-published years
 
-**Branch**: `006-open-library` | **Date**: 2026-11-28 | **Spec**: [spec.md](spec.md)
+**Branch**: `007-open-library` | **Date**: 2026-11-28 | **Spec**: [spec.md](spec.md)
 
-**Input**: Feature specification from `specs/006-open-library/spec.md`
+**Input**: Feature specification from `specs/007-open-library/spec.md`
 
 ## Summary
 
@@ -93,7 +93,7 @@ scheduled handler (R1). Calibre is read-only. No device specifics. No new depend
 ### Documentation (this feature)
 
 ```text
-specs/006-open-library/
+specs/007-open-library/
 ├── spec.md
 ├── plan.md               # this file
 ├── research.md           # R1–R10

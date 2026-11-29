@@ -7,7 +7,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import type { MirrorCatalog } from '@longshelf/shared/library/catalog';
 
-// Spec 006 T026, T029, T033 (on demand: `pnpm test:e2e:mirror`): a mirror build seeded with the
+// Spec 007 T026, T029, T033 (on demand: `pnpm test:e2e:mirror`): a mirror build seeded with the
 // test library and a details document for Bram Stoker, written straight into the local D1 and
 // R2 as the lookups Worker would. Nothing here calls an outside source.
 const ROOT = join(import.meta.dirname, '../../../..');

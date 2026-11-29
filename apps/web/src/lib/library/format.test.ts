@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { agoLabel, publicationLine, restingNote } from './format.ts';
 
-describe('publicationLine (spec 006 T027)', () => {
+describe('publicationLine (spec 007 T027)', () => {
 	it('shows both years when the work is older than the edition', () => {
 		expect(publicationLine({ firstYear: '1813', pubYear: '2003', formats: ['EPUB'] })).toBe(
 			'First published 1813 · This edition 2003 · English · EPUB'
@@ -25,7 +25,7 @@ describe('publicationLine (spec 006 T027)', () => {
 	});
 });
 
-describe('Settings wording (spec 006 T030)', () => {
+describe('Settings wording (spec 007 T030)', () => {
 	const now = new Date('2026-11-29T12:00:00Z');
 	it('says how long ago lookups last ran', () => {
 		expect(agoLabel('2026-11-29T11:59:40Z', now)).toBe('just now');
