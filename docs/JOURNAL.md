@@ -928,3 +928,9 @@
 - **Public access probe (T015):** `pnpm --filter web test:access <url> --public [--target showcase]` checks reads are open, personal routes answer 404, writes and unknown API paths are refused, and no response sets a cookie.
 - **Identity refusal e2e (T021):** the mirror suite now uploads a copy of the test library with its own library id and expects exit 5, with nothing changed.
 - **Mirror e2e:** 12 of 12 pass on the branch, including the new identity refusal (T021).
+
+## 2026-11-29: Spec 008, the first real fill (DocSouth, scratch folder)
+
+- **T027:** all 34 DocSouth books filled into a scratch library, never the personal one: 34 added, 0 failed. A second run added nothing and touched nothing (SC-004a for this source).
+- **Two fixes found by the run:** Calibre rendered a mostly blank first page as the cover of books with no original cover, so those now go in as an empty record plus the EPUB, with no cover, and the app's typeset binding shows. And the title shortening cut after initials and "Rev." ("Life of George M"); it no longer does.
+- **Checked:** exactly the 11 books with an original cover have one (Henry Box Brown's 1851 cloth cover among them); illustrations are inside the EPUBs; the UNC CC BY credit is the last thing in each book, after "FINIS."

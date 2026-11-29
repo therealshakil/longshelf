@@ -92,7 +92,7 @@ mirror e2e identity refusal, the access probe's public variant).
 - [X] T024 [P] [US2] `packages/sync-cli/src/fill/sources.ts`: Standard Ebooks EPUB from the book's download link on its page; Gutenberg EPUB from a mirror (research R9; confirm the mirror path on the first run and record it); a 2-second pause between network requests; a clear reason on any failure. Tests with a stubbed fetch.
 - [X] T025 [US2] `packages/sync-cli/src/fill/calibre-write.ts`: in a temp folder, then one `calibredb add --with-library <folder>`; then `calibredb set_metadata` for the source identifier, language and tags; refuse if Calibre has the library open (the contract's message); create the library if the folder is new and empty.
 - [X] T026 [US2] `longshelf fill` in `packages/sync-cli/src/main.ts` and `packages/sync-cli/src/fill/run.ts` per contracts/cli.md: refuse the `private` target's folder; skip books whose source identifier exists (reruns change nothing, the owner's edits stand); `--only`, `--dry-run`; Ctrl-C finishes or drops the book in hand; end report (added, skipped, failed with reason, book count); exit 0, or 6 when some failed (`EXIT.someFailed = 6`).
-- [ ] T027 [US2] Run quickstart §1 on DocSouth only into a scratch folder (never the personal library); open the result in Calibre and check Henry Box Brown's cover and colophon; record in `docs/JOURNAL.md`.
+- [X] T027 [US2] Run quickstart §1 on DocSouth only into a scratch folder (never the personal library); open the result in Calibre and check Henry Box Brown's cover and colophon; record in `docs/JOURNAL.md`.
 
 ### Deploy
 
