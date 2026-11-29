@@ -4,7 +4,7 @@
 
 **Created**: 2026-11-28
 
-**Status**: Draft (locked, then reopened by the owner 2026-11-29 for how the showcase Calibre library is kept apart)
+**Status**: Locked (owner, 2026-11-29, after the amendment for a separate showcase Calibre library)
 
 **Input**: User description: "Spec 007, public showcase library. A second, public deployment of
 Longshelf on its own subdomain that anyone can browse and read without signing in. It holds
