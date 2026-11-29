@@ -872,3 +872,6 @@
 - **Every work step failed** with "Illegal invocation": the run stored the global `fetch` on its context and called it as `ctx.fetch(...)`, which the Workers runtime refuses. Tests passed their own `fetch`, so none caught it. Nothing was written; 351 books were pushed back an hour.
 - **Fix:** the global `fetch` is wrapped. A new test stubs a `fetch` that refuses the wrong `this`, as Workers does, and fails without the fix.
 - **Lesson:** a dependency injected for tests needs one test on the real default too.
+- **Deployed the fix** (lookups version 7ec62b34, then 5d632416 with status logging) and reset the queue's back-off: 532 books due, none failed since.
+- **Open Library now refuses the Worker:** every run gets `521` with `Retry-After: 120`, and the source rests as designed, so nothing is lost. The same search answers 200 from the laptop (IPv4; Open Library has no IPv6), and from a Worker on 2026-11-28 (T001). Likely Open Library refusing Cloudflare's addresses.
+- **Owner:** wait a day, then decide. Paths if it persists: ask Open Library, or move the Open Library step to the CLI (a spec amendment to FR-001).
