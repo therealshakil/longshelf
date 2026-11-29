@@ -788,3 +788,33 @@
 - **Tests:** 15 unit tests for downloads (partial body, size mismatch, quota, offline, update keeps the old copy until the new one is stored); the FR-016 smoke test passes in the full e2e run (53 passed).
 - **Known limit (spec 003 behaviour):** offline, a full page load of a deep address gets the cached start page; moving around inside the app works. The installed app always starts at Home, so reading offline works as intended.
 - **Found by the checks:** the token-only rule (no raw radius, no transitions) and the catalogue rule (every component has a design page): added `design/download-button` and `design/offline-note`.
+
+## 2026-11-28: Spec 004 approved; the app starts offline
+
+- **T028:** the owner approved spec 004 on their devices. Left: deploy (T030).
+- **Owner's report:** offline, the app was blocked entirely on startup. Two causes, both on a mirror build:
+  - The cached start page used relative asset paths (`./_app/…`). Served for a deeper address offline, such as a book page or the reader, they resolved under it and the screen stayed blank. Fixed with `paths.relative: false`. This also removes the 2026-11-25 known limit: a full load of any address now works offline.
+  - On a weak signal, requests don't fail, they just never answer, and the service worker and layout waited on them with no limit. Now the network gets 2 seconds before the saved copy answers, and a slow answer still finishes and is kept for next time. The AI check is skipped offline and limited to 3 seconds; reading places to 4. Layout data loads side by side.
+- **Measured:** with every request hanging, Home, Library and a book page open in under 7 seconds (before: never).
+- **Test:** `pnpm test:e2e:mirror` gains "the app starts offline and on a weak signal, at any page".
+- **Still open:** the owner finds offline navigation and viewing saved content poor in general. Specifics to gather before any design.
+
+## 2026-11-28: Offline mode design pass (mock for approval)
+
+- **Owner's choices:** a Downloaded tab in the Library (last, icon only, set apart on the right after a hairline, kept in view on phones); offline, books not on the device are dimmed and labelled "Needs a connection", in shelves and search; a monochrome typeset binding where a cover isn't available; a quieter, icon-only Download on the book page, like music apps.
+- **Mock:** `design-mocks/offline-mode.html`, made with impeccable, light and dark, phone and desktop. **Approved by the owner 2026-11-28** (after: menu line "Opens with no connection" removed; Downloaded tab moved last, icon only).
+- **Research:** web.dev offline UX guidelines; Kindle's All / Downloaded split; Apple Music's Downloaded section; Spotify's and Apple Music's single download icon.
+
+## 2026-11-28: Spec 006 built (offline mode)
+
+- **Branch:** `006-offline-mode`, from `offline-start`, so the owner needn't merge first (T002 changed).
+- **Built:** a Downloaded tab, last and icon only, sticky on phones; offline marking ("Needs a connection", faded cover) in shelves, search and Home, from one shared offline signal the header also uses; the book page's Download as one round icon with a progress ring, a tick and a small menu; a downloaded book keeps its cover (FR-021); a `Cover` component with the typeset binding for any missing cover. New token `cover-away`.
+- **Found while building:**
+  - A class named `ring` drew a square box: it's also a Tailwind utility. Renamed.
+  - An image that fails before the page is interactive never fires `onerror`; `Cover` checks `complete` and `naturalWidth` once mounted.
+  - Long words split on the binding; the title now sizes to its longest word.
+  - axe flagged a faded binding's text. A faded photo is a picture, but the binding is real text, so it steps back with paler paper and muted words instead of opacity.
+  - Offline, a downloaded book's link still says "(on this device)" to screen readers.
+- **Not changed:** periodical issues keep their own approved binding (publication and date). Details already listed file sizes (spec 003).
+- **Tests:** 2 new unit files (cover initial, Downloaded order), cover-keeping in `downloads.test.ts`, `offline-mode.spec.ts` (download, tab, offline marking, cover fallback), and the new states in the a11y matrix. Unit, lint, typecheck, everyday e2e and the new a11y checks pass.
+- **Left:** impeccable finish review (T029), docs (T028), the owner's phone check (T030).

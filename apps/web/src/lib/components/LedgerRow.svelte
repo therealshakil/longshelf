@@ -7,7 +7,11 @@
 	import { resolve } from '$app/paths';
 	import ArrowRight from '@lucide/svelte/icons/arrow-right';
 	import type { BookWithPositions } from '@longshelf/shared/library';
+	import CloudOff from '@lucide/svelte/icons/cloud-off';
+	import Cover from '#lib/components/Cover.svelte';
 	import { daysAway, deviceName, splitPositions } from '#lib/library/format.ts';
+	import { onDevice } from '#lib/offline/on-device.svelte.ts';
+	import { connection } from '#lib/offline/connection.svelte.ts';
 
 	let {
 		item,
@@ -19,18 +23,25 @@
 	const pos = $derived(splitPositions(item.positions));
 	const away = $derived(pos.here ? daysAway(pos.here.readAt, now) : 0);
 	const readHref = $derived(resolve('/read/[id]', { id: book.id }));
+	// Spec 006: offline, a book that isn't on this device says so before it is tapped.
+	const unavailable = $derived(connection().offline && !onDevice().has(book.id));
 </script>
 
 <li class="row">
 	<span class="cover" aria-hidden="true">
-		{#if book.cover}<img src={book.cover.url} alt="" />{/if}
+		<Cover {book} away={unavailable} />
 	</span>
 	<div class="body">
-		<a class="title" href={readHref}>{book.title}</a>
+		<a class="title" class:muted={unavailable} href={readHref}
+			>{book.title}{#if unavailable}<span class="sr-only">. Needs a connection</span>{/if}</a
+		>
 		{#if pos.here}
 			<span class="num"><b>{pos.here.percent}%</b>{pos.here.chapterLabel}</span>
 		{/if}
 		<span class="author">{book.authors[0]?.name ?? 'Unknown author'}</span>
+		{#if unavailable}
+			<span class="need" aria-hidden="true"><CloudOff class="size-3.5" />Needs a connection</span>
+		{/if}
 		{#if pos.here}
 			<span class="trk" aria-hidden="true"><i style:width="{pos.here.percent}%"></i></span>
 		{/if}
@@ -74,13 +85,19 @@
 		outline: var(--r-focus-width) solid var(--r-focus);
 		outline-offset: var(--r-focus-offset);
 	}
-	.cover img {
-		width: 100%;
-		aspect-ratio: 2 / 3;
-		object-fit: cover;
-		border-radius: var(--r-radius-cover);
-		box-shadow: var(--r-shadow-tile);
-		background: var(--r-surface);
+	.cover {
+		display: block;
+	}
+	.muted {
+		color: var(--r-text-muted);
+	}
+	.need {
+		grid-column: 1 / -1;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		font-size: var(--r-text-xs);
+		color: var(--r-text-muted);
 	}
 	.body {
 		display: grid;

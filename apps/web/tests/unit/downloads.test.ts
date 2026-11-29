@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
 	BOOKS_CACHE,
+	COVERS_CACHE,
 	DownloadError,
 	PERSISTED_KEY,
 	download,
@@ -30,6 +31,11 @@ function fakeCaches(opts: { quota?: number } = {}) {
 				if (opts.quota != null && used + body.byteLength > opts.quota)
 					throw new DOMException('full', 'QuotaExceededError');
 				m.set(url(k), { body, headers: new Headers(res.headers) });
+			},
+			async add(k: RequestInfo | URL) {
+				const res = await fetch(k);
+				if (!res.ok) throw new TypeError('add failed');
+				await this.put(k, res);
 			},
 			async match(k: RequestInfo | URL) {
 				const e = m.get(url(k));
@@ -97,6 +103,35 @@ beforeEach(() => {
 	);
 });
 afterEach(() => vi.unstubAllGlobals());
+
+describe('keeping the cover (spec 006 FR-021)', () => {
+	it('stores the cover with the book', async () => {
+		vi.stubGlobal(
+			'fetch',
+			vi.fn(async (u: string) =>
+				String(u).startsWith('/api/covers/') ? new Response('img') : bookResponse(300_000)
+			)
+		);
+		await download(req({ coverUrl: '/api/covers/c1' }));
+		const covers = await caches.open(COVERS_CACHE);
+		expect(await covers.match('/api/covers/c1')).toBeTruthy();
+	});
+
+	it('still downloads when the cover fails', async () => {
+		vi.stubGlobal(
+			'fetch',
+			vi.fn(async (u: string) =>
+				String(u).startsWith('/api/covers/')
+					? new Response('', { status: 500 })
+					: bookResponse(300_000)
+			)
+		);
+		await expect(download(req({ coverUrl: '/api/covers/c1' }))).resolves.toMatchObject({
+			bookId: 'b1'
+		});
+		expect(await list()).toHaveLength(1);
+	});
+});
 
 describe('download', () => {
 	it('stores the file with its details in headers', async () => {

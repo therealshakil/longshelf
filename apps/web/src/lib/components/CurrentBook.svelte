@@ -7,7 +7,11 @@
 	import { resolve } from '$app/paths';
 	import ArrowRight from '@lucide/svelte/icons/arrow-right';
 	import type { BookWithPositions } from '@longshelf/shared/library';
+	import CloudOff from '@lucide/svelte/icons/cloud-off';
+	import Cover from '#lib/components/Cover.svelte';
 	import { deviceName, lastReadLabel, splitPositions } from '#lib/library/format.ts';
+	import { onDevice } from '#lib/offline/on-device.svelte.ts';
+	import { connection } from '#lib/offline/connection.svelte.ts';
 
 	let { item, now = new Date() }: { item: BookWithPositions; now?: Date } = $props();
 
@@ -15,16 +19,21 @@
 	const pos = $derived(splitPositions(item.positions));
 	const readHref = $derived(resolve('/read/[id]', { id: book.id }));
 	const bookHref = $derived(resolve('/book/[id]', { id: book.id }));
+	// Spec 006: offline, a book that isn't on this device says so before it is tapped.
+	const unavailable = $derived(connection().offline && !onDevice().has(book.id));
 </script>
 
 <article class="current" aria-labelledby="current-title">
 	<a class="cover" href={readHref} tabindex="-1" aria-hidden="true">
-		{#if book.cover}<img src={book.cover.url} alt="" />{/if}
+		<Cover {book} away={unavailable} large lazy={false} />
 	</a>
 	<div class="text">
 		<div>
 			<h2 id="current-title" class="title"><a href={bookHref}>{book.title}</a></h2>
 			<p class="author">{book.authors[0]?.name ?? 'Unknown author'}</p>
+			{#if unavailable}
+				<p class="need"><CloudOff class="size-4" aria-hidden="true" />Needs a connection</p>
+			{/if}
 		</div>
 		<dl class="meta">
 			{#if pos.here}
@@ -56,13 +65,16 @@
 		gap: 3.75rem;
 		align-items: stretch;
 	}
-	.cover img {
-		width: 100%;
-		aspect-ratio: 2 / 3;
-		object-fit: cover;
-		border-radius: var(--r-radius-cover);
-		box-shadow: var(--r-shadow-cover);
-		background: var(--r-surface);
+	.cover {
+		display: block;
+	}
+	.need {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		margin-top: 0.5rem;
+		font-size: var(--r-text-sm);
+		color: var(--r-text-muted);
 	}
 	.text {
 		display: flex;

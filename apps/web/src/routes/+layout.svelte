@@ -4,6 +4,7 @@
 	import AppHeader from '#lib/components/AppHeader.svelte';
 	import { SYNCS_PLACES } from '#lib/library/index.ts';
 	import { flush, flushNow, onSendResult } from '#lib/reader/outbox.ts';
+	import { setOffline } from '#lib/offline/connection.svelte.ts';
 	import type { LayoutProps } from './$types';
 
 	let { children, data }: LayoutProps = $props();
@@ -49,6 +50,10 @@
 				? { ...data.sync, state: 'attention' as const, reason: 'sign-in' as const }
 				: data.sync
 	);
+
+	// Shelves, search and the Download control mark books by the same state the header shows
+	// (spec 006 R1).
+	$effect(() => setOffline(sync.state === 'offline'));
 
 	const path = $derived(page.url.pathname);
 	// The reader and the design catalogue have their own frames.

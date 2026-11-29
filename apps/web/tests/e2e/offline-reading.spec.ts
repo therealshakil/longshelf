@@ -37,7 +37,9 @@ test('a downloaded book opens and reads with no connection', async ({ page, cont
 	await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
 
 	await page.getByRole('button', { name: /^Download/ }).click();
-	await expect(page.getByText(/^On this device/)).toBeVisible({ timeout: 15_000 });
+	await expect(page.getByRole('button', { name: 'On this device. Options' })).toBeVisible({
+		timeout: 15_000
+	});
 
 	await context.setOffline(true);
 
