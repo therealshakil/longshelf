@@ -866,3 +866,9 @@
 - **Access probe passes,** now including `/api/details`, `/api/details/status` and `/api/portraits/<sha>`.
 - **Upload:** the dry run showed 14 new books, 646 updated (their ISBNs) and 10 removed.
 - **Uploaded:** 14 books (608 MB), 646 updated, 10 removed, 0 problems. Lookups start on the next scheduled run.
+
+## 2026-11-29: Spec 007 lookups failing live, fixed
+
+- **Every work step failed** with "Illegal invocation": the run stored the global `fetch` on its context and called it as `ctx.fetch(...)`, which the Workers runtime refuses. Tests passed their own `fetch`, so none caught it. Nothing was written; 351 books were pushed back an hour.
+- **Fix:** the global `fetch` is wrapped. A new test stubs a `fetch` that refuses the wrong `this`, as Workers does, and fails without the fix.
+- **Lesson:** a dependency injected for tests needs one test on the real default too.
