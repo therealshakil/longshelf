@@ -96,7 +96,7 @@ mirror e2e identity refusal, the access probe's public variant).
 
 ### Deploy
 
-- [ ] T028 [US2] `docs/DEPLOY.md` showcase section: resources (T004), the showcase Access setup for uploads only (a Service Auth policy for the CLI's token on `/api/ingest/*`, nothing in front of reading), the `showcase` target, `pnpm run deploy:showcase`, how to reset a mirror's identity deliberately with `wrangler d1 execute`.
+- [X] T028 [US2] `docs/DEPLOY.md` showcase section: resources (T004), the showcase Access setup for uploads only (a Service Auth policy for the CLI's token on `/api/ingest/*`, nothing in front of reading), the `showcase` target, `pnpm run deploy:showcase`, how to reset a mirror's identity deliberately with `wrangler d1 execute`.
 - [ ] T029 [US2] With the owner: create `~/Calibre Showcase`, set the `showcase` target, fill all 451 books, upload to `diaspora.longshelf.org`; record counts and time in `docs/JOURNAL.md` (SC-004a). Then upload the private library once so it gets its identity row.
 
 **Checkpoint**: the showcase library exists and is online; crossed uploads are refused both ways.

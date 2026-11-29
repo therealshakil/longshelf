@@ -127,6 +127,81 @@ repository URL; set `LOOKUPS_CONTACT` in its config to use your own.
 Settings shows how it's doing and has its off switch, which removes what it fetched.
 PR previews and the public showcase get no lookups Worker (spec 007 FR-013).
 
+## A public library (spec 008)
+
+A public library is the same app deployed a second time, with its own D1, R2 and upload key, in the
+same Cloudflare account. Anyone can read it; only the upload command can change it. The first is
+`diaspora.longshelf.org` (DR-0015). Its config is `apps/web/wrangler.showcase.jsonc`.
+
+Before it's public, record the cost check in this file (spec 008 FR-016, task T036): it shares the
+account's free daily limits with the private library (spec 008 research R1).
+
+1. **Resources** (once):
+
+   ```sh
+   cd apps/web
+   pnpm exec wrangler d1 create longshelf-diaspora
+   pnpm exec wrangler r2 bucket create longshelf-diaspora
+   ```
+
+   Put the D1 id in `wrangler.showcase.jsonc` in place of `SET-FROM-T004`.
+
+2. **Deploy:** `pnpm run deploy:showcase`. It builds with `LONGSHELF_LIBRARY=public`, applies the
+   migrations to `longshelf-diaspora`, and deploys. `PUBLIC_READING` is `"1"` in that config only;
+   any other value keeps the private rules, so nothing opens by accident.
+
+3. **Access for uploads only.** In [Zero Trust](https://one.dash.cloudflare.com) → Access →
+   Applications → Add → Self-hosted: domain `diaspora.longshelf.org`, path `api/ingest`. One policy:
+   **Service Auth**, include a new service token `longshelf-showcase-cli` (its own key, not the
+   private library's). Don't put an Access app on the whole site: reading must stay open. Then the
+   Worker's secrets, from this app's **Application values**:
+
+   ```sh
+   pnpm exec wrangler secret put ACCESS_TEAM_DOMAIN -c wrangler.showcase.jsonc
+   pnpm exec wrangler secret put ACCESS_AUD -c wrangler.showcase.jsonc
+   pnpm exec wrangler secret put CLI_CLIENT_ID -c wrangler.showcase.jsonc
+   ```
+
+   The Worker checks the token itself and refuses uploads without it, even if Access is off.
+
+4. **Its own Calibre library**, never your personal one. Fill it from the list, then point a target
+   at it:
+
+   ```sh
+   pnpm longshelf fill --library ~/Calibre\ Showcase --list docs/showcase/first-release.csv --dry-run
+   pnpm longshelf fill --library ~/Calibre\ Showcase --list docs/showcase/first-release.csv
+   pnpm longshelf config set --target showcase url https://diaspora.longshelf.org
+   pnpm longshelf config set --target showcase client-id <id>
+   pnpm longshelf config set --target showcase client-secret <secret>
+   pnpm longshelf config set --target showcase library ~/Calibre\ Showcase
+   pnpm longshelf library --target showcase
+   ```
+
+   The fill goes one book at a time with a pause, so the first run takes a while. Run it again to
+   pick up any that failed; books already in are skipped. Close Calibre, or switch it to another
+   library, while it runs. Switch Calibre back to your own library before syncing the Kobo.
+
+5. **Prove it:**
+
+   ```sh
+   pnpm --filter web test:access https://diaspora.longshelf.org --public --target showcase
+   pnpm --filter web test:access https://library.longshelf.app
+   ```
+
+   The first checks that reads are open and every write is refused; the second that the private
+   library is still closed.
+
+**Which library a mirror belongs to.** Every mirror remembers the Calibre library it was first filled
+from and refuses uploads from any other (exit 5, naming both). Your private library records its own
+on its next upload. To move a mirror to a different library on purpose, clear the record, then upload:
+
+```sh
+pnpm exec wrangler d1 execute longshelf-diaspora --remote -c wrangler.showcase.jsonc \
+  --command "DELETE FROM mirror_identity"
+```
+
+The CLI never does this itself.
+
 ## 7. PR previews and GitHub checks (DR-0012)
 
 Every pull request is checked (lint, types, unit tests, build). Pull requests from branches in
