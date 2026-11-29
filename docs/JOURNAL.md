@@ -865,3 +865,4 @@
 - **Merged** PR #4 and deployed from a tree identical to main: app version 868ae086, and `longshelf-lookups` version 88b30160 on its `*/5 * * * *` schedule. Migration `0006_lookups.sql` applied.
 - **Access probe passes,** now including `/api/details`, `/api/details/status` and `/api/portraits/<sha>`.
 - **Upload:** the dry run showed 14 new books, 646 updated (their ISBNs) and 10 removed.
+- **Uploaded:** 14 books (608 MB), 646 updated, 10 removed, 0 problems. Lookups start on the next scheduled run.
