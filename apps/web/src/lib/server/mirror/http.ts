@@ -11,7 +11,15 @@ import {
 	type BlobKind
 } from '@longshelf/shared/ingest';
 import { BlobError, type Store } from './blobs.ts';
+import { publicReadingFrom } from './gate.ts';
 import { IngestError } from './ingest.ts';
+import type { Visibility } from './serve.ts';
+
+/** `public` on a public library (`PUBLIC_READING` exactly "1", spec 008), `private` otherwise. */
+export function visibility(): Visibility {
+	const e = env as unknown as Partial<Record<string, unknown>>;
+	return publicReadingFrom(e.PUBLIC_READING) ? 'public' : 'private';
+}
 
 export function mirrorStore(): Store {
 	const e = env as Partial<Env>;

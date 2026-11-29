@@ -899,3 +899,10 @@
 - **Book source:** `Book.source` (`standardebooks`, `gutenberg`, `docsouth`) and `sourceInfo()` with each source's name, link, licence and the UNC credit for DocSouth (T006).
 - **Public build mode:** `LONGSHELF_LIBRARY=public` reads the mirror catalogue like `mirror` but never syncs places and never asks for AI (T007).
 - **Gate:** three outcomes now: allow, refuse (403) and not here (404). With `PUBLIC_READING` exactly "1", pages, the catalogue, covers and files are open to anyone; uploads still need the CLI token; progress, AI, details and portraits answer 404; any other API path is refused. Local runs of a public build get the public rules too, so tests see what visitors see (T008). 10 gate tests.
+
+## 2026-11-29: Spec 008 build, public reading (server side)
+
+- **Caching (T010):** covers and files are `public, max-age=31536000, immutable` on a public library, `private` as before on the private one. The catalogue is one address with an ETag, so the contract was corrected: `public, max-age=300`, then revalidated. Files stay behind the Worker, so R2 reads can't pass its daily limit.
+- **Personal features off (T011):** most already followed from the public mode (no place sync, no AI, so no suggestions and no "further on" offer). The AI and author-details settings page answers 404 on a public library. The storage page stays: it's about the visitor's own device.
+- **No cookies (T012):** nothing in the app sets one; the e2e will assert it.
+- **Worktree:** the foliate-js submodule needed `git submodule update --init` in the fresh worktree. Type check clean.

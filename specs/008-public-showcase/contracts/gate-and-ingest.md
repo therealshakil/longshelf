@@ -25,8 +25,10 @@ Rules:
 | Response | `cache-control` |
 |---|---|
 | `/api/covers/<sha>`, `/api/files/<sha>`, thumbnails | `public, max-age=31536000, immutable` (keyed by SHA-256) |
-| `/api/catalog` (the pointer to the current catalogue) | `public, max-age=300` |
-| the catalogue document itself (by SHA) | `public, max-age=31536000, immutable` |
+| `/api/catalog` (the current catalogue, with its SHA as the ETag) | `public, max-age=300`; revalidated by ETag after that |
+
+(Corrected while building, 2026-11-29: the catalogue is one address with an ETag, not a pointer
+plus a separate document.)
 
 The private library keeps today's `private` caching.
 

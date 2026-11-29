@@ -93,3 +93,37 @@ describe('files', () => {
 		expect((await serveFile(store, sha, req(), null)).status).toBe(404);
 	});
 });
+
+describe('caching, private and public (spec 008 contracts/gate-and-ingest.md)', () => {
+	it('keeps the private library private, and lets shared caches keep a public one', async () => {
+		const cat = await stored('catalog', '{"version":1}');
+		await store.db
+			.prepare(
+				"INSERT INTO catalog (id, sha256, book_count, committed_at) VALUES (1, ?, 0, '2026-11-29')"
+			)
+			.bind(cat)
+			.run();
+		const cover = await stored('cover', 'jpeg bytes');
+		const file = await stored('file', 'epub bytes');
+
+		expect((await serveCatalog(store, req())).headers.get('cache-control')).toBe(
+			'private, no-cache'
+		);
+		expect((await serveCover(store, cover, true)).headers.get('cache-control')).toBe(
+			'private, max-age=31536000, immutable'
+		);
+		expect((await serveFile(store, file, req(), null)).headers.get('cache-control')).toBe(
+			'private, max-age=31536000, immutable'
+		);
+
+		const pubCat = await serveCatalog(store, req(), 'public');
+		expect(pubCat.headers.get('cache-control')).toBe('public, max-age=300');
+		expect(pubCat.headers.get('etag')).toBe(`"${cat}"`);
+		expect((await serveCover(store, cover, true, 'public')).headers.get('cache-control')).toBe(
+			'public, max-age=31536000, immutable'
+		);
+		expect(
+			(await serveFile(store, file, req(), null, 'public')).headers.get('cache-control')
+		).toBe('public, max-age=31536000, immutable');
+	});
+});
