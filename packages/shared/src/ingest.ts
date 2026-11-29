@@ -29,7 +29,21 @@ export const PlanBookSchema = z.object({
 });
 export type PlanBook = z.infer<typeof PlanBookSchema>;
 
-export const PlanRequestSchema = z.object({ books: z.array(PlanBookSchema) });
+/** The Calibre library an upload comes from: its `library_id` and folder name (spec 008 FR-003a). */
+export const LibraryIdentitySchema = z.object({
+	id: z.string().min(1),
+	name: z.string().optional()
+});
+export type LibraryIdentity = z.infer<typeof LibraryIdentitySchema>;
+
+/**
+ * `library` is required by the server (spec 008); it's optional here only so an older CLI gets a
+ * plain "update the CLI" answer instead of a schema error.
+ */
+export const PlanRequestSchema = z.object({
+	library: LibraryIdentitySchema.optional(),
+	books: z.array(PlanBookSchema)
+});
 export type PlanRequest = z.infer<typeof PlanRequestSchema>;
 
 export const PlanResponseSchema = z.object({

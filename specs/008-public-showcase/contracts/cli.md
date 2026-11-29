@@ -16,7 +16,9 @@ longshelf targets
 - A target without `library` stops with: "Target \"showcase\" has no library. Set one with:
   longshelf config set --target showcase library <folder>". Calibre's last-opened library is never
   used.
-- `--library` is removed from `longshelf library`; the target names the library.
+- `--library <folder>` still works as an explicit override of the target's library (the e2e tests
+  and preview seeding use it). What's gone is the silent fallback to Calibre's last-opened library.
+  (Changed while building, 2026-11-29.)
 - The upload sends the library's `library_id` and folder name (see
   [gate-and-ingest.md](gate-and-ingest.md)). A refusal exits with code 5 and the server's message.
 - `longshelf targets` lists each target's name, address and library folder, secrets masked.

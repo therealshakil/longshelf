@@ -27,15 +27,15 @@ export function mirrorStore(): Store {
 	return { db: e.DB, bucket: e.BUCKET, images: e.IMAGES };
 }
 
-const problem = (status: number, error: string, detail?: string) =>
-	json(detail ? { error, detail } : { error }, { status });
+const problem = (status: number, error: string, detail?: string, code?: string) =>
+	json({ error, ...(detail ? { detail } : {}), ...(code ? { code } : {}) }, { status });
 
 /** Runs a route body and turns known failures into plain JSON errors. */
 export async function guarded(fn: () => Promise<Response>): Promise<Response> {
 	try {
 		return await fn();
 	} catch (err) {
-		if (err instanceof IngestError) return problem(err.status, err.message, err.detail);
+		if (err instanceof IngestError) return problem(err.status, err.message, err.detail, err.code);
 		if (err instanceof BlobError) return problem(err.status, err.message);
 		if (err instanceof RequestError) return problem(400, err.message);
 		throw err;

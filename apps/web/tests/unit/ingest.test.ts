@@ -22,6 +22,9 @@ beforeEach(() => env.reset());
 
 const hash = (s: string) => sha256Hex(s);
 
+/** The Calibre library every upload in these tests comes from (spec 008 FR-003a). */
+const LIB = { id: '11111111-1111-4111-8111-111111111111', name: 'Test Library' };
+
 /** A book with one EPUB and a cover, whose bytes are derived from its id. */
 async function book(id: string, title = `Book ${id}`) {
 	const epub = `epub:${id}`;
@@ -50,7 +53,7 @@ async function book(id: string, title = `Book ${id}`) {
 
 /** One full run: plan, upload what's missing, write books, upload a catalogue, commit. */
 async function run(books: Awaited<ReturnType<typeof book>>[], confirmRemovals = false) {
-	const p = await plan(store, { books: books.map((b) => b.plan) });
+	const p = await plan(store, { library: LIB, books: books.map((b) => b.plan) });
 	const bytes = Object.assign({}, ...books.map((b) => b.bytes)) as Record<string, string>;
 	for (const sha of p.missingBlobs) {
 		const kind = books.some((b) => b.plan.cover.sha256 === sha) ? 'cover' : 'file';
@@ -104,6 +107,7 @@ describe('ingest', () => {
 	it('reports only a book whose metadata changed', async () => {
 		await run([await book('a'), await book('b')]);
 		const p = await plan(store, {
+			library: LIB,
 			books: [(await book('a')).plan, (await book('b', 'New title')).plan]
 		});
 		expect(p.changedBooks).toEqual(['b']);
@@ -113,10 +117,10 @@ describe('ingest', () => {
 	it('holds the lock against a second plan until it expires', async () => {
 		const books = [(await book('a')).plan];
 		const now = new Date('2026-11-24T10:00:00Z');
-		await plan(store, { books }, now);
-		await expect(plan(store, { books }, now)).rejects.toMatchObject({ status: 409 });
+		await plan(store, { library: LIB, books }, now);
+		await expect(plan(store, { library: LIB, books }, now)).rejects.toMatchObject({ status: 409 });
 		const later = new Date(now.getTime() + LOCK_MS + 1000);
-		await expect(plan(store, { books }, later)).resolves.toHaveProperty('runId');
+		await expect(plan(store, { library: LIB, books }, later)).resolves.toHaveProperty('runId');
 	});
 
 	it('rejects a body that does not match its hash, and accepts a repeat upload', async () => {
@@ -134,7 +138,7 @@ describe('ingest', () => {
 
 	it('refuses books whose files were not uploaded, writing nothing', async () => {
 		const a = await book('a');
-		const p = await plan(store, { books: [a.plan] });
+		const p = await plan(store, { library: LIB, books: [a.plan] });
 		await expect(writeBooks(store, { runId: p.runId, books: [a.ingest] })).rejects.toMatchObject({
 			status: 409
 		});
@@ -185,5 +189,39 @@ describe('ingest', () => {
 		await expect(completeMultipart(store, sha2, 'file', id2, p, 999)).rejects.toBeInstanceOf(
 			BlobError
 		);
+	});
+});
+
+describe('library identity (spec 008 FR-003a)', () => {
+	const OTHER = { id: '22222222-2222-4222-8222-222222222222', name: 'Calibre Showcase' };
+
+	it('remembers the first library and accepts it again', async () => {
+		const a = await book('a');
+		const first = await plan(store, { library: LIB, books: [a.plan] });
+		const row = await store.db
+			.prepare('SELECT library_id, library_name FROM mirror_identity WHERE id = 1')
+			.first<{ library_id: string; library_name: string }>();
+		expect(row).toEqual({ library_id: LIB.id, library_name: LIB.name });
+		await abort(store, first.runId);
+		await expect(plan(store, { library: LIB, books: [a.plan] })).resolves.toHaveProperty('runId');
+	});
+
+	it('refuses another library, naming both, without taking the lock', async () => {
+		const a = await book('a');
+		const first = await plan(store, { library: LIB, books: [a.plan] });
+		await abort(store, first.runId);
+		await expect(plan(store, { library: OTHER, books: [a.plan] })).rejects.toMatchObject({
+			status: 409,
+			code: 'wrong-library',
+			message:
+				'This mirror belongs to the library "Test Library". You sent "Calibre Showcase". Check the target.'
+		});
+		expect(await store.db.prepare('SELECT 1 FROM ingest_run').first()).toBeNull();
+	});
+
+	it('asks an older CLI, which sends no library, to update', async () => {
+		const a = await book('a');
+		await expect(plan(store, { books: [a.plan] })).rejects.toMatchObject({ status: 400 });
+		expect(await store.db.prepare('SELECT 1 FROM mirror_identity').first()).toBeNull();
 	});
 });

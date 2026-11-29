@@ -906,3 +906,9 @@
 - **Personal features off (T011):** most already followed from the public mode (no place sync, no AI, so no suggestions and no "further on" offer). The AI and author-details settings page answers 404 on a public library. The storage page stays: it's about the visitor's own device.
 - **No cookies (T012):** nothing in the app sets one; the e2e will assert it.
 - **Worktree:** the foliate-js submodule needed `git submodule update --init` in the fresh worktree. Type check clean.
+
+## 2026-11-29: Spec 008 build, targets and the library check
+
+- **Library check (T018–T020):** the CLI reads Calibre's `library_id` and sends it with every upload plan. The mirror remembers the first one; any other is refused (409, `code: wrong-library`) before the upload lock is taken, naming both libraries. An older CLI that sends none is told to update. The CLI maps the refusal to exit 5. Each book's source comes from its `standardebooks`, `gutenberg` or `docsouth` identifier.
+- **Targets (T016, T017):** `longshelf library --target showcase`, `config set|show --target`, `longshelf targets`. A target with no library is refused with the next step; there's no fallback to Calibre's last-opened library. A config file from before targets reads as `private` and moves under `targets` on the first write. `--library` stays as an explicit override (the e2e and preview seeding use it); contract updated.
+- **Tests:** 11 ingest, 11 Calibre reader, 7 config, 15 upload; CLI 40 in all.

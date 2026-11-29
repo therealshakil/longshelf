@@ -60,10 +60,14 @@ async function check(res: Response, path: string): Promise<Response> {
 		const problem = (await res.json().catch(() => null)) as {
 			error?: string;
 			detail?: string;
+			code?: string;
 		} | null;
 		const message = problem?.error
 			? `${problem.error}${problem.detail ? ` (${problem.detail})` : ''}`
 			: `The mirror answered ${res.status} for ${path.split('?')[0]}.`;
+		// Spec 008 FR-003a: this mirror belongs to another Calibre library.
+		if (res.status === 409 && problem?.code === 'wrong-library')
+			throw new RunError(EXIT.wrongLibrary, message);
 		if (res.status === 409 && path === '/api/ingest/plan')
 			throw new RunError(EXIT.locked, `${message} Try again after it finishes or expires.`);
 		throw new Error(message);
