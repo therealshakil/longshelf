@@ -6,7 +6,9 @@
  *   longshelf config set [--target <name>] <url|client-id|client-secret|library> <value>
  *   longshelf config show [--target <name>]
  *   longshelf targets
+ *   longshelf fill --library <folder> --list <csv> [--only <source>] [--dry-run]
  */
+import { resolve } from 'node:path';
 import { createInterface } from 'node:readline/promises';
 import { parseArgs } from 'node:util';
 import {
@@ -18,6 +20,10 @@ import {
 	readTargets,
 	writeConfigValue
 } from './config.ts';
+import { CalibreError } from './fill/calibre-write.ts';
+import type { FillKind } from './fill/list.ts';
+import { FillRefused, fillReportText, runFill } from './fill/run.ts';
+import { politeHttp } from './fill/sources.ts';
 import { HashCache } from './hash-cache.ts';
 import { runLibrary } from './library.ts';
 import { EXIT, report, RunError } from './report.ts';
@@ -28,8 +34,61 @@ const USAGE = `Usage:
   longshelf config set [--target <name>] <url|client-id|client-secret|library> <value>
   longshelf config show [--target <name>]
   longshelf targets
+  longshelf fill --library <folder> --list <csv> [--only standardebooks|gutenberg|docsouth] [--dry-run]
 
 The target defaults to "${DEFAULT_TARGET}".`;
+
+const FILL_KINDS: FillKind[] = ['standardebooks', 'gutenberg', 'docsouth'];
+
+/** Builds a public library's own Calibre library from a list (spec 008 FR-020 to FR-024). */
+async function fill(args: string[]) {
+	const { values } = parseArgs({
+		args,
+		options: {
+			library: { type: 'string' },
+			list: { type: 'string' },
+			only: { type: 'string' },
+			'dry-run': { type: 'boolean' },
+			docsouth: { type: 'string' }
+		}
+	});
+	if (!values.library || !values.list) {
+		console.error(USAGE);
+		return EXIT.notConfigured;
+	}
+	const only = values.only as FillKind | undefined;
+	if (only && !FILL_KINDS.includes(only)) {
+		console.error(`--only takes ${FILL_KINDS.join(', ')}.`);
+		return EXIT.notConfigured;
+	}
+	let stopping = false;
+	process.on('SIGINT', () => {
+		if (stopping) process.exit(130);
+		stopping = true;
+		console.error('\nStopping after this book. Press Ctrl-C again to stop at once.');
+	});
+	const library = resolve(values.library);
+	try {
+		const result = await runFill({
+			library,
+			list: resolve(values.list),
+			only,
+			dryRun: values['dry-run'],
+			privateLibrary: readTargets()[DEFAULT_TARGET]?.library,
+			http: politeHttp(),
+			docsouthZips: values.docsouth,
+			log: (line) => process.stderr.isTTY && process.stderr.write(`\r${line.padEnd(75)}`),
+			stopping: () => stopping
+		});
+		if (process.stderr.isTTY) process.stderr.write('\r'.padEnd(78) + '\r');
+		console.log(fillReportText(result, library, values['dry-run']));
+		return result.failed.length ? EXIT.someFailed : EXIT.ok;
+	} catch (err) {
+		if (err instanceof FillRefused || err instanceof CalibreError)
+			throw new RunError(EXIT.notConfigured, err.message);
+		throw err;
+	}
+}
 
 async function confirm(question: string) {
 	if (!process.stdin.isTTY) return false;
@@ -149,6 +208,7 @@ async function main(argv: string[]): Promise<number> {
 	if (command === 'library') return library(rest);
 	if (command === 'config') return config(rest);
 	if (command === 'targets') return targets();
+	if (command === 'fill') return fill(rest);
 	console.error(USAGE);
 	return command ? EXIT.notConfigured : EXIT.ok;
 }

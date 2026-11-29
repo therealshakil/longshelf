@@ -911,4 +911,13 @@
 
 - **Library check (T018–T020):** the CLI reads Calibre's `library_id` and sends it with every upload plan. The mirror remembers the first one; any other is refused (409, `code: wrong-library`) before the upload lock is taken, naming both libraries. An older CLI that sends none is told to update. The CLI maps the refusal to exit 5. Each book's source comes from its `standardebooks`, `gutenberg` or `docsouth` identifier.
 - **Targets (T016, T017):** `longshelf library --target showcase`, `config set|show --target`, `longshelf targets`. A target with no library is refused with the next step; there's no fallback to Calibre's last-opened library. A config file from before targets reads as `private` and moves under `targets` on the first write. `--library` stays as an explicit override (the e2e and preview seeding use it); contract updated.
-- **Tests:** 11 ingest, 11 Calibre reader, 7 config, 15 upload; CLI 40 in all.
+- **Tests:** 11 ingest, 11 Calibre reader, 7 config, 15 upload; CLI 39 in all.
+
+## 2026-11-29: Spec 008 build, the fill command
+
+- **`longshelf fill --library <folder> --list <csv> [--only <source>] [--dry-run]`** (T022–T026): builds a public library's own Calibre library from `first-release.csv`, one book at a time with a 2-second pause between requests. Skips books whose source identifier is there (reruns add nothing), refuses the personal library's folder and any non-empty folder that isn't a library, stops cleanly on Ctrl-C, and ends with a report (exit 6 if some books weren't added).
+- **Standard Ebooks:** all 62 rows link to the author's page, so the fill finds each book there by title, then takes the plain EPUB and the KEPUB (never the "advanced" EPUB).
+- **Gutenberg:** the EPUB 3 from `gutenberg.pglaf.org` (checked: 200). The aleph mirror's certificate doesn't match its name, so it isn't used.
+- **DocSouth:** the spike converter, now TypeScript with `@xmldom/xmldom`. All 34 first-release texts convert. Years in Roman numerals (Chesnutt's "MDCCCXCIX") are read. Figures and the original cover come from the Wayback Machine.
+- **Calibre:** `calibredb add` with title, author, language and the source identifier, then the KEPUB and the year; if a later step fails, the new record is removed. `--duplicates`, so the two Sojourner Truth narratives (the same short title) both go in. Long period titles are cut at their first break for the shelf.
+- **Tests:** 26 for the fill; 65 in the CLI.
