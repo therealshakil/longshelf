@@ -875,3 +875,12 @@
 - **Deployed the fix** (lookups version 7ec62b34, then 5d632416 with status logging) and reset the queue's back-off: 532 books due, none failed since.
 - **Open Library now refuses the Worker:** every run gets `521` with `Retry-After: 120`, and the source rests as designed, so nothing is lost. The same search answers 200 from the laptop (IPv4; Open Library has no IPv6), and from a Worker on 2026-11-28 (T001). Likely Open Library refusing Cloudflare's addresses.
 - **Owner:** wait a day, then decide. Paths if it persists: ask Open Library, or move the Open Library step to the CLI (a spec amendment to FR-001).
+
+## 2026-11-30: Spec 007 first fill done (T036)
+
+- **The 521 lifted on its own.** The first book was looked up at 16:25 on 2026-11-29 and the last author at 08:55 today. Nothing to decide.
+- **SC-003, first fill:** about 16.5 hours once Open Library answered, with the laptop off. Counted from the first deploy it took longer, because of the fetch bug and the 521.
+- **SC-001, authors with details:** 183 of 340 (54%), above the 50% target. 164 have a photo; 107 were looked at and not matched. Books: 367 found by ISBN, 144 by title and author, 21 not found; 507 have a first-published year.
+- **SC-002, 30 matched authors:** all the right person (sampled at random, checked by hand). One has no life dates on Wikidata (a recent technical author), so the line is left out.
+- **SC-002, 20 years found by title:** every one is the right work. 16 years are right. The Real Cool Killers shows 1969, not 1959; Open Library's work lists no edition before 1969. Three are a year off where Open Library dates a later edition or the magazine run: The Embassy of Cambodia (2014, book 2013), Knots (2006, book 2007), The Fire Next Time (1962, book 1963). The Complete Works of Shakespeare shows 2016, the compilation's own year.
+- **Left:** SC-004, a newly uploaded book's details within an hour. Needs the owner's next new book.
