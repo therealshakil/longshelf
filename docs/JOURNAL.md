@@ -959,3 +959,10 @@
 - **SC-002, 30 matched authors:** all the right person (sampled at random, checked by hand). One has no life dates on Wikidata (a recent technical author), so the line is left out.
 - **SC-002, 20 years found by title:** every one is the right work. 16 years are right. The Real Cool Killers shows 1969, not 1959; Open Library's work lists no edition before 1969. Three are a year off where Open Library dates a later edition or the magazine run: The Embassy of Cambodia (2014, book 2013), Knots (2006, book 2007), The Fire Next Time (1962, book 1963). The Complete Works of Shakespeare shows 2016, the compilation's own year.
 - **Left:** SC-004, a newly uploaded book's details within an hour. Needs the owner's next new book.
+
+## 2026-11-30: Spec 008 merged unfinished; spec 009 draft on main
+
+- **Owner:** merge 008 now and finish it on main. PR #7: 22 of 40 tasks; 583 unit tests and 12 mirror e2e passed after merging main; CI passed after formatting two tests. The 009 draft spec went to main straight after.
+- **Deployed:** app version 2d8f6efe, lookups fba99b94; migration `0007_mirror_identity.sql` applied. Access probe passes.
+- **Private library identity:** one upload (nothing changed, 674 books checked) recorded `Calibre Library` as the private mirror's library. Uploads from any other Calibre library are now refused.
+- **Next for 008:** T001 free-plan checks, T002 mock, T004 resources (owner).
