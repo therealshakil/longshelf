@@ -214,6 +214,22 @@ Run from the laptop with a throwaway script: Open Library search by ISBN, then o
   Not yet checked: whether `limit=1` picks the right work, which matters more for first-published years than
   for authors, since names must still agree. Sending titles and author names goes beyond FR-002 as written.
 
+## Spike log: spec 008 amendment 2, Wikidata coverage (2026-12-01, throwaway)
+
+Run from the laptop with a throwaway script: a Wikidata name search for each author in
+`docs/showcase/first-release.csv`, taking the first human born by 1935, then their claims and sitelinks.
+Matches were read by Claude against the item descriptions, not by the owner. First-release authors only:
+
+- 123 writers. Name search alone found the right person for 105.
+- 10 came back as the wrong person, for example William Still as a Royal Navy officer and Walter White
+  as a soldier. 8 found no human at all, including Dumas, the two Grimkés and the Crafts (a joint entry).
+- Of the 105: 101 have an English Wikipedia article, 1 more (John Jea) has one in another language,
+  and 88 have a portrait. **104 of 123, 85%, would show a bio or portrait.**
+- Nearly all of the other 18 have Wikidata items and Wikipedia articles that a person can find.
+  With the reviewed list, coverage should land above 90%.
+- **Result:** FR-026's reviewed list is needed; matching by name alone gives about 1 wrong person in 12.
+  SC-008's 70% is below what the spike found; proposed to the owner: 90%.
+
 ## Starting scope per spec
 
 ### Phase 1: mirror → spec 003 (does not depend on the spike)
