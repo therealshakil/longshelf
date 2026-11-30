@@ -122,8 +122,8 @@ describe('caching, private and public (spec 008 contracts/gate-and-ingest.md)', 
 		expect((await serveCover(store, cover, true, 'public')).headers.get('cache-control')).toBe(
 			'public, max-age=31536000, immutable'
 		);
-		expect(
-			(await serveFile(store, file, req(), null, 'public')).headers.get('cache-control')
-		).toBe('public, max-age=31536000, immutable');
+		expect((await serveFile(store, file, req(), null, 'public')).headers.get('cache-control')).toBe(
+			'public, max-age=31536000, immutable'
+		);
 	});
 });
