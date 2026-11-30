@@ -4,7 +4,7 @@
 
 **Created**: 2026-11-28
 
-**Status**: Locked (owner, 2026-11-29, after the amendment for a separate showcase Calibre library). Amendment 2 drafted 2026-11-30 (author pages, below), awaiting the owner's lock
+**Status**: Locked (owner, 2026-11-29, after the amendment for a separate showcase Calibre library). Amendment 2 (author pages, below) locked by the owner 2026-11-30; mock approved the same day
 
 **Input**: User description: "Spec 007, public showcase library. A second, public deployment of
 Longshelf on its own subdomain that anyone can browse and read without signing in. It holds
@@ -34,7 +34,7 @@ with the sign-in removed for reading and the personal parts switched off.
 Background: `docs/PLAN.md` (Phase 2, "Public showcase library"), DR-0011 (copyright rule),
 journal entries 2026-11-24 and 2026-11-25 (collection research and owner rulings).
 
-## Amendment 2 (draft, 2026-11-30): author pages
+## Amendment 2 (locked 2026-11-30): author pages
 
 Owner, 2026-11-30: "public library should definitely have author pages, even more in detail,
 making it easy to explore an author." Product record updated the same day: the public library

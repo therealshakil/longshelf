@@ -36,7 +36,7 @@ In both, Calibre on the owner's desktop stays the only place books are managed.
 - Both: library browsing and plain search, book pages, offline download, an EPUB/KEPUB/PDF reader (foliate-js).
 - Private only: two-way progress sync with the Kobo through Calibre, and AI features (summaries, suggestions, genre suggestions). Author details from Open Library and Wikidata (spec 007) run on the private library today.
 - Public only: About page with the US public-domain rule and a takedown contact; each book's source and licence, with the credit DocSouth's CC BY licence asks for. No accounts, no cookies, no AI, no place sync; a visitor's place stays in their browser.
-- Public author pages (spec 008 amendment 2, draft awaiting the owner's lock): writers are a main way into the public library, with longer bios from Wikipedia, dates and places, their works here and not here yet, related writers (modern ones linking out), and links to archives. Words come from the automatic lookup only.
+- Public author pages (spec 008 amendment 2, locked 2026-11-30): writers are a main way into the public library, with longer bios from Wikipedia, dates and places, their works here and not here yet, related writers (modern ones linking out), and links to archives. Words come from the automatic lookup only.
 - Only books that are public domain in the US go in the public library, and only where the person is the author, not an editor or translator (DR-0011).
 - Follows the system light/dark and reduced-motion settings. Sizes are in `rem`, so browser zoom and text size work everywhere.
 - Not built: editing metadata, accounts for visitors, replacing Calibre's device driver. In-app appearance settings are deferred.
@@ -50,7 +50,7 @@ In both, Calibre on the owner's desktop stays the only place books are managed.
 ## Evidence on Hand
 - The public library's real list: `docs/showcase/first-release.csv` and `first-release.md` (counts, regions, languages, notable works).
 - Standard Ebooks covers in `design-mocks/se-covers/` (public domain). Books without a cover use the typeset binding (spec 006).
-- Approved mocks in `design-mocks/`; the showcase mock (`showcase.html`) awaits approval.
+- Approved mocks in `design-mocks/`; the showcase mock (`showcase.html`) was approved 2026-11-30.
 - No testimonials, visitor numbers or metrics exist. Don't fabricate any. Mocks use licence-free data only, never the owner's own library.
 
 ## Product Principles
