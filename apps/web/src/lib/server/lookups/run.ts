@@ -58,7 +58,9 @@ export async function runLookups(env: RunEnv): Promise<{ changed: boolean }> {
 		bucket: env.bucket,
 		contact: env.contact,
 		version: env.version ?? '1',
-		fetch: env.fetch ?? fetch,
+		// Wrapped: the Workers runtime refuses fetch called as a method of another object
+		// ("Illegal invocation"), which is how sourceFetch calls ctx.fetch.
+		fetch: env.fetch ?? ((input, init) => fetch(input, init)),
 		now,
 		sleep: env.sleep ?? ((ms) => new Promise((r) => setTimeout(r, ms))),
 		budget: env.budget ?? RUN_BUDGET,
