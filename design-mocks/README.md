@@ -16,3 +16,5 @@ listing; `se-books.json` links each book to its page.
 Collections, reading progress, dates, suggestions and genre counts are invented for the mock.
 
 Author photo: `authors/jane-austen.jpg`, Cassandra Austen’s sketch of Jane Austen (about 1810), public domain per Wikimedia Commons (https://commons.wikimedia.org/wiki/File:CassandraAusten-JaneAusten(c.1810)_hires.jpg); Commons notes that a third party has made copyright claims over reproductions. Biography text is a short summary written for the mock.
+
+Showcase mock (`showcase.html`, spec 008 T002): covers of books by writers of African descent from [Standard Ebooks](https://standardebooks.org/), fetched 2026-11-30, public domain on the same terms as above. Titles, counts, regions and sources are from `docs/showcase/first-release.csv`; the collections and the book description are written for the mock.

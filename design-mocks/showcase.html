@@ -1,0 +1,286 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Longshelf Diaspora · public library (design mock)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400..700&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>if(location.hash==='#dark'||location.hash==='#light')document.documentElement.dataset.theme=location.hash.slice(1)</script>
+<style>
+/* Review sheet for spec 008 T002 (2026-11-30). Tokens copied from apps/web/src/lib/styles/tokens.css. Not app code. */
+:root{--bg:oklch(0.976 0.003 106);--surface:oklch(0.940 0.004 91);--ink:oklch(0.214 0.002 68);--text:oklch(0.314 0.008 85);--muted:oklch(0.491 0.011 78);--border:oklch(0.894 0.008 91);--control:oklch(0.600 0.011 82);--accent:oklch(0.413 0.106 13);--accent-surface:oklch(0.934 0.012 17);--btn:oklch(0.214 0.002 68);--on-btn:oklch(0.976 0.003 106);--shadow-cover:0 1px 2px #0002,0 18px 30px -14px #0007;--shadow-tile:0 1px 1px #0001,0 8px 14px -10px #0006}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:oklch(0.227 0.004 85);--surface:oklch(0.281 0.006 92);--ink:oklch(0.938 0.010 82);--text:oklch(0.874 0.013 82);--muted:oklch(0.708 0.016 81);--border:oklch(0.330 0.011 85);--control:oklch(0.564 0.015 82);--accent:oklch(0.759 0.087 11);--accent-surface:oklch(0.294 0.031 9);--btn:oklch(0.938 0.010 82);--on-btn:oklch(0.227 0.004 85);--shadow-cover:0 1px 2px #0006,0 18px 30px -14px #000c;--shadow-tile:0 1px 1px #0004,0 8px 14px -10px #000a}}
+:root[data-theme=dark]{--bg:oklch(0.227 0.004 85);--surface:oklch(0.281 0.006 92);--ink:oklch(0.938 0.010 82);--text:oklch(0.874 0.013 82);--muted:oklch(0.708 0.016 81);--border:oklch(0.330 0.011 85);--control:oklch(0.564 0.015 82);--accent:oklch(0.759 0.087 11);--accent-surface:oklch(0.294 0.031 9);--btn:oklch(0.938 0.010 82);--on-btn:oklch(0.227 0.004 85);--shadow-cover:0 1px 2px #0006,0 18px 30px -14px #000c;--shadow-tile:0 1px 1px #0004,0 8px 14px -10px #000a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--text);font:400 1rem/1.5 'Atkinson Hyperlegible Next',system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{background:var(--bg)}
+::selection{background:var(--accent-surface);color:var(--ink)}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:.25rem}
+svg.i{width:1.25rem;height:1.25rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+ol,ul{list-style:none}
+.wrap{max-width:80rem;margin:0 auto;padding:0 clamp(1rem,4vw,3.5rem)}
+
+/* Review chrome (dashed): not product UI */
+.sheet-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem;align-items:baseline;padding:2rem 0 .5rem}
+.sheet-top h1{font:600 clamp(1.75rem,3vw,2.25rem)/1.15 Literata,serif;color:var(--ink)}
+.sheet-top p,.why{color:var(--muted);font-size:.9375rem;max-width:44rem}
+.themes{font-size:.875rem;color:var(--muted)}.themes a{margin-left:.5rem}
+.part{padding:3rem 0 1rem;border-top:1px dashed var(--control);margin-top:3rem}
+.part>h2{font:600 1.375rem/1.2 Literata,serif;color:var(--ink);margin-bottom:.35rem}
+.why{margin-bottom:1.5rem}
+.why b{color:var(--ink);font-weight:650}
+.frame{border:1px dashed var(--control);border-radius:.75rem;padding:clamp(1rem,3vw,2rem)}
+.lab{display:block;font-size:.8125rem;color:var(--muted);margin-bottom:.75rem}
+.states{display:grid;grid-template-columns:repeat(auto-fill,minmax(19rem,1fr));gap:1rem;margin-top:1rem}
+.st{border:1px dashed var(--control);border-radius:.6rem;padding:1rem}
+
+/* App header, public library: no Home, no sync status, no Settings */
+.hd{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 2rem;padding:0 0 1.75rem}
+.wm{display:inline-flex;align-items:center;gap:.4em;text-decoration:none;font:600 1.5rem/1 Literata,serif;color:var(--ink);letter-spacing:-.01em}
+.wm svg{width:1.1em;height:1.1em;flex:none}.wm .sh{fill:var(--ink)}.wm .bk{fill:var(--accent)}
+.nav{display:flex;gap:1.5rem;font-weight:650}.nav a{text-decoration:none;color:var(--muted);padding:.4rem 0;border-bottom:2px solid transparent}
+.nav a:hover{color:var(--ink)}
+.nav a[aria-current]{color:var(--ink);border-color:var(--accent)}
+.srch{flex:1 1 18rem;max-width:34rem;margin-left:auto;display:flex;align-items:center;gap:.6rem;height:2.75rem;padding:0 1rem;border:1px solid var(--control);border-radius:999rem;color:var(--muted)}
+
+/* Library as the front page */
+.intro{max-width:46rem;padding-bottom:.25rem}
+.intro h1,.intro .h1{font:600 clamp(2rem,4.5vw,3rem)/1.08 Literata,serif;color:var(--ink);text-wrap:balance;letter-spacing:-.01em}
+.intro p{margin-top:.75rem;font-size:1.0625rem;color:var(--text);max-width:40rem}
+.intro p a{color:var(--accent);font-weight:650;white-space:nowrap}
+.num{font-variant-numeric:tabular-nums}
+.tabs{display:flex;gap:1.75rem;border-bottom:1px solid var(--border);margin:2rem 0 1.75rem;overflow-x:auto;scrollbar-width:none}
+.tabs a{flex:none;text-decoration:none;color:var(--muted);font-weight:650;padding:.6rem 0}
+.tabs a[aria-selected=true]{color:var(--ink);box-shadow:inset 0 -2px var(--accent)}
+.tabs .tab-dl{position:sticky;right:0;margin-left:auto;display:inline-flex;align-items:center;justify-content:center;min-width:4rem;padding-left:1.25rem;background:var(--bg)}
+.tabs .tab-dl::before{content:"";position:absolute;left:0;top:50%;height:1.25rem;margin-top:-.625rem;border-left:1px solid var(--border)}
+.tabs .tab-dl svg{width:1.375rem;height:1.375rem}
+.colls{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:2.25rem 1.75rem}
+.colls a{display:flex;flex-direction:column;gap:.15rem;text-decoration:none}
+.colls b{font:600 1.15rem/1.25 Literata,serif;color:var(--ink)}
+.colls a:hover b{text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+.colls .au{font-size:.875rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.spread{display:flex;margin-bottom:.75rem;height:10.5rem;align-items:flex-end}
+.spread img,.spread .bind{width:7rem;flex:none}
+.spread>*+*{margin-left:-3.5rem}
+/* A binding behind another shows as plain cloth: half a title reads as broken */
+.spread>.bind:not(:last-child)>*{visibility:hidden}
+.spread .bind .bt{overflow-wrap:normal}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr));gap:2rem 1.5rem}
+.tile{display:flex;flex-direction:column;gap:.15rem;min-width:0}
+.tile .cvl{display:block;margin-bottom:.5rem}
+.cv{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:.125rem;background:var(--surface);box-shadow:var(--shadow-tile)}
+.tt{font:600 1rem/1.25 Literata,serif;color:var(--ink);text-decoration:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tile .au{font-size:.875rem;color:var(--muted)}
+.pr{font-size:.8125rem;font-weight:650;color:var(--accent);font-variant-numeric:tabular-nums}
+.shelf-h{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin:3rem 0 1.25rem}
+.shelf-h h2{font:600 1.5rem/1.2 Literata,serif;color:var(--ink)}
+.shelf-h a{font-size:.9375rem;font-weight:650;color:var(--accent)}
+
+/* Typeset binding (spec 006): the stand-in when a book has no cover */
+.bind{container-type:inline-size;position:relative;display:flex;flex-direction:column;justify-content:center;width:100%;aspect-ratio:2/3;border-radius:.125rem;background:var(--surface);box-shadow:var(--shadow-tile);padding:14% 12%;overflow:hidden;color:var(--ink)}
+.bind::before{content:"";position:absolute;inset:5.5cqi;border:1px solid color-mix(in oklch,var(--ink) 16%,transparent);border-radius:1px;pointer-events:none}
+.bind .bt{font:600 clamp(.7rem,12cqi,2rem)/1.12 Literata,serif;text-wrap:balance;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.bind .br{display:block;width:22cqi;height:1px;background:color-mix(in oklch,var(--ink) 35%,transparent);margin:8cqi 0 7cqi}
+.bind .ba{font:500 clamp(.6rem,8.5cqi,1.15rem)/1.25 'Atkinson Hyperlegible Next',sans-serif;color:var(--muted)}
+
+/* Book page */
+.crumb{font-size:.875rem;color:var(--muted);margin-bottom:.75rem}.crumb a{color:var(--muted)}
+.bk-top{display:grid;grid-template-columns:minmax(0,16rem) minmax(0,42rem);gap:2rem 3rem;align-items:start}
+.bk-top .cvw .cv,.bk-top .cvw .bind{box-shadow:var(--shadow-cover)}
+.bk-t{font:600 clamp(2rem,4.5vw,3.25rem)/1.06 Literata,serif;color:var(--ink);text-wrap:balance}
+.bk-sub{font:400 1.125rem/1.35 Literata,serif;color:var(--muted);margin-top:.5rem;text-wrap:pretty}
+.bk-by{font:400 1.375rem/1.3 Literata,serif;color:var(--muted);margin-top:.6rem}.bk-by a{color:var(--ink)}
+.bk-pub{font-size:.875rem;color:var(--muted);margin-top:.6rem}
+.acts{display:flex;align-items:center;gap:.5rem;margin-top:1.75rem;flex-wrap:wrap}
+.go{display:inline-flex;align-items:center;gap:.6rem;min-height:2.75rem;padding:0 1.4rem;border-radius:999rem;background:var(--btn);color:var(--on-btn);font-weight:650;text-decoration:none;margin-right:.5rem}
+.go svg{width:1rem;height:1rem}
+.ib{all:unset;box-sizing:border-box;display:grid;place-items:center;width:2.75rem;height:2.75rem;border-radius:50%;color:var(--text);cursor:pointer}
+.ib:hover{background:var(--surface)}
+.ib:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.ib svg.i{width:1.5rem;height:1.5rem}
+/* Where this edition came from: under the actions, one rule above, in the page's own table */
+.src{margin-top:2rem;padding-top:1.25rem;border-top:1px solid var(--border)}
+.tbl{display:grid;grid-template-columns:5.5rem 1fr;gap:.75rem 1.5rem;font-size:.9375rem;align-items:baseline}
+.tbl dt{color:var(--muted);font-size:.875rem}.tbl dd{color:var(--ink)}
+.tbl dd a{color:var(--ink);font-weight:650}
+.tbl dd a svg{width:.875rem;height:.875rem;color:var(--muted);vertical-align:-.1em;margin-left:.15rem}
+.tbl .fine{color:var(--text)}
+.bk-about{max-width:40rem;margin-top:3rem}
+.bk-about h2{font:600 1.25rem/1.2 Literata,serif;color:var(--ink);margin-bottom:.75rem}
+.bk-about p{font:400 1.0625rem/1.6 Literata,serif;color:var(--text)}
+.bk-about p+p{margin-top:.75rem}
+.bk-about .from{font:400 .8125rem/1.4 'Atkinson Hyperlegible Next',sans-serif;color:var(--muted);margin-top:.75rem}
+
+/* About: a page to read */
+.doc{max-width:40rem}
+.doc h1{font:600 clamp(2rem,4.5vw,3rem)/1.08 Literata,serif;color:var(--ink);text-wrap:balance;letter-spacing:-.01em}
+.doc .lead{font:400 1.25rem/1.5 Literata,serif;color:var(--ink);margin-top:1rem;text-wrap:pretty}
+.doc h2{font:600 1.375rem/1.25 Literata,serif;color:var(--ink);margin:2.75rem 0 .75rem}
+.doc p{font-size:1.0625rem;line-height:1.65;color:var(--text);text-wrap:pretty}
+.doc p+p{margin-top:.9rem}
+.doc a{color:var(--accent);font-weight:650}
+.doc b{color:var(--ink);font-weight:650}
+.srcs{margin-top:1rem;border-top:1px solid var(--border)}
+.srcs li{display:grid;grid-template-columns:minmax(0,13rem) 1fr;gap:.25rem 1.5rem;padding:1rem 0;border-bottom:1px solid var(--border)}
+.srcs b{font:600 1.0625rem/1.35 Literata,serif}
+.srcs b a{color:var(--ink);font-weight:600}
+.srcs span{color:var(--text);font-size:1rem;line-height:1.55}
+.mail{display:inline-flex;align-items:center;gap:.6rem;margin-top:1rem;min-height:2.75rem;padding:0 1.25rem;border:1px solid var(--control);border-radius:999rem;color:var(--ink)!important;text-decoration:none;font-weight:650}
+.mail svg{width:1.125rem;height:1.125rem}
+.doc .small{font-size:.9375rem;color:var(--muted)}
+
+/* Resting */
+.rest{max-width:36rem;padding:clamp(2rem,8vw,5rem) 0 clamp(2rem,8vw,5rem)}
+.rest h1{font:600 clamp(2rem,4.5vw,2.75rem)/1.1 Literata,serif;color:var(--ink);text-wrap:balance}
+.rest p{font-size:1.0625rem;line-height:1.6;color:var(--text);margin-top:1rem;max-width:32rem}
+.rest .when{font:400 1.25rem/1.45 Literata,serif;color:var(--ink)}
+.rest .on{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.5rem;margin-top:2rem}
+.rest .on a{color:var(--accent);font-weight:650}
+
+@media (max-width:48rem){
+ .bk-top{grid-template-columns:1fr}.bk-top>.cvw{max-width:10rem}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.75rem 1rem}
+ .colls{grid-template-columns:1fr 1fr;gap:2rem 1rem}
+ .spread{height:8rem}.spread img,.spread .bind{width:5.25rem}.spread>*+*{margin-left:-2.75rem}
+ .acts .go{flex:1 1 100%;justify-content:center;margin:0 0 .25rem}
+ .srcs li{grid-template-columns:1fr}
+}
+@media (max-width:40rem){.srch{order:3;flex-basis:100%;max-width:none}}
+@media (max-width:22rem){.wm .wt{display:none}}
+</style>
+</head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="dl" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 7.5v8.5m-3.75-3.75L12 16l3.75-3.75"/></symbol>
+ <symbol id="more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+ <symbol id="arr" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+ <symbol id="srch" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+ <symbol id="out" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+ <symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></symbol>
+ <symbol id="logo" viewBox="0 0 256 256"><path style="fill:var(--ink)" d="M16 16H64V192H240V240H16Z"/><path style="fill:var(--accent)" d="M117.27 176.00L186.82 157.37L149.55 18.27L80.00 36.91Z"/></symbol>
+</svg>
+<div class="wrap">
+
+<div class="sheet-top"><h1>Longshelf Diaspora</h1><span class="themes">Theme <a href="#light" onclick="document.documentElement.dataset.theme='light'">light</a><a href="#dark" onclick="document.documentElement.dataset.theme='dark'">dark</a></span>
+<p>Design pass for spec 008, 30 Nov 2026: the public library at diaspora.longshelf.org. Four pieces: the Library as the front page, where each edition came from, the About page, and the resting page. Same look as your library. Dashed boxes are review notes, not part of the site. Books, counts and sources are the real first release; covers from Standard Ebooks; the collections are a proposal.</p></div>
+
+<!-- 1. Library as the front page -->
+<section class="part" aria-labelledby="p1"><h2 id="p1">1. The Library is the front page</h2>
+<p class="why">Visitors land on the Library, as you chose. <b>The line that says what this is becomes the page's heading</b>, with one sentence of numbers and a link to About under it, then the usual tabs. The header keeps your library's shape, with <b>About in place of Home</b>; there's no sync status, no sign-in and no Settings. Collections come first and open first, since they're the way in for someone who doesn't know the names yet; the tabs keep that order everywhere on this library.</p>
+<div class="frame">
+<header class="hd"><a class="wm" href="#" aria-label="Longshelf Diaspora, library"><svg aria-hidden="true"><use href="#logo"/></svg><span class="wt">Longshelf Diaspora</span></a><nav class="nav" aria-label="Main"><a href="#" aria-current="page">Library</a><a href="#about">About</a></nav><span class="srch"><svg class="i"><use href="#srch"/></svg>Search the library</span></header>
+<div class="intro">
+ <h1 class="h1">Writers of African descent, in the public domain</h1>
+ <p><span class="num">451</span> books by <span class="num">123</span> writers, free to read here with no account. <a href="#about">About the collection</a></p>
+</div>
+<nav class="tabs" role="tablist" aria-label="Browse"><a href="#" role="tab" aria-selected="true">Collections</a><a href="#" role="tab">Authors</a><a href="#" role="tab">Genres</a><a href="#" role="tab">Recently added</a><a href="#" role="tab">All Books</a><a href="#" role="tab" class="tab-dl" aria-label="Downloaded" title="Downloaded"><svg class="i" aria-hidden="true"><use href="#dl"/></svg></a></nav>
+<ul class="colls">
+ <li><a href="#"><span class="spread"><img class="cv" src="se-covers/w-e-b-du-bois_the-souls-of-black-folk.jpg" alt=""><img class="cv" src="se-covers/james-weldon-johnson_the-autobiography-of-an-ex-colored-man.jpg" alt=""><img class="cv" src="se-covers/frederick-douglass_narrative-of-the-life-of-frederick-douglass.jpg" alt=""></span><b>Notable works</b><span class="au">135 books</span></a></li>
+ <li><a href="#"><span class="spread"><img class="cv" src="se-covers/jean-toomer_cane.jpg" alt=""><img class="cv" src="se-covers/nella-larsen_quicksand.jpg" alt=""><img class="cv" src="se-covers/langston-hughes_not-without-laughter.jpg" alt=""></span><b>North America</b><span class="au">234 books</span></a></li>
+ <li><a href="#"><span class="spread"><img class="cv" src="se-covers/alexander-pushkin_eugene-onegin_henry-spalding.jpg" alt=""><img class="cv" src="se-covers/alexandre-dumas_the-count-of-monte-cristo_chapman-and-hall.jpg" alt=""><span class="bind"><span class="bt">Georges</span><span class="br"></span><span class="ba">Alexandre Dumas</span></span></span><b>Europe</b><span class="au">186 books, most of them in French</span></a></li>
+ <li><a href="#"><span class="spread"><img class="cv" src="se-covers/claude-mckay_banjo.jpg" alt=""><img class="cv" src="se-covers/mary-seacole_wonderful-adventures-of-mrs-seacole-in-many-lands.jpg" alt=""><img class="cv" src="se-covers/claude-mckay_home-to-harlem.jpg" alt=""></span><b>The Caribbean</b><span class="au">8 books</span></a></li>
+ <li><a href="#"><span class="spread"><span class="bind"><span class="bt">Memorias Posthumas de Braz Cubas</span><span class="br"></span><span class="ba">Machado de Assis</span></span><span class="bind"><span class="bt">Quincas Borba</span><span class="br"></span><span class="ba">Machado de Assis</span></span><span class="bind"><span class="bt">Helena</span><span class="br"></span><span class="ba">Machado de Assis</span></span></span><b>Latin America</b><span class="au">17 books</span></a></li>
+ <li><a href="#"><span class="spread"><img class="cv" src="se-covers/olaudah-equiano_the-interesting-narrative-of-the-life-of-olaudah-equiano.jpg" alt=""><span class="bind"><span class="bt">Letters of the Late Ignatius Sancho</span><span class="br"></span><span class="ba">Ignatius Sancho</span></span><span class="bind"><span class="bt">The Life of John Jea</span><span class="br"></span><span class="ba">John Jea</span></span></span><b>Britain</b><span class="au">5 books</span></a></li>
+ <li><a href="#"><span class="spread"><span class="bind"><span class="bt">Native Life in South Africa</span><span class="br"></span><span class="ba">Sol Plaatje</span></span></span><b>Africa</b><span class="au">1 book, with more being looked for</span></a></li>
+ <li><a href="#"><span class="spread"><img class="cv" src="se-covers/phillis-wheatley_poems-on-various-subjects-religious-and-moral.jpg" alt=""><span class="bind"><span class="bt">The Complete Poems of Paul Laurence Dunbar</span><span class="br"></span><span class="ba">Paul Laurence Dunbar</span></span><span class="bind"><span class="bt">Rachel</span><span class="br"></span><span class="ba">Angelina Weld Grimké</span></span></span><b>Poetry and plays</b><span class="au">13 books</span></a></li>
+</ul>
+<div class="shelf-h"><h2>Continue reading</h2></div>
+<ol class="grid">
+ <li class="tile"><a class="cvl" href="#"><img class="cv" src="se-covers/charles-w-chesnutt_the-conjure-woman.jpg" alt=""></a><a class="tt" href="#">The Conjure Woman</a><span class="au">Charles W. Chesnutt</span><span class="pr">34% read</span></li>
+ <li class="tile"><a class="cvl" href="#"><img class="cv" src="se-covers/w-e-b-du-bois_darkwater.jpg" alt=""></a><a class="tt" href="#">Darkwater</a><span class="au">W. E. B. Du Bois</span><span class="pr">8% read</span></li>
+</ol>
+</div>
+<p class="why" style="margin-top:1rem"><b>Continue reading only shows once a visitor has started a book</b>, and only on that device: their place is kept in the browser and never sent (FR-007, FR-008). A first visit shows the collections alone. Collections come from the showcase's own Calibre library, so the ones above are a proposal you can change there: Notable works from the canons, the regions from the research, and Poetry and plays.</p>
+</section>
+
+<!-- 2. Book page -->
+<section class="part" aria-labelledby="p2"><h2 id="p2">2. Book page: where this edition came from</h2>
+<p class="why">A short <b>Edition</b> table under the actions, above the description: the source by name, linked to the book's page there, and its licence in plain words. <b>DocSouth books add the credit their licence asks for</b>, in full, on the page itself. For visitors, Read replaces Continue reading until they've started, and the personal parts of your book page (Elsewhere, Story so far, suggestions) aren't there.</p>
+<div class="frame">
+<header class="hd"><a class="wm" href="#" aria-label="Longshelf Diaspora, library"><svg aria-hidden="true"><use href="#logo"/></svg><span class="wt">Longshelf Diaspora</span></a><nav class="nav" aria-label="Main"><a href="#" aria-current="page">Library</a><a href="#about">About</a></nav><span class="srch"><svg class="i"><use href="#srch"/></svg>Search the library</span></header>
+<p class="crumb"><a href="#">Library</a> / <a href="#">Henry Box Brown</a></p>
+<div class="bk-top">
+ <div class="cvw"><span class="bind"><span class="bt">Narrative of the Life of Henry Box Brown</span><span class="br"></span><span class="ba">Henry Box Brown</span></span></div>
+ <div>
+  <h3 class="bk-t">Narrative of the Life of Henry Box Brown</h3>
+  <p class="bk-sub">Written by Himself</p>
+  <p class="bk-by">by <a href="#">Henry Box Brown</a></p>
+  <p class="bk-pub">First published 1851 · English · EPUB</p>
+  <div class="acts">
+   <a class="go" href="#">Read <svg class="i"><use href="#arr"/></svg></a>
+   <button class="ib" aria-label="Download Narrative of the Life of Henry Box Brown, 0.4 MB" title="Download · 0.4 MB"><svg class="i"><use href="#dl"/></svg></button>
+   <button class="ib" aria-label="More: save a copy"><svg class="i"><use href="#more"/></svg></button>
+  </div>
+  <div class="src">
+   <dl class="tbl" aria-label="Edition"><dt>Edition</dt><dd><a href="#">Documenting the American South <svg class="i" aria-hidden="true"><use href="#out"/></svg></a></dd><dt>Credit</dt><dd class="fine">The University Library at the University of North Carolina at Chapel Hill</dd><dt>Licence</dt><dd><a href="#">CC BY 4.0 <svg class="i" aria-hidden="true"><use href="#out"/></svg></a></dd></dl>
+  </div>
+ </div>
+</div>
+<section class="bk-about" aria-labelledby="ab"><h2 id="ab">About this book</h2>
+<p>In 1849 Henry Brown, enslaved in Richmond, Virginia, had himself nailed into a wooden crate and shipped by express to abolitionists in Philadelphia. The journey took twenty-seven hours.</p>
+<p>This is the 1851 English edition of his story, written after he had moved to England, where he toured with a panorama of slavery.</p>
+<p class="from">Written for this mock</p></section>
+</div>
+
+<h3 class="why" style="margin:2rem 0 .25rem;color:var(--ink);font-weight:650">The Edition table for each source</h3>
+<div class="states">
+ <div class="st"><span class="lab">Standard Ebooks</span><dl class="tbl"><dt>Edition</dt><dd><a href="#">Standard Ebooks <svg class="i" aria-hidden="true"><use href="#out"/></svg></a></dd><dt>Licence</dt><dd class="fine">Public domain in the US. Standard Ebooks’ own work is dedicated to the public domain (CC0).</dd></dl></div>
+ <div class="st"><span class="lab">Project Gutenberg</span><dl class="tbl"><dt>Edition</dt><dd><a href="#">Project Gutenberg <svg class="i" aria-hidden="true"><use href="#out"/></svg></a></dd><dt>Licence</dt><dd class="fine">Public domain in the US</dd></dl></div>
+ <div class="st"><span class="lab">Documenting the American South</span><dl class="tbl"><dt>Edition</dt><dd><a href="#">Documenting the American South <svg class="i" aria-hidden="true"><use href="#out"/></svg></a></dd><dt>Credit</dt><dd class="fine">The University Library at the University of North Carolina at Chapel Hill</dd><dt>Licence</dt><dd><a href="#">CC BY 4.0 <svg class="i" aria-hidden="true"><use href="#out"/></svg></a></dd></dl></div>
+</div>
+<p class="why" style="margin-top:1rem">Your own library's book pages show no Edition table: its books have no source set.</p>
+</section>
+
+<!-- 3. About -->
+<section class="part" aria-labelledby="p3" id="about"><h2 id="p3">3. About</h2>
+<p class="why">A page to read, at a reading measure, one step from every page (About in the header). <b>It says plainly what the collection is, the rule it follows and where that rule stops</b>: free in the US, and visitors elsewhere are asked to check their own country's law. The takedown address is a proposal: <b>takedown@longshelf.org</b>, forwarded to you by Cloudflare Email Routing.</p>
+<div class="frame">
+<header class="hd"><a class="wm" href="#" aria-label="Longshelf Diaspora, library"><svg aria-hidden="true"><use href="#logo"/></svg><span class="wt">Longshelf Diaspora</span></a><nav class="nav" aria-label="Main"><a href="#">Library</a><a href="#about" aria-current="page">About</a></nav><span class="srch"><svg class="i"><use href="#srch"/></svg>Search the library</span></header>
+<article class="doc">
+ <h3 class="h1" style="font:600 clamp(2rem,4.5vw,3rem)/1.08 Literata,serif;color:var(--ink)">About Longshelf Diaspora</h3>
+ <p class="lead">A free library of books by writers of African descent: <span class="num">451</span> books by <span class="num">123</span> writers, in nine languages, from the 1760s to 1930.</p>
+
+ <h4 style="font:600 1.375rem/1.25 Literata,serif;color:var(--ink);margin:2.75rem 0 .75rem">What’s here</h4>
+ <p>Novels, life stories, poems, plays, essays and histories, from North America, Europe, Latin America, the Caribbean, Britain and Africa. Every book is by the person named as its author; books someone only edited or translated are left out.</p>
+ <p>Africa has one book so far. Few books by African writers from before 1931 have free editions yet, and more are being looked for.</p>
+
+ <h4 style="font:600 1.375rem/1.25 Literata,serif;color:var(--ink);margin:2.75rem 0 .75rem">Free to read, under US law</h4>
+ <p>Every book here is in the public domain in the United States. That means it was published in 1930 or earlier, or its copyright was never renewed. Each 1 January another year’s books join.</p>
+ <p>Many countries protect books for longer, often until 70 years after the author died. If you’re outside the US, check your own country’s rules before you share or reprint a book from here.</p>
+
+ <h4 style="font:600 1.375rem/1.25 Literata,serif;color:var(--ink);margin:2.75rem 0 .75rem">Where the books come from</h4>
+ <p>Each book’s page names its edition. They come from three places:</p>
+ <ul class="srcs">
+  <li><b><a href="#">Standard Ebooks</a></b><span>Carefully edited editions of public-domain books. Their own work is dedicated to the public domain.</span></li>
+  <li><b><a href="#">Project Gutenberg</a></b><span>The oldest free ebook library, with volunteer-made editions in many languages.</span></li>
+  <li><b><a href="#">Documenting the American South</a></b><span>Texts from the University Library at the University of North Carolina at Chapel Hill, used under CC BY 4.0. Their ebooks were made here from those texts.</span></li>
+ </ul>
+
+ <h4 style="font:600 1.375rem/1.25 Literata,serif;color:var(--ink);margin:2.75rem 0 .75rem">Asking for a book to be taken down</h4>
+ <p>If you hold the rights to a book here, or think one shouldn’t be here, write with its title and the reason. Every request is read and answered.</p>
+ <a class="mail" href="#"><svg class="i" aria-hidden="true"><use href="#mail"/></svg>takedown@longshelf.org</a>
+
+ <h4 style="font:600 1.375rem/1.25 Literata,serif;color:var(--ink);margin:2.75rem 0 .75rem">Your privacy</h4>
+ <p>There’s no account and there are no cookies. Your place in a book is kept in this browser only, and never sent anywhere. The site’s host, Cloudflare, keeps its usual request logs.</p>
+
+ <p class="small" style="margin-top:2.75rem">This library runs on <a href="#">Longshelf</a>, an open-source reader for Calibre libraries.</p>
+</article>
+</div>
+<p class="why" style="margin-top:1rem">The name and line come from the settings (LIBRARY_NAME, LIBRARY_TAGLINE, TAKEDOWN_CONTACT), so a second public library can use the same page. The numbers are counted from the catalogue, not typed in.</p>
+</section>
+
+<!-- 4. Resting -->
+<section class="part" aria-labelledby="p4"><h2 id="p4">4. The resting page</h2>
+<p class="why">When the day’s free allowance runs out, the site stops serving rather than run up a bill (FR-017). <b>Visitors get this instead of an error</b>: why, when it opens again in their own time, and that their downloaded books still open. No retry loop, no countdown; it checks again on the next visit.</p>
+<div class="frame">
+<header class="hd"><a class="wm" href="#" aria-label="Longshelf Diaspora, library"><svg aria-hidden="true"><use href="#logo"/></svg><span class="wt">Longshelf Diaspora</span></a><nav class="nav" aria-label="Main"><a href="#" aria-current="page">Library</a><a href="#about">About</a></nav></header>
+<div class="rest" role="status">
+ <h3 style="font:600 clamp(2rem,4.5vw,2.75rem)/1.1 Literata,serif;color:var(--ink)">The library is resting until tomorrow.</h3>
+ <p class="when">It opens again at <span class="num">01:00</span> your time.</p>
+ <p>It’s had a lot of readers today. It runs within a free allowance so it never costs anything to keep open, and today’s is used up.</p>
+ <div class="on"><a href="#">Your downloaded books</a><span style="color:var(--muted)">They still open.</span></div>
+</div>
+</div>
+<p class="why" style="margin-top:1rem">The search field goes while resting, since search needs the catalogue. “01:00 your time” is midnight UTC shown in the visitor’s own clock. With nothing downloaded, the last line reads “Books you download open even when the library is resting.”</p>
+</section>
+
+<p class="why" style="padding:3rem 0 4rem">Covers: Standard Ebooks, public domain (fetched 30 Nov 2026). Books without a cover show the typeset binding from spec 006. Book counts, regions and sources are from <code>docs/showcase/first-release.csv</code>.</p>
+</div></body></html>
