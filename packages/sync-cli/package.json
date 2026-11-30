@@ -19,7 +19,8 @@
 		"typecheck": "tsc --noEmit"
 	},
 	"dependencies": {
-		"@longshelf/shared": "workspace:*"
+		"@longshelf/shared": "workspace:*",
+		"@xmldom/xmldom": "0.9.12"
 	},
 	"devDependencies": {
 		"@types/node": "^24.0.0",

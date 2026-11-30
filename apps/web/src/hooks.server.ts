@@ -3,12 +3,14 @@ import { dev } from '$app/env';
 import { env } from 'cloudflare:workers';
 import localCalibre from 'virtual:longshelf/calibre';
 import { accessConfig, devIdentity, identityOf } from '#lib/server/mirror/access.ts';
-import { allowed, refusal, ROBOTS } from '#lib/server/mirror/gate.ts';
+import { decide, notHere, publicReadingFrom, refusal, ROBOTS } from '#lib/server/mirror/gate.ts';
 
 /**
  * Every request needs the owner's Access sign-in, or the CLI's service token for /api/ingest/*
  * (spec 003 FR-015, FR-017). Fails closed: no valid Access token means 403, so turning Access
  * off by mistake exposes nothing (SC-004). Nothing is indexed (FR-018).
+ * A public library (`PUBLIC_READING` exactly "1", spec 008) opens reading to anyone; uploads still
+ * need the service token, and personal features answer 404. No cookies are set either way.
  * With a local Calibre library, AI stays off so no book data leaves this machine (DR-0009).
  */
 export const handle: Handle = async ({ event, resolve }) => {
@@ -21,7 +23,15 @@ export const handle: Handle = async ({ event, resolve }) => {
 	const vars = env as unknown as Partial<Record<string, unknown>>;
 	const local = devIdentity(event.url, dev, vars);
 	const who = local ?? (await identityOf(event.request, accessConfig(vars)));
-	if (!allowed(path, who, Boolean(local))) return refusal();
+	const decision = decide(
+		path,
+		event.request.method,
+		who,
+		Boolean(local),
+		publicReadingFrom(vars.PUBLIC_READING)
+	);
+	if (decision === 'refuse') return refusal();
+	if (decision === 'not-found') return notHere();
 	event.locals.identity = who;
 
 	const response = await resolve(event);

@@ -112,6 +112,19 @@ describe('MirrorClient', () => {
 		const err = await new MirrorClient(creds, impl, 0).plan({ books: [] }).catch((e) => e);
 		expect(err.code).toBe(EXIT.locked);
 	});
+
+	it('maps a wrong library on plan to exit 5, with the mirror message (spec 008)', async () => {
+		const error =
+			'This mirror belongs to the library "Calibre Library". You sent "Calibre Showcase". Check the target.';
+		const { impl } = fakeFetch(() =>
+			Response.json({ error, code: 'wrong-library' }, { status: 409 })
+		);
+		const err = await new MirrorClient(creds, impl, 0)
+			.plan({ library: { id: 'x' }, books: [] })
+			.catch((e) => e);
+		expect(err.code).toBe(EXIT.wrongLibrary);
+		expect(err.message).toBe(error);
+	});
 });
 
 describe('retries', () => {

@@ -3,7 +3,12 @@
  * upload the catalogue, commit. Calibre is only read (FR-001, SC-008).
  */
 import { existsSync } from 'node:fs';
-import { BOOKS_BATCH_MAX, type IngestBook, type PlanBook } from '@longshelf/shared/ingest';
+import {
+	BOOKS_BATCH_MAX,
+	type IngestBook,
+	type LibraryIdentity,
+	type PlanBook
+} from '@longshelf/shared/ingest';
 import {
 	canonicalJson,
 	type MirrorCatalog,
@@ -37,11 +42,18 @@ interface Prepared {
 	ingest: Map<string, IngestBook>;
 	sources: Map<string, BlobSource>;
 	problems: Problem[];
+	/** Calibre's id for this library, which the mirror checks (spec 008 FR-003a). */
+	library: LibraryIdentity;
 }
 
 /** Reads and hashes the library, and builds everything the run sends. */
 export async function prepare(library: string, cache: HashCache): Promise<Prepared> {
-	const { snapshot, files } = readCalibreSnapshot(library);
+	const { snapshot, files, library: identity } = readCalibreSnapshot(library);
+	if (!identity)
+		throw new RunError(
+			EXIT.notConfigured,
+			`${library} has no Calibre library id. Open it once in Calibre, or check it's a Calibre library.`
+		);
 	const problems: Problem[] = [];
 	const sources = new Map<string, BlobSource>();
 	const plan: PlanBook[] = [];
@@ -101,7 +113,7 @@ export async function prepare(library: string, cache: HashCache): Promise<Prepar
 		news: out.news,
 		files: stored
 	};
-	return { catalog, plan, ingest, sources, problems };
+	return { catalog, plan, ingest, sources, problems, library: identity };
 }
 
 export async function runLibrary(opts: RunOptions, mirror: string): Promise<RunSummary> {
@@ -109,7 +121,7 @@ export async function runLibrary(opts: RunOptions, mirror: string): Promise<RunS
 	const log = opts.log ?? (() => {});
 	const prepared = await prepare(opts.library, opts.cache);
 	const total = prepared.plan.length;
-	const planning = opts.client.plan({ books: prepared.plan });
+	const planning = opts.client.plan({ library: prepared.library, books: prepared.plan });
 	opts.onRun?.(
 		planning.then(
 			(p) => p.runId,

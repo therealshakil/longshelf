@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { allowed, refusal } from '../../src/lib/server/mirror/gate.ts';
+import {
+	allowed,
+	decide,
+	notHere,
+	publicReadingFrom,
+	refusal
+} from '../../src/lib/server/mirror/gate.ts';
 
 const owner = { kind: 'owner', email: 'owner@example.com' } as const;
 const cli = { kind: 'cli' } as const;
@@ -35,5 +41,67 @@ describe('gate', () => {
 		expect(r.status).toBe(403);
 		expect(r.headers.get('x-robots-tag')).toBe('noindex, nofollow');
 		expect(await r.text()).not.toMatch(/[{}]/);
+		expect(notHere().status).toBe(404);
+	});
+});
+
+describe('gate, public library (spec 008 contracts/gate-and-ingest.md)', () => {
+	const pub = (path: string, method = 'GET', who: typeof owner | typeof cli | null = null) =>
+		decide(path, method, who, false, true);
+
+	it('opens pages, the catalogue, covers and files to anyone (FR-004)', () => {
+		for (const path of [
+			'/',
+			'/library',
+			'/book/abc',
+			'/read/abc',
+			'/about',
+			'/api/catalog',
+			'/api/catalog/0123abc',
+			'/api/covers/0123abc',
+			'/api/files/0123abc'
+		])
+			expect(pub(path)).toBe('allow');
+		expect(pub('/api/files/0123abc', 'HEAD')).toBe('allow');
+	});
+
+	it('keeps uploads for the CLI token only (FR-005)', () => {
+		expect(pub('/api/ingest/plan', 'POST')).toBe('refuse');
+		expect(pub('/api/ingest/plan', 'POST', owner)).toBe('refuse');
+		expect(pub('/api/ingest/plan', 'POST', cli)).toBe('allow');
+	});
+
+	it('answers 404 for personal features (FR-008, FR-009)', () => {
+		for (const path of [
+			'/api/progress',
+			'/api/ai/usage',
+			'/api/details',
+			'/api/details/status',
+			'/api/details/enabled',
+			'/api/portraits/abc'
+		])
+			expect(pub(path)).toBe('not-found');
+		expect(pub('/api/details/enabled', 'PUT', owner)).toBe('not-found');
+	});
+
+	it('refuses writes and any other API path (fail closed)', () => {
+		expect(pub('/api/catalog', 'POST')).toBe('refuse');
+		expect(pub('/library', 'DELETE')).toBe('refuse');
+		expect(pub('/api/something-new')).toBe('refuse');
+		expect(pub('/api/catalogue-export')).toBe('refuse');
+	});
+
+	it('opens reading only for the exact setting "1"', () => {
+		expect(publicReadingFrom('1')).toBe(true);
+		for (const v of [undefined, '', '0', 'true', 'yes', 1, true])
+			expect(publicReadingFrom(v)).toBe(false);
+		// With the setting off, the private rules hold: nothing without an identity.
+		expect(decide('/library', 'GET', null, false, publicReadingFrom('true'))).toBe('refuse');
+	});
+
+	it('applies the public rules to local runs too, except seeding uploads', () => {
+		expect(decide('/api/progress', 'GET', null, true, true)).toBe('not-found');
+		expect(decide('/api/something-new', 'GET', null, true, true)).toBe('refuse');
+		expect(decide('/api/ingest/plan', 'POST', null, true, true)).toBe('allow');
 	});
 });

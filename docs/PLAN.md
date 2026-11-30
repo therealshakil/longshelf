@@ -14,6 +14,8 @@ exists, its `tasks.md` is the source of truth and the list here is not updated.
 | 005 | Device progress (Phase 3) | 004, spike | not started |
 | 006 | [Offline mode](../specs/006-offline-mode/spec.md): quieter Download, Downloaded tab, offline marking, cover stand-in | 004 | Design approved 2026-11-28 (`design-mocks/offline-mode.html`). Spec locked 2026-11-28; built 2026-11-28 on `006-offline-mode`. Finish review 2026-11-29: ship; DESIGN.md recorded. Owner checked it on the phone preview and approved; merged to main 2026-11-29 (PR #3). Deployed 2026-11-29 (version 09b717e6) |
 | 007 | [Richer library data from Open Library](../specs/007-open-library/spec.md) | 003 | Locked 2026-11-27, amended 2026-11-28 (title and author fallback, SC-001 50%). DR-0014 accepted. Built 2026-11-29 on `006-open-library` (PR #4), 35 of 36 [tasks](../specs/007-open-library/tasks.md); renumbered from 006 after offline mode took that number. Deployed 2026-11-29; first fill done 2026-11-30: 54% of authors with details, hand check passed (JOURNAL). Left: SC-004 on the next new book (T036) |
+| 008 | [Public showcase library](../specs/008-public-showcase/spec.md): `diaspora.longshelf.org` (DR-0011, DR-0015) | 003, 004 | Locked 2026-11-29 (first drafted as 007). First release chosen: 451 books (`docs/showcase/first-release.md`). [Planned](../specs/008-public-showcase/plan.md) 2026-11-29: same account with alerts (owner), fill in TypeScript. [Tasks](../specs/008-public-showcase/tasks.md): 22 of 40 built 2026-11-29 (public mode, gate, caching, targets, library check, fill; DocSouth filled into a scratch library). Merged to main 2026-11-30 unfinished; the private library gets only the library check and CLI targets. Next: T001 free-plan checks, T002 mock, T004 resources |
+| 009 | Public OPDS catalogue, for any number of public libraries | 008 | Not started. The private feed is parked (OPDS spike below) |
 
 ## Spike (manual, on the desktop with the Kobo; record findings here)
 - [ ] Install Kobo Utilities, configure columns, confirm store and restore round-trip a position.
@@ -29,6 +31,67 @@ exists, its `tasks.md` is the source of truth and the list here is not updated.
 
 ## Spike: OPDS (parked 2026-11-24: future nice-to-have, to be specced another time)
 Nothing below has been tested. Pick it up from the first unchecked item.
+
+Owner, 2026-11-28: OPDS would be great for the public libraries (spec 008, the showcase). Consider it
+again once spec 008 is done. A public feed needs no sign-in, so the Basic-auth problem below doesn't apply there.
+
+Owner, 2026-11-29: OPDS gets its own spec, for both the public and the private library, with the right
+sign-in for each. Later the same day: **public OPDS only, in spec 009**, built for any number of public
+libraries. **The private feed is parked**; the research below is kept for when it's picked up.
+
+### Research, 2026-11-29 (desk only; nothing tested)
+
+**Clients.** OPDS 1.2 (Atom XML) is what every common reader speaks: KOReader (e-ink, Android, Linux),
+Moon+ Reader and Librera (Android), Thorium (desktop), Yomu (iOS) ([awesome-opds][ao];
+[getbookshelves guide][gb], a vendor source). No source confirms OPDS 2.0 (JSON) in KOReader; a Go
+library lists KOReader under 1.2 only ([ophymx/opds][go]). So 1.2 first, 2.0 maybe later.
+
+**Sign-in that readers support.**
+- HTTP Basic is the one method readers share. KOReader has a Basic option, but not Digest (a
+  [MobileRead post][mr], not from a KOReader developer). Standard Ebooks uses Basic for its member
+  feed, with the email as the username and an empty password ([SE help][se]).
+- [Authentication for OPDS 1.0][a4o] (draft) adds an authentication document that clients such as
+  Thorium show as a login box; it lists Basic and two OAuth flows. OAuth support in readers is thin
+  (FBReader lacks it, per [ebooks.com][eb]), so OAuth is not worth it.
+- Tokens in the URL, as Kavita does (`/api/opds/<key>`, [Kavita wiki][kv]), work with readers that
+  have no login fields, but the secret ends up in logs and history.
+- Cloudflare Access service-token headers: readers can't send them (see above). mTLS: no reader support
+  found.
+
+**Getting past Cloudflare Access on the private library.** Two Access apps on one host, with a Bypass
+on the feed's path, is the usual way. One user found that this stopped working after a month, since the
+order of checks isn't guaranteed ([community thread][cfp]). A Bypass also turns off Access logging
+([Access policies][cfa]). ASSUMPTION, to verify: a separate hostname with no Access app is more
+predictable than a path Bypass.
+
+**Existing servers, assessed (constitution V).** The Calibre content server has OPDS with Basic auth, but
+runs only where Calibre runs. Calibre-Web serves OPDS behind Basic auth ([source][cw]), but would be a
+second server to run. Kavita has per-user keys. None runs in the Worker. Building an Atom feed from the
+catalogue already in D1 is small, so we'd build it, using these as references.
+
+**Recommendation (for the spec, owner to decide):**
+1. OPDS 1.2 Atom, with search (OpenSearch), feeds by author, genre and collection, newest, covers, and
+   download links per format (EPUB, KEPUB). The same code serves both libraries.
+2. Public (`diaspora.longshelf.org/opds`): no sign-in, cached hard so reading-app traffic stays in the
+   free allowance (spec 008 cost check).
+3. Private: its own hostname (for example `opds.longshelf.app`), outside Access, where the Worker checks
+   HTTP Basic itself and fails closed. A password per device, generated long and random, named ("Kobo",
+   "Phone"), stored hashed, revocable from settings. The feed's file links go through the same check.
+   An authentication document on 401, so Thorium shows a login box.
+4. Failed sign-ins are rate-limited; the feed is read-only; nothing is logged with a credential.
+5. Not now: OPDS 2.0, OAuth, tokens in URLs, and KOReader progress sync (kosync, which belongs with
+   spec 005).
+
+[ao]: https://github.com/opds-community/awesome-opds
+[gb]: https://github.com/getbookshelves/opds-catalog
+[go]: https://pkg.go.dev/github.com/ophymx/opds
+[mr]: https://www.mobileread.com/forums/showthread.php?p=3801329
+[a4o]: https://drafts.opds.io/authentication-for-opds-1.0.html
+[eb]: https://support.ebooks.com/hc/en-gb/articles/16431840147599
+[kv]: https://wiki.kavitareader.com/guides/api/
+[cfp]: https://community.cloudflare.com/t/cloudflare-access-exclude-path-from-authentication/204893
+[cfa]: https://developers.cloudflare.com/cloudflare-one/access-controls/policies/index.md
+[cw]: https://www.github.com/janeczku/calibre-web/blob/de1bc3f9af089d324037a6cfd47eaea2f3fab793/cps/opds.py
 
 Question: could an OPDS feed served by the Worker replace USB for getting books onto the e-reader, and
 does KOReader's own progress sync change the plan for spec 005?
@@ -99,6 +162,28 @@ licence-free synthetic one: 670 records, 1.2 MB.
   - Design guard either way: the download is aborted on timeout or offline, and the stored size is checked against the catalogue before a book counts as downloaded (FR-002).
 - **(b) foliate-js and `Range`:** from the source (`vendor/foliate-js/view.js` `fetchFile`), a URL is fetched whole and read as a Blob, so it never sends `Range`. A cached full 200 response is all it needs. The smoke test (T008) proves the offline open.
 - **(c) `persist()` / `estimate()`, Chromium, fresh test origin:** `persist()` false (no interaction history, as MDN describes); quota about 10.7 GB here. The owner's phones (Android and iPhone) are read off the storage page during the preview check: it shows whether downloads are kept (T002 folded into T028).
+
+## Spike log: spec 008, DocSouth to EPUB (2026-11-29, throwaway)
+
+Can DocSouth's texts, which have no EPUBs, make good showcase ebooks? Tried on four: Henry Box Brown's
+*Narrative* (prose), Horton's *The Hope of Liberty* (poetry), Du Bois's *Morals and Manners* (tables),
+Chesnutt's *Frederick Douglass*. Path: TEI/XML from the DocSouth Data ZIPs → XHTML (a small stdlib
+Python converter) → Calibre's `ebook-convert` → EPUB 3. No new dependency.
+
+- **Text:** good. Of the 34 first-release books, 17 were double-keyed and 17 OCR'd then spell-checked and
+  verified against the print (TEI `editorialDecl`). A scan for typical OCR errors found almost none.
+- **`<sic corr="…">`** marks the printer's errors; use the correction in a reading edition.
+- **Structure:** chapters become the contents list (20–34 entries); poems keep stanzas and line breaks;
+  tables render as tables (on a narrow page the right edge clips: set table width and a smaller size).
+- **Illustrations:** referenced by entity name, not in the ZIPs. The Wayback Machine serves them
+  (`web.archive.org/web/2026id_/https://docsouth.unc.edu/<coll>/<slug>/<entity>.jpg`, checked on
+  `brownfp` and `browncv`). The `cv` image is a photo of the original cover: use it as the EPUB cover.
+- **To fix in the real script:** the UNC credit goes at the back as a colophon, not the front; keep the
+  title page together; drop empty placeholders; set title, author and date from the TEI source header.
+- **Author-only:** both Du Bois Atlanta reports are edited (`<editor>`), so they were dropped.
+- **Licence:** the data readme (2014) gives CC BY 4.0; each file keeps a 2004 "personal use" notice. The
+  newer readme is followed; recorded in `docs/showcase/first-release.md`.
+- Not done: a side-by-side with Gutenberg's Chesnutt (#10986), because Gutenberg was down for maintenance.
 
 ## Spike log: spec 007 T001 (deployed lookups Worker, 2026-11-28)
 

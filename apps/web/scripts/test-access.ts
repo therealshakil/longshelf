@@ -2,16 +2,27 @@
  * Live access probe (spec 003 T031, SC-004): proves a deployment gives no library data to anyone
  * without the owner's sign-in or the CLI's service token.
  *   pnpm --filter web test:access https://library.example
- * Reads the service token from the longshelf CLI config; never prints it.
+ * A public library (spec 008 SC-002): reads are open to anyone, and every write is refused.
+ *   pnpm --filter web test:access https://diaspora.example --public [--target showcase]
+ * Reads the service token from the longshelf CLI config (the named target); never prints it.
  */
+import { parseArgs } from 'node:util';
 import { loadConfig } from '@longshelf/sync-cli/config';
 
-const url = (process.argv[2] ?? loadConfig().url ?? '').replace(/\/+$/, '');
+const { values: flags, positionals } = parseArgs({
+	allowPositionals: true,
+	options: { public: { type: 'boolean' }, target: { type: 'string', default: 'private' } }
+});
+const target = loadConfig({}, process.env, undefined, flags.target);
+const url = (positionals[0] ?? target.url ?? '').replace(/\/+$/, '');
 if (!url) {
-	console.error('Usage: pnpm --filter web test:access <https://your-library>');
+	console.error(
+		'Usage: pnpm --filter web test:access <https://your-library> [--public] [--target <name>]'
+	);
 	process.exit(2);
 }
-const { clientId, clientSecret } = loadConfig();
+if (flags.public) await publicProbe(url);
+const { clientId, clientSecret } = target;
 const token =
 	clientId && clientSecret
 		? { 'CF-Access-Client-Id': clientId, 'CF-Access-Client-Secret': clientSecret }
@@ -97,3 +108,54 @@ console.log(
 		: 'All checks passed: nothing is readable without signing in.'
 );
 process.exit(failures ? 1 : 0);
+
+/**
+ * Spec 008 SC-002, contracts/gate-and-ingest.md: on a public library, pages and reads are open,
+ * personal features answer 404, every write and every unknown API path is refused, uploads need the
+ * token, and no response sets a cookie.
+ */
+async function publicProbe(base: string): Promise<never> {
+	let failed = 0;
+	const say = (ok: boolean, line: string) => {
+		console.log(`${ok ? 'ok  ' : 'FAIL'} ${line}`);
+		if (!ok) failed++;
+	};
+	const hit = async (path: string, init: RequestInit = {}) => {
+		const res = await fetch(base + path, { ...init, redirect: 'manual' });
+		await res.arrayBuffer();
+		return { status: res.status, cookie: res.headers.get('set-cookie') };
+	};
+	const any = 'a'.repeat(64);
+	console.log(`Public access probe: ${base}`);
+	for (const path of ['/', '/library', '/api/catalog']) {
+		const r = await hit(path);
+		say(r.status === 200 || r.status === 304, `open ${path}: ${r.status}`);
+		say(!r.cookie, `no cookie on ${path}`);
+	}
+	for (const path of [`/api/covers/${any}`, `/api/files/${any}`]) {
+		const r = await hit(path);
+		say(r.status === 404, `open ${path} (unknown hash): ${r.status}`);
+	}
+	for (const path of ['/api/progress', '/api/ai/usage', '/api/details', `/api/portraits/${any}`]) {
+		const r = await hit(path);
+		say(r.status === 404, `not here ${path}: ${r.status}`);
+	}
+	for (const [path, method] of [
+		['/api/catalog', 'POST'],
+		['/library', 'DELETE'],
+		['/api/something-new', 'GET'],
+		['/api/ingest/abort', 'POST']
+	] as const) {
+		const r = await hit(path, method === 'GET' ? {} : { method, body: '{}' });
+		say(
+			r.status === 403 || r.status === 401 || (r.status >= 300 && r.status < 400),
+			`refused ${method} ${path}: ${r.status}`
+		);
+	}
+	console.log(
+		failed
+			? `${failed} check(s) failed.`
+			: 'All checks passed: anyone can read, and nothing can be changed without the upload key.'
+	);
+	process.exit(failed ? 1 : 0);
+}
