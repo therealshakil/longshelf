@@ -31,7 +31,7 @@
 			"binding": "DB",
 			"database_name": "longshelf-diaspora",
 			// From `wrangler d1 create longshelf-diaspora` (spec 008 T004).
-			"database_id": "SET-FROM-T004",
+			"database_id": "29a2084d-0c85-484c-8590-ec4eae210432",
 			"migrations_dir": "migrations"
 		}
 	]
