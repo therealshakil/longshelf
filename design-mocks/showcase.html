@@ -66,7 +66,7 @@ ol,ul{list-style:none}
 .spread .bind .bt{overflow-wrap:normal}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr));gap:2rem 1.5rem}
 .tile{display:flex;flex-direction:column;gap:.15rem;min-width:0}
-.tile .cvl{display:block;margin-bottom:.5rem}
+.tile .cvl{display:block;margin-bottom:.5rem;text-decoration:none}
 .cv{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:.125rem;background:var(--surface);box-shadow:var(--shadow-tile)}
 .tt{font:600 1rem/1.25 Literata,serif;color:var(--ink);text-decoration:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .tile .au{font-size:.875rem;color:var(--muted)}
@@ -74,6 +74,54 @@ ol,ul{list-style:none}
 .shelf-h{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin:3rem 0 1.25rem}
 .shelf-h h2{font:600 1.5rem/1.2 Literata,serif;color:var(--ink)}
 .shelf-h a{font-size:.9375rem;font-weight:650;color:var(--accent)}
+
+/* Writers row: portraits lead into the library (amendment 2) */
+.wr-h{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin:2.25rem 0 1rem}
+.wr-h h2{font:600 1.375rem/1.2 Literata,serif;color:var(--ink)}
+.wr-h a{font-size:.9375rem;font-weight:650;color:var(--accent);white-space:nowrap}
+.writers{display:grid;grid-auto-flow:column;grid-auto-columns:7.5rem;gap:1.25rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.75rem;scrollbar-width:thin;scrollbar-color:var(--control) transparent}
+.writers li{scroll-snap-align:start}
+@media (min-width:64rem){.writers{grid-auto-flow:row;grid-template-columns:repeat(10,minmax(0,1fr));overflow:visible}}
+.writers a{display:flex;flex-direction:column;gap:.15rem;text-decoration:none}
+.writers img,.por{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:.125rem;box-shadow:var(--shadow-tile);background:var(--surface);margin-bottom:.5rem;filter:saturate(.9)}
+.writers b{font:600 1rem/1.25 Literata,serif;color:var(--ink)}
+.writers a:hover b{text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+.writers span{font-size:.8125rem;color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* A writer's page (public, amendment 2) */
+.au-top{display:grid;grid-template-columns:minmax(0,14rem) minmax(0,42rem);gap:2rem 3rem;align-items:start}
+.au-top figure img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:.125rem;box-shadow:var(--shadow-cover)}
+.au-top figcaption{font-size:.75rem;color:var(--muted);margin-top:.5rem}.au-top figcaption a{color:inherit}
+.au-name{font:600 clamp(2.25rem,5vw,3.5rem)/1.05 Literata,serif;color:var(--ink);letter-spacing:-.01em}
+.au-life{font-size:1rem;color:var(--muted);margin:.5rem 0 1.5rem}
+.au-life b{color:var(--ink);font-weight:650}
+.bio p{font:400 1.125rem/1.65 Literata,serif;color:var(--text);text-wrap:pretty}
+.bio p+p{margin-top:.9rem}
+.cite{font-size:.8125rem;color:var(--muted);margin-top:.9rem}.cite a{color:var(--muted)}
+.au-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,20rem);gap:2rem 4rem;margin-top:1rem}
+.sec-h{font:600 1.375rem/1.2 Literata,serif;color:var(--ink);margin:2.75rem 0 1rem;padding-bottom:.5rem;border-bottom:1px solid var(--border)}
+.sec-h .n{font:400 .9375rem 'Atkinson Hyperlegible Next',sans-serif;color:var(--muted);margin-left:.5rem;font-variant-numeric:tabular-nums}
+.places li{display:grid;grid-template-columns:3.25rem 1fr;gap:1rem;padding:.6rem 0;border-bottom:1px solid var(--border);align-items:baseline}
+.places .y{font-size:.875rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.places b{font:600 1rem/1.3 Literata,serif;color:var(--ink);display:block}
+.places span{font-size:.875rem;color:var(--text)}
+.bib li{display:grid;grid-template-columns:3.25rem minmax(0,1fr) auto;gap:1rem;align-items:baseline;padding:.65rem 0;border-bottom:1px solid var(--border)}
+.bib .y{font-size:.875rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.bib .t{font:400 1.0625rem/1.3 Literata,serif;color:var(--muted)}
+.bib .s{font-size:.8125rem;color:var(--muted);text-align:right}
+.rel{display:grid;grid-template-columns:repeat(auto-fill,minmax(13rem,1fr));gap:.25rem 2rem}
+.rel li{border-bottom:1px solid var(--border)}
+.rel a{display:grid;grid-template-columns:3rem 1fr;gap:.9rem;align-items:center;padding:.6rem 0;text-decoration:none}
+.rel img,.rel .ph{width:3rem;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:.125rem;background:var(--surface)}
+.rel .ph{display:grid;place-items:center;color:var(--muted)}.rel .ph svg{width:1.125rem;height:1.125rem}
+.rel b{font:600 1rem/1.25 Literata,serif;color:var(--ink);display:block}
+.rel a:hover b{text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+.rel span{font-size:.8125rem;color:var(--muted)}
+.sub-h{font-size:.875rem;font-weight:650;color:var(--muted);margin:1.25rem 0 .25rem}
+.ext{display:flex;flex-wrap:wrap;gap:.5rem}
+.ext a{display:inline-flex;align-items:center;gap:.4rem;min-height:2.75rem;padding:0 1rem;border:1px solid var(--control);border-radius:999rem;color:var(--ink);text-decoration:none;font-weight:650;font-size:.9375rem}
+.ext a:hover{background:var(--surface)}
+.ext svg{width:.875rem;height:.875rem;color:var(--muted)}
 
 /* Typeset binding (spec 006): the stand-in when a book has no cover */
 .bind{container-type:inline-size;position:relative;display:flex;flex-direction:column;justify-content:center;width:100%;aspect-ratio:2/3;border-radius:.125rem;background:var(--surface);box-shadow:var(--shadow-tile);padding:14% 12%;overflow:hidden;color:var(--ink)}
@@ -143,6 +191,10 @@ ol,ul{list-style:none}
  .spread{height:8rem}.spread img,.spread .bind{width:5.25rem}.spread>*+*{margin-left:-2.75rem}
  .acts .go{flex:1 1 100%;justify-content:center;margin:0 0 .25rem}
  .srcs li{grid-template-columns:1fr}
+ .au-top{grid-template-columns:1fr;gap:1.25rem}.au-top figure{max-width:9rem}
+ .au-cols{grid-template-columns:1fr;gap:0}
+ .writers{grid-auto-columns:6.25rem;gap:1rem}
+ .bib li{grid-template-columns:3rem minmax(0,1fr)}.bib .s{grid-column:2;text-align:left}
 }
 @media (max-width:40rem){.srch{order:3;flex-basis:100%;max-width:none}}
 @media (max-width:22rem){.wm .wt{display:none}}
@@ -160,17 +212,30 @@ ol,ul{list-style:none}
 <div class="wrap">
 
 <div class="sheet-top"><h1>Longshelf Diaspora</h1><span class="themes">Theme <a href="#light" onclick="document.documentElement.dataset.theme='light'">light</a><a href="#dark" onclick="document.documentElement.dataset.theme='dark'">dark</a></span>
-<p>Design pass for spec 008, 30 Nov 2026: the public library at diaspora.longshelf.org. Four pieces: the Library as the front page, where each edition came from, the About page, and the resting page. Same look as your library. Dashed boxes are review notes, not part of the site. Books, counts and sources are the real first release; covers from Standard Ebooks; the collections are a proposal.</p></div>
+<p>Design pass for spec 008, 30 Nov 2026: the public library at diaspora.longshelf.org. Five pieces: the Library as the front page, a writer’s page, where each edition came from, the About page, and the resting page. Same look as your library. Dashed boxes are review notes, not part of the site. Books, counts and sources are the real first release; covers from Standard Ebooks; the collections are a proposal.</p></div>
 
 <!-- 1. Library as the front page -->
 <section class="part" aria-labelledby="p1"><h2 id="p1">1. The Library is the front page</h2>
-<p class="why">Visitors land on the Library, as you chose. <b>The line that says what this is becomes the page's heading</b>, with one sentence of numbers and a link to About under it, then the usual tabs. The header keeps your library's shape, with <b>About in place of Home</b>; there's no sync status, no sign-in and no Settings. Collections come first and open first, since they're the way in for someone who doesn't know the names yet; the tabs keep that order everywhere on this library.</p>
+<p class="why">Visitors land on the Library, as you chose. <b>The line that says what this is becomes the page's heading</b>, with one sentence of numbers and a link to About under it. <b>Then the writers, by face and name</b>: a row that scrolls sideways (amendment 2), with All 123 writers opening the Authors tab. Then the usual tabs. The header keeps your library's shape, with <b>About in place of Home</b>; there's no sync status, no sign-in and no Settings. Collections come first and open first, since they're the way in for someone who doesn't know the names yet; the tabs keep that order everywhere on this library.</p>
 <div class="frame">
 <header class="hd"><a class="wm" href="#" aria-label="Longshelf Diaspora, library"><svg aria-hidden="true"><use href="#logo"/></svg><span class="wt">Longshelf Diaspora</span></a><nav class="nav" aria-label="Main"><a href="#" aria-current="page">Library</a><a href="#about">About</a></nav><span class="srch"><svg class="i"><use href="#srch"/></svg>Search the library</span></header>
 <div class="intro">
  <h1 class="h1">Writers of African descent, in the public domain</h1>
  <p><span class="num">451</span> books by <span class="num">123</span> writers, free to read here with no account. <a href="#about">About the collection</a></p>
 </div>
+<section aria-labelledby="wr"><div class="wr-h"><h2 id="wr">Writers</h2><a href="#">All 123 writers</a></div>
+<ul class="writers">
+ <li><a href="#writer"><img src="authors/zora-neale-hurston.jpg" alt=""><b>Zora Neale Hurston</b><span>1891–1960</span></a></li>
+ <li><a href="#writer"><img src="authors/frederick-douglass.jpg" alt=""><b>Frederick Douglass</b><span>1818–1895</span></a></li>
+ <li><a href="#writer"><img src="authors/phillis-wheatley.jpg" alt=""><b>Phillis Wheatley</b><span>1753–1784</span></a></li>
+ <li><a href="#writer"><img src="authors/w-e-b-du-bois.jpg" alt=""><b>W. E. B. Du Bois</b><span>1868–1963</span></a></li>
+ <li><a href="#writer"><img src="authors/charles-w-chesnutt.jpg" alt=""><b>Charles W. Chesnutt</b><span>1858–1932</span></a></li>
+ <li><a href="#writer"><img src="authors/mary-seacole.jpg" alt=""><b>Mary Seacole</b><span>1805–1881</span></a></li>
+ <li><a href="#writer"><img src="authors/langston-hughes.jpg" alt=""><b>Langston Hughes</b><span>1901–1967</span></a></li>
+ <li><a href="#writer"><img src="authors/nella-larsen.jpg" alt=""><b>Nella Larsen</b><span>1891–1964</span></a></li>
+ <li><a href="#writer"><img src="authors/claude-mckay.jpg" alt=""><b>Claude McKay</b><span>1889–1948</span></a></li>
+ <li><a href="#writer"><img src="authors/paul-laurence-dunbar.jpg" alt=""><b>Paul Laurence Dunbar</b><span>1872–1906</span></a></li>
+</ul></section>
 <nav class="tabs" role="tablist" aria-label="Browse"><a href="#" role="tab" aria-selected="true">Collections</a><a href="#" role="tab">Authors</a><a href="#" role="tab">Genres</a><a href="#" role="tab">Recently added</a><a href="#" role="tab">All Books</a><a href="#" role="tab" class="tab-dl" aria-label="Downloaded" title="Downloaded"><svg class="i" aria-hidden="true"><use href="#dl"/></svg></a></nav>
 <ul class="colls">
  <li><a href="#"><span class="spread"><img class="cv" src="se-covers/w-e-b-du-bois_the-souls-of-black-folk.jpg" alt=""><img class="cv" src="se-covers/james-weldon-johnson_the-autobiography-of-an-ex-colored-man.jpg" alt=""><img class="cv" src="se-covers/frederick-douglass_narrative-of-the-life-of-frederick-douglass.jpg" alt=""></span><b>Notable works</b><span class="au">135 books</span></a></li>
@@ -191,8 +256,81 @@ ol,ul{list-style:none}
 <p class="why" style="margin-top:1rem"><b>Continue reading only shows once a visitor has started a book</b>, and only on that device: their place is kept in the browser and never sent (FR-007, FR-008). A first visit shows the collections alone. Collections come from the showcase's own Calibre library, so the ones above are a proposal you can change there: Notable works from the canons, the regions from the research, and Poetry and plays.</p>
 </section>
 
-<!-- 2. Book page -->
-<section class="part" aria-labelledby="p2"><h2 id="p2">2. Book page: where this edition came from</h2>
+<!-- 2. A writer's page -->
+<section class="part" aria-labelledby="pw" id="writer"><h2 id="pw">2. A writer’s page</h2>
+<p class="why">Where a name becomes a person (amendment 2). <b>Portrait, dates and a longer bio first</b>: Wikipedia’s whole introduction, not one paragraph, with the article and its licence named under it. Then <b>her books here</b>, the places that shaped her, the works <b>not here yet and why</b>, related writers in the library and beyond it, and where to read more. Every part is left out, not shown empty, when nothing was found.</p>
+<div class="frame">
+<header class="hd"><a class="wm" href="#" aria-label="Longshelf Diaspora, library"><svg aria-hidden="true"><use href="#logo"/></svg><span class="wt">Longshelf Diaspora</span></a><nav class="nav" aria-label="Main"><a href="#" aria-current="page">Library</a><a href="#about">About</a></nav><span class="srch"><svg class="i"><use href="#srch"/></svg>Search the library</span></header>
+<p class="crumb"><a href="#">Library</a> / <a href="#">Writers</a></p>
+<div class="au-top">
+ <figure><img src="authors/zora-neale-hurston.jpg" alt="Zora Neale Hurston"><figcaption>Library of Congress · <a href="#">Public domain</a></figcaption></figure>
+ <div>
+  <h3 class="au-name">Zora Neale Hurston</h3>
+  <p class="au-life"><b>1891–1960</b> · American novelist, folklorist and anthropologist · <span class="num">9</span> books here</p>
+  <div class="bio">
+   <p>Zora Neale Hurston grew up in Eatonville, Florida, one of the first all-Black towns in the United States, and its people and stories run through her work.</p>
+   <p>She studied anthropology at Barnard College and travelled across the American South, the Caribbean and Central America collecting folklore. In New York she was a central figure of the Harlem Renaissance, writing stories, plays and essays alongside Langston Hughes and Wallace Thurman.</p>
+   <p>Her novel Their Eyes Were Watching God (1937) is now among the most read American novels of its century. She died in obscurity in 1960; her work was brought back to wide notice in the 1970s, above all through Alice Walker.</p>
+  </div>
+  <p class="cite">From the Wikipedia article <a href="#">Zora Neale Hurston</a> · <a href="#">CC BY-SA 4.0</a> · Facts from <a href="#">Wikidata</a></p>
+ </div>
+</div>
+
+<h4 class="sec-h">Her books here<span class="n">9</span></h4>
+<ol class="grid">
+ <li class="tile"><a class="cvl" href="#"><span class="bind"><span class="bt">Their Eyes Were Watching God</span><span class="br"></span><span class="ba">Zora Neale Hurston</span></span></a><a class="tt" href="#">Their Eyes Were Watching God</a><span class="au">1937 · novel</span></li>
+ <li class="tile"><a class="cvl" href="#"><span class="bind"><span class="bt">The Mule-Bone</span><span class="br"></span><span class="ba">Hughes and Hurston</span></span></a><a class="tt" href="#">The Mule-Bone</a><span class="au">1930 · play, with Langston Hughes</span></li>
+ <li class="tile"><a class="cvl" href="#"><span class="bind"><span class="bt">How It Feels to Be Colored Me</span><span class="br"></span><span class="ba">Zora Neale Hurston</span></span></a><a class="tt" href="#">How It Feels to Be Colored Me</a><span class="au">1928 · essay</span></li>
+ <li class="tile"><a class="cvl" href="#"><span class="bind"><span class="bt">The Eatonville Anthology</span><span class="br"></span><span class="ba">Zora Neale Hurston</span></span></a><a class="tt" href="#">The Eatonville Anthology</a><span class="au">1926 · stories</span></li>
+ <li class="tile"><a class="cvl" href="#"><span class="bind"><span class="bt">Three Plays</span><span class="br"></span><span class="ba">Zora Neale Hurston</span></span></a><a class="tt" href="#">Three Plays</a><span class="au">plays</span></li>
+ <li class="tile"><a class="cvl" href="#"><span class="bind"><span class="bt">Magnolia Flower</span><span class="br"></span><span class="ba">Zora Neale Hurston</span></span></a><a class="tt" href="#">Magnolia Flower</a><span class="au">1925 · story</span></li>
+</ol>
+<p class="why" style="margin:1rem 0 0">Three more (Cudjo’s Own Story, De Turkey and de Law, Poker!) follow in the real grid.</p>
+
+<div class="au-cols">
+ <section aria-labelledby="nh"><h4 class="sec-h" id="nh">Not here yet</h4>
+  <ol class="bib">
+   <li><span class="y">1934</span><span class="t">Jonah’s Gourd Vine</span><span class="s">Free in the US by 2030</span></li>
+   <li><span class="y">1935</span><span class="t">Mules and Men</span><span class="s">Free in the US by 2031</span></li>
+   <li><span class="y">1938</span><span class="t">Tell My Horse</span><span class="s">Free in the US by 2034</span></li>
+   <li><span class="y">1939</span><span class="t">Moses, Man of the Mountain</span><span class="s">Free in the US by 2035</span></li>
+   <li><span class="y">1942</span><span class="t">Dust Tracks on a Road</span><span class="s">Free in the US by 2038</span></li>
+   <li><span class="y">1948</span><span class="t">Seraph on the Suwanee</span><span class="s">Free in the US by 2044</span></li>
+  </ol>
+ </section>
+ <section aria-labelledby="lp"><h4 class="sec-h" id="lp">Life and places</h4>
+  <ol class="places">
+   <li><span class="y">1891</span><span><b>Notasulga, Alabama</b><span>Born</span></span></li>
+   <li><span class="y"></span><span><b>Eatonville, Florida</b><span>Grew up</span></span></li>
+   <li><span class="y"></span><span><b>Howard University, Washington</b><span>Studied</span></span></li>
+   <li><span class="y">1928</span><span><b>Barnard College, New York</b><span>Graduated in anthropology</span></span></li>
+   <li><span class="y">1960</span><span><b>Fort Pierce, Florida</b><span>Died</span></span></li>
+  </ol>
+ </section>
+</div>
+
+<h4 class="sec-h">Related writers</h4>
+<p class="sub-h">In this library</p>
+<ul class="rel">
+ <li><a href="#"><img src="authors/langston-hughes.jpg" alt=""><span><b>Langston Hughes</b><span>Harlem Renaissance · wrote The Mule-Bone with her</span></span></a></li>
+ <li><a href="#"><img src="authors/wallace-thurman.jpg" alt=""><span><b>Wallace Thurman</b><span>Harlem Renaissance</span></span></a></li>
+ <li><a href="#"><img src="authors/jessie-redmon-fauset.jpg" alt=""><span><b>Jessie Redmon Fauset</b><span>Harlem Renaissance</span></span></a></li>
+ <li><a href="#"><img src="authors/nella-larsen.jpg" alt=""><span><b>Nella Larsen</b><span>Harlem Renaissance</span></span></a></li>
+</ul>
+<p class="sub-h">Beyond this library</p>
+<ul class="rel">
+ <li><a href="#" class="out" aria-label="Alice Walker, on Wikipedia, leaves this site"><span class="ph"><svg class="i" aria-hidden="true"><use href="#out"/></svg></span><span><b>Alice Walker</b><span>Influenced by Hurston · Wikipedia</span></span></a></li>
+ <li><a href="#" class="out" aria-label="Toni Morrison, on Wikipedia, leaves this site"><span class="ph"><svg class="i" aria-hidden="true"><use href="#out"/></svg></span><span><b>Toni Morrison</b><span>Influenced by Hurston · Wikipedia</span></span></a></li>
+</ul>
+
+<h4 class="sec-h">Read more</h4>
+<div class="ext"><a href="#">Wikipedia <svg class="i" aria-hidden="true"><use href="#out"/></svg></a><a href="#">Library of Congress <svg class="i" aria-hidden="true"><use href="#out"/></svg></a><a href="#">Wikidata <svg class="i" aria-hidden="true"><use href="#out"/></svg></a><a href="#">Project Gutenberg <svg class="i" aria-hidden="true"><use href="#out"/></svg></a></div>
+</div>
+<p class="why" style="margin-top:1rem">The bio here is <b>written for the mock</b> in the shape of a Wikipedia introduction; the real page shows the article’s own words. Dates, places, works and related writers are illustrative, from Wikidata’s kind of data. <b>Writers beyond the library carry no portrait</b>, only the leaving-the-site mark, and nothing links to buy a book. “By 2030” is the latest date; a book whose copyright wasn’t renewed can be free sooner.</p>
+</section>
+
+<!-- 3. Book page -->
+<section class="part" aria-labelledby="p2"><h2 id="p2">3. Book page: where this edition came from</h2>
 <p class="why">A short <b>Edition</b> table under the actions, above the description: the source by name, linked to the book's page there, and its licence in plain words. <b>DocSouth books add the credit their licence asks for</b>, in full, on the page itself. For visitors, Read replaces Continue reading until they've started, and the personal parts of your book page (Elsewhere, Story so far, suggestions) aren't there.</p>
 <div class="frame">
 <header class="hd"><a class="wm" href="#" aria-label="Longshelf Diaspora, library"><svg aria-hidden="true"><use href="#logo"/></svg><span class="wt">Longshelf Diaspora</span></a><nav class="nav" aria-label="Main"><a href="#" aria-current="page">Library</a><a href="#about">About</a></nav><span class="srch"><svg class="i"><use href="#srch"/></svg>Search the library</span></header>
@@ -229,8 +367,8 @@ ol,ul{list-style:none}
 <p class="why" style="margin-top:1rem">Your own library's book pages show no Edition table: its books have no source set.</p>
 </section>
 
-<!-- 3. About -->
-<section class="part" aria-labelledby="p3" id="about"><h2 id="p3">3. About</h2>
+<!-- 4. About -->
+<section class="part" aria-labelledby="p3" id="about"><h2 id="p3">4. About</h2>
 <p class="why">A page to read, at a reading measure, one step from every page (About in the header). <b>It says plainly what the collection is, the rule it follows and where that rule stops</b>: free in the US, and visitors elsewhere are asked to check their own country's law. The takedown address is a proposal: <b>takedown@longshelf.org</b>, forwarded to you by Cloudflare Email Routing.</p>
 <div class="frame">
 <header class="hd"><a class="wm" href="#" aria-label="Longshelf Diaspora, library"><svg aria-hidden="true"><use href="#logo"/></svg><span class="wt">Longshelf Diaspora</span></a><nav class="nav" aria-label="Main"><a href="#">Library</a><a href="#about" aria-current="page">About</a></nav><span class="srch"><svg class="i"><use href="#srch"/></svg>Search the library</span></header>
@@ -267,8 +405,8 @@ ol,ul{list-style:none}
 <p class="why" style="margin-top:1rem">The name and line come from the settings (LIBRARY_NAME, LIBRARY_TAGLINE, TAKEDOWN_CONTACT), so a second public library can use the same page. The numbers are counted from the catalogue, not typed in.</p>
 </section>
 
-<!-- 4. Resting -->
-<section class="part" aria-labelledby="p4"><h2 id="p4">4. The resting page</h2>
+<!-- 5. Resting -->
+<section class="part" aria-labelledby="p4"><h2 id="p4">5. The resting page</h2>
 <p class="why">When the day’s free allowance runs out, the site stops serving rather than run up a bill (FR-017). <b>Visitors get this instead of an error</b>: why, when it opens again in their own time, and that their downloaded books still open. No retry loop, no countdown; it checks again on the next visit.</p>
 <div class="frame">
 <header class="hd"><a class="wm" href="#" aria-label="Longshelf Diaspora, library"><svg aria-hidden="true"><use href="#logo"/></svg><span class="wt">Longshelf Diaspora</span></a><nav class="nav" aria-label="Main"><a href="#" aria-current="page">Library</a><a href="#about">About</a></nav></header>

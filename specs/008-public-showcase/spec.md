@@ -4,7 +4,7 @@
 
 **Created**: 2026-11-28
 
-**Status**: Locked (owner, 2026-11-29, after the amendment for a separate showcase Calibre library)
+**Status**: Locked (owner, 2026-11-29, after the amendment for a separate showcase Calibre library). Amendment 2 drafted 2026-11-30 (author pages, below), awaiting the owner's lock
 
 **Input**: User description: "Spec 007, public showcase library. A second, public deployment of
 Longshelf on its own subdomain that anyone can browse and read without signing in. It holds
@@ -33,6 +33,90 @@ with the sign-in removed for reading and the personal parts switched off.
 
 Background: `docs/PLAN.md` (Phase 2, "Public showcase library"), DR-0011 (copyright rule),
 journal entries 2026-11-24 and 2026-11-25 (collection research and owner rulings).
+
+## Amendment 2 (draft, 2026-11-30): author pages
+
+Owner, 2026-11-30: "public library should definitely have author pages, even more in detail,
+making it easy to explore an author." Product record updated the same day: the public library
+comes first, for readers of African descent looking for their own literary history.
+
+As locked, the public library has no author details: spec 007's lookups run for the private
+library only, and the public build answers 404 for details and portraits. This amendment turns
+them on for the public library, at more length, and makes authors a way into the library.
+
+### User Story 5 - A visitor explores a writer (Priority: P1)
+
+A visitor opens a writer's page. They see who the writer was: a portrait, when and where they
+lived, and a few paragraphs about their life and work, each part naming its source. They see every
+book of theirs in the library, and the writer's other known works marked as not here yet. They
+follow a related writer, in the library or beyond it, and keep exploring.
+
+**Why this priority**: Many visitors won't know the names yet. A writer's page is where a name
+becomes a person and a reason to read.
+
+**Independent Test**: On a public build seeded with a details document for a test author, open
+the author from the front page, see the portrait, dates, places and bio with their sources, open
+a book that is here, see a work that is not here yet, and follow a related writer.
+
+**Acceptance Scenarios**:
+
+1. **Given** the front page, **When** a visitor looks under the heading, **Then** they see a row
+   of writers with portraits that leads to their pages, beside the Collections tab.
+2. **Given** a writer with a Wikipedia article, **When** a visitor opens their page, **Then** they
+   see its introduction at length, with the article named and linked, and the licence it is used
+   under.
+3. **Given** a writer with no portrait, article or dates found, **When** a visitor opens their
+   page, **Then** it shows their books and what is known, with no empty boxes.
+4. **Given** a known work that is not in the library, **When** it is listed, **Then** it says why
+   in plain words (for example "Not here yet: free in the US by 2030"), and nothing
+   links to buy it.
+5. **Given** a related writer who is not in the library, for example a modern writer, **When** a
+   visitor follows them, **Then** the link goes out to that writer's Wikipedia article, named as
+   leaving the site.
+
+### Functional requirements (amendment 2)
+
+- **FR-025**: The public library MUST run the author lookups of spec 007, for its own library,
+  with its own state and details document. The private library's lookups are unchanged.
+- **FR-026**: Each public-library author MUST be matched to a Wikidata item from a reviewed list,
+  not by name alone, so no page shows the wrong person. The list is built once from the showcase
+  research (which found the authors through Wikidata), checked by the owner, and kept with it.
+- **FR-027**: Words come from the automatic lookup only (owner, 2026-11-30): Wikidata for facts,
+  Wikipedia for the bio. The bio MUST be the article's introduction, not a one-paragraph summary,
+  and MUST name the article, link it, and give its licence (CC BY-SA 4.0).
+- **FR-028**: A writer's page MUST show, where found: portrait, birth and death dates and places,
+  and a short timeline of the places that shaped them.
+- **FR-029**: A writer's page MUST list their books in the library, then their other known works
+  as not here yet, each with its reason: "free in the US by <year>" where the latest date can be
+  worked out (first published 1931 to 1977: the year plus 96; sooner if its copyright wasn't
+  renewed), "a scan, waiting to be made readable" for cleared HathiTrust scans (first-release.md),
+  otherwise "still in copyright" or "no free edition found yet". No store links (FR-010).
+- **FR-030**: A writer's page MUST show related writers from Wikidata (same movement, influenced
+  by, or influenced): those in the library link to their pages; those not in it, modern writers
+  included, link out to their Wikipedia article and are marked as leaving the site.
+- **FR-031**: A writer's page MUST link out to their Wikipedia article and their Library of
+  Congress record and other named archives where Wikidata holds them.
+- **FR-032**: The front page MUST offer an authors-first way in: a row of writers with portraits
+  under the heading, leading to their pages, beside the Collections tab.
+- **FR-033**: The lookups MUST stay within the free allowances shared with the private library
+  (FR-016), and visitors' page views MUST never trigger an outside request (spec 007 SC-005).
+
+### Success criteria (amendment 2)
+
+- **SC-008**: Once the first fill is done, at least 70% of the public library's writers show a
+  bio or a portrait (ASSUMPTION: the target is set after a coverage spike on the reviewed list).
+- **SC-009**: In the owner's hand check of every matched writer, none is the wrong person.
+- **SC-010**: Opening a writer's page makes no request outside the library (automated check).
+
+### What this changes elsewhere
+
+- The public build stops answering 404 for `/api/details` and `/api/portraits/*`; the gate and its
+  tests change with it (contract `gate-and-ingest.md`).
+- A second lookups Worker, or the existing one run per library, with its own D1 and R2 bindings
+  (to be settled in the plan).
+- The mock (T002) gains the author page and the writers row before approval.
+- Open question for the plan: whether the private library's author pages also get the longer bio
+  and the new sections. Not part of this amendment unless the owner says so.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -311,6 +395,6 @@ showcase.
 - Syncing a visitor's place between their devices.
 - OCR or EPUB-making for page scans.
 - Collections beyond the first (the design should allow more, but none is built here).
-- Changes to the private mirror, other than what both share.
+- Changes to the private mirror, other than what both share. (Amendment 2 leaves the private library's author pages as they are.)
 - An OPDS catalogue, so reading apps can browse the public libraries. The owner wants it; it is
   considered again once this spec is done (owner, 2026-11-28).
