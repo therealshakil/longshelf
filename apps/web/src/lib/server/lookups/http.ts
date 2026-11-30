@@ -79,6 +79,9 @@ export async function sourceFetch(
 		headers: { 'User-Agent': userAgent(ctx), 'Accept-Encoding': 'gzip', Accept: accept }
 	});
 	if (res.status === 429 || res.status >= 500) {
+		console.warn(
+			`${source} answered ${res.status} (Retry-After: ${res.headers.get('Retry-After') ?? 'none'}); resting`
+		);
 		await rest(ctx, source, restUntil(res.headers.get('Retry-After'), ctx.now()));
 		throw new SourceResting(source);
 	}

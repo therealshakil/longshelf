@@ -5,8 +5,9 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { DetailsDocumentSchema } from '@longshelf/shared/details';
 import { publish } from '../../src/lib/server/lookups/publish.ts';
+import { runLookups } from '../../src/lib/server/lookups/run.ts';
 import { mirrorEnv } from './mirror-env.ts';
-import { runner as makeRunner, seed as seedBooks } from './lookups-fixtures.ts';
+import { runner as makeRunner, seed as seedBooks, sources } from './lookups-fixtures.ts';
 
 vi.setConfig({ testTimeout: 60_000 });
 
@@ -131,6 +132,29 @@ describe('runLookups', () => {
 		r.log.length = 0;
 		await r.run();
 		expect(r.log).toEqual([]);
+	});
+
+	it('calls the global fetch the way the Workers runtime requires', async () => {
+		// Workers throws "Illegal invocation" when fetch runs as a method of another object.
+		vi.stubGlobal('fetch', function (this: unknown, input: string) {
+			if (this !== undefined && this !== globalThis) throw new TypeError('Illegal invocation');
+			return sources(input);
+		});
+		try {
+			await seed();
+			const clock = Date.parse('2026-11-29T12:00:00Z');
+			await runLookups({
+				db,
+				bucket,
+				contact: 'https://github.com/therealshakil/longshelf',
+				now: () => clock,
+				sleep: async () => {}
+			});
+			const done = await db.prepare('SELECT COUNT(*) AS n FROM work_detail').first<{ n: number }>();
+			expect(done?.n).toBeGreaterThan(0);
+		} finally {
+			vi.unstubAllGlobals();
+		}
 	});
 
 	it('does nothing while the service is off', async () => {

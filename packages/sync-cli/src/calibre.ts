@@ -5,8 +5,9 @@
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { basename, join, resolve } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
+import type { LibraryIdentity } from '@longshelf/shared/ingest';
 import type { Book } from '@longshelf/shared/library';
 import type { LibrarySnapshot } from '@longshelf/shared/library/snapshot';
 
@@ -85,13 +86,22 @@ function checkDigit13(twelve: string): string {
 /** Calibre stores 0 to 10 (half stars); screens use 0 to 5. No rating or 0 means unrated. */
 const ratingOf = (n: number | undefined) => (n && n > 0 ? Math.min(n, 10) / 2 : undefined);
 
-/** `dbPath` lets dev read a copy of `metadata.db`; file paths still resolve under `root`. */
+/** The identifier types that name a public library book's source (spec 008 data-model.md). */
+const SOURCE_KINDS = ['standardebooks', 'gutenberg', 'docsouth'] as const;
+type SourceKind = (typeof SOURCE_KINDS)[number];
+
+/**
+ * `dbPath` lets dev read a copy of `metadata.db`; file paths still resolve under `root`.
+ * `library` is Calibre's own id for the library (its `library_id` table) and the folder name, which
+ * a mirror uses to refuse any other library (spec 008 FR-003a); absent only if the table is.
+ */
 export function readCalibreSnapshot(
 	root: string,
 	dbPath = join(root, 'metadata.db')
 ): {
 	snapshot: LibrarySnapshot;
 	files: CalibreFiles;
+	library?: LibraryIdentity;
 } {
 	const db = new DatabaseSync(dbPath, {
 		readOnly: true,
@@ -147,6 +157,23 @@ export function readCalibreSnapshot(
 			const isbn = isbn13(String(r.val ?? ''));
 			if (isbn && !isbns.has(Number(r.book))) isbns.set(Number(r.book), isbn);
 		}
+		const sources = new Map<number, { kind: SourceKind; id: string }>();
+		for (const r of all(`SELECT book, type, val FROM identifiers
+			WHERE type IN (${SOURCE_KINDS.map((k) => `'${k}'`).join(', ')}) ORDER BY id`)) {
+			const id = String(r.val ?? '').trim();
+			if (id && !sources.has(Number(r.book)))
+				sources.set(Number(r.book), { kind: String(r.type) as SourceKind, id });
+		}
+		const libraryRow = (() => {
+			try {
+				return all(`SELECT uuid FROM library_id LIMIT 1`)[0];
+			} catch {
+				return undefined;
+			}
+		})();
+		const library: LibraryIdentity | undefined = libraryRow?.uuid
+			? { id: String(libraryRow.uuid), name: basename(resolve(root)) }
+			: undefined;
 		const column = all(`SELECT id FROM custom_columns
 			WHERE label = 'collection' AND datatype = 'text' AND is_multiple = 0`)[0];
 		const columnId = column ? Number(column.id) : null;
@@ -206,14 +233,16 @@ export function readCalibreSnapshot(
 				publisher: publishers.get(id),
 				sort: r.sort && r.sort !== r.title ? String(r.sort) : undefined,
 				rating: ratingOf(ratings.get(id)),
-				isbn: isbns.get(id)
+				isbn: isbns.get(id),
+				source: sources.get(id)
 			};
 			(bookTags.some((t) => t.toLowerCase() === 'news') ? news : books).push(book);
 		}
 		db.exec('COMMIT');
 		return {
 			snapshot: { readAt: new Date().toISOString(), books, news },
-			files
+			files,
+			library
 		};
 	} finally {
 		db.close();

@@ -19,10 +19,48 @@ export class IngestError extends Error {
 	constructor(
 		readonly status: 400 | 409,
 		message: string,
-		readonly detail?: string
+		readonly detail?: string,
+		/** A machine-readable reason, so the CLI can tell refusals apart (spec 008). */
+		readonly code?: 'wrong-library'
 	) {
 		super(message);
 	}
+}
+
+/**
+ * The mirror's library check (spec 008 FR-003a, contracts/gate-and-ingest.md): the first upload
+ * names the library; any other library is refused before the upload lock is taken.
+ */
+export async function checkIdentity(
+	db: D1Database,
+	library: PlanRequest['library'],
+	now = new Date()
+): Promise<void> {
+	if (!library)
+		throw new IngestError(
+			400,
+			'This mirror needs a newer longshelf CLI, which says which library it uploads. Update the CLI and run again.'
+		);
+	const held = await db
+		.prepare('SELECT library_id, library_name FROM mirror_identity WHERE id = 1')
+		.first<{ library_id: string; library_name: string | null }>();
+	if (!held) {
+		await db
+			.prepare(
+				'INSERT INTO mirror_identity (id, library_id, library_name, first_seen_at) VALUES (1, ?, ?, ?)'
+			)
+			.bind(library.id, library.name ?? null, now.toISOString())
+			.run();
+		return;
+	}
+	if (held.library_id === library.id) return;
+	const name = (n: string | null | undefined, id: string) => `"${n || id}"`;
+	throw new IngestError(
+		409,
+		`This mirror belongs to the library ${name(held.library_name, held.library_id)}. You sent ${name(library.name, library.id)}. Check the target.`,
+		undefined,
+		'wrong-library'
+	);
 }
 
 const fileKey = (files: { format: string; sha256: string }[]) =>
@@ -38,6 +76,7 @@ export async function plan(
 	now = new Date()
 ): Promise<PlanResponse> {
 	const { db } = store;
+	await checkIdentity(db, req.library, now);
 	const held = await db
 		.prepare('SELECT run_id, started_at, expires_at FROM ingest_run WHERE id = 1')
 		.first<{ run_id: string; started_at: string; expires_at: string }>();

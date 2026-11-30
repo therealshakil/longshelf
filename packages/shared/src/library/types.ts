@@ -41,6 +41,13 @@ export const BookSchema = z.object({
 		.optional(),
 	/** The work's first-published year, from the mirror's lookups (spec 007). Browser only: never uploaded. */
 	firstYear: z.string().optional(),
+	/** Where a public library's edition came from, from Calibre's identifiers (spec 008). */
+	source: z
+		.object({
+			kind: z.enum(["standardebooks", "gutenberg", "docsouth"]),
+			id: z.string().min(1),
+		})
+		.optional(),
 });
 export type Book = z.infer<typeof BookSchema>;
 

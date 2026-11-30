@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { isbn13, readCalibreSnapshot } from '../src/calibre.ts';
-import { BOOK, makeLibrary, NEWS } from './make-library.ts';
+import { BOOK, LIBRARY_ID, makeLibrary, NEWS } from './make-library.ts';
 
 let root: string;
 let dir: string;
@@ -61,5 +61,29 @@ describe('isbn13', () => {
 	it('is set on the book, from its isbn identifier only', () => {
 		expect(readCalibreSnapshot(root).snapshot.books[0].isbn).toBe('9780141439600');
 		expect(readCalibreSnapshot(root).snapshot.news[0].isbn).toBeUndefined();
+	});
+});
+
+describe('spec 008: library identity and book source', () => {
+	it("reads Calibre's library id and the folder name", () => {
+		const { library } = readCalibreSnapshot(root);
+		expect(library?.id).toBe(LIBRARY_ID);
+		expect(library?.name).toBeTruthy();
+	});
+
+	it('sets the source from a gutenberg, standardebooks or docsouth identifier only', () => {
+		expect(readCalibreSnapshot(root).snapshot.books[0].source).toEqual({
+			kind: 'gutenberg',
+			id: '98'
+		});
+		expect(readCalibreSnapshot(root).snapshot.news[0].source).toBeUndefined();
+	});
+
+	it('reads the real test library, made with calibredb', () => {
+		const fixture = join(import.meta.dirname, 'fixtures/library');
+		expect(readCalibreSnapshot(fixture).library).toEqual({
+			id: '45958529-a177-4976-97f0-dbba82fbc5c3',
+			name: 'library'
+		});
 	});
 });

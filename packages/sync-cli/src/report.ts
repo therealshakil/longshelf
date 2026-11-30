@@ -8,7 +8,11 @@ export const EXIT = {
 	problems: 1,
 	notConfigured: 2,
 	locked: 3,
-	declined: 4
+	declined: 4,
+	/** The mirror belongs to another Calibre library (spec 008 FR-003a). */
+	wrongLibrary: 5,
+	/** `longshelf fill` finished with some books not added (spec 008). */
+	someFailed: 6
 } as const;
 
 export interface Problem {

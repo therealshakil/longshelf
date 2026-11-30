@@ -6,7 +6,7 @@
 import { env } from 'cloudflare:workers';
 import type { Book, BookPage } from '@longshelf/shared/library';
 import { bookSortKey } from '@longshelf/shared/library';
-import { library, LIBRARY_MODE } from '#lib/library/index.ts';
+import { library, READS_MIRROR } from '#lib/library/index.ts';
 
 export interface ServerLibrary {
 	book(id: string): Promise<Pick<BookPage, 'book'> | null>;
@@ -34,7 +34,7 @@ export function d1Library(db: D1Database): ServerLibrary {
 }
 
 export function serverLibrary(): ServerLibrary {
-	if (LIBRARY_MODE !== 'mirror') return library;
+	if (!READS_MIRROR) return library;
 	const db = (env as Partial<Env>).DB;
 	if (!db) throw new Error('The mirror database is not configured.');
 	return d1Library(db);

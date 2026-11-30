@@ -6,7 +6,16 @@
 import { Sha256Schema } from '@longshelf/shared/ingest';
 import { keyOf, type Store } from './blobs.ts';
 
-const IMMUTABLE = 'private, max-age=31536000, immutable';
+/**
+ * Who may keep a copy. The private library keeps everything `private` (one browser only). A public
+ * library (spec 008) lets shared caches keep covers and files, which are keyed by SHA-256 and never
+ * change, so most visits never reach R2 (research R3, R5).
+ */
+export type Visibility = 'private' | 'public';
+
+const immutable = (v: Visibility) => `${v}, max-age=31536000, immutable`;
+const catalogCache = (v: Visibility) =>
+	v === 'public' ? 'public, max-age=300' : 'private, no-cache';
 
 const notFound = () => new Response('Not found', { status: 404 });
 const badHash = () => new Response('Not a SHA-256', { status: 400 });
@@ -17,13 +26,17 @@ async function hasBlob(db: D1Database, sha256: string, kind: 'file' | 'cover') {
 	);
 }
 
-export async function serveCatalog(store: Store, request: Request): Promise<Response> {
+export async function serveCatalog(
+	store: Store,
+	request: Request,
+	visibility: Visibility = 'private'
+): Promise<Response> {
 	const current = await store.db
 		.prepare('SELECT sha256 FROM catalog WHERE id = 1')
 		.first<{ sha256: string }>();
 	if (!current) return notFound();
 	const etag = `"${current.sha256}"`;
-	const headers = { etag, 'cache-control': 'private, no-cache' };
+	const headers = { etag, 'cache-control': catalogCache(visibility) };
 	if (request.headers.get('if-none-match') === etag)
 		return new Response(null, { status: 304, headers });
 	const object = await store.bucket.get(keyOf('catalog', current.sha256));
@@ -33,7 +46,12 @@ export async function serveCatalog(store: Store, request: Request): Promise<Resp
 	});
 }
 
-export async function serveCover(store: Store, sha256: string, full: boolean): Promise<Response> {
+export async function serveCover(
+	store: Store,
+	sha256: string,
+	full: boolean,
+	visibility: Visibility = 'private'
+): Promise<Response> {
 	if (!Sha256Schema.safeParse(sha256).success) return badHash();
 	if (!(await hasBlob(store.db, sha256, 'cover'))) return notFound();
 	const thumb = full ? null : await store.bucket.get(keyOf('thumb', sha256));
@@ -42,7 +60,7 @@ export async function serveCover(store: Store, sha256: string, full: boolean): P
 	return new Response(object.body, {
 		headers: {
 			'content-type': thumb ? 'image/webp' : 'image/jpeg',
-			'cache-control': IMMUTABLE,
+			'cache-control': immutable(visibility),
 			etag: `"${sha256}${thumb ? '-t' : ''}"`
 		}
 	});
@@ -97,7 +115,8 @@ export async function serveFile(
 	store: Store,
 	sha256: string,
 	request: Request,
-	download: string | null
+	download: string | null,
+	visibility: Visibility = 'private'
 ): Promise<Response> {
 	if (!Sha256Schema.safeParse(sha256).success) return badHash();
 	if (!(await hasBlob(store.db, sha256, 'file'))) return notFound();
@@ -107,7 +126,7 @@ export async function serveFile(
 	const ext = download?.split('.').pop()?.toLowerCase() ?? '';
 	const headers: Record<string, string> = {
 		'content-type': TYPES[ext] ?? 'application/octet-stream',
-		'cache-control': IMMUTABLE,
+		'cache-control': immutable(visibility),
 		'accept-ranges': 'bytes',
 		etag: `"${sha256}"`
 	};

@@ -5,4 +5,4 @@ declare module 'virtual:longshelf/calibre' {
 }
 
 /** Where library data comes from in a build (vite.config.ts `define`, spec 003). */
-declare const __LIBRARY_MODE__: 'sample' | 'mirror';
+declare const __LIBRARY_MODE__: 'sample' | 'mirror' | 'public';

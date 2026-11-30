@@ -882,3 +882,80 @@
 
 - **Clash:** author details merged to main as spec 007 (PR #4), with DR-0014. The showcase had used both numbers on its own branch, unmerged.
 - **Renumbered:** the showcase is now spec 008 (`specs/008-public-showcase/`) and its name decision DR-0015. Public OPDS, planned as spec 008, becomes spec 009. Journal entries above from the showcase branch were renumbered at the same time.
+
+## 2026-11-29: Spec 008 planned (public showcase)
+
+- **Shared allowances:** Cloudflare's free limits are per account, so the public library shares the private one's 100,000 requests a day. **Owner ruling:** same account, caching only, with alerts. Book files go through the Worker so R2 can't bill past its daily limit; the app shows its own resting page at the limit.
+- **Alerts:** no documented Free-plan alert for the daily limit was found. The owner checks the dashboard first; if there's nothing, an hourly usage check emails at 60,000 and 85,000.
+- **Fill command in TypeScript (owner ruling):** "much better a TypeScript dep than a whole different language". New dependency `@xmldom/xmldom` for DocSouth's TEI.
+- **Design:** a `public` build mode and `PUBLIC_READING="1"` open reading, failing closed; its own wrangler config, D1 and R2; Calibre identifiers carry each book's source; named CLI targets and a mirror identity check (migration 0007).
+- **Artifacts:** `specs/008-public-showcase/` plan, research, data model, contracts, quickstart. Next: tasks.
+- **Tasks:** 40 in `specs/008-public-showcase/tasks.md`: setup (free-plan checks, mock, dependency, resources), foundation (identity table, source type, public mode, gate, showcase config), then the four stories and a cost and polish phase. MVP: a public build anyone can read safely, on the test library.
+
+## 2026-11-29: Spec 008 build, foundation
+
+- **Dependency:** `@xmldom/xmldom` 0.9.12, exact, in the CLI (T003; owner ruling R8).
+- **Migration `0007_mirror_identity.sql`:** the one-row table of the Calibre library each mirror was first filled from (T005).
+- **Book source:** `Book.source` (`standardebooks`, `gutenberg`, `docsouth`) and `sourceInfo()` with each source's name, link, licence and the UNC credit for DocSouth (T006).
+- **Public build mode:** `LONGSHELF_LIBRARY=public` reads the mirror catalogue like `mirror` but never syncs places and never asks for AI (T007).
+- **Gate:** three outcomes now: allow, refuse (403) and not here (404). With `PUBLIC_READING` exactly "1", pages, the catalogue, covers and files are open to anyone; uploads still need the CLI token; progress, AI, details and portraits answer 404; any other API path is refused. Local runs of a public build get the public rules too, so tests see what visitors see (T008). 10 gate tests.
+
+## 2026-11-29: Spec 008 build, public reading (server side)
+
+- **Caching (T010):** covers and files are `public, max-age=31536000, immutable` on a public library, `private` as before on the private one. The catalogue is one address with an ETag, so the contract was corrected: `public, max-age=300`, then revalidated. Files stay behind the Worker, so R2 reads can't pass its daily limit.
+- **Personal features off (T011):** most already followed from the public mode (no place sync, no AI, so no suggestions and no "further on" offer). The AI and author-details settings page answers 404 on a public library. The storage page stays: it's about the visitor's own device.
+- **No cookies (T012):** nothing in the app sets one; the e2e will assert it.
+- **Worktree:** the foliate-js submodule needed `git submodule update --init` in the fresh worktree. Type check clean.
+
+## 2026-11-29: Spec 008 build, targets and the library check
+
+- **Library check (T018–T020):** the CLI reads Calibre's `library_id` and sends it with every upload plan. The mirror remembers the first one; any other is refused (409, `code: wrong-library`) before the upload lock is taken, naming both libraries. An older CLI that sends none is told to update. The CLI maps the refusal to exit 5. Each book's source comes from its `standardebooks`, `gutenberg` or `docsouth` identifier.
+- **Targets (T016, T017):** `longshelf library --target showcase`, `config set|show --target`, `longshelf targets`. A target with no library is refused with the next step; there's no fallback to Calibre's last-opened library. A config file from before targets reads as `private` and moves under `targets` on the first write. `--library` stays as an explicit override (the e2e and preview seeding use it); contract updated.
+- **Tests:** 11 ingest, 11 Calibre reader, 7 config, 15 upload; CLI 39 in all.
+
+## 2026-11-29: Spec 008 build, the fill command
+
+- **`longshelf fill --library <folder> --list <csv> [--only <source>] [--dry-run]`** (T022–T026): builds a public library's own Calibre library from `first-release.csv`, one book at a time with a 2-second pause between requests. Skips books whose source identifier is there (reruns add nothing), refuses the personal library's folder and any non-empty folder that isn't a library, stops cleanly on Ctrl-C, and ends with a report (exit 6 if some books weren't added).
+- **Standard Ebooks:** all 62 rows link to the author's page, so the fill finds each book there by title, then takes the plain EPUB and the KEPUB (never the "advanced" EPUB).
+- **Gutenberg:** the EPUB 3 from `gutenberg.pglaf.org` (checked: 200). The aleph mirror's certificate doesn't match its name, so it isn't used.
+- **DocSouth:** the spike converter, now TypeScript with `@xmldom/xmldom`. All 34 first-release texts convert. Years in Roman numerals (Chesnutt's "MDCCCXCIX") are read. Figures and the original cover come from the Wayback Machine.
+- **Calibre:** `calibredb add` with title, author, language and the source identifier, then the KEPUB and the year; if a later step fails, the new record is removed. `--duplicates`, so the two Sojourner Truth narratives (the same short title) both go in. Long period titles are cut at their first break for the shelf.
+- **Tests:** 26 for the fill; 65 in the CLI.
+
+## 2026-11-29: Spec 008 build, showcase config and probes
+
+- **Showcase config (T009, open):** `apps/web/wrangler.showcase.jsonc` (route `diaspora.longshelf.org`, own D1 and R2, no AI, `PUBLIC_READING: "1"`) and `pnpm run deploy:showcase`. The D1 id waits for T004. A unit test keeps the private config free of `PUBLIC_READING` and the showcase's at exactly "1".
+- **Public access probe (T015):** `pnpm --filter web test:access <url> --public [--target showcase]` checks reads are open, personal routes answer 404, writes and unknown API paths are refused, and no response sets a cookie.
+- **Identity refusal e2e (T021):** the mirror suite now uploads a copy of the test library with its own library id and expects exit 5, with nothing changed.
+- **Mirror e2e:** 12 of 12 pass on the branch, including the new identity refusal (T021).
+
+## 2026-11-29: Spec 008, the first real fill (DocSouth, scratch folder)
+
+- **T027:** all 34 DocSouth books filled into a scratch library, never the personal one: 34 added, 0 failed. A second run added nothing and touched nothing (SC-004a for this source).
+- **Two fixes found by the run:** Calibre rendered a mostly blank first page as the cover of books with no original cover, so those now go in as an empty record plus the EPUB, with no cover, and the app's typeset binding shows. And the title shortening cut after initials and "Rev." ("Life of George M"); it no longer does.
+- **Checked:** exactly the 11 books with an original cover have one (Henry Box Brown's 1851 cloth cover among them); illustrations are inside the EPUBs; the UNC CC BY credit is the last thing in each book, after "FINIS."
+
+## 2026-11-29: Spec 007 deployed
+
+- **Merged** PR #4 and deployed from a tree identical to main: app version 868ae086, and `longshelf-lookups` version 88b30160 on its `*/5 * * * *` schedule. Migration `0006_lookups.sql` applied.
+- **Access probe passes,** now including `/api/details`, `/api/details/status` and `/api/portraits/<sha>`.
+- **Upload:** the dry run showed 14 new books, 646 updated (their ISBNs) and 10 removed.
+- **Uploaded:** 14 books (608 MB), 646 updated, 10 removed, 0 problems. Lookups start on the next scheduled run.
+
+## 2026-11-29: Spec 007 lookups failing live, fixed
+
+- **Every work step failed** with "Illegal invocation": the run stored the global `fetch` on its context and called it as `ctx.fetch(...)`, which the Workers runtime refuses. Tests passed their own `fetch`, so none caught it. Nothing was written; 351 books were pushed back an hour.
+- **Fix:** the global `fetch` is wrapped. A new test stubs a `fetch` that refuses the wrong `this`, as Workers does, and fails without the fix.
+- **Lesson:** a dependency injected for tests needs one test on the real default too.
+- **Deployed the fix** (lookups version 7ec62b34, then 5d632416 with status logging) and reset the queue's back-off: 532 books due, none failed since.
+- **Open Library now refuses the Worker:** every run gets `521` with `Retry-After: 120`, and the source rests as designed, so nothing is lost. The same search answers 200 from the laptop (IPv4; Open Library has no IPv6), and from a Worker on 2026-11-28 (T001). Likely Open Library refusing Cloudflare's addresses.
+- **Owner:** wait a day, then decide. Paths if it persists: ask Open Library, or move the Open Library step to the CLI (a spec amendment to FR-001).
+
+## 2026-11-30: Spec 007 first fill done (T036)
+
+- **The 521 lifted on its own.** The first book was looked up at 16:25 on 2026-11-29 and the last author at 08:55 today. Nothing to decide.
+- **SC-003, first fill:** about 16.5 hours once Open Library answered, with the laptop off. Counted from the first deploy it took longer, because of the fetch bug and the 521.
+- **SC-001, authors with details:** 183 of 340 (54%), above the 50% target. 164 have a photo; 107 were looked at and not matched. Books: 367 found by ISBN, 144 by title and author, 21 not found; 507 have a first-published year.
+- **SC-002, 30 matched authors:** all the right person (sampled at random, checked by hand). One has no life dates on Wikidata (a recent technical author), so the line is left out.
+- **SC-002, 20 years found by title:** every one is the right work. 16 years are right. The Real Cool Killers shows 1969, not 1959; Open Library's work lists no edition before 1969. Three are a year off where Open Library dates a later edition or the magazine run: The Embassy of Cambodia (2014, book 2013), Knots (2006, book 2007), The Fire Next Time (1962, book 1963). The Complete Works of Shakespeare shows 2016, the compilation's own year.
+- **Left:** SC-004, a newly uploaded book's details within an hour. Needs the owner's next new book.
