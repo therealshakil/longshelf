@@ -162,7 +162,9 @@ test('the mirror refuses an upload from another Calibre library', async ({ page 
 		}
 	);
 	expect(r.status).toBe(5);
-	expect(r.stderr).toContain('This mirror belongs to the library "library". You sent "Other Library".');
+	expect(r.stderr).toContain(
+		'This mirror belongs to the library "library". You sent "Other Library".'
+	);
 
 	// Nothing changed: the library still shows the test library's books.
 	await page.goto('/library?tab=all');
