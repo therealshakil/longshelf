@@ -180,10 +180,18 @@ export interface WdRelated {
 	item: string;
 	name: string;
 	article?: string;
-	/** Why: the shared movement's name, or how influence runs. */
-	how: 'movement' | 'influencedBy' | 'influenced';
+	/**
+	 * How they're tied (amendment 3, FR-034, owner: "age isn't the important factor"): wrote a
+	 * work together, taught or studied with them, influence either way, or only a shared movement.
+	 */
+	how: 'coauthor' | 'teacher' | 'student' | 'influencedBy' | 'influenced' | 'movement';
 	movement?: string;
+	/** For a co-author: the work they wrote together. */
+	work?: string;
 }
+
+/** Direct ties come before a shared movement, whatever the source's order. */
+export const isDirectTie = (r: Pick<WdRelated, 'how'>) => r.how !== 'movement';
 
 /** Works per writer kept from the query: notable works first, then dated works by them. */
 export const WORKS_LIMIT = 60;
@@ -209,8 +217,8 @@ UNION { ${item} wdt:P1938 ?v . BIND("gutenberg" AS ?kind) }
 UNION { ${item} wdt:P3430 ?v . BIND("snac" AS ?kind) }
 UNION { ?v schema:about ${item} ; schema:isPartOf <https://en.wikipedia.org/> . BIND("article" AS ?kind) }
 UNION { ${item} schema:description ?v FILTER(LANG(?v) = "en") BIND("desc" AS ?kind) }
-UNION { ${item} wdt:P800 ?v . OPTIONAL { ?v wdt:P577 ?when } BIND("notable" AS ?kind) }
-UNION { { SELECT ?v (MIN(?pd) AS ?when) WHERE { ?v wdt:P50 ${item} . ?v wdt:P577 ?pd . FILTER NOT EXISTS { ?v wdt:P629 [] } FILTER NOT EXISTS { ?v wdt:P31 wd:Q13442814 } } GROUP BY ?v LIMIT ${WORKS_LIMIT} } BIND("work" AS ?kind) }
+UNION { ${item} wdt:P800 ?v . FILTER NOT EXISTS { ?v wdt:P31 wd:Q133492 } OPTIONAL { ?v wdt:P577 ?when } BIND("notable" AS ?kind) }
+UNION { { SELECT ?v (MIN(?pd) AS ?when) WHERE { ?v wdt:P50 ${item} . ?v wdt:P577 ?pd . FILTER NOT EXISTS { ?v wdt:P629 [] } FILTER NOT EXISTS { ?v wdt:P31 wd:Q13442814 } FILTER NOT EXISTS { ?v wdt:P31 wd:Q133492 } } GROUP BY ?v LIMIT ${WORKS_LIMIT} } BIND("work" AS ?kind) }
 SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
 }`;
 }
@@ -223,9 +231,14 @@ export function relatedQuery(qid: string, inLibrary: Iterable<string>): string {
 		? `BIND(?other IN (${lib.join(', ')}) AS ?inLib)`
 		: 'BIND(false AS ?inLib)';
 	// The optimizer hint keeps the written order: start from the writer, never from all humans.
-	return `SELECT ?other ?otherLabel ?article ?how ?mLabel ?inLib WHERE {
+	return `SELECT ?other ?otherLabel ?article ?how ?mLabel ?wLabel ?inLib WHERE {
 hint:Query hint:optimizer "None" .
 { ${item} wdt:P135 ?m . ?other wdt:P135 ?m . BIND("movement" AS ?how) }
+UNION { ?w wdt:P50 ${item} . ?w wdt:P50 ?other . BIND("coauthor" AS ?how) }
+UNION { ${item} wdt:P1066 ?other . BIND("teacher" AS ?how) }
+UNION { ?other wdt:P802 ${item} . BIND("teacher" AS ?how) }
+UNION { ?other wdt:P1066 ${item} . BIND("student" AS ?how) }
+UNION { ${item} wdt:P802 ?other . BIND("student" AS ?how) }
 UNION { ${item} wdt:P737 ?other . BIND("influencedBy" AS ?how) }
 UNION { ?other wdt:P737 ${item} . BIND("influenced" AS ?how) }
 FILTER(?other != ${item})
@@ -304,7 +317,8 @@ export function parseRelated(bindings: Binding[]): WdRelated[] {
 			name: name!,
 			article: articleTitle(b.article?.value),
 			how,
-			movement: how === 'movement' ? b.mLabel?.value : undefined
+			movement: how === 'movement' ? b.mLabel?.value : undefined,
+			work: how === 'coauthor' && !unnamed(b.wLabel?.value) ? b.wLabel?.value : undefined
 		});
 	}
 	return [...out.values()];

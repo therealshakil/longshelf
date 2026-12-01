@@ -4,6 +4,7 @@
  * `docs/showcase/first-release.csv` for the "not here yet" reasons (A2-5). Only checked rows count.
  */
 import { titleKey } from '@longshelf/shared/library/bibliography';
+import type { WriterReview } from './publish.ts';
 
 export interface ShowcaseWriter {
 	qid: string;
@@ -12,6 +13,8 @@ export interface ShowcaseWriter {
 	 * compared, never shown, so fingerprints are enough and keep the titles' words out of the file.
 	 */
 	scans: string[];
+	/** What the owner has checked to hide from, or pin on, this writer's page. */
+	review?: WriterReview;
 }
 
 /**
@@ -66,7 +69,35 @@ export function parseCsv(text: string): Record<string, string>[] {
 	return body.map((r) => Object.fromEntries(head.map((h, i) => [h, r[i] ?? ''])));
 }
 
-export function buildShowcaseWriters(writersCsv: string, releaseCsv: string): ShowcaseWriters {
+const HIDE_FIELDS = { related: 'related', place: 'places', work: 'works' } as const;
+
+/**
+ * Checked rows of `docs/showcase/writer-review.csv` (author, action, field, value, reason,
+ * checked), by author (amendment 3, FR-037). `hide` takes related, place, work or description;
+ * `pin` takes related, and pins keep their row order.
+ */
+export function parseReviews(csv: string): Record<string, WriterReview> {
+	const out: Record<string, WriterReview> = {};
+	for (const r of parseCsv(csv)) {
+		if (!r.checked?.trim()) continue;
+		const review = (out[r.author] ??= {});
+		const where = `writer-review.csv: ${r.author}, ${r.action} ${r.field}`;
+		if (r.action === 'pin' && r.field === 'related') review.pin = [...(review.pin ?? []), r.value];
+		else if (r.action === 'hide' && r.field === 'description') review.description = true;
+		else if (r.action === 'hide' && r.field in HIDE_FIELDS) {
+			const key = HIDE_FIELDS[r.field as keyof typeof HIDE_FIELDS];
+			review[key] = [...(review[key] ?? []), r.value].sort();
+		} else throw new Error(`${where}: not a known action and field`);
+	}
+	return out;
+}
+
+export function buildShowcaseWriters(
+	writersCsv: string,
+	releaseCsv: string,
+	reviewCsv = ''
+): ShowcaseWriters {
+	const reviews = reviewCsv ? parseReviews(reviewCsv) : {};
 	const scans = new Map<string, string[]>();
 	for (const r of parseCsv(releaseCsv)) {
 		if (r.source !== 'HathiTrust' || !r.batch.startsWith('later')) continue;
@@ -78,7 +109,11 @@ export function buildShowcaseWriters(writersCsv: string, releaseCsv: string): Sh
 	const out: ShowcaseWriters = {};
 	for (const r of parseCsv(writersCsv).sort((a, b) => a.author.localeCompare(b.author, 'en'))) {
 		if (!r.checked.trim() || !QID.test(r.qid)) continue;
-		out[r.author] = { qid: r.qid, scans: (scans.get(r.author) ?? []).sort() };
+		out[r.author] = {
+			qid: r.qid,
+			scans: (scans.get(r.author) ?? []).sort(),
+			...(reviews[r.author] ? { review: reviews[r.author] } : {})
+		};
 	}
 	return out;
 }

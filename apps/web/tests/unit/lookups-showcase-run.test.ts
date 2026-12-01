@@ -98,7 +98,7 @@ const sources = (async (input: string) => {
 	throw new Error(`unexpected request ${input}`);
 }) as typeof fetch;
 
-function runner() {
+function runner(writers: ShowcaseWriters = WRITERS) {
 	let clock = Date.parse('2026-12-01T12:00:00Z');
 	const log: string[] = [];
 	const run = () =>
@@ -113,7 +113,7 @@ function runner() {
 				clock += ms;
 			},
 			log,
-			writers: WRITERS
+			writers
 		});
 	return { log, run, tick: (ms: number) => (clock += ms) };
 }
@@ -173,10 +173,11 @@ describe('runShowcaseLookups', () => {
 		expect(z.places?.[0]).toEqual({ year: '1891', label: 'Born', place: 'Notasulga' });
 		// Wikidata lists "Zora Neale Hurston House" as a residence: a memorial, left out.
 		expect(z.places?.some((p) => p.place.includes('Hurston'))).toBe(false);
-		expect(z.related).toContainEqual({
+		// FR-034: the closest tie wins, not age or a shared movement.
+		expect(z.related?.[0]).toEqual({
 			name: 'Langston Hughes',
 			authorId: 'a-hughes',
-			note: 'Harlem Renaissance'
+			note: 'Wrote Mule Bone with Hurston'
 		});
 		expect(z.related).toContainEqual({
 			name: 'Toni Morrison',
@@ -184,9 +185,13 @@ describe('runShowcaseLookups', () => {
 			note: 'Influenced by Hurston'
 		});
 		expect(z.related?.some((x) => x.authorId && x.href)).toBe(false);
+		// Amendment 3, FR-034: movement peers only from the library, never beyond it.
+		expect(z.related?.some((x) => x.href && x.note === 'Harlem Renaissance')).toBe(false);
 		const work = (title: string) => z.bibliography.find((w) => w.title === title);
 		expect(work("Jonah's Gourd Vine")?.reason).toBe('Free in the US by 2030');
 		expect(work('Mules and Men')?.reason).toBe('A scan, waiting to be made readable');
+		// FR-035: dated after her death (1960), so a reprint or collection: no reason.
+		expect(work('Spunk')).toEqual({ title: 'Spunk', year: '1985' });
 		expect(z.links?.map((l) => l.label)).toEqual([
 			'Wikipedia',
 			'Library of Congress',
@@ -199,6 +204,41 @@ describe('runShowcaseLookups', () => {
 		expect(c.bio).toBeUndefined();
 		expect(c.related).toBeUndefined();
 		expect(c.lifeDates).toBe('1815–1898 · Clergyman');
+	});
+
+	it('applies the review list: hides go, pins lead, and a change rebuilds (FR-037)', async () => {
+		await seed();
+		const r = runner();
+		for (let i = 0; i < 3; i++) {
+			await r.run();
+			r.tick(5 * 60_000);
+		}
+		const z0 = (await currentDocument()).authors['a-hurston'];
+		expect(z0.related?.some((x) => x.name === 'Fannie Hurst')).toBe(true);
+
+		const hidden = runner({
+			...WRITERS,
+			'Zora Neale Hurston': {
+				...WRITERS['Zora Neale Hurston'],
+				review: {
+					pin: ['Toni Morrison'],
+					related: ['fannie hurst'],
+					works: ['Spunk'],
+					places: ['Notasulga'],
+					description: true
+				}
+			}
+		});
+		hidden.tick(Date.parse('2026-12-01T13:00:00Z') - Date.parse('2026-12-01T12:00:00Z'));
+		const before = hidden.log.length;
+		await hidden.run();
+		expect(hidden.log.length).toBe(before);
+		const z = (await currentDocument()).authors['a-hurston'];
+		expect(z.related?.some((x) => x.name === 'Fannie Hurst')).toBe(false);
+		expect(z.related?.find((x) => x.href)?.name).toBe('Toni Morrison');
+		expect(z.bibliography.some((w) => w.title === 'Spunk')).toBe(false);
+		expect(z.places?.some((p) => p.place === 'Notasulga')).toBe(false);
+		expect(z.lifeDates).toBe('1891–1960');
 	});
 
 	it('rebuilds the page data on 1 January, so "Free in the US by" moves with the year', async () => {
@@ -251,6 +291,11 @@ describe('not here yet (FR-029)', () => {
 
 	it('moves with the calendar: a 1931 book is free in 2027', () => {
 		expect(notHereReason('1931', false, 2027)).toBe('No free edition found yet');
+	});
+
+	it('gives no reason for a year after the writer died (amendment 3, FR-035)', () => {
+		expect(notHereReason('1985', false, 2026, 1960)).toBeUndefined();
+		expect(notHereReason('1960', false, 2026, 1960)).toBe('Free in the US by 2056');
 	});
 });
 

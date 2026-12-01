@@ -507,10 +507,232 @@
 	"related": {
 		"Q220480": {
 			"head": {
-				"vars": ["other", "otherLabel", "article", "how", "mLabel", "inLib"]
+				"vars": ["other", "otherLabel", "article", "how", "mLabel", "wLabel", "inLib"]
 			},
 			"results": {
 				"bindings": [
+					{
+						"other": {
+							"type": "uri",
+							"value": "http://www.wikidata.org/entity/Q188093"
+						},
+						"article": {
+							"type": "uri",
+							"value": "https://en.wikipedia.org/wiki/Langston_Hughes"
+						},
+						"how": {
+							"type": "literal",
+							"value": "coauthor"
+						},
+						"inLib": {
+							"datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+							"type": "literal",
+							"value": "true"
+						},
+						"otherLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Langston Hughes"
+						},
+						"wLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Mule Bone"
+						}
+					},
+					{
+						"other": {
+							"type": "uri",
+							"value": "http://www.wikidata.org/entity/Q273233"
+						},
+						"article": {
+							"type": "uri",
+							"value": "https://en.wikipedia.org/wiki/Paul_Robeson"
+						},
+						"how": {
+							"type": "literal",
+							"value": "coauthor"
+						},
+						"inLib": {
+							"datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+							"type": "literal",
+							"value": "false"
+						},
+						"otherLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Paul Robeson"
+						},
+						"wLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "The Messenger Reader"
+						}
+					},
+					{
+						"other": {
+							"type": "uri",
+							"value": "http://www.wikidata.org/entity/Q137260299"
+						},
+						"how": {
+							"type": "literal",
+							"value": "influenced"
+						},
+						"inLib": {
+							"datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+							"type": "literal",
+							"value": "false"
+						},
+						"otherLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Kiminou Knox"
+						}
+					},
+					{
+						"other": {
+							"type": "uri",
+							"value": "http://www.wikidata.org/entity/Q19526"
+						},
+						"article": {
+							"type": "uri",
+							"value": "https://en.wikipedia.org/wiki/Maya_Angelou"
+						},
+						"how": {
+							"type": "literal",
+							"value": "influenced"
+						},
+						"inLib": {
+							"datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+							"type": "literal",
+							"value": "false"
+						},
+						"otherLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Maya Angelou"
+						}
+					},
+					{
+						"other": {
+							"type": "uri",
+							"value": "http://www.wikidata.org/entity/Q72334"
+						},
+						"article": {
+							"type": "uri",
+							"value": "https://en.wikipedia.org/wiki/Toni_Morrison"
+						},
+						"how": {
+							"type": "literal",
+							"value": "influenced"
+						},
+						"inLib": {
+							"datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+							"type": "literal",
+							"value": "false"
+						},
+						"otherLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Toni Morrison"
+						}
+					},
+					{
+						"other": {
+							"type": "uri",
+							"value": "http://www.wikidata.org/entity/Q7882122"
+						},
+						"article": {
+							"type": "uri",
+							"value": "https://en.wikipedia.org/wiki/Una_Marson"
+						},
+						"how": {
+							"type": "literal",
+							"value": "influenced"
+						},
+						"inLib": {
+							"datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+							"type": "literal",
+							"value": "false"
+						},
+						"otherLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Una Marson"
+						}
+					},
+					{
+						"other": {
+							"type": "uri",
+							"value": "http://www.wikidata.org/entity/Q275719"
+						},
+						"article": {
+							"type": "uri",
+							"value": "https://en.wikipedia.org/wiki/Fannie_Hurst"
+						},
+						"how": {
+							"type": "literal",
+							"value": "influencedBy"
+						},
+						"inLib": {
+							"datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+							"type": "literal",
+							"value": "false"
+						},
+						"otherLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Fannie Hurst"
+						}
+					},
+					{
+						"other": {
+							"type": "uri",
+							"value": "http://www.wikidata.org/entity/Q76857"
+						},
+						"article": {
+							"type": "uri",
+							"value": "https://en.wikipedia.org/wiki/Franz_Boas"
+						},
+						"how": {
+							"type": "literal",
+							"value": "influencedBy"
+						},
+						"inLib": {
+							"datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+							"type": "literal",
+							"value": "false"
+						},
+						"otherLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Franz Boas"
+						}
+					},
+					{
+						"other": {
+							"type": "uri",
+							"value": "http://www.wikidata.org/entity/Q228822"
+						},
+						"article": {
+							"type": "uri",
+							"value": "https://en.wikipedia.org/wiki/Ruth_Benedict"
+						},
+						"how": {
+							"type": "literal",
+							"value": "influencedBy"
+						},
+						"inLib": {
+							"datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+							"type": "literal",
+							"value": "false"
+						},
+						"otherLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Ruth Benedict"
+						}
+					},
 					{
 						"other": {
 							"type": "uri",
@@ -1119,234 +1341,13 @@
 							"type": "literal",
 							"value": "Harlem Renaissance"
 						}
-					},
-					{
-						"other": {
-							"type": "uri",
-							"value": "http://www.wikidata.org/entity/Q3565918"
-						},
-						"article": {
-							"type": "uri",
-							"value": "https://en.wikipedia.org/wiki/Walter_White_(activist)"
-						},
-						"how": {
-							"type": "literal",
-							"value": "movement"
-						},
-						"inLib": {
-							"datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-							"type": "literal",
-							"value": "true"
-						},
-						"otherLabel": {
-							"xml:lang": "en",
-							"type": "literal",
-							"value": "Walter White"
-						},
-						"mLabel": {
-							"xml:lang": "en",
-							"type": "literal",
-							"value": "Harlem Renaissance"
-						}
-					},
-					{
-						"other": {
-							"type": "uri",
-							"value": "http://www.wikidata.org/entity/Q137260299"
-						},
-						"how": {
-							"type": "literal",
-							"value": "influenced"
-						},
-						"inLib": {
-							"datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-							"type": "literal",
-							"value": "false"
-						},
-						"otherLabel": {
-							"xml:lang": "en",
-							"type": "literal",
-							"value": "Kiminou Knox"
-						}
-					},
-					{
-						"other": {
-							"type": "uri",
-							"value": "http://www.wikidata.org/entity/Q19526"
-						},
-						"article": {
-							"type": "uri",
-							"value": "https://en.wikipedia.org/wiki/Maya_Angelou"
-						},
-						"how": {
-							"type": "literal",
-							"value": "influenced"
-						},
-						"inLib": {
-							"datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-							"type": "literal",
-							"value": "false"
-						},
-						"otherLabel": {
-							"xml:lang": "en",
-							"type": "literal",
-							"value": "Maya Angelou"
-						}
-					},
-					{
-						"other": {
-							"type": "uri",
-							"value": "http://www.wikidata.org/entity/Q72334"
-						},
-						"article": {
-							"type": "uri",
-							"value": "https://en.wikipedia.org/wiki/Toni_Morrison"
-						},
-						"how": {
-							"type": "literal",
-							"value": "influenced"
-						},
-						"inLib": {
-							"datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-							"type": "literal",
-							"value": "false"
-						},
-						"otherLabel": {
-							"xml:lang": "en",
-							"type": "literal",
-							"value": "Toni Morrison"
-						}
-					},
-					{
-						"other": {
-							"type": "uri",
-							"value": "http://www.wikidata.org/entity/Q7882122"
-						},
-						"article": {
-							"type": "uri",
-							"value": "https://en.wikipedia.org/wiki/Una_Marson"
-						},
-						"how": {
-							"type": "literal",
-							"value": "influenced"
-						},
-						"inLib": {
-							"datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-							"type": "literal",
-							"value": "false"
-						},
-						"otherLabel": {
-							"xml:lang": "en",
-							"type": "literal",
-							"value": "Una Marson"
-						}
-					},
-					{
-						"other": {
-							"type": "uri",
-							"value": "http://www.wikidata.org/entity/Q275719"
-						},
-						"article": {
-							"type": "uri",
-							"value": "https://en.wikipedia.org/wiki/Fannie_Hurst"
-						},
-						"how": {
-							"type": "literal",
-							"value": "influencedBy"
-						},
-						"inLib": {
-							"datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-							"type": "literal",
-							"value": "false"
-						},
-						"otherLabel": {
-							"xml:lang": "en",
-							"type": "literal",
-							"value": "Fannie Hurst"
-						}
-					},
-					{
-						"other": {
-							"type": "uri",
-							"value": "http://www.wikidata.org/entity/Q76857"
-						},
-						"article": {
-							"type": "uri",
-							"value": "https://en.wikipedia.org/wiki/Franz_Boas"
-						},
-						"how": {
-							"type": "literal",
-							"value": "influencedBy"
-						},
-						"inLib": {
-							"datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-							"type": "literal",
-							"value": "false"
-						},
-						"otherLabel": {
-							"xml:lang": "en",
-							"type": "literal",
-							"value": "Franz Boas"
-						}
-					},
-					{
-						"other": {
-							"type": "uri",
-							"value": "http://www.wikidata.org/entity/Q228822"
-						},
-						"article": {
-							"type": "uri",
-							"value": "https://en.wikipedia.org/wiki/Ruth_Benedict"
-						},
-						"how": {
-							"type": "literal",
-							"value": "influencedBy"
-						},
-						"inLib": {
-							"datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-							"type": "literal",
-							"value": "false"
-						},
-						"otherLabel": {
-							"xml:lang": "en",
-							"type": "literal",
-							"value": "Ruth Benedict"
-						}
-					},
-					{
-						"other": {
-							"type": "uri",
-							"value": "http://www.wikidata.org/entity/Q15430447"
-						},
-						"article": {
-							"type": "uri",
-							"value": "https://en.wikipedia.org/wiki/Leslie_Pinckney_Hill"
-						},
-						"how": {
-							"type": "literal",
-							"value": "movement"
-						},
-						"inLib": {
-							"datatype": "http://www.w3.org/2001/XMLSchema#boolean",
-							"type": "literal",
-							"value": "false"
-						},
-						"otherLabel": {
-							"type": "literal",
-							"value": "Q15430447"
-						},
-						"mLabel": {
-							"xml:lang": "en",
-							"type": "literal",
-							"value": "Harlem Renaissance"
-						}
 					}
 				]
 			}
 		},
 		"Q126183287": {
 			"head": {
-				"vars": ["other", "otherLabel", "article", "how", "mLabel", "inLib"]
+				"vars": ["other", "otherLabel", "article", "how", "mLabel", "wLabel", "inLib"]
 			},
 			"results": {
 				"bindings": []

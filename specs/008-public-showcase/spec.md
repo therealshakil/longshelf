@@ -4,7 +4,7 @@
 
 **Created**: 2026-11-28
 
-**Status**: Locked (owner, 2026-11-29, after the amendment for a separate showcase Calibre library). Amendment 2 (author pages, below) locked by the owner 2026-11-30; mock approved the same day. Amendment 3 (reviewed writer facts) drafted 2026-12-01, awaiting the owner's lock
+**Status**: Locked (owner, 2026-11-29, after the amendment for a separate showcase Calibre library). Amendment 2 (author pages, below) locked by the owner 2026-11-30; mock approved the same day. Amendment 3 (reviewed writer facts) locked by the owner 2026-12-01
 
 **Input**: User description: "Spec 007, public showcase library. A second, public deployment of
 Longshelf on its own subdomain that anyone can browse and read without signing in. It holds
@@ -119,37 +119,42 @@ a book that is here, see a work that is not here yet, and follow a related write
 - Open question for the plan: whether the private library's author pages also get the longer bio
   and the new sections. Not part of this amendment unless the owner says so.
 
-## Amendment 3 (draft, 2026-12-01): reviewed writer facts
+## Amendment 3 (locked 2026-12-01): reviewed writer facts
 
 Why: a side agent noted, and the content reviewer's first run on Hurston's page confirmed, that
 Wikidata's facts reach the pages unreviewed and some are wrong or misleading: edition dates
 giving false "Still in copyright" reasons (Spunk, 1925, shown as 1985), loose movement tags
 filling the related slots (Anna J. Cooper as Harlem Renaissance) while close ties drop out
 (Langston Hughes), a patron shown as an influence, a letter listed as a work. Owner, 2026-12-01:
-show fewer by rule, and keep a hide list for what still slips through ("Both").
+show fewer by rule, and keep a hide list for what still slips through ("Both"). Pins added the same day, for key ties.
 
 ### Functional requirements (amendment 3)
 
-- **FR-034** (narrows FR-030): Related writers are direct influences (either way) and, from a
-  shared movement, only writers in this library born within 20 years of the writer, nearest in
-  age first. Movement peers outside the library are not shown.
+- **FR-034** (narrows FR-030; revised the same day, owner: "age isn't the important factor, it
+  is not a list of contemporaries"): Related writers are direct ties first, from Wikidata's own
+  links: wrote a work together, teacher or student, influence either way; in the library or
+  beyond it. A shared movement only fills the library places left, from writers in this library,
+  most books here first. Movement peers outside the library are not shown. Up to 6 in the library
+  and 6 beyond it. (First drafted as "born within 20 years, nearest in age first", which still
+  left Langston Hughes, Hurston's co-author, off her page.)
 - **FR-035** (narrows FR-029): A work whose year is after the writer's death shows no reason,
   since that year is almost always a reprint, a collection or a posthumous first edition, and the
   US rule for those can't be read from the year alone. Letters are not listed as works.
 - **FR-036** (owner, 2026-12-01: "we should handle these yearly updates on the 1 jan"; built the same day): The document is rebuilt on the first run of each new year (UTC), so "Free in the US by <year>"
   never outlives its year.
-- **FR-037**: A hide list in the repo (`docs/showcase/writer-hides.csv`: author, field, value,
-  reason, checked) names entries to leave out: a related writer, a place, a work, or the
-  description in the life line. Only checked rows apply, as with the writers list. It removes,
-  never adds or rewrites (FR-027 holds).
+- **FR-037**: A review list in the repo (`docs/showcase/writer-review.csv`: author, action,
+  field, value, reason, checked) can hide an entry (a related writer, a place, a work, or the
+  description in the life line) or pin a related writer to the front. Only checked rows apply,
+  as with the writers list. It removes or reorders what the lookups found, and never adds or
+  rewrites (FR-027 holds). A changed list rebuilds the pages on the next run after deploy.
 - **FR-038**: The content reviewer (`.claude/agents/content-reviewer.md`) reviews the pages after
-  each fill and before release, and proposes hide-list rows; the owner checks them. Corrections
+  each fill and before release, and proposes review-list rows; the owner checks them. Corrections
   can also go to Wikidata itself, showing on the next refresh.
 
 ### Success criteria (amendment 3)
 
 - **SC-011**: After the first fill, the reviewer's report on a sample of 20 writer pages, with
-  the hide list applied, has no `wrong` findings left (ASSUMPTION: 20 is enough to catch the
+  the review list applied, has no `wrong` findings left (ASSUMPTION: 20 is enough to catch the
   repeating kinds).
 
 ## User Scenarios & Testing *(mandatory)*

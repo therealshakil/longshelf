@@ -7,7 +7,7 @@
  */
 import type { AuthorDetails } from '@longshelf/shared/details';
 import { budgetLeft, BudgetSpent, RUN_BUDGET, SourceResting, type LookupCtx } from './http.ts';
-import { publish, removeAll } from './publish.ts';
+import { publish, removeAll, type WriterReview } from './publish.ts';
 import { REFRESH_HIT_MS } from './queue.ts';
 import { scanKey, type ShowcaseWriters } from './showcase-writers.ts';
 import { factsByItem, lifeDates, relatedByItem, type WdRelated } from './wikidata.ts';
@@ -28,6 +28,26 @@ export interface StoredWriter extends AuthorDetails {
 	relatedFound?: (Pick<WdRelated, 'item' | 'name' | 'article' | 'how'> & { note?: string })[];
 	/** Works with `scan` set match a cleared HathiTrust scan. */
 	bibliography: { title: string; year?: string; scan?: true }[];
+	/** From Wikidata: a work dated after it gets no reason (amendment 3, FR-035). */
+	death?: number;
+}
+
+/** What links a related writer to this one, in plain words. `them` is this writer's surname. */
+export function tieNote(r: Pick<WdRelated, 'how' | 'movement' | 'work'>, them: string) {
+	switch (r.how) {
+		case 'coauthor':
+			return r.work ? `Wrote ${r.work} with ${them}` : `Wrote with ${them}`;
+		case 'teacher':
+			return `Taught ${them}`;
+		case 'student':
+			return `Studied with ${them}`;
+		case 'influenced':
+			return `Influenced by ${them}`;
+		case 'influencedBy':
+			return `An influence on ${them}`;
+		default:
+			return r.movement;
+	}
 }
 
 interface Due {
@@ -84,7 +104,14 @@ export async function runShowcaseLookups(
 		state.details_sha256 !== null &&
 		state.last_run_at !== null &&
 		new Date(state.last_run_at).getUTCFullYear() < new Date(start).getUTCFullYear();
-	let changed = (await forgetGone(db)) || newYear;
+	// A changed review list (deployed with this Worker) rebuilds the page data on the next run
+	// (amendment 3, FR-037). Its fingerprint is kept beside the documents in R2.
+	const reviews = Object.fromEntries(
+		Object.entries(env.writers).flatMap(([name, w]) => (w.review ? [[name, w.review]] : []))
+	) as Record<string, WriterReview>;
+	const reviewKey = scanKey(JSON.stringify(reviews));
+	const reviewSeen = await (await env.bucket.get(REVIEW_MARKER))?.text();
+	let changed = (await forgetGone(db)) || newYear || reviewSeen !== reviewKey;
 
 	const inLibrary = new Set(Object.values(env.writers).map((w) => w.qid));
 	for (const writer of await due(db, env.writers, start)) {
@@ -119,9 +146,15 @@ export async function runShowcaseLookups(
 		await removeAll(db, env.bucket);
 		return { changed: false };
 	}
-	if (changed) await publish(db, env.bucket, now(), { showcase: true });
+	if (changed) {
+		await publish(db, env.bucket, now(), { showcase: { reviews } });
+		if (reviewSeen !== reviewKey) await env.bucket.put(REVIEW_MARKER, reviewKey);
+	}
 	return { changed };
 }
+
+/** Where the run notes which review list the current document was built with. */
+const REVIEW_MARKER = 'state/review';
 
 /** Authors who have left the library lose their row; spec 007's reconcile does the same. */
 async function forgetGone(db: D1Database): Promise<boolean> {
@@ -178,6 +211,7 @@ async function lookUp(
 	const them = surname(writer.name);
 	const details: StoredWriter = {
 		lifeDates: lifeDates(facts),
+		death: facts.death,
 		// A place named after the writer ("Zora Neale Hurston House") is a memorial, not a
 		// place that shaped them: left out.
 		places: facts.places
@@ -193,12 +227,7 @@ async function lookUp(
 			how: r.how,
 			name: r.name,
 			article: r.article,
-			note:
-				r.how === 'movement'
-					? r.movement
-					: r.how === 'influenced'
-						? `Influenced by ${them}`
-						: `An influence on ${them}`
+			note: tieNote(r, them)
 		})),
 		links: [
 			...(page ? [{ label: 'Wikipedia', href: page.page }] : []),

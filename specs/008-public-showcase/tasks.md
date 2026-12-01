@@ -174,6 +174,10 @@ mirror e2e identity refusal, the access probe's public variant).
 - [ ] T055 [US5] Deploy with `pnpm run deploy:showcase` after T029's upload; watch the first fill (about 5 hours). Record in `docs/JOURNAL.md`: writers matched, with bio, with portrait, and SC-008 (at least 90% with a bio or portrait).
 - [ ] T056 [US5] Owner's look at five writer pages on a phone, Hurston among them (SC-009 in practice); fold findings into T039's finish review.
 - [X] T057 [US5] (Amendment 3, FR-036; done 2026-12-01.) The first lookups run of each new year (UTC) rebuilds the page data, so "Free in the US by <year>" moves on 1 January; test crosses midnight on 31 December in `lookups-showcase-run.test.ts`.
+- [X] T058 [US5] (Amendment 3, FR-034; done 2026-12-01.) Related writers by tie: co-author (with the work), teacher, student, influence either way, then movement peers in the library with most books here; movement peers beyond the library dropped; 6 and 6. Hughes now leads Hurston's page as her Mule Bone co-author.
+- [X] T059 [US5] (Amendment 3, FR-035; done 2026-12-01.) No reason for a work dated after the writer's death; letters (Q133492) left out of works.
+- [X] T060 [US5] (Amendment 3, FR-037; done 2026-12-01.) `docs/showcase/writer-review.csv` with hide and pin rows, built into `showcase-writers.json`; a changed list rebuilds the pages on the next run.
+- [ ] T061 [US5] (Amendment 3, FR-038, SC-011.) After the first fill: run the content reviewer on 20 writer pages, owner checks its proposed review rows (Hurston's eight are waiting in `writer-review.csv`), rebuild the JSON, deploy.
 
 ---
 

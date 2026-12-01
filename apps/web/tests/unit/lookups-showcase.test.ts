@@ -23,6 +23,12 @@ describe('writer facts from Wikidata', () => {
 		expect(relatedQuery('Q1', ['Q1', 'Q2', 'nope'])).toContain('IN (wd:Q2)');
 	});
 
+	it('leaves letters out of a writer’s works (amendment 3, FR-035)', () => {
+		expect(
+			factsQuery('Q220480').match(/FILTER NOT EXISTS \{ \?v wdt:P31 wd:Q133492 \}/g)
+		).toHaveLength(2);
+	});
+
 	it("reads Hurston's dates, places, works and archive ids", () => {
 		const w = parseFacts('Q220480', facts('Q220480'));
 		expect([w.birth, w.death, w.article]).toEqual([1891, 1960, 'Zora_Neale_Hurston']);
@@ -44,12 +50,16 @@ describe('writer facts from Wikidata', () => {
 });
 
 describe('related writers from Wikidata', () => {
-	it('names movement peers and influences once each, with their articles', () => {
+	it('names each related writer once, by their closest tie, with their articles', () => {
 		const r = parseRelated(related('Q220480'));
 		expect(new Set(r.map((x) => x.item)).size).toBe(r.length);
+		// Also a Harlem Renaissance peer, but the co-authorship is the tie that counts.
+		expect(r).toContainEqual(
+			expect.objectContaining({ name: 'Langston Hughes', how: 'coauthor', work: 'Mule Bone' })
+		);
 		expect(r).toContainEqual(
 			expect.objectContaining({
-				name: 'Langston Hughes',
+				name: 'Nella Larsen',
 				how: 'movement',
 				movement: 'Harlem Renaissance'
 			})

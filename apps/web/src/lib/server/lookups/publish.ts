@@ -20,64 +20,125 @@ async function sha256Hex(text: string) {
 
 /** Related writers shown per page (amendment 2, FR-030): in the library, then beyond it. */
 export const RELATED_HERE = 6;
-export const RELATED_BEYOND = 4;
+export const RELATED_BEYOND = 6;
+/**
+ * What the owner has checked for one writer's page (amendment 3, FR-037), from
+ * `docs/showcase/writer-review.csv`. Matched by exact name, ignoring case. It removes or
+ * reorders what the lookups found, and never adds (FR-027).
+ */
+export interface WriterReview {
+	/** Related writers, places and works to leave out. */
+	related?: string[];
+	places?: string[];
+	works?: string[];
+	/** Leave Wikidata's description out of the life line, keeping the dates. */
+	description?: boolean;
+	/** Related writers to show first, in this order. */
+	pin?: string[];
+}
+
+/** The public library's own build settings, passed to `publish`. */
+export interface ShowcaseBuild {
+	/** Reviews by Calibre author name. */
+	reviews?: Record<string, WriterReview>;
+}
 
 /**
  * Why a work isn't in the public library yet (spec 008 FR-029, A2-5). US rule (DR-0011): a work
  * first published in year Y is public domain from 1 January of Y + 96 (Y from 1931 to 1977;
  * earlier ones already are). "By" because a work whose copyright wasn't renewed can be free
- * sooner. Published in 1978 or later, the term runs from the author's death and isn't worked out
- * here.
+ * sooner. A year after the writer's death is almost always a reprint, a collection or a
+ * posthumous first edition, which the year alone can't settle: no reason (amendment 3, FR-035).
+ * Published in 1978 or later in the writer's life, the term runs from their death.
  */
-export function notHereReason(year: string | undefined, scan: boolean, nowYear: number): string {
+export function notHereReason(
+	year: string | undefined,
+	scan: boolean,
+	nowYear: number,
+	death?: number
+): string | undefined {
 	if (scan) return 'A scan, waiting to be made readable';
 	const y = year && /^\d{4}$/.test(year) ? Number(year) : undefined;
+	if (y !== undefined && death !== undefined && y > death) return undefined;
 	if (y === undefined || y + 96 <= nowYear) return 'No free edition found yet';
 	if (y <= 1977) return `Free in the US by ${y + 96}`;
 	return 'Still in copyright';
 }
 
+const same = (list: string[] | undefined) => {
+	const set = new Set(list?.map((s) => s.toLowerCase()));
+	return (s: string) => set.has(s.toLowerCase());
+};
+
+const TIE_ORDER = ['coauthor', 'teacher', 'student', 'influencedBy', 'influenced'];
+
 /**
- * The public library's stored writer, made into what the page shows: related writers resolved
- * to library authors or Wikipedia, and every work given its reason (the page shows reasons only
- * for works not in the library).
+ * The public library's stored writer, made into what the page shows (amendment 3, FR-034; owner:
+ * "age isn't the important factor, it is not a list of contemporaries"). Related writers are
+ * direct ties first (wrote a work together, teacher or student, influence either way), in the
+ * library or beyond it; a shared movement only fills the library places left, writers with the
+ * most books here first. Pinned writers lead; hidden ones go. Then every work gets its reason
+ * (the page shows reasons only for works not in the library).
  */
 export function showcaseEntry(
 	stored: StoredWriter,
-	authorByItem: Map<string, string>,
-	nowYear: number
+	library: Map<string, { authorId: string; books: number }>,
+	nowYear: number,
+	review: WriterReview = {}
 ): AuthorDetails {
-	const { relatedFound = [], bibliography, ...rest } = stored;
+	const { relatedFound = [], bibliography, places, lifeDates, death, ...rest } = stored;
+	const hiddenRelated = same(review.related);
+	const hiddenPlace = same(review.places);
+	const hiddenWork = same(review.works);
+	const pins = (review.pin ?? []).map((p) => p.toLowerCase());
+	const pinRank = (name: string) => {
+		const i = pins.indexOf(name.toLowerCase());
+		return i < 0 ? pins.length : i;
+	};
+	const shown = relatedFound
+		.filter((r) => !hiddenRelated(r.name))
+		.map((r) => ({ r, lib: library.get(r.item) }))
+		.filter(({ r, lib }) => lib || (r.how !== 'movement' && r.article));
+	const rank = ({ r, lib }: (typeof shown)[number]) =>
+		r.how === 'movement'
+			? [pinRank(r.name), 1, -(lib?.books ?? 0)]
+			: [pinRank(r.name), 0, TIE_ORDER.indexOf(r.how)];
+	shown.sort((a, b) => {
+		const [x, y] = [rank(a), rank(b)];
+		return x[0] - y[0] || x[1] - y[1] || x[2] - y[2] || a.r.name.localeCompare(b.r.name);
+	});
 	const here: NonNullable<AuthorDetails['related']> = [];
 	const beyond: NonNullable<AuthorDetails['related']> = [];
-	// Influence before shared movement, whatever order the source gave (stable sort).
-	const influenceFirst = [...relatedFound].sort(
-		(a, b) => Number(a.how === 'movement') - Number(b.how === 'movement')
-	);
-	for (const r of influenceFirst) {
-		const authorId = authorByItem.get(r.item);
-		if (authorId && here.length < RELATED_HERE) here.push({ name: r.name, authorId, note: r.note });
-		else if (!authorId && r.article && beyond.length < RELATED_BEYOND)
+	for (const { r, lib } of shown) {
+		if (lib) here.push({ name: r.name, authorId: lib.authorId, note: r.note });
+		else
 			beyond.push({
 				name: r.name,
-				href: `https://en.wikipedia.org/wiki/${encodeURIComponent(r.article)}`,
+				href: `https://en.wikipedia.org/wiki/${encodeURIComponent(r.article!)}`,
 				note: r.note
 			});
 	}
+	const related = [...here.slice(0, RELATED_HERE), ...beyond.slice(0, RELATED_BEYOND)];
+	const shownPlaces = places?.filter((p) => !hiddenPlace(p.place));
+	const life = review.description ? lifeDates?.split(' · ')[0] : lifeDates;
 	return {
 		...rest,
-		...(here.length || beyond.length ? { related: [...here, ...beyond] } : {}),
-		bibliography: bibliography.map(({ scan, ...w }) => ({
-			...w,
-			reason: notHereReason(w.year, Boolean(scan), nowYear)
-		}))
+		...(life ? { lifeDates: life } : {}),
+		...(shownPlaces?.length ? { places: shownPlaces } : {}),
+		...(related.length ? { related } : {}),
+		bibliography: bibliography
+			.filter((w) => !hiddenWork(w.title))
+			.map(({ scan, ...w }) => {
+				const reason = notHereReason(w.year, Boolean(scan), nowYear, death);
+				return reason ? { ...w, reason } : w;
+			})
 	};
 }
 
 export async function buildDocument(
 	db: D1Database,
 	now: number,
-	opts: { showcase?: boolean } = {}
+	opts: { showcase?: ShowcaseBuild } = {}
 ): Promise<DetailsDocument> {
 	const authors = await db
 		.prepare(
@@ -99,21 +160,37 @@ export async function buildDocument(
 		authors: {},
 		works: {}
 	};
-	const authorByItem = new Map<string, string>();
+	const library = new Map<string, { authorId: string; books: number }>();
+	const names = new Map<string, string>();
 	if (opts.showcase) {
+		const people = await db
+			.prepare(
+				`SELECT json_extract(x.value, '$.id') AS author_id, MIN(json_extract(x.value, '$.name')) AS name,
+					COUNT(*) AS books
+				FROM book, json_each(book.metadata, '$.authors') x GROUP BY author_id`
+			)
+			.all<{ author_id: string; name: string; books: number }>();
+		const books = new Map(people.results.map((p) => [p.author_id, p.books]));
+		for (const p of people.results) names.set(p.author_id, p.name);
 		const items = await db
 			.prepare(
 				`SELECT author_id, wikidata FROM author_detail
 				WHERE state = 'matched' AND wikidata IS NOT NULL ORDER BY author_id`
 			)
 			.all<{ author_id: string; wikidata: string }>();
-		for (const r of items.results) authorByItem.set(r.wikidata, r.author_id);
+		for (const r of items.results)
+			library.set(r.wikidata, { authorId: r.author_id, books: books.get(r.author_id) ?? 0 });
 	}
 	const nowYear = new Date(now).getUTCFullYear();
 	for (const r of authors.results) {
 		const parsed = JSON.parse(r.details) as AuthorDetails | StoredWriter;
 		const details = opts.showcase
-			? showcaseEntry(parsed as StoredWriter, authorByItem, nowYear)
+			? showcaseEntry(
+					parsed as StoredWriter,
+					library,
+					nowYear,
+					opts.showcase.reviews?.[names.get(r.author_id) ?? '']
+				)
 			: (parsed as AuthorDetails);
 		const { portrait, ...rest } = details;
 		doc.authors[r.author_id] =
@@ -143,7 +220,7 @@ export async function publish(
 	db: D1Database,
 	bucket: R2Bucket,
 	now: number,
-	opts: { showcase?: boolean } = {}
+	opts: { showcase?: ShowcaseBuild } = {}
 ) {
 	const json = JSON.stringify(await buildDocument(db, now, opts));
 	const sha = await sha256Hex(json);
