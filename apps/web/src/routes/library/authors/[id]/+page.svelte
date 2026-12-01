@@ -2,11 +2,17 @@
 	Author page (spec 002 US3): portrait and short biography with their source (left out when
 	unknown), your books by them, and their notable works marking which you own (DR-0005).
 	Matches design-mocks/author.html.
+
+	On a public library it is the writer's page (spec 008 amendment 2, design-mocks/showcase.html
+	part 2): the whole Wikipedia introduction with its article and licence, the books here, then
+	WriterMore (works not here yet, life and places, related writers, read more).
 -->
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { shortWorkList, statusLabel } from '@longshelf/shared/library';
 	import BookTile from '#lib/components/BookTile.svelte';
+	import WriterMore from '#lib/components/WriterMore.svelte';
+	import { IS_PUBLIC } from '#lib/library/index.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -18,6 +24,14 @@
 	const canExpand = $derived(shortList.length < a.bibliography.length);
 	const expanded = $derived(expandedFor === a.id);
 	const works = $derived(expanded ? a.bibliography : shortList);
+	const paragraphs = $derived(a.bio?.text.split(/\n{2,}/) ?? []);
+	// "1891–1960 · American novelist": on a writer's page the dates lead, in weight.
+	const life = $derived.by(() => {
+		const [dates, ...rest] = (a.lifeDates ?? '').split(' · ');
+		return { dates, rest: rest.join(' · ') };
+	});
+	const wikidata = $derived(a.links?.find((l) => l.label === 'Wikidata')?.href);
+	const count = $derived(data.page.books.length);
 	// Name only the sources this author's page actually uses.
 	const credits = $derived.by(() => {
 		const fromWikipedia =
@@ -35,10 +49,10 @@
 	<title>{a.name} · Longshelf</title>
 </svelte:head>
 
-<main class="page">
+<main class="page" class:public={IS_PUBLIC}>
 	<nav class="crumbs" aria-label="Breadcrumb">
 		<a href={resolve('/library')}>Library</a><span aria-hidden="true">/</span><a
-			href="{resolve('/library')}?tab=authors">Authors</a
+			href="{resolve('/library')}?tab=authors">{IS_PUBLIC ? 'Writers' : 'Authors'}</a
 		>
 	</nav>
 	<div class="top" class:no-portrait={!a.portrait}>
@@ -54,65 +68,93 @@
 		{/if}
 		<div class="intro">
 			<h1>{a.name}</h1>
-			{#if a.lifeDates}<p class="life">{a.lifeDates}</p>{/if}
+			{#if IS_PUBLIC}
+				<p class="life">
+					{#if life.dates}<b>{life.dates}</b>{#if life.rest}{` · ${life.rest}`}{/if} ·
+					{/if}<span class="num">{count}</span>
+					{count === 1 ? 'book' : 'books'} here
+				</p>
+			{:else if a.lifeDates}
+				<p class="life">{a.lifeDates}</p>
+			{/if}
 			{#if a.bio}
-				<p class="bio">{a.bio.text}</p>
-				<p class="src">
-					Biography from Wikipedia, CC BY-SA 4.0 ·
-					<a href={a.bio.source} rel="external">Read more</a>
+				<div class="bio">
+					{#each paragraphs as p, i (i)}<p>{p}</p>{/each}
+				</div>
+				{#if a.bio.article}
+					<p class="src">
+						From the Wikipedia article <a href={a.bio.source} rel="external">{a.bio.article}</a> ·
+						<a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="external"
+							>{a.bio.licence ?? 'CC BY-SA 4.0'}</a
+						>{#if wikidata}
+							· Facts from <a href={wikidata} rel="external">Wikidata</a>{/if}
+					</p>
+				{:else}
+					<p class="src">
+						Biography from Wikipedia, CC BY-SA 4.0 ·
+						<a href={a.bio.source} rel="external">Read more</a>
+					</p>
+				{/if}
+			{/if}
+			{#if !IS_PUBLIC}
+				<p class="meta">
+					{count}
+					{count === 1 ? 'book' : 'books'} in your library{#if data.page.finishedCount}{` · ${data.page.finishedCount} finished`}{/if}
 				</p>
 			{/if}
-			<p class="meta">
-				{data.page.books.length}
-				{data.page.books.length === 1 ? 'book' : 'books'} in your library{#if data.page.finishedCount}{` · ${data.page.finishedCount} finished`}{/if}
-			</p>
 		</div>
 	</div>
 
-	<h2 class="section-h">In your library</h2>
+	<h2 class="section-h">
+		{IS_PUBLIC ? 'Books here' : 'In your library'}{#if IS_PUBLIC}<span class="n">{count}</span>{/if}
+	</h2>
 	<ul class="grid">
 		{#each data.page.books as b (b.book.id)}
 			<li><BookTile book={b.book} status={b.status} /></li>
 		{/each}
 	</ul>
 
-	{#if a.bibliography.length}
-		<h2 class="section-h">Notable works</h2>
-		<ol class="bib">
-			{#each works as w (w.title)}
-				{@const mine = w.ownedBookId ? owned.get(w.ownedBookId) : undefined}
-				<li class:missing={!mine}>
-					<span class="y">{w.year ?? '—'}</span>
-					{#if mine}
-						<a class="t" href={resolve('/book/[id]', { id: mine.book.id })}>{w.title}</a>
-						<span
-							class="s"
-							class:active={mine.status.kind === 'in-progress'}
-							class:done={mine.status.kind === 'finished'}
-							>{statusLabel(mine.status) ?? 'In your library'}</span
-						>
-					{:else}
-						<span class="t">{w.title}</span>
-						<span class="s">Not in your library</span>
-					{/if}
-				</li>
-			{/each}
-		</ol>
-		{#if canExpand}
-			<button
-				type="button"
-				class="more"
-				class:open={expanded}
-				aria-expanded={expanded}
-				onclick={() => (expandedFor = expanded ? null : a.id)}
-			>
-				{expanded ? 'Show fewer' : 'Show all'}
-				{#if !expanded}<span>{a.bibliography.length} works</span>{/if}
-			</button>
+	{#if IS_PUBLIC}
+		<WriterMore author={a} portraits={data.portraits} />
+	{:else}
+		{#if a.bibliography.length}
+			<h2 class="section-h">Notable works</h2>
+			<ol class="bib">
+				{#each works as w (w.title)}
+					{@const mine = w.ownedBookId ? owned.get(w.ownedBookId) : undefined}
+					<li class:missing={!mine}>
+						<span class="y">{w.year ?? '—'}</span>
+						{#if mine}
+							<a class="t" href={resolve('/book/[id]', { id: mine.book.id })}>{w.title}</a>
+							<span
+								class="s"
+								class:active={mine.status.kind === 'in-progress'}
+								class:done={mine.status.kind === 'finished'}
+								>{statusLabel(mine.status) ?? 'In your library'}</span
+							>
+						{:else}
+							<span class="t">{w.title}</span>
+							<span class="s">Not in your library</span>
+						{/if}
+					</li>
+				{/each}
+			</ol>
+			{#if canExpand}
+				<button
+					type="button"
+					class="more"
+					class:open={expanded}
+					aria-expanded={expanded}
+					onclick={() => (expandedFor = expanded ? null : a.id)}
+				>
+					{expanded ? 'Show fewer' : 'Show all'}
+					{#if !expanded}<span>{a.bibliography.length} works</span>{/if}
+				</button>
+			{/if}
 		{/if}
-	{/if}
-	{#if credits}
-		<p class="note">{credits} Your library comes from Calibre.</p>
+		{#if credits}
+			<p class="note">{credits} Your library comes from Calibre.</p>
+		{/if}
 	{/if}
 </main>
 
@@ -144,8 +186,13 @@
 		align-items: start;
 		margin-bottom: 2.5rem;
 	}
-	.top.no-portrait {
-		grid-template-columns: minmax(0, 40rem);
+	.public .top {
+		grid-template-columns: minmax(0, 14rem) minmax(0, 42rem);
+		gap: 2rem 3rem;
+	}
+	.top.no-portrait,
+	.public .top.no-portrait {
+		grid-template-columns: minmax(0, 42rem);
 	}
 	figure {
 		margin: 0;
@@ -157,6 +204,9 @@
 		object-position: top;
 		border-radius: var(--r-radius-cover);
 		box-shadow: var(--r-shadow-tile);
+	}
+	.public figure img {
+		box-shadow: var(--r-shadow-cover);
 	}
 	figcaption a {
 		color: inherit;
@@ -171,20 +221,49 @@
 		line-height: 1.1;
 		font-weight: var(--r-weight-title);
 	}
+	.public h1 {
+		font-size: clamp(2.25rem, 5vw, 3.5rem);
+		line-height: 1.05;
+		letter-spacing: -0.01em;
+	}
 	.life {
 		color: var(--r-text-muted);
 		margin: 0.35rem 0 1rem;
 	}
-	.bio {
+	.public .life {
+		margin: 0.5rem 0 1.5rem;
+	}
+	.life b {
+		color: var(--r-ink);
+		font-weight: var(--r-weight-strong);
+	}
+	.num,
+	.section-h .n {
+		font-variant-numeric: tabular-nums;
+	}
+	.bio p {
 		font-family: var(--r-font-reading);
 		font-size: var(--r-text-lg);
 		line-height: 1.6;
 		color: var(--r-text);
+		text-wrap: pretty;
+	}
+	.public .bio p {
+		line-height: 1.65;
+	}
+	.bio p + p {
+		margin-top: 0.9rem;
 	}
 	.src {
 		font-size: var(--r-text-xs);
 		color: var(--r-text-muted);
 		margin-top: 0.6rem;
+	}
+	.public .src {
+		margin-top: 0.9rem;
+	}
+	.src a {
+		color: var(--r-text-muted);
 	}
 	.meta {
 		margin-top: 1.25rem;
@@ -196,6 +275,17 @@
 		margin: 2.5rem 0 1rem;
 		padding-bottom: 0.4rem;
 		border-bottom: 1px solid var(--r-border);
+	}
+	.public .section-h {
+		margin-top: 2.75rem;
+		padding-bottom: 0.5rem;
+	}
+	.section-h .n {
+		font-family: var(--r-font-ui);
+		font-size: var(--r-text-sm);
+		font-weight: var(--r-weight-regular);
+		color: var(--r-text-muted);
+		margin-left: 0.5rem;
 	}
 	.grid {
 		display: grid;
@@ -297,6 +387,15 @@
 		font-size: var(--r-text-xs);
 		color: var(--r-text-muted);
 	}
+	@media (max-width: 48rem) {
+		.public .top {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 1.25rem;
+		}
+		.public .top figure {
+			max-width: 9rem;
+		}
+	}
 	@media (max-width: 40rem) {
 		.top {
 			grid-template-columns: 7rem minmax(0, 1fr);
@@ -305,11 +404,14 @@
 		.top.no-portrait {
 			grid-template-columns: minmax(0, 1fr);
 		}
-		.bio {
+		.bio p {
 			font-size: 1.0625rem;
 		}
 		h1 {
 			font-size: var(--r-text-heading);
+		}
+		.public h1 {
+			font-size: clamp(2.25rem, 9vw, 2.75rem);
 		}
 		.grid {
 			grid-template-columns: repeat(3, minmax(0, 1fr));

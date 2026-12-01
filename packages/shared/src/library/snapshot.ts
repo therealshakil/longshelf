@@ -90,7 +90,11 @@ export function createSnapshotLibrary(
 			lifeDates: d.lifeDates,
 			bio: d.bio,
 			portrait: d.portrait,
-			bibliography: linkOwnedWorks(d.bibliography, authorBooks.get(a.id) ?? [])
+			bibliography: linkOwnedWorks(d.bibliography, authorBooks.get(a.id) ?? []),
+			// Spec 008 amendment 2: only the public library's lookups fill these.
+			...(d.places ? { places: d.places } : {}),
+			...(d.related ? { related: d.related } : {}),
+			...(d.links ? { links: d.links } : {})
 		};
 	};
 

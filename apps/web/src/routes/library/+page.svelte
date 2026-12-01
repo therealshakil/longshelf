@@ -17,8 +17,9 @@
 	import LetterRail from '#lib/components/LetterRail.svelte';
 	import EmptyState from '#lib/components/EmptyState.svelte';
 	import OfflineNote from '#lib/components/OfflineNote.svelte';
+	import WritersRow from '#lib/components/WritersRow.svelte';
 	import { headingLetter } from '#lib/library/letter-rail.ts';
-	import { library } from '#lib/library/index.ts';
+	import { IS_PUBLIC, library } from '#lib/library/index.ts';
 	import { downloads, list } from '#lib/offline/downloads.ts';
 	import { downloadedItems, type DownloadedItem } from '#lib/offline/downloaded.ts';
 	import { fileSize } from '#lib/library/format.ts';
@@ -92,6 +93,8 @@
 		<h1>Library</h1>
 		<span class="text-sm text-text-muted">{data.total} books</span>
 	</div>
+
+	{#if IS_PUBLIC}<WritersRow authors={data.authors} />{/if}
 
 	<LibraryTabs current={tab} onSelect={select}>
 		{#snippet panel(id)}
