@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-01
 
-**Status**: Draft
+**Status**: Locked 2026-12-01 (owner)
 
 **Input**: User description: "Spec 010, reader text settings. Amends spec 002 FR-004 (text panel
 contents) and FR-009 (no hyphenation becomes the default, with an opt-in Justify setting that
