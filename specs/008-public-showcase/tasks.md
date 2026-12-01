@@ -137,12 +137,52 @@ mirror e2e identity refusal, the access probe's public variant).
 
 ---
 
+## Phase 8: User Story 5 - A visitor explores a writer (P1, amendment 2)
+
+**Goal**: writer pages with bio, portrait, places, works here and not here, related writers and links; a writers row on the front page. Plan: "Amendment 2" (A2-1 to A2-8).
+
+**Independent test**: on a public build seeded with a details document for a test author, open the author from the writers row, see portrait, dates, places and bio with their sources, open a book that is here, see a work not here yet with its reason, follow a related writer in the library and see one beyond it marked as leaving.
+
+### The reviewed list (FR-026, SC-009)
+
+- [ ] T041 [US5] Draft `docs/showcase/writers.csv` (`author,qid,checked`; author exactly as in `first-release.csv`, first batch only) from the coverage spike's right matches, with the 18 wrong or missing found by hand on Wikidata (each: human, born by 1935, the description fits, the English article is about the writer). A joint author, such as "William and Ellen Craft" (one Calibre author), may point to the pair's own Wikidata item. Leave `checked` empty. Add a scratch review sheet for the owner (name, QID link, description, dates), not committed.
+- [ ] T042 [US5] Owner checks every row and fills `checked` (SC-009). Rows left unchecked stay out of the pages.
+- [ ] T043 [P] [US5] `apps/web/scripts/showcase-writers.ts` (Node 24, no new dependency): `writers.csv` rows with `checked` set plus each author's `later (scan)` titles from `first-release.csv` → `apps/web/src/lib/server/lookups/showcase-writers.json` (`{ "<author>": { "qid": "Q…", "scans": ["…"] } }`, keys sorted). Unit test `showcase-writers.test.ts`: the committed JSON equals what the script makes from the committed CSVs; every QID matches `^Q\d+$`.
+
+### Lookups (FR-025, FR-027, FR-028, FR-030, FR-031, FR-033)
+
+- [ ] T044 [P] [US5] `packages/shared/src/library/types.ts` and `details.ts`: the optional fields of A2-6 (`bio.article`, `bio.licence`, `places`, `related`, `links`, bibliography `reason`); `version` stays 1. Schema test: a spec-007 document still parses.
+- [ ] T045 [P] [US5] `wikidata.ts`: `factsByItem(ctx, qid)` (one SPARQL query, A2-4 facts and works, QID checked against `^Q\d+$` before it reaches the query) and `relatedByItem(ctx, qid, inLibrary: Set<string>)` (P135 shared, P737 both ways, `LIMIT 30`, English article). Parsers tested on recorded fixtures in `lookups/fixtures/` (Hurston; a writer with no movement); places keep only those with a year or a role (born, studied, lived, died), at most 6, in year order; works keep `plausibleYear`.
+- [ ] T046 [P] [US5] `wikipedia.ts`: `intro(ctx, title)` via `action=query&prop=extracts|pageimages&exintro=1&explaintext=1&piprop=original&redirects=1&formatversion=2`; returns paragraphs, the article URL and title, and the lead image file; `null` for a disambiguation or missing page. Fixture test.
+- [ ] T047 [US5] `run.ts` reviewed mode (A2-3): `RunEnv.reviewed`; skip the work step; QID from the map by exact author name, else `unmatched`; per writer the 5 requests of A2-4, `PER_AUTHOR` = 4 after the facts query; bio is the whole intro with `article` and `licence: "CC BY-SA 4.0"`; portrait rules unchanged (DR-0005). Without `reviewed`, behaviour is byte-for-byte today's (existing tests pass unchanged). Unit tests with a fake fetch: a matched writer, an unchecked name, a budget stop mid-writer that resumes next run.
+- [ ] T048 [US5] `publish.ts`: reasons per A2-5 (pure function `notHereReason(year, scans, title, now)` with table tests: 1930, 1931 → 2027, 1977 → 2073, 1978, a scan title, no year); `related` gets `authorId` when the QID belongs to a library author, else `href` to the article; `links` in the order Wikipedia, Library of Congress, Wikidata, Project Gutenberg, SNAC, only where held.
+- [ ] T049 [US5] `apps/web/lookups-showcase-worker.ts` and `apps/web/wrangler.lookups-showcase.jsonc` (A2-1): name `longshelf-diaspora-lookups`, cron `*/5 * * * *`, `workers_dev: false`, D1 and R2 `longshelf-diaspora`, `LOOKUPS_CONTACT` the repo URL; imports `showcase-writers.json`. Append `&& wrangler deploy -c wrangler.lookups-showcase.jsonc` to `deploy:showcase`. The config test (T009's) also asserts this Worker binds only the showcase D1 and R2.
+
+### The gate (FR-033)
+
+- [ ] T050 [P] [US5] `gate.ts` per A2-7, and `specs/008-public-showcase/contracts/gate-and-ingest.md`. Gate tests: on public, GET `/api/details` and `/api/portraits/x` allowed; `/api/details/status` and PUT `/api/details/enabled` 404; on private, unchanged. `src/lib/library/index.ts`: details on in `public` mode.
+
+### Pages (FR-028 to FR-032), per the approved mock
+
+- [ ] T051 [US5] Before building: an impeccable surface brief (Read mode) for the writer page and a direction contract from `design-mocks/showcase.html` part 2, recorded beside the design catalogue page.
+- [ ] T052 [US5] `apps/web/src/routes/library/authors/[id]/+page.svelte`: the mock's order (portrait with credit, life line, bio with its citation line, books here, not here yet with reasons, life and places, related writers in and beyond the library, read more). Each section only when its field exists, so the private page is unchanged. Out-links carry the leaving-the-site mark and `rel="noopener"`. Copy word for word from the mock. Design catalogue page `apps/web/src/routes/design/writer-page/` with Hurston-shaped sample data (licence-free, from the mock).
+- [ ] T053 [US5] Writers row on `apps/web/src/routes/library/+page.svelte`, public mode only (A2-8): horizontal scroll-snap on phones, 10 across from 64rem; "All N writers" to the Authors tab. Catalogue page `apps/web/src/routes/design/writers-row/`.
+- [ ] T054 [US5] Playwright `public-reading.spec.ts` gains the independent test above, seeding a details document; SC-010: record every request while opening the writer page and assert none leaves the origin. Writer page and writers row join the a11y matrix, light and dark.
+
+### Fill and checks
+
+- [ ] T055 [US5] Deploy with `pnpm run deploy:showcase` after T029's upload; watch the first fill (about 5 hours). Record in `docs/JOURNAL.md`: writers matched, with bio, with portrait, and SC-008 (at least 90% with a bio or portrait).
+- [ ] T056 [US5] Owner's look at five writer pages on a phone, Hurston among them (SC-009 in practice); fold findings into T039's finish review.
+
+---
+
 ## Dependencies
 
 - Phase 1 → Phase 2 → stories. T002 (mock) blocks T013, T030, T031, T032 only; everything else can start once Phase 2 is in.
 - US1 (Phase 3) and US2 (Phase 4) are independent after Phase 2; both are needed for a live site (T029 uploads into what US1 serves).
 - US3 needs T002 and T006. US4 needs T029's library to exclude from.
 - Phase 7 after US1–US3. T036 needs T001; T037 needs T001.
+- US5 (Phase 8): T041 → T042 → T043. T044, T045, T046, T050 can start now; T047 after T044–T046; T048 after T047; T049 after T043 and T048. T051 → T052, T053 → T054. T055 needs T029 and T042. T039 covers the writer pages too.
 
 ## Parallel examples
 
@@ -150,6 +190,7 @@ mirror e2e identity refusal, the access probe's public variant).
 - US1: T010 with T011 and T012; T014 after them.
 - US2: T016, T018, T022, T023, T024 together; then T017, T019, T020, T025, T026.
 - US3: T030 and T031 together once the mock is approved.
+- US5: T044, T045, T046, T050 together; T052 and T053 together after T051.
 
 ## Implementation strategy
 
@@ -157,4 +198,5 @@ mirror e2e identity refusal, the access probe's public variant).
    preview.
 2. **The real library:** Phase 4, ending in the first full fill and upload (T029).
 3. **Credit and About:** Phase 5, so the site is ready to share.
-4. **Yearly batch and polish:** Phases 6 and 7; the cost check (T036) before announcing the address.
+4. **Writer pages:** Phase 8, so the site opens with writers as a way in. The reviewed list (T041, T042) can start now, alongside anything else.
+5. **Yearly batch and polish:** Phases 6 and 7; the cost check (T036) before announcing the address.

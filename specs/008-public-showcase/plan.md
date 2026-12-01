@@ -138,3 +138,94 @@ gains pages for the new components (the catalogue rule).
 
 No violations to justify. The one accepted risk (shared daily limit) is the owner's ruling, recorded
 in research R1.
+
+## Amendment 2: writer pages (planned 2026-12-01)
+
+Spec: amendment 2, locked 2026-11-30 (US5, FR-025 to FR-033, SC-008 to SC-010).
+Coverage spike: `docs/PLAN.md`, "Spike log: spec 008 amendment 2" (85% by name alone, 1 in 12 wrong).
+
+### Summary
+
+Spec 007's lookups code runs a second time, as its own small Worker bound to the public library's D1
+and R2. It matches authors from a reviewed list instead of through Open Library, fetches more per
+writer, and writes the same details document with new optional fields. The gate opens the document
+and portraits to visitors. The writer page and the front page's writers row follow the approved mock.
+Nothing changes for the private library: its lookups never fill the new fields, so its pages look as
+they do today.
+
+### Decisions
+
+- **A2-1, a second lookups Worker** (settles the spec's open point). `wrangler.lookups-showcase.jsonc`
+  with entry `lookups-showcase-worker.ts`, same cron every 5 minutes, bound to `longshelf-diaspora`.
+  Rejected: one Worker looping over both libraries, which would share one run's request budget and
+  CPU, and couple two deployments that otherwise share nothing. Cron triggers in use stay at 3 of
+  the Free plan's 5 (lookups, this one, and usage-watch if T037 needs it).
+- **A2-2, the reviewed list is a file in the repo.** `docs/showcase/writers.csv`: `author` (exactly as
+  in `first-release.csv`, which is what `longshelf fill` writes to Calibre), `qid`, `checked` (the
+  owner's initials and date, empty until checked). Public-domain writers only, so it's safe in the
+  public repo. A TypeScript script turns it and the CSV's HathiTrust rows into
+  `apps/web/src/lib/server/lookups/showcase-writers.json` (`{ name: { qid, scans: [title] } }`), which
+  the showcase Worker imports. A unit test fails if the JSON and the CSVs disagree. Only rows with
+  `checked` set are used, so no unchecked match reaches a page (FR-026, SC-009).
+  Rejected: Calibre author links (calibredb can't set them), name search at run time (the spike's
+  1 in 12).
+- **A2-3, reviewed mode in `runLookups`.** `RunEnv` gains `reviewed?: Map<name, { qid, scans }>`. With
+  it, the work step is skipped (public books have no ISBNs) and the author step takes the QID from
+  the map; names not in the map stay `unmatched`. `author_detail.ol_author` holds the QID as its key.
+  No migration: 0006's tables already exist in the public D1.
+- **A2-4, requests per writer: 5,** within the run budget of 10, so 2 writers a run and about 5 hours
+  for the first 123. One SPARQL query for facts (P569, P570, P19, P20, P69 and P551 with P580/P582
+  years, P244 LoC, P1938 Gutenberg author, P3430 SNAC, the English article) and works (P800 plus items
+  with P50 = the writer, with P577); one for related writers (shared P135 movement, P737 both ways,
+  `LIMIT 30`, each with its English article and whether its QID is in the reviewed list); one
+  Wikipedia `action=query&prop=extracts|pageimages&exintro&explaintext` for the whole introduction and
+  lead image; Commons licence; the photo. English Wikipedia only (101 of 105 matched writers have it).
+- **A2-5, not-here reasons, worked out at publish time** from the work's first year and the writer's
+  death year, so they move with the calendar (FR-029):
+  a title matching one of the writer's HathiTrust scans → "a scan, waiting to be made readable";
+  first published 1931 to 1977 → "free in the US by <year + 96>";
+  published by 1930, or no year → "no free edition found yet";
+  1978 on → "still in copyright".
+  Titles compare after lower-casing and dropping punctuation and a leading article. Works matching a
+  book here become `ownedBookId`, as today.
+- **A2-6, the document grows, additively.** `AuthorDetailsSchema` gains optional
+  `bio.article`, `bio.licence`, `places: { year?, label, place }[]`, `related: { name, authorId?,
+  href?, note? }[]`, `links: { label, href }[]`, and `reason` on bibliography items. `version` stays 1;
+  the private app ignores fields it doesn't get.
+- **A2-7, the gate.** `/api/details` (GET) and `/api/portraits/` move to `PUBLIC_READS`;
+  `/api/details/status` and `/api/details/enabled` stay in `PUBLIC_ABSENT` (no Settings there).
+  Checked longest prefix first, so the absent pair wins. Contract `gate-and-ingest.md` updated.
+- **A2-8, the writers row** picks up to 10 writers with portraits, most books here first, then by
+  name; "All N writers" opens the Authors tab. Built from the catalogue and the details document the
+  page already loads, so no new request.
+
+### Constitution Check (amendment 2)
+
+| Principle | Status | How |
+|---|---|---|
+| I. Calm & low-load | Pass | Sections only when found, no empty boxes; links out are named as leaving. |
+| V. Adopt before building | Pass | Reuses spec 007's lookups, details document, portrait store and author page. |
+| VIII. Cite or mark assumption | Pass | Every bio names its article and licence; facts credit Wikidata; the 5-hour fill is an estimate from the budget. |
+| IX. Economy | Pass | £0; 288 cron runs a day, and page views make no outside request (SC-010). |
+| XI. Honest by construction | Pass | Reviewed matches only; plain reasons for missing works; no store links. |
+
+No new dependency. The open question (richer private pages) stays open; nothing here builds it.
+
+### Source changes (amendment 2)
+
+```text
+docs/showcase/writers.csv                         # new: reviewed author → QID list
+apps/web/scripts/showcase-writers.ts              # new: CSVs → showcase-writers.json
+apps/web/lookups-showcase-worker.ts               # new entry, passes `reviewed`
+apps/web/wrangler.lookups-showcase.jsonc          # new
+apps/web/src/lib/server/lookups/
+├── showcase-writers.json                         # generated
+├── run.ts                                        # reviewed mode
+├── wikidata.ts                                   # byItem facts, works, related
+├── wikipedia.ts                                  # intro extract
+└── publish.ts                                    # reasons, related links, new fields
+packages/shared/src/details.ts, library/types.ts  # optional fields
+apps/web/src/lib/server/mirror/gate.ts            # open list
+apps/web/src/routes/library/authors/[id]/         # new sections per the mock
+apps/web/src/routes/library/+page.svelte          # writers row (public only)
+```
