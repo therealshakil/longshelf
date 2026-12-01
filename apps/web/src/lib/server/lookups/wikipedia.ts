@@ -108,3 +108,66 @@ export async function fetchPhoto(
 	if (!res.ok || !type.startsWith('image/')) return null;
 	return { bytes: await res.arrayBuffer(), type };
 }
+
+export interface Intro {
+	/** The whole introduction, paragraphs split by a blank line (spec 008 FR-027). */
+	text: string;
+	/** The article's title as Wikipedia shows it, and its URL. */
+	title: string;
+	page: string;
+	/** The lead image's Commons file name. */
+	file?: string;
+}
+
+/**
+ * The article's introduction in plain text, at length, with its lead image: one request
+ * (spec 008 amendment 2, A2-4). `null` for a missing page or a disambiguation page.
+ */
+export async function intro(ctx: LookupCtx, title: string): Promise<Intro | null> {
+	const q = new URLSearchParams({
+		action: 'query',
+		format: 'json',
+		formatversion: '2',
+		prop: 'extracts|pageimages|info|pageprops',
+		exintro: '1',
+		explaintext: '1',
+		piprop: 'original',
+		inprop: 'url',
+		ppprop: 'disambiguation',
+		redirects: '1',
+		titles: title
+	});
+	const res = await sourceFetch('wikipedia', `https://en.wikipedia.org/w/api.php?${q}`, ctx);
+	if (!res.ok) return null;
+	return parseIntro(await res.json());
+}
+
+export function parseIntro(json: unknown): Intro | null {
+	const page = (
+		json as {
+			query?: {
+				pages?: {
+					title?: string;
+					missing?: boolean;
+					extract?: string;
+					fullurl?: string;
+					original?: { source: string };
+					pageprops?: { disambiguation?: string };
+				}[];
+			};
+		}
+	).query?.pages?.[0];
+	if (!page || page.missing || page.pageprops?.disambiguation !== undefined) return null;
+	const text = (page.extract ?? '')
+		.split(/\n+/)
+		.map((p) => p.trim())
+		.filter(Boolean)
+		.join('\n\n');
+	if (!text || !page.title || !page.fullurl?.startsWith('https://en.wikipedia.org/')) return null;
+	return {
+		text,
+		title: page.title,
+		page: page.fullurl,
+		file: page.original ? fileFromUpload(page.original.source) : undefined
+	};
+}

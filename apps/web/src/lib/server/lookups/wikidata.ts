@@ -151,3 +151,180 @@ export async function byOpenLibraryIds(
 	}
 	return found;
 }
+
+/*
+ * Spec 008 amendment 2 (A2-4): one writer by Wikidata item, for the public library's reviewed
+ * list. Two queries: the writer's facts and works, then related writers. Each block of the facts
+ * query is its own UNION branch, so rows never multiply across properties.
+ */
+
+export interface WdPlace {
+	year?: number;
+	label: 'Born' | 'Studied' | 'Lived' | 'Died';
+	place: string;
+}
+
+export interface WdWriter {
+	item: string;
+	birth?: number;
+	death?: number;
+	description?: string;
+	article?: string;
+	places: WdPlace[];
+	works: { title: string; year?: string }[];
+	/** Library of Congress, Project Gutenberg author and SNAC ids, where held. */
+	ids: { loc?: string; gutenberg?: string; snac?: string };
+}
+
+export interface WdRelated {
+	item: string;
+	name: string;
+	article?: string;
+	/** Why: the shared movement's name, or how influence runs. */
+	how: 'movement' | 'influencedBy' | 'influenced';
+	movement?: string;
+}
+
+/** Works per writer kept from the query: notable works first, then dated works by them. */
+export const WORKS_LIMIT = 60;
+export const RELATED_LIMIT = 30;
+const PLACES_LIMIT = 6;
+
+const checkedItem = (qid: string) => {
+	if (!QID.test(qid)) throw new Error(`not a Wikidata item: ${qid}`);
+	return `wd:${qid}`;
+};
+
+export function factsQuery(qid: string): string {
+	const item = checkedItem(qid);
+	return `SELECT ?kind ?v ?vLabel ?when WHERE {
+{ ${item} wdt:P569 ?when . BIND("birth" AS ?kind) }
+UNION { ${item} wdt:P570 ?when . BIND("death" AS ?kind) }
+UNION { ${item} wdt:P19 ?v . BIND("Born" AS ?kind) }
+UNION { ${item} wdt:P20 ?v . BIND("Died" AS ?kind) }
+UNION { ${item} p:P69 ?s . ?s ps:P69 ?v . OPTIONAL { ?s pq:P582 ?e } OPTIONAL { ?s pq:P580 ?b } BIND(COALESCE(?e, ?b) AS ?when) BIND("Studied" AS ?kind) }
+UNION { ${item} p:P551 ?s . ?s ps:P551 ?v . OPTIONAL { ?s pq:P580 ?when } BIND("Lived" AS ?kind) }
+UNION { ${item} wdt:P244 ?v . BIND("loc" AS ?kind) }
+UNION { ${item} wdt:P1938 ?v . BIND("gutenberg" AS ?kind) }
+UNION { ${item} wdt:P3430 ?v . BIND("snac" AS ?kind) }
+UNION { ?v schema:about ${item} ; schema:isPartOf <https://en.wikipedia.org/> . BIND("article" AS ?kind) }
+UNION { ${item} schema:description ?v FILTER(LANG(?v) = "en") BIND("desc" AS ?kind) }
+UNION { ${item} wdt:P800 ?v . OPTIONAL { ?v wdt:P577 ?when } BIND("notable" AS ?kind) }
+UNION { { SELECT ?v (MIN(?pd) AS ?when) WHERE { ?v wdt:P50 ${item} . ?v wdt:P577 ?pd . FILTER NOT EXISTS { ?v wdt:P629 [] } FILTER NOT EXISTS { ?v wdt:P31 wd:Q13442814 } } GROUP BY ?v LIMIT ${WORKS_LIMIT} } BIND("work" AS ?kind) }
+SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+}`;
+}
+
+/** Related writers, those in the library first (`inLibrary` holds their items). */
+export function relatedQuery(qid: string, inLibrary: Iterable<string>): string {
+	const item = checkedItem(qid);
+	const lib = [...inLibrary].filter((q) => QID.test(q) && q !== qid).map((q) => `wd:${q}`);
+	const inLib = lib.length
+		? `BIND(?other IN (${lib.join(', ')}) AS ?inLib)`
+		: 'BIND(false AS ?inLib)';
+	// The optimizer hint keeps the written order: start from the writer, never from all humans.
+	return `SELECT ?other ?otherLabel ?article ?how ?mLabel ?inLib WHERE {
+hint:Query hint:optimizer "None" .
+{ ${item} wdt:P135 ?m . ?other wdt:P135 ?m . BIND("movement" AS ?how) }
+UNION { ${item} wdt:P737 ?other . BIND("influencedBy" AS ?how) }
+UNION { ?other wdt:P737 ${item} . BIND("influenced" AS ?how) }
+FILTER(?other != ${item})
+?other wdt:P31 wd:Q5 .
+OPTIONAL { ?article schema:about ?other ; schema:isPartOf <https://en.wikipedia.org/> }
+${inLib}
+SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+} ORDER BY (?how = "movement") DESC(?inLib) ?how ?otherLabel LIMIT ${RELATED_LIMIT}`;
+}
+
+const articleTitle = (url: string | undefined) =>
+	url?.startsWith(ARTICLE) ? decodeURIComponent(url.slice(ARTICLE.length)) : undefined;
+
+/** A label Wikidata fell back to the item id for: no English name. */
+const unnamed = (label: string | undefined) => !label || QID.test(label);
+
+export function parseFacts(qid: string, bindings: Binding[]): WdWriter {
+	const w: WdWriter = { item: qid, places: [], works: [], ids: {} };
+	const notable = new Map<string, number | undefined>();
+	const dated = new Map<string, number | undefined>();
+	const seenPlace = new Set<string>();
+	for (const b of bindings) {
+		const kind = b.kind?.value;
+		const v = b.v?.value;
+		const label = b.vLabel?.value;
+		const when = yearOf(b.when?.value);
+		if (kind === 'birth') w.birth ??= when;
+		else if (kind === 'death') w.death ??= when;
+		else if (kind === 'desc') w.description ??= v;
+		else if (kind === 'article') w.article ??= articleTitle(v);
+		else if (kind === 'loc' || kind === 'gutenberg' || kind === 'snac') w.ids[kind] ??= v;
+		else if (kind === 'Born' || kind === 'Died' || kind === 'Studied' || kind === 'Lived') {
+			if (unnamed(label) || seenPlace.has(`${kind} ${label}`)) continue;
+			seenPlace.add(`${kind} ${label}`);
+			w.places.push({ label: kind, place: label!, year: when });
+		} else if ((kind === 'notable' || kind === 'work') && !unnamed(label)) {
+			const into = kind === 'notable' ? notable : dated;
+			const prev = into.get(label!);
+			into.set(label!, prev === undefined ? when : Math.min(prev, when ?? prev));
+		}
+	}
+	for (const p of w.places) {
+		if (p.label === 'Born') p.year ??= w.birth;
+		if (p.label === 'Died') p.year ??= w.death;
+	}
+	// Birth and death places always stay, first and last; studies come before homes, each by
+	// year with undated ones after, and the rest fill what's left.
+	const stage = { Born: 0, Studied: 1, Lived: 2, Died: 3 };
+	const at = (p: WdPlace) => stage[p.label] * 1e5 + (p.year ?? 9e4);
+	const ends = w.places.filter((p) => p.label === 'Born' || p.label === 'Died');
+	const middle = w.places
+		.filter((p) => p.label === 'Studied' || p.label === 'Lived')
+		.sort((a, b) => at(a) - at(b))
+		.slice(0, Math.max(0, PLACES_LIMIT - ends.length));
+	w.places = [...ends, ...middle].sort((a, b) => at(a) - at(b));
+	for (const [title, year] of dated) if (!notable.has(title)) notable.set(title, year);
+	w.works = [...notable]
+		.sort(([, x], [, y]) => (x ?? Infinity) - (y ?? Infinity))
+		.map(([title, year]) =>
+			year !== undefined && plausibleYear(year, w.birth, w.death)
+				? { title, year: showYear(year) }
+				: { title }
+		);
+	return w;
+}
+
+export function parseRelated(bindings: Binding[]): WdRelated[] {
+	const out = new Map<string, WdRelated>();
+	for (const b of bindings) {
+		const item = b.other?.value.replace(ENTITY, '');
+		const name = b.otherLabel?.value;
+		const how = b.how?.value as WdRelated['how'] | undefined;
+		if (!item || !how || unnamed(name) || out.has(item)) continue;
+		out.set(item, {
+			item,
+			name: name!,
+			article: articleTitle(b.article?.value),
+			how,
+			movement: how === 'movement' ? b.mLabel?.value : undefined
+		});
+	}
+	return [...out.values()];
+}
+
+async function select(ctx: LookupCtx, sparqlText: string): Promise<Binding[]> {
+	const url = `${ENDPOINT}?${new URLSearchParams({ query: sparqlText })}`;
+	const res = await sourceFetch('wikidata', url, ctx, 'application/sparql-results+json');
+	if (!res.ok) throw new Error(`Wikidata answered ${res.status}`);
+	return ((await res.json()) as { results: { bindings: Binding[] } }).results.bindings;
+}
+
+export async function factsByItem(ctx: LookupCtx, qid: string): Promise<WdWriter> {
+	return parseFacts(qid, await select(ctx, factsQuery(qid)));
+}
+
+export async function relatedByItem(
+	ctx: LookupCtx,
+	qid: string,
+	inLibrary: Iterable<string>
+): Promise<WdRelated[]> {
+	return parseRelated(await select(ctx, relatedQuery(qid, inLibrary)));
+}
