@@ -11,6 +11,15 @@
         ],
         "createdAt": "2026-11-28T16:28:14.462Z",
         "reason": "Claude triage 2026-11-28: dashed review frames and the cover stand-in have visible inset at 390px and 1280px in the captures; review chrome, not app UI"
+      },
+      {
+        "rule": "kicker-above-heading",
+        "value": "*",
+        "files": [
+          "design-mocks/reader-settings.html"
+        ],
+        "createdAt": "2026-12-01T11:25:15.638Z",
+        "reason": "Book content, not UI: the chapter opening's small-caps book label is part of the approved reader direction contract (surface brief, owner 2026-11-18), copied from design-mocks/reader.html"
       }
     ]
   }
