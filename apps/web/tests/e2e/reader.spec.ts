@@ -79,6 +79,9 @@ test.describe('Reader', () => {
 	});
 
 	test('a saved mid-chapter place resumes with its first line whole', async ({ page }) => {
+		await page.addInitScript(() =>
+			localStorage.setItem('longshelf.reader.v1', JSON.stringify({ page: 'scroll' }))
+		);
 		await openBook(page);
 		await page.mouse.move(720, 450);
 		await page.mouse.wheel(0, 523);

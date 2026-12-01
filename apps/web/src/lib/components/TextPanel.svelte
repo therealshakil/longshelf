@@ -70,8 +70,8 @@
 				name="page"
 				bind:value={settings.page}
 				options={[
-					{ value: 'scroll', label: 'Scroll' },
-					{ value: 'pages', label: 'Turn pages' }
+					{ value: 'pages', label: 'Turn pages' },
+					{ value: 'scroll', label: 'Scroll' }
 				]}
 			/>
 			<Segmented

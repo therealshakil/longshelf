@@ -25,7 +25,7 @@ export const DEFAULTS: ReaderSettings = {
 	font: 'literata',
 	spacing: 'normal',
 	margins: 'medium',
-	page: 'scroll',
+	page: 'pages',
 	theme: 'system'
 };
 
