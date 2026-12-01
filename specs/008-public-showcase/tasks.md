@@ -173,6 +173,7 @@ mirror e2e identity refusal, the access probe's public variant).
 
 - [ ] T055 [US5] Deploy with `pnpm run deploy:showcase` after T029's upload; watch the first fill (about 5 hours). Record in `docs/JOURNAL.md`: writers matched, with bio, with portrait, and SC-008 (at least 90% with a bio or portrait).
 - [ ] T056 [US5] Owner's look at five writer pages on a phone, Hurston among them (SC-009 in practice); fold findings into T039's finish review.
+- [X] T057 [US5] (Amendment 3, FR-036; done 2026-12-01.) The first lookups run of each new year (UTC) rebuilds the page data, so "Free in the US by <year>" moves on 1 January; test crosses midnight on 31 December in `lookups-showcase-run.test.ts`.
 
 ---
 

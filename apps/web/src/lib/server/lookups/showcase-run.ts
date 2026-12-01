@@ -52,8 +52,13 @@ export async function runShowcaseLookups(
 ): Promise<{ changed: boolean }> {
 	const { db } = env;
 	const state = await db
-		.prepare('SELECT enabled, paused FROM lookup_state WHERE id = 1')
-		.first<{ enabled: number; paused: string | null }>();
+		.prepare('SELECT enabled, paused, last_run_at, details_sha256 FROM lookup_state WHERE id = 1')
+		.first<{
+			enabled: number;
+			paused: string | null;
+			last_run_at: string | null;
+			details_sha256: string | null;
+		}>();
 	if (!state?.enabled) return { changed: false };
 
 	const now = env.now ?? Date.now;
@@ -73,7 +78,13 @@ export async function runShowcaseLookups(
 		log: env.log
 	};
 	const start = now();
-	let changed = await forgetGone(db);
+	// The first run of a new year (UTC) rebuilds the page data even when no writer changed, so
+	// "Free in the US by <year>" moves on 1 January (spec 008 FR-036).
+	const newYear =
+		state.details_sha256 !== null &&
+		state.last_run_at !== null &&
+		new Date(state.last_run_at).getUTCFullYear() < new Date(start).getUTCFullYear();
+	let changed = (await forgetGone(db)) || newYear;
 
 	const inLibrary = new Set(Object.values(env.writers).map((w) => w.qid));
 	for (const writer of await due(db, env.writers, start)) {

@@ -136,7 +136,7 @@ show fewer by rule, and keep a hide list for what still slips through ("Both").
 - **FR-035** (narrows FR-029): A work whose year is after the writer's death shows no reason,
   since that year is almost always a reprint, a collection or a posthumous first edition, and the
   US rule for those can't be read from the year alone. Letters are not listed as works.
-- **FR-036**: The document is rebuilt at least once each new year, so "Free in the US by <year>"
+- **FR-036** (owner, 2026-12-01: "we should handle these yearly updates on the 1 jan"; built the same day): The document is rebuilt on the first run of each new year (UTC), so "Free in the US by <year>"
   never outlives its year.
 - **FR-037**: A hide list in the repo (`docs/showcase/writer-hides.csv`: author, field, value,
   reason, checked) names entries to leave out: a related writer, a place, a work, or the

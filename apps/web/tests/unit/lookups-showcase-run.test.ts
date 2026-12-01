@@ -201,6 +201,28 @@ describe('runShowcaseLookups', () => {
 		expect(c.lifeDates).toBe('1815–1898 · Clergyman');
 	});
 
+	it('rebuilds the page data on 1 January, so "Free in the US by" moves with the year', async () => {
+		await seed();
+		const r = runner();
+		for (let i = 0; i < 3; i++) {
+			await r.run();
+			r.tick(5 * 60_000);
+		}
+		const poker = async () =>
+			(await currentDocument()).authors['a-hurston'].bibliography.find((w) => w.title === 'Poker!');
+		expect((await poker())?.reason).toBe('Free in the US by 2027');
+
+		r.tick(Date.parse('2026-12-31T23:58:00Z') - Date.parse('2026-12-01T12:15:00Z'));
+		const before = r.log.length;
+		await r.run();
+		expect((await poker())?.reason).toBe('Free in the US by 2027');
+
+		r.tick(5 * 60_000);
+		await r.run();
+		expect(r.log.length).toBe(before);
+		expect((await poker())?.reason).toBe('No free edition found yet');
+	});
+
 	it('asks nothing again until a refresh is due', async () => {
 		await seed();
 		const r = runner();
