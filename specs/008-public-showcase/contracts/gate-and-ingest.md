@@ -6,10 +6,10 @@
 |---|---|---|
 | Pages and static assets | owner's Access sign-in | anyone |
 | `GET /api/catalog`, `/api/covers/*`, `/api/files/*` | owner | anyone |
-| `GET /api/details/*`, `/api/portraits/*` | owner | not served (404); no lookups here |
+| `GET /api/details`, `/api/portraits/*` | owner | anyone (amendment 2: writer pages, fed by the public lookups Worker) |
+| `/api/details/status`, `/api/details/enabled` | owner | 404 (no Settings) |
 | `/api/progress` (any method) | owner | 404 (FR-008) |
 | `/api/ai/*` | owner | 404 (FR-009) |
-| `PUT /api/details/enabled` | owner | 404 |
 | `/api/ingest/*` | CLI service token | CLI service token |
 | anything else | owner | refused (403) |
 

@@ -83,7 +83,47 @@ export type ReadStatus =
 
 export const AuthorSchema = AuthorRefSchema.extend({
 	lifeDates: z.string().optional(),
-	bio: z.object({ text: z.string(), source: z.url() }).optional(),
+	/**
+	 * `text` may hold several paragraphs, split by a blank line. `article` and `licence` name the
+	 * Wikipedia article and its licence (spec 008 FR-027); spec 007's short bios leave them out.
+	 */
+	bio: z
+		.object({
+			text: z.string(),
+			source: z.url(),
+			article: z.string().optional(),
+			licence: z.string().optional(),
+		})
+		.optional(),
+	/** Places that shaped them, in year order (spec 008 FR-028). */
+	places: z
+		.array(
+			z.object({
+				year: z.string().optional(),
+				/** What happened there: "Born", "Studied", "Lived", "Died". */
+				label: z.string(),
+				place: z.string(),
+			}),
+		)
+		.optional(),
+	/** Related writers (spec 008 FR-030): in this library by `authorId`, or out by `href`. */
+	related: z
+		.array(
+			z.object({
+				name: z.string(),
+				authorId: z.string().optional(),
+				href: z.url({ protocol: /^https$/ }).optional(),
+				/** Why related: "Harlem Renaissance", "Influenced by Hurston". */
+				note: z.string().optional(),
+			}),
+		)
+		.optional(),
+	/** Further reading (spec 008 FR-031). */
+	links: z
+		.array(
+			z.object({ label: z.string(), href: z.url({ protocol: /^https$/ }) }),
+		)
+		.optional(),
 	portrait: z
 		.object({
 			url: z.string(),
@@ -98,6 +138,8 @@ export const AuthorSchema = AuthorRefSchema.extend({
 			title: z.string(),
 			year: z.string().optional(),
 			ownedBookId: z.string().optional(),
+			/** Why a work isn't here yet, in plain words (spec 008 FR-029). */
+			reason: z.string().optional(),
 		}),
 	),
 });

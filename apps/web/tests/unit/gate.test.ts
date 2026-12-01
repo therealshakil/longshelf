@@ -75,13 +75,19 @@ describe('gate, public library (spec 008 contracts/gate-and-ingest.md)', () => {
 		for (const path of [
 			'/api/progress',
 			'/api/ai/usage',
-			'/api/details',
 			'/api/details/status',
-			'/api/details/enabled',
-			'/api/portraits/abc'
+			'/api/details/enabled'
 		])
 			expect(pub(path)).toBe('not-found');
 		expect(pub('/api/details/enabled', 'PUT', owner)).toBe('not-found');
+	});
+
+	it('opens the details document and portraits for the writer pages (amendment 2, A2-7)', () => {
+		expect(pub('/api/details')).toBe('allow');
+		expect(pub('/api/details', 'HEAD')).toBe('allow');
+		expect(pub('/api/portraits/0123abc')).toBe('allow');
+		expect(pub('/api/details', 'PUT')).toBe('refuse');
+		expect(pub('/api/details/anything-else')).toBe('not-found');
 	});
 
 	it('refuses writes and any other API path (fail closed)', () => {

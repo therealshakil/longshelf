@@ -11,6 +11,11 @@ export const AuthorDetailsSchema = AuthorSchema.pick({
 	bio: true,
 	portrait: true,
 	bibliography: true,
+	// Spec 008 amendment 2 (A2-6): filled only by the public library's lookups. Optional, so
+	// spec 007 documents still parse and `version` stays 1.
+	places: true,
+	related: true,
+	links: true,
 });
 export type AuthorDetails = z.infer<typeof AuthorDetailsSchema>;
 
