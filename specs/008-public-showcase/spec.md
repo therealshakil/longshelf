@@ -103,8 +103,9 @@ a book that is here, see a work that is not here yet, and follow a related write
 
 ### Success criteria (amendment 2)
 
-- **SC-008**: Once the first fill is done, at least 70% of the public library's writers show a
-  bio or a portrait (ASSUMPTION: the target is set after a coverage spike on the reviewed list).
+- **SC-008**: Once the first fill is done, at least 90% of the public library's writers show a
+  bio or a portrait (set by the owner 2026-12-01 after the coverage spike: 85% by name search alone,
+  see `docs/PLAN.md`).
 - **SC-009**: In the owner's hand check of every matched writer, none is the wrong person.
 - **SC-010**: Opening a writer's page makes no request outside the library (automated check).
 

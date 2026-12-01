@@ -228,7 +228,7 @@ Matches were read by Claude against the item descriptions, not by the owner. Fir
 - Nearly all of the other 18 have Wikidata items and Wikipedia articles that a person can find.
   With the reviewed list, coverage should land above 90%.
 - **Result:** FR-026's reviewed list is needed; matching by name alone gives about 1 wrong person in 12.
-  SC-008's 70% is below what the spike found; proposed to the owner: 90%.
+  SC-008 raised from 70% to 90% (owner, 2026-12-01).
 
 ## Starting scope per spec
 
