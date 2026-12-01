@@ -171,6 +171,8 @@ describe('runShowcaseLookups', () => {
 		expect(z.bio?.text.split('\n\n').length).toBeGreaterThan(1);
 		expect(z.portrait?.url).toMatch(/^\/api\/portraits\/[0-9a-f]{64}$/);
 		expect(z.places?.[0]).toEqual({ year: '1891', label: 'Born', place: 'Notasulga' });
+		// Wikidata lists "Zora Neale Hurston House" as a residence: a memorial, left out.
+		expect(z.places?.some((p) => p.place.includes('Hurston'))).toBe(false);
 		expect(z.related).toContainEqual({
 			name: 'Langston Hughes',
 			authorId: 'a-hughes',

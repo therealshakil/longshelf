@@ -167,9 +167,13 @@ async function lookUp(
 	const them = surname(writer.name);
 	const details: StoredWriter = {
 		lifeDates: lifeDates(facts),
-		places: facts.places.map(({ year, label, place }) =>
-			year === undefined ? { label, place } : { year: String(year), label, place }
-		),
+		// A place named after the writer ("Zora Neale Hurston House") is a memorial, not a
+		// place that shaped them: left out.
+		places: facts.places
+			.filter((p) => !p.place.toLowerCase().includes(them.toLowerCase()))
+			.map(({ year, label, place }) =>
+				year === undefined ? { label, place } : { year: String(year), label, place }
+			),
 		bibliography: facts.works.map((w) =>
 			scanned.has(scanKey(w.title)) ? { ...w, scan: true } : w
 		),
