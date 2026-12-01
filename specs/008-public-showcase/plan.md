@@ -142,7 +142,7 @@ in research R1.
 ## Amendment 2: writer pages (planned 2026-12-01)
 
 Spec: amendment 2, locked 2026-11-30 (US5, FR-025 to FR-033, SC-008 to SC-010).
-Coverage spike: `docs/PLAN.md`, "Spike log: spec 008 amendment 2" (85% by name alone, 1 in 12 wrong).
+Coverage spike: `docs/PLAN.md`, "Spike log: spec 008 amendment 2" (85% by name alone; 1 in 9 wrong once the list was built).
 
 ### Summary
 
@@ -168,7 +168,7 @@ they do today.
   the showcase Worker imports. A unit test fails if the JSON and the CSVs disagree. Only rows with
   `checked` set are used, so no unchecked match reaches a page (FR-026, SC-009).
   Rejected: Calibre author links (calibredb can't set them), name search at run time (the spike's
-  1 in 12).
+  1 in 9).
 - **A2-3, reviewed mode in `runLookups`.** `RunEnv` gains `reviewed?: Map<name, { qid, scans }>`. With
   it, the work step is skipped (public books have no ISBNs) and the author step takes the QID from
   the map; names not in the map stay `unmatched`. `author_detail.ol_author` holds the QID as its key.

@@ -229,6 +229,12 @@ Matches were read by Claude against the item descriptions, not by the owner. Fir
   With the reviewed list, coverage should land above 90%.
 - **Result:** FR-026's reviewed list is needed; matching by name alone gives about 1 wrong person in 12.
   SC-008 raised from 70% to 90% (owner, 2026-12-01).
+- **Correction (2026-12-01, building the list):** 4 of the 105 were also the wrong person (David Walker,
+  John Jea, Louis Hughes, Peter Randolph), so name search alone was right for 101 and wrong for 14,
+  about 1 in 9. The John Jea "other-language article" above was the wrong man's. The reviewed list
+  (`docs/showcase/writers.csv`) has 121 of 123 matched: Claude approved 113 from Wikidata's description
+  and dates against the books, and the owner approved the other 8. Charles Thompson and John Thompson
+  have no Wikidata item.
 
 ## Starting scope per spec
 
