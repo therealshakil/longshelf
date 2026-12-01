@@ -1,6 +1,11 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { buildShowcaseWriters, parseCsv } from '../../src/lib/server/lookups/showcase-writers.ts';
+import {
+	buildShowcaseWriters,
+	normaliseTitle,
+	parseCsv,
+	titleKey
+} from '../../src/lib/server/lookups/showcase-writers.ts';
 import committed from '../../src/lib/server/lookups/showcase-writers.json';
 
 // Spec 008 amendment 2, T043: the reviewed list the public lookups Worker imports.
@@ -31,8 +36,25 @@ describe('showcase writers', () => {
 			'later (scan),A,"Mhudi, a novel",HathiTrust\n' +
 			'later (scan),A,"Mhudi, a novel",HathiTrust\n';
 		expect(buildShowcaseWriters('author,qid,checked\nA,Q1,owner\n', release).A.scans).toEqual([
-			'Mhudi, a novel'
+			titleKey('Mhudi, a novel')
 		]);
+	});
+
+	it('keeps scans as fingerprints, so no title words are stored', () => {
+		for (const w of Object.values(committed))
+			for (const key of w.scans) expect(key).toMatch(/^[0-9a-f]{8}$/);
+	});
+
+	it('matches a catalogue title to the plain work title', () => {
+		expect(normaliseTitle("The captain's daughter / by Alexander L.M. Puschkin")).toBe(
+			'captains daughter'
+		);
+		expect(normaliseTitle('Mhudi: an epic of South African native life')).toBe('mhudi');
+		expect(normaliseTitle('Les Misérables')).toBe('miserables');
+		expect(titleKey("The Captain's Daughter")).toBe(
+			titleKey("The captain's daughter : a Russian romance")
+		);
+		expect(titleKey('Mhudi')).not.toBe(titleKey('Native Life in South Africa'));
 	});
 
 	it('parses quoted fields with commas, quotes and newlines', () => {
