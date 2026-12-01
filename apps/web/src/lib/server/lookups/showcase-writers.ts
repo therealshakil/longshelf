@@ -3,37 +3,25 @@
  * to Wikidata item, from `docs/showcase/writers.csv`, plus each writer's HathiTrust scans from
  * `docs/showcase/first-release.csv` for the "not here yet" reasons (A2-5). Only checked rows count.
  */
+import { titleKey } from '@longshelf/shared/library/bibliography';
 
 export interface ShowcaseWriter {
 	qid: string;
 	/**
-	 * The writer's cleared HathiTrust scans, waiting for a later batch, as `titleKey`s. Only ever
+	 * The writer's cleared HathiTrust scans, waiting for a later batch, as `scanKey`s. Only ever
 	 * compared, never shown, so fingerprints are enough and keep the titles' words out of the file.
 	 */
 	scans: string[];
 }
 
 /**
- * A title reduced for comparison: lower case, no subtitle or statement of responsibility (after
- * `:`, `;` or ` / `), no punctuation, no leading article. "The captain's daughter / by A. Pushkin"
- * and "The Captain's Daughter" both give "captains daughter".
+ * A fingerprint of the work a title names: FNV-1a (32 bits, hex) of the shared `titleKey`, so
+ * "The captain's daughter / by A. Pushkin" and "The Captain's Daughter" match. The same in Node
+ * and the Worker, with no async crypto.
  */
-export function normaliseTitle(title: string): string {
-	return title
-		.normalize('NFKD')
-		.replace(/\p{M}/gu, '')
-		.toLowerCase()
-		.split(/\s*[:;]\s*|\s+\/\s+/)[0]
-		.replace(/[^\p{L}\p{N}\s]/gu, '')
-		.replace(/^(the|a|an|le|la|les|l|il|lo|o|os|as|el|los|las|der|die|das)\s+/, '')
-		.replace(/\s+/g, ' ')
-		.trim();
-}
-
-/** FNV-1a, 32 bits, hex: the same in Node and the Worker, with no async crypto. */
-export function titleKey(title: string): string {
+export function scanKey(title: string): string {
 	let h = 0x811c9dc5;
-	for (const byte of new TextEncoder().encode(normaliseTitle(title))) {
+	for (const byte of new TextEncoder().encode(titleKey(title))) {
 		h ^= byte;
 		h = Math.imul(h, 0x01000193) >>> 0;
 	}
@@ -83,7 +71,7 @@ export function buildShowcaseWriters(writersCsv: string, releaseCsv: string): Sh
 	for (const r of parseCsv(releaseCsv)) {
 		if (r.source !== 'HathiTrust' || !r.batch.startsWith('later')) continue;
 		const list = scans.get(r.author) ?? [];
-		const key = titleKey(r.title);
+		const key = scanKey(r.title);
 		if (!list.includes(key)) list.push(key);
 		scans.set(r.author, list);
 	}

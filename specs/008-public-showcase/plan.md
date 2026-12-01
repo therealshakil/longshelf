@@ -169,10 +169,11 @@ they do today.
   `checked` set are used, so no unchecked match reaches a page (FR-026, SC-009).
   Rejected: Calibre author links (calibredb can't set them), name search at run time (the spike's
   1 in 9).
-- **A2-3, reviewed mode in `runLookups`.** `RunEnv` gains `reviewed?: Map<name, { qid, scans }>`. With
-  it, the work step is skipped (public books have no ISBNs) and the author step takes the QID from
-  the map; names not in the map stay `unmatched`. `author_detail.ol_author` holds the QID as its key.
-  No migration: 0006's tables already exist in the public D1.
+- **A2-3, a writer-by-writer run** (`showcase-run.ts`; first planned as a mode of `runLookups`,
+  changed while building because spec 007's queue is per book and only queues books with ISBNs).
+  Each Calibre author whose exact name is on the list is looked up by its item; names not on the
+  list get one `unmatched` row and no requests. `author_detail.wikidata` holds the item. A failed
+  lookup comes round again in a day. No migration: 0006's tables already exist in the public D1.
 - **A2-4, requests per writer: 5,** within the run budget of 10, so 2 writers a run and about 5 hours
   for the first 123. One SPARQL query for facts (P569, P570, P19, P20, P69 and P551 with P580/P582
   years, P244 LoC, P1938 Gutenberg author, P3430 SNAC, the English article) and works (P800 plus items

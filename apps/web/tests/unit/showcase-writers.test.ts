@@ -1,10 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { titleKey } from '@longshelf/shared/library/bibliography';
 import {
 	buildShowcaseWriters,
-	normaliseTitle,
 	parseCsv,
-	titleKey
+	scanKey
 } from '../../src/lib/server/lookups/showcase-writers.ts';
 import committed from '../../src/lib/server/lookups/showcase-writers.json';
 
@@ -36,7 +36,7 @@ describe('showcase writers', () => {
 			'later (scan),A,"Mhudi, a novel",HathiTrust\n' +
 			'later (scan),A,"Mhudi, a novel",HathiTrust\n';
 		expect(buildShowcaseWriters('author,qid,checked\nA,Q1,owner\n', release).A.scans).toEqual([
-			titleKey('Mhudi, a novel')
+			scanKey('Mhudi, a novel')
 		]);
 	});
 
@@ -46,15 +46,14 @@ describe('showcase writers', () => {
 	});
 
 	it('matches a catalogue title to the plain work title', () => {
-		expect(normaliseTitle("The captain's daughter / by Alexander L.M. Puschkin")).toBe(
-			'captains daughter'
+		expect(titleKey("The captain's daughter / by Alexander L.M. Puschkin")).toBe(
+			titleKey("The Captain's Daughter")
 		);
-		expect(normaliseTitle('Mhudi: an epic of South African native life')).toBe('mhudi');
-		expect(normaliseTitle('Les Misérables')).toBe('miserables');
-		expect(titleKey("The Captain's Daughter")).toBe(
-			titleKey("The captain's daughter : a Russian romance")
+		expect(scanKey('Mhudi: an epic of South African native life')).toBe(scanKey('Mhudi'));
+		expect(scanKey("The Captain's Daughter")).toBe(
+			scanKey("The captain's daughter : a Russian romance")
 		);
-		expect(titleKey('Mhudi')).not.toBe(titleKey('Native Life in South Africa'));
+		expect(scanKey('Mhudi')).not.toBe(scanKey('Native Life in South Africa'));
 	});
 
 	it('parses quoted fields with commas, quotes and newlines', () => {

@@ -8,6 +8,7 @@
  * read in a fixed order, so the same data always gives the same bytes and the same hash.
  */
 import type { AuthorDetails, DetailsDocument } from '@longshelf/shared/details';
+import type { StoredWriter } from './showcase-run.ts';
 
 export const detailsKey = (sha: string) => `details/${sha}`;
 export const portraitKey = (sha: string) => `portrait/${sha}`;
@@ -17,7 +18,67 @@ async function sha256Hex(text: string) {
 	return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-export async function buildDocument(db: D1Database, now: number): Promise<DetailsDocument> {
+/** Related writers shown per page (amendment 2, FR-030): in the library, then beyond it. */
+export const RELATED_HERE = 6;
+export const RELATED_BEYOND = 4;
+
+/**
+ * Why a work isn't in the public library yet (spec 008 FR-029, A2-5). US rule (DR-0011): a work
+ * first published in year Y is public domain from 1 January of Y + 96 (Y from 1931 to 1977;
+ * earlier ones already are). "By" because a work whose copyright wasn't renewed can be free
+ * sooner. Published in 1978 or later, the term runs from the author's death and isn't worked out
+ * here.
+ */
+export function notHereReason(year: string | undefined, scan: boolean, nowYear: number): string {
+	if (scan) return 'A scan, waiting to be made readable';
+	const y = year && /^\d{4}$/.test(year) ? Number(year) : undefined;
+	if (y === undefined || y + 96 <= nowYear) return 'No free edition found yet';
+	if (y <= 1977) return `Free in the US by ${y + 96}`;
+	return 'Still in copyright';
+}
+
+/**
+ * The public library's stored writer, made into what the page shows: related writers resolved
+ * to library authors or Wikipedia, and every work given its reason (the page shows reasons only
+ * for works not in the library).
+ */
+export function showcaseEntry(
+	stored: StoredWriter,
+	authorByItem: Map<string, string>,
+	nowYear: number
+): AuthorDetails {
+	const { relatedFound = [], bibliography, ...rest } = stored;
+	const here: NonNullable<AuthorDetails['related']> = [];
+	const beyond: NonNullable<AuthorDetails['related']> = [];
+	// Influence before shared movement, whatever order the source gave (stable sort).
+	const influenceFirst = [...relatedFound].sort(
+		(a, b) => Number(a.how === 'movement') - Number(b.how === 'movement')
+	);
+	for (const r of influenceFirst) {
+		const authorId = authorByItem.get(r.item);
+		if (authorId && here.length < RELATED_HERE) here.push({ name: r.name, authorId, note: r.note });
+		else if (!authorId && r.article && beyond.length < RELATED_BEYOND)
+			beyond.push({
+				name: r.name,
+				href: `https://en.wikipedia.org/wiki/${encodeURIComponent(r.article)}`,
+				note: r.note
+			});
+	}
+	return {
+		...rest,
+		...(here.length || beyond.length ? { related: [...here, ...beyond] } : {}),
+		bibliography: bibliography.map(({ scan, ...w }) => ({
+			...w,
+			reason: notHereReason(w.year, Boolean(scan), nowYear)
+		}))
+	};
+}
+
+export async function buildDocument(
+	db: D1Database,
+	now: number,
+	opts: { showcase?: boolean } = {}
+): Promise<DetailsDocument> {
 	const authors = await db
 		.prepare(
 			`SELECT author_id, details, photo_sha256 FROM author_detail
@@ -38,8 +99,22 @@ export async function buildDocument(db: D1Database, now: number): Promise<Detail
 		authors: {},
 		works: {}
 	};
+	const authorByItem = new Map<string, string>();
+	if (opts.showcase) {
+		const items = await db
+			.prepare(
+				`SELECT author_id, wikidata FROM author_detail
+				WHERE state = 'matched' AND wikidata IS NOT NULL ORDER BY author_id`
+			)
+			.all<{ author_id: string; wikidata: string }>();
+		for (const r of items.results) authorByItem.set(r.wikidata, r.author_id);
+	}
+	const nowYear = new Date(now).getUTCFullYear();
 	for (const r of authors.results) {
-		const details = JSON.parse(r.details) as AuthorDetails;
+		const parsed = JSON.parse(r.details) as AuthorDetails | StoredWriter;
+		const details = opts.showcase
+			? showcaseEntry(parsed as StoredWriter, authorByItem, nowYear)
+			: (parsed as AuthorDetails);
 		const { portrait, ...rest } = details;
 		doc.authors[r.author_id] =
 			portrait && r.photo_sha256
@@ -64,8 +139,13 @@ async function listKeys(bucket: R2Bucket, prefix: string) {
 	return keys;
 }
 
-export async function publish(db: D1Database, bucket: R2Bucket, now: number) {
-	const json = JSON.stringify(await buildDocument(db, now));
+export async function publish(
+	db: D1Database,
+	bucket: R2Bucket,
+	now: number,
+	opts: { showcase?: boolean } = {}
+) {
+	const json = JSON.stringify(await buildDocument(db, now, opts));
 	const sha = await sha256Hex(json);
 	const state = await db
 		.prepare('SELECT details_sha256, previous_sha256 FROM lookup_state WHERE id = 1')
