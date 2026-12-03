@@ -4,7 +4,7 @@
 
 **Created**: 2026-11-28
 
-**Status**: Locked (owner, 2026-11-29, after the amendment for a separate showcase Calibre library). Amendment 2 (author pages, below) locked by the owner 2026-11-30; mock approved the same day. Amendment 3 (reviewed writer facts) locked by the owner 2026-12-01. Amendment 4 (one writer page for both libraries) drafted 2026-12-03, waiting on the owner
+**Status**: Locked (owner, 2026-11-29, after the amendment for a separate showcase Calibre library). Amendment 2 (author pages, below) locked by the owner 2026-11-30; mock approved the same day. Amendment 3 (reviewed writer facts) locked by the owner 2026-12-01. Amendment 4 (one writer page for both libraries) locked by the owner 2026-12-03
 
 **Input**: User description: "Spec 007, public showcase library. A second, public deployment of
 Longshelf on its own subdomain that anyone can browse and read without signing in. It holds
@@ -157,7 +157,7 @@ show fewer by rule, and keep a hide list for what still slips through ("Both"). 
   the review list applied, has no `wrong` findings left (ASSUMPTION: 20 is enough to catch the
   repeating kinds).
 
-## Amendment 4 (draft, 2026-12-03): one writer page for both libraries
+## Amendment 4 (locked 2026-12-03): one writer page for both libraries
 
 Owner, 2026-12-03: "I don't want the public and private libraries to use different
 templates/markup. design for rich data, it will just be the public that get most of that
