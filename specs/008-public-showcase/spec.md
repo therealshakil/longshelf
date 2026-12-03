@@ -177,10 +177,22 @@ library's author pages as they are".
 - **FR-041** (keeps DR-0005's notable works, owner 2026-12-03: "we should put it back"): One
   "Notable works" list, by year, replaces amendment 2's "Not here yet" section in both libraries.
   A work in the library links to its book and shows its status (Reading, Finished), or "Here"
-  when it has none, as on the public library. A work not in it is muted and shows its reason
-  (FR-029, FR-035), or "Not here yet" when there is none.
+  when it has none, as on the public library. A work not in it is muted and shows "Not here yet",
+  with its title linked out per FR-042.
 - Access rules stay per library and are not markup: a public library never asks to sign in, and
   has no AI settings page.
+
+- **FR-042** (owner, 2026-12-03, after a calm council: "link to the book on wikipedia" instead of
+  "free in the US by"): A work not in the library links to its English Wikipedia article, marked as
+  leaving the site, and shows no reason. A work with no article is a plain muted row. The article
+  comes from the work's Wikidata item in the query the lookups already run. FR-029's reasons, and
+  FR-036's yearly rebuild that kept them current, are withdrawn. Open Library work pages are not
+  linked: they carry affiliate buy links, and these are the in-copyright works (FR-010).
+- **FR-043** (owner, the same day: "link to open library too", "put pg back"): Read more holds,
+  where Wikidata has them: Wikipedia, Project Gutenberg (more free books by the writer), Open
+  Library (the writer's author page, P648), Library of Congress, SNAC and VIAF (P214). Wikidata is
+  credited on the bio's source line, not repeated here. Goodreads is not linked
+  (Amazon-owned, no open data; council 2026-12-03).
 
 ### Success criteria (amendment 4)
 
@@ -193,7 +205,10 @@ library's author pages as they are".
 - Spec 002 US3 and `design-mocks/author.html`: the private author page takes the writer page
   layout from `design-mocks/showcase.html` part 2. A preview is approved before code (part 2b).
 - DR-0005 holds: notable works from Wikidata, shown on every author page that has them.
-- FR-029's "Not here yet" section becomes rows in the notable works list; its reasons are unchanged.
+- FR-029's "Not here yet" section becomes rows in the notable works list, and its reasons go (FR-042).
+- Both libraries' lookups (spec 007 and the public run) store the work's article and the new ids.
+- Council record: research R12. To check during build: Open Library
+  author pages carry no buy links (only work pages were checked); how many works have an article.
 - The writers row shows on the private front page when its writers have portraits.
 
 ## User Scenarios & Testing *(mandatory)*
