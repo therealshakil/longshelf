@@ -4,7 +4,7 @@
 
 **Created**: 2026-11-28
 
-**Status**: Locked (owner, 2026-11-29, after the amendment for a separate showcase Calibre library). Amendment 2 (author pages, below) locked by the owner 2026-11-30; mock approved the same day. Amendment 3 (reviewed writer facts) locked by the owner 2026-12-01
+**Status**: Locked (owner, 2026-11-29, after the amendment for a separate showcase Calibre library). Amendment 2 (author pages, below) locked by the owner 2026-11-30; mock approved the same day. Amendment 3 (reviewed writer facts) locked by the owner 2026-12-01. Amendment 4 (one writer page for both libraries) drafted 2026-12-03, waiting on the owner
 
 **Input**: User description: "Spec 007, public showcase library. A second, public deployment of
 Longshelf on its own subdomain that anyone can browse and read without signing in. It holds
@@ -117,7 +117,7 @@ a book that is here, see a work that is not here yet, and follow a related write
   (to be settled in the plan).
 - The mock (T002) gains the author page and the writers row before approval.
 - Open question for the plan: whether the private library's author pages also get the longer bio
-  and the new sections. Not part of this amendment unless the owner says so.
+  and the new sections. Answered by amendment 4: one page for both, each part shown when found.
 
 ## Amendment 3 (locked 2026-12-01): reviewed writer facts
 
@@ -156,6 +156,40 @@ show fewer by rule, and keep a hide list for what still slips through ("Both"). 
 - **SC-011**: After the first fill, the reviewer's report on a sample of 20 writer pages, with
   the review list applied, has no `wrong` findings left (ASSUMPTION: 20 is enough to catch the
   repeating kinds).
+
+## Amendment 4 (draft, 2026-12-03): one writer page for both libraries
+
+Owner, 2026-12-03: "I don't want the public and private libraries to use different
+templates/markup. design for rich data, it will just be the public that get most of that
+additional data rendered. The code should be the same though." Same words in both (owner, the
+same day). This answers the open question under amendment 2 and reverses its "leaves the private
+library's author pages as they are".
+
+### Functional requirements (amendment 4)
+
+- **FR-039**: Both libraries MUST render writer pages and the front-page writers row from the same
+  markup and the same words, with no check of which library it is. Each part (portrait, dates and
+  description, bio and its source, books here, not here yet, life and places, related writers,
+  read more) shows when its data exists and is left out, not shown empty, when it doesn't. The
+  public library shows more only because its lookups find more.
+- **FR-040**: The words are the public library's: "Writers", "Books here", "Not here yet". A work
+  with no reason shows none. A private library adds "N finished" to the life line when it has any.
+- **FR-041**: Owned works are shown once, in the books grid with their reading status. The private
+  page's separate "Notable works" list, which repeated them by year, goes.
+- Access rules stay per library and are not markup: a public library never asks to sign in, and
+  has no AI settings page.
+
+### Success criteria (amendment 4)
+
+- **SC-012**: No Svelte component or page reads `IS_PUBLIC` (a grep).
+- **SC-013**: A private-library author with only spec 007's short data renders on the shared page
+  with no empty sections, checked in the design catalogue beside Hurston's rich page.
+
+### What this changes elsewhere
+
+- Spec 002 US3 and `design-mocks/author.html`: the private author page takes the writer page
+  layout from `design-mocks/showcase.html` part 2. A preview is approved before code.
+- The writers row shows on the private front page when its writers have portraits.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -434,6 +468,6 @@ showcase.
 - Syncing a visitor's place between their devices.
 - OCR or EPUB-making for page scans.
 - Collections beyond the first (the design should allow more, but none is built here).
-- Changes to the private mirror, other than what both share. (Amendment 2 leaves the private library's author pages as they are.)
+- Changes to the private mirror, other than what both share. (Amendment 4 gives both libraries one writer page.)
 - An OPDS catalogue, so reading apps can browse the public libraries. The owner wants it; it is
   considered again once this spec is done (owner, 2026-11-28).
