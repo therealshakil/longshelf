@@ -134,6 +134,41 @@ export const color: Token[] = [
 		sources: [S.calmDs, MOCK]
 	},
 	{
+		name: 'leather',
+		group: 'color',
+		value: {
+			light: 'oklch(0.413 0.106 13)',
+			dark: 'oklch(0.370 0.095 13)',
+			night: 'oklch(0.330 0.080 13)'
+		},
+		rationale:
+			'The binding of a book with no cover: blind-tooled leather in the logo’s oxblood (owner, 2026-12-03; design-mocks/cover-leather.html, option A). It is the book, not interface, so the one-accent rule holds. Deeper in dark and night, never the dark accent’s pink, so a binding doesn’t glow on the shelf.',
+		sources: [S.approvedMocks]
+	},
+	{
+		name: 'on-leather',
+		group: 'color',
+		value: {
+			light: 'oklch(0.950 0.015 80)',
+			dark: 'oklch(0.920 0.015 80)',
+			night: 'oklch(0.860 0.015 80)'
+		},
+		rationale: 'A title on the leather binding, in warm paper white.',
+		sources: [S.wcag22, S.approvedMocks]
+	},
+	{
+		name: 'on-leather-soft',
+		group: 'color',
+		value: {
+			light: 'oklch(0.860 0.030 13)',
+			dark: 'oklch(0.820 0.035 13)',
+			night: 'oklch(0.760 0.030 13)'
+		},
+		rationale:
+			'The author on the leather binding: one step back from the title, still at least 4.5:1.',
+		sources: [S.wcag22, S.approvedMocks]
+	},
+	{
 		name: 'action',
 		group: 'color',
 		value: {

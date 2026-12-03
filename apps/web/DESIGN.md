@@ -15,6 +15,9 @@ colors:
   action: 'oklch(0.235 0.004 85)'
   on-accent: 'oklch(0.982 0.003 85)'
   focus: 'oklch(0.413 0.106 13)'
+  leather: 'oklch(0.413 0.106 13)'
+  on-leather: 'oklch(0.950 0.015 80)'
+  on-leather-soft: 'oklch(0.860 0.030 13)'
 typography:
   display:
     fontFamily: 'Literata, Georgia, serif'
@@ -120,12 +123,12 @@ components:
     padding: '0.35rem 0.9rem'
     height: '2.25rem'
   cover-binding:
-    backgroundColor: '{colors.surface}'
-    textColor: '{colors.ink}'
+    backgroundColor: '{colors.leather}'
+    textColor: '{colors.on-leather}'
     typography: '{typography.title}'
     rounded: '{rounded.cover}'
   cover-binding-away:
-    textColor: '{colors.text-muted}'
+    textColor: '{colors.on-leather}'
     rounded: '{rounded.cover}'
 ---
 
@@ -141,7 +144,7 @@ Radius: cover 0.125rem, sm 0.375rem, md 0.75rem, pill 999rem
 North Star: "The Bedside Page"
 Rules:
 
-- The One Oxblood Rule. Oxblood means your place, a way onward, or the current state.
+- The One Oxblood Rule. Oxblood means your place, a way onward, or the current state; and leather bindings, which are books, not interface (owner, 2026-12-03).
 - The Other Device Is Grey Rule. This device's progress is oxblood.
 - The Night Is Quieter Rule. Night removes the grain and lowers contrast from pure white while keeping reading text comfortably legible.
 - The Two Voices Rule. Book names and titles speak in Literata.
@@ -157,7 +160,7 @@ Rules:
 - Tile: --r-shadow-tile
 - Cover away: --r-cover-away
   Don't:
-- Don't add a second accent or use oxblood as decoration.
+- Don't add a second accent or use oxblood as decoration. A book with no cover is bound in blind-tooled oxblood leather; that is the book, not decoration.
 - Don't put a small label above a heading, in the reader or anywhere else.
 - Don't wrap books or page sections in content cards.
 - Don't put shadows on anything except covers and temporary overlays.

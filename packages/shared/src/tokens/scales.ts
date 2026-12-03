@@ -312,6 +312,14 @@ export const depth: Token[] = [
 		sources: [S.approvedMocks],
 	},
 	{
+		name: "leather-grain",
+		group: "depth",
+		value: { light: grain("0", 0.14), dark: "none", night: "none" },
+		rationale:
+			"The grain of the leather binding on a book with no cover (design-mocks/cover-leather.html, option A, owner 2026-12-03). Light only: in dark and night the leather is plain, so the shelf stays quiet.",
+		sources: [S.approvedMocks],
+	},
+	{
 		name: "shadow-cover",
 		group: "depth",
 		value: {
