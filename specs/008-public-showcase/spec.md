@@ -172,10 +172,13 @@ library's author pages as they are".
   description, bio and its source, books here, not here yet, life and places, related writers,
   read more) shows when its data exists and is left out, not shown empty, when it doesn't. The
   public library shows more only because its lookups find more.
-- **FR-040**: The words are the public library's: "Writers", "Books here", "Not here yet". A work
-  with no reason shows none. A private library adds "N finished" to the life line when it has any.
-- **FR-041**: Owned works are shown once, in the books grid with their reading status. The private
-  page's separate "Notable works" list, which repeated them by year, goes.
+- **FR-040**: The words are the public library's: "Writers", "Books here", "Not here yet". A private
+  library adds "N finished" to the life line when it has any.
+- **FR-041** (keeps DR-0005's notable works, owner 2026-12-03: "we should put it back"): One
+  "Notable works" list, by year, replaces amendment 2's "Not here yet" section in both libraries.
+  A work in the library links to its book and shows its status (Reading, Finished), or "Here"
+  when it has none, as on the public library. A work not in it is muted and shows its reason
+  (FR-029, FR-035), or "Not here yet" when there is none.
 - Access rules stay per library and are not markup: a public library never asks to sign in, and
   has no AI settings page.
 
@@ -188,7 +191,9 @@ library's author pages as they are".
 ### What this changes elsewhere
 
 - Spec 002 US3 and `design-mocks/author.html`: the private author page takes the writer page
-  layout from `design-mocks/showcase.html` part 2. A preview is approved before code.
+  layout from `design-mocks/showcase.html` part 2. A preview is approved before code (part 2b).
+- DR-0005 holds: notable works from Wikidata, shown on every author page that has them.
+- FR-029's "Not here yet" section becomes rows in the notable works list; its reasons are unchanged.
 - The writers row shows on the private front page when its writers have portraits.
 
 ## User Scenarios & Testing *(mandatory)*
