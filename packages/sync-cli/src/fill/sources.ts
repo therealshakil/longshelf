@@ -38,7 +38,8 @@ export function politeHttp(pauseMs = PAUSE_MS, fetchImpl: typeof fetch = fetch):
 				res = await fetchImpl(url, {
 					headers: { 'user-agent': USER_AGENT },
 					redirect: 'follow',
-					signal: AbortSignal.timeout(120_000)
+					// Ten minutes: some illustrated Gutenberg EPUBs are large and its mirror is slow.
+					signal: AbortSignal.timeout(600_000)
 				});
 			} catch (err) {
 				throw new FetchError(`couldn't reach ${new URL(url).host} (${(err as Error).message})`);
