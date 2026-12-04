@@ -112,6 +112,32 @@ describe('politeHttp', () => {
 		expect(times[1] - times[0]).toBeGreaterThanOrEqual(45);
 	});
 
+	it('tries again when a site refuses the connection, then gives up with a FetchError', async () => {
+		let calls = 0;
+		const flaky = politeHttp(
+			0,
+			(async () => {
+				if (++calls < 3) throw new TypeError('fetch failed');
+				return new Response('ok');
+			}) as typeof fetch,
+			[1, 1]
+		);
+		expect(await flaky.get('https://example.org/a')).not.toBeNull();
+		expect(calls).toBe(3);
+
+		calls = 0;
+		const down = politeHttp(
+			0,
+			(async () => {
+				calls++;
+				throw new TypeError('fetch failed');
+			}) as typeof fetch,
+			[1, 1]
+		);
+		await expect(down.get('https://example.org/b')).rejects.toBeInstanceOf(FetchError);
+		expect(calls).toBe(3);
+	});
+
 	it('turns a download that stops partway into a FetchError, so the run goes on', async () => {
 		// The timeout covers the body: a slow EPUB rejects while it's being read (2026-12-04 fill).
 		const body = new ReadableStream({

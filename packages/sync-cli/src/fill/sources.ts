@@ -26,23 +26,34 @@ export interface Http {
 
 export class FetchError extends Error {}
 
-export function politeHttp(pauseMs = PAUSE_MS, fetchImpl: typeof fetch = fetch): Http {
+/** Waits before each retry when a site doesn't answer at all (Standard Ebooks refuses bursts for a while). */
+export const RETRY_WAITS_MS = [30_000, 120_000];
+
+export function politeHttp(
+	pauseMs = PAUSE_MS,
+	fetchImpl: typeof fetch = fetch,
+	retryWaitsMs: number[] = RETRY_WAITS_MS
+): Http {
 	let last = 0;
 	return {
 		async get(url) {
-			const wait = last + pauseMs - Date.now();
-			if (wait > 0) await new Promise((r) => setTimeout(r, wait));
-			last = Date.now();
-			let res: Response;
-			try {
-				res = await fetchImpl(url, {
-					headers: { 'user-agent': USER_AGENT },
-					redirect: 'follow',
-					// Ten minutes: some illustrated Gutenberg EPUBs are large and its mirror is slow.
-					signal: AbortSignal.timeout(600_000)
-				});
-			} catch (err) {
-				throw new FetchError(`couldn't reach ${new URL(url).host} (${(err as Error).message})`);
+			let res: Response | undefined;
+			for (let attempt = 0; !res; attempt++) {
+				const wait = last + pauseMs - Date.now();
+				if (wait > 0) await new Promise((r) => setTimeout(r, wait));
+				last = Date.now();
+				try {
+					res = await fetchImpl(url, {
+						headers: { 'user-agent': USER_AGENT },
+						redirect: 'follow',
+						// Ten minutes: some illustrated Gutenberg EPUBs are large and its mirror is slow.
+						signal: AbortSignal.timeout(600_000)
+					});
+				} catch (err) {
+					if (attempt >= retryWaitsMs.length)
+						throw new FetchError(`couldn't reach ${new URL(url).host} (${(err as Error).message})`);
+					await new Promise((r) => setTimeout(r, retryWaitsMs[attempt]));
+				}
 			}
 			if (res.status === 404 || res.status === 410) return null;
 			if (!res.ok) throw new FetchError(`${new URL(url).host} answered ${res.status}`);

@@ -32,12 +32,12 @@ describe('refFromUrl', () => {
 describe('readFillList (the real first-release list)', () => {
 	const { items, unreadable } = readFillList(LIST);
 
-	it('reads all 451 first-batch books and nothing from the later scans', () => {
-		expect(items).toHaveLength(451);
+	it('reads all 450 first-batch books and nothing from the later scans', () => {
+		expect(items).toHaveLength(450);
 		expect(unreadable).toEqual([]);
-		expect(items.filter((i) => i.kind === 'standardebooks')).toHaveLength(62);
+		expect(items.filter((i) => i.kind === 'standardebooks')).toHaveLength(49);
 		expect(items.filter((i) => i.kind === 'docsouth')).toHaveLength(34);
-		expect(items.filter((i) => i.kind === 'gutenberg')).toHaveLength(355);
+		expect(items.filter((i) => i.kind === 'gutenberg')).toHaveLength(367);
 	});
 
 	it('keeps titles with commas and quotes whole', () => {
