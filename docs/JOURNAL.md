@@ -990,3 +990,10 @@
 - **Uploaded:** 421 books (259 MB), 0 problems.
 - **Probes pass:** the public one (reads open, no cookie, writes refused) and the private one (still closed).
 - **Takedown address still paused,** so the About page's contact doesn't receive mail yet. Lookups start on their schedule (T055 watches the first fill).
+
+## 2026-12-04: Showcase fill completed
+
+- **12 books Standard Ebooks hasn't made** (its Wanted list) now come from Gutenberg; ids from Gutenberg's catalogue. The Mule-Bone was listed under both co-authors; one row kept, so the list is 450.
+- **Fill fixes:** 10 minutes a download (four big Gutenberg EPUBs), and two retries on a refused connection (Standard Ebooks refuses bursts for a while).
+- **Result:** 441 books cover 448 list entries; five co-authored books are listed once per author (Walker's Appeal, the American Negro Academy papers, and others). Not available anywhere yet: The Fanatics and Their Eyes Were Watching God, both Wanted on Standard Ebooks.
+- **Uploaded:** 20 more books (86 MB), 0 problems. The public library has 441.
