@@ -116,16 +116,15 @@
 	.tile-sm .title {
 		font-size: var(--r-text-sm);
 	}
+	/* Quiet (spec 011 FR-011): your place in oxblood at normal weight; finished is muted. */
 	.status {
 		margin-top: 0.15rem;
 		font-size: var(--r-text-xs);
-		font-weight: var(--r-weight-strong);
 		color: var(--r-accent);
 		font-variant-numeric: tabular-nums;
 	}
 	.status-done {
-		font-weight: var(--r-weight-regular);
-		color: var(--r-text);
+		color: var(--r-text-muted);
 	}
 	.bytes {
 		font-size: var(--r-text-xs);

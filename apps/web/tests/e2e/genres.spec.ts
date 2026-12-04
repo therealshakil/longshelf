@@ -29,7 +29,7 @@ async function stub(page: Page, fail = false) {
 
 /** Arrive by a link, so the page loads in the browser where the API stubs apply. */
 async function openBook(page: Page) {
-	await page.goto('/library?tab=all');
+	await page.goto('/?tab=books');
 	await page.waitForLoadState('networkidle');
 	await page.getByRole('link', { name: 'Jane Eyre' }).first().click();
 	await expect(page).toHaveURL(new RegExp(`/book/${BOOK}$`));
@@ -71,9 +71,9 @@ test('a Calibre genre has no actions, and a failed change says so', async ({ pag
 
 test('the Genres tab lists a genre and opens its shelf', async ({ page }) => {
 	await stub(page);
-	await page.goto('/');
+	await page.goto('/search?q=emma');
 	await page.waitForLoadState('networkidle');
-	await page.getByRole('link', { name: 'Library', exact: true }).first().click();
+	await page.getByRole('link', { name: 'Longshelf, library' }).click();
 	await page.getByRole('tab', { name: 'Genres' }).click();
 	const link = page.getByRole('link', { name: /Gothic/ });
 	await expect(link).toContainText('All suggested');

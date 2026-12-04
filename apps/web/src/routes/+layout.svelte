@@ -60,13 +60,11 @@
 	// The reader and the design catalogue have their own frames.
 	const framed = $derived(!path.startsWith('/read/') && !path.startsWith('/design'));
 	const current = $derived(
-		path === '/'
-			? 'home'
-			: path.startsWith('/library') || path.startsWith('/book')
-				? 'library'
-				: path === '/about'
-					? 'about'
-					: null
+		path === '/' || path.startsWith('/library') || path.startsWith('/book')
+			? 'library'
+			: path === '/about'
+				? 'about'
+				: null
 	);
 	// A public library's name, line and takedown address (spec 008 FR-013).
 	const info = IS_PUBLIC ? libraryInfo() : null;

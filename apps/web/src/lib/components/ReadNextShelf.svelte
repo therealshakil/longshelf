@@ -1,12 +1,15 @@
 <!--
-	Suggestions from the owner's library (spec 002 US5): Read next on Home, More like this on a
-	book page. Each book says why it is here and can be hidden for now or for good. The undo line
+	Suggestions from the owner's library (spec 002 US5). Read next sits folded at the top of the
+	Books tab (spec 011 FR-008): one line until opened, then a sideways row of title and author,
+	with no reason lines. More like this on a book page says why each book is here. Either can be
+	hidden for now or for good. The undo line
 	stays until the owner leaves or acts again, so nothing has to be caught in time.
 -->
 <script lang="ts">
 	import { tick } from 'svelte';
 	import { DropdownMenu } from 'bits-ui';
 	import Ellipsis from '@lucide/svelte/icons/ellipsis';
+	import ChevronRight from '@lucide/svelte/icons/chevron-right';
 	import BookTile from './BookTile.svelte';
 	import {
 		dismissBook,
@@ -20,8 +23,16 @@
 		title,
 		items: initial,
 		url,
-		variant = 'home'
-	}: { title: string; items: ShelfItem[]; url: string; variant?: 'home' | 'book' } = $props();
+		variant = 'home',
+		open = $bindable(false)
+	}: {
+		title: string;
+		items: ShelfItem[];
+		url: string;
+		variant?: 'home' | 'book';
+		/** Read next only: whether the fold is open. */
+		open?: boolean;
+	} = $props();
 
 	const headingId = $derived(`${variant}-suggestions-h`);
 	let items = $derived(initial);
@@ -67,82 +78,144 @@
 	}
 </script>
 
-{#if items.length || hidden || problem}
-	<section class="shelf-section {variant}" aria-labelledby={headingId}>
-		<h2 id={headingId}>{title}</h2>
-		<p class="notice" role="status">
-			{#if problem}
-				<span>{problem}</span>
-			{:else if hidden}
-				<span>
-					{hidden.item.book.title}
-					{hidden.kind === 'not_now' ? 'hidden for 30 days.' : 'won’t be suggested again.'}
-				</span>
-			{/if}
-			{#if hidden}
-				<button bind:this={undoButton} type="button" onclick={undo}>Undo</button>
-			{/if}
-		</p>
-		{#if items.length}
-			<ol class="shelf">
-				{#each items as item (item.book.id)}
-					<li>
-						<BookTile book={item.book} reason={item.reason} size="sm" />
-						<DropdownMenu.Root>
-							<DropdownMenu.Trigger class="options" aria-label="Options for {item.book.title}">
-								<Ellipsis class="size-5" aria-hidden="true" />
-							</DropdownMenu.Trigger>
-							<DropdownMenu.Portal>
-								<DropdownMenu.Content
-									forceMount
-									align="end"
-									sideOffset={4}
-									collisionPadding={16}
-									onCloseAutoFocus={(e) => {
-										if (hidden?.item.book.id === item.book.id) e.preventDefault();
-									}}
-								>
-									{#snippet child({ wrapperProps, props, open })}
-										{#if open}
-											<div {...wrapperProps} class="pick-wrap">
-												<div {...props} class="pick">
-													<DropdownMenu.Item
-														class="pick-item"
-														onSelect={() => hide(item, 'not_now')}
-													>
-														Not now<small>Hide for 30 days</small>
-													</DropdownMenu.Item>
-													<DropdownMenu.Item class="pick-item" onSelect={() => hide(item, 'never')}>
-														Never suggest<small>Until you undo it</small>
-													</DropdownMenu.Item>
-												</div>
-											</div>
-										{/if}
-									{/snippet}
-								</DropdownMenu.Content>
-							</DropdownMenu.Portal>
-						</DropdownMenu.Root>
-					</li>
-				{/each}
-			</ol>
+{#snippet body()}
+	<p class="notice" role="status">
+		{#if problem}
+			<span>{problem}</span>
+		{:else if hidden}
+			<span>
+				{hidden.item.book.title}
+				{hidden.kind === 'not_now' ? 'hidden for 30 days.' : 'won’t be suggested again.'}
+			</span>
 		{/if}
-	</section>
+		{#if hidden}
+			<button bind:this={undoButton} type="button" onclick={undo}>Undo</button>
+		{/if}
+	</p>
+	{#if items.length}
+		<ol class="shelf">
+			{#each items as item (item.book.id)}
+				<li>
+					<BookTile
+						book={item.book}
+						reason={variant === 'book' ? item.reason : undefined}
+						size="sm"
+					/>
+					<DropdownMenu.Root>
+						<DropdownMenu.Trigger class="options" aria-label="Options for {item.book.title}">
+							<Ellipsis class="size-5" aria-hidden="true" />
+						</DropdownMenu.Trigger>
+						<DropdownMenu.Portal>
+							<DropdownMenu.Content
+								forceMount
+								align="end"
+								sideOffset={4}
+								collisionPadding={16}
+								onCloseAutoFocus={(e) => {
+									if (hidden?.item.book.id === item.book.id) e.preventDefault();
+								}}
+							>
+								{#snippet child({ wrapperProps, props, open })}
+									{#if open}
+										<div {...wrapperProps} class="pick-wrap">
+											<div {...props} class="pick">
+												<DropdownMenu.Item class="pick-item" onSelect={() => hide(item, 'not_now')}>
+													Not now<small>Hide for 30 days</small>
+												</DropdownMenu.Item>
+												<DropdownMenu.Item class="pick-item" onSelect={() => hide(item, 'never')}>
+													Never suggest<small>Until you undo it</small>
+												</DropdownMenu.Item>
+											</div>
+										</div>
+									{/if}
+								{/snippet}
+							</DropdownMenu.Content>
+						</DropdownMenu.Portal>
+					</DropdownMenu.Root>
+				</li>
+			{/each}
+		</ol>
+	{/if}
+{/snippet}
+
+{#if items.length || hidden || problem}
+	{#if variant === 'home'}
+		<details class="shelf-section fold" bind:open>
+			<summary>
+				<span class="fold-h" id={headingId}>{title}</span>
+				<span class="fold-n"
+					>{items.length} {items.length === 1 ? 'suggestion' : 'suggestions'}</span
+				>
+				<ChevronRight class="chev size-4" aria-hidden="true" />
+			</summary>
+			{@render body()}
+		</details>
+	{:else}
+		<section class="shelf-section {variant}" aria-labelledby={headingId}>
+			<h2 id={headingId}>{title}</h2>
+			{@render body()}
+		</section>
+	{/if}
 {/if}
 
 <style>
 	.shelf-section {
 		min-width: 0;
 	}
-	.home {
-		padding-top: 2rem;
+	.fold {
+		margin-bottom: 1rem;
+		border-bottom: 1px solid var(--r-border);
+	}
+	summary {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		min-height: 2.75rem;
+		list-style: none;
+		cursor: pointer;
+	}
+	summary::-webkit-details-marker {
+		display: none;
+	}
+	summary:focus-visible {
+		outline: var(--r-focus-width) solid var(--r-focus);
+		outline-offset: var(--r-focus-offset);
+		border-radius: var(--r-radius-sm);
+	}
+	.fold-h {
+		font-family: var(--r-font-reading);
+		font-size: var(--r-text-lg);
+		font-weight: var(--r-weight-title);
+		color: var(--r-ink);
+	}
+	.fold-n {
+		font-size: var(--r-text-sm);
+		color: var(--r-text-muted);
+		font-variant-numeric: tabular-nums;
+	}
+	summary :global(.chev) {
+		margin-left: auto;
+		color: var(--r-text-muted);
+	}
+	.fold[open] summary :global(.chev) {
+		rotate: 90deg;
+	}
+	/* One sideways row inside the fold. */
+	.fold .shelf {
+		display: flex;
+		gap: 1.25rem;
+		overflow-x: auto;
+		padding: 0.5rem 0 1.25rem;
+		scroll-snap-type: x proximity;
+	}
+	.fold .shelf li {
+		flex: 0 0 7.5rem;
+		scroll-snap-align: start;
 	}
 	h2 {
 		font-size: var(--r-text-xl);
 		font-weight: var(--r-weight-title);
 		margin-bottom: 1rem;
-	}
-	.home h2 {
-		font-size: var(--r-text-heading);
 	}
 	.book h2 {
 		margin-top: 2.5rem;

@@ -151,7 +151,7 @@ Rules:
 - The Weight For Emphasis Rule. Interface emphasis uses weight (650), not italics or underline.
 - The Natural Chapter Rule. A chapter heading keeps the book's natural size and spacing, in Literata at weight 500 and line height 1.15.
 - The Tabular Progress Rule. Percentages and counts in the interface use tabular figures so they do not jitter between rows.
-- The Book Leads Rule. On Home, the current book comes first.
+- The Reading Leads Rule. On the Library, the books you're reading come first, as compact rows, then the tabs (DR-0016, spec 011).
 - The Same Place Rule. Navigation, tabs and reader tools keep their order and position on every device and visit.
 - The Only Books Lift Rule. Do not use shadows on content sections or rows.
 - The Cover Steps Back Rule. Offline, a cover that cannot open fades and turns grey; its words stay readable at 4.5:1 and a line says why.

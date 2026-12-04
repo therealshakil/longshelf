@@ -3,37 +3,45 @@ import { expect, test } from '@playwright/test';
 
 // Spec 002 US3 (find a book) and US8 (news and magazines).
 test.describe('Library', () => {
-	test('tabs are in the fixed order and Recently added is first', async ({ page }) => {
-		await page.goto('/library');
+	test('tabs are in the fixed order, Books first, and empty tabs are left out', async ({
+		page
+	}) => {
+		await page.goto('/');
 		await expect(page.getByRole('tab')).toHaveText([
-			'Recently added',
+			'Books',
 			'Writers',
-			'Genres',
 			'Collections',
 			'News & magazines',
-			'All Books',
-			'' // Downloaded, last and icon only (spec 006)
+			'' // Downloaded, last and icon only (spec 006). Genres is empty with AI off, so it's not shown.
 		]);
 		await expect(page.getByRole('tab').last()).toHaveAccessibleName('Downloaded');
-		await expect(page.getByRole('tab', { name: 'Recently added' })).toHaveAttribute(
+		await expect(page.getByRole('tab', { name: 'Books' })).toHaveAttribute('aria-selected', 'true');
+	});
+
+	test('old links to the Library land on the front page with their tab', async ({ page }) => {
+		await page.goto('/library?tab=authors');
+		await expect(page).toHaveURL(/\/\?tab=authors$/);
+		await expect(page.getByRole('tab', { name: 'Writers' })).toHaveAttribute(
 			'aria-selected',
 			'true'
 		);
+		await page.goto('/?tab=all'); // the old All Books tab
+		await expect(page.getByRole('tab', { name: 'Books' })).toHaveAttribute('aria-selected', 'true');
 	});
 
 	test('the chosen tab is kept in the address and arrow keys move between tabs', async ({
 		page
 	}) => {
-		await page.goto('/library', { waitUntil: 'networkidle' }); // tabs need the page's script
+		await page.goto('/', { waitUntil: 'networkidle' }); // tabs need the page's script
 		await page.getByRole('tab', { name: 'Writers' }).click();
 		await expect(page).toHaveURL(/\?tab=authors$/);
 		await page.keyboard.press('ArrowRight');
-		await expect(page.getByRole('tab', { name: 'Genres' })).toHaveAttribute(
+		await expect(page.getByRole('tab', { name: 'Collections' })).toHaveAttribute(
 			'aria-selected',
 			'true'
 		);
 		await page.reload();
-		await expect(page.getByRole('tab', { name: 'Genres' })).toHaveAttribute(
+		await expect(page.getByRole('tab', { name: 'Collections' })).toHaveAttribute(
 			'aria-selected',
 			'true'
 		);
@@ -42,7 +50,7 @@ test.describe('Library', () => {
 	test('a book is reachable by author, collection and title, and opens its page', async ({
 		page
 	}) => {
-		await page.goto('/library?tab=authors');
+		await page.goto('/?tab=authors');
 		await page
 			.getByRole('tabpanel')
 			.getByRole('link', { name: /Jane Austen/ })
@@ -51,13 +59,13 @@ test.describe('Library', () => {
 		await page.getByRole('link', { name: 'Pride and Prejudice' }).first().click();
 		await expect(page.getByRole('heading', { level: 1 })).toHaveText('Pride and Prejudice');
 
-		await page.goto('/library?tab=collections');
+		await page.goto('/?tab=collections');
 		await page.getByRole('link', { name: /Poetry & drama/ }).click();
 		await expect(page.getByRole('heading', { level: 1 })).toHaveText('Poetry & drama');
 
-		await page.goto('/library?tab=all');
-		await expect(page.getByRole('navigation', { name: 'Jump to letter' })).toBeVisible();
-		await expect(page.getByRole('heading', { name: 'M', exact: true })).toBeVisible();
+		await page.goto('/', { waitUntil: 'networkidle' });
+		await page.getByText('Title', { exact: true }).click();
+		await expect(page.getByRole('heading', { name: /^M\s*\d+$/ })).toBeVisible();
 	});
 
 	test('read status reads the same everywhere a book appears', async ({ page }) => {
@@ -69,15 +77,14 @@ test.describe('Library', () => {
 				.locator('.status')
 				.textContent();
 		};
-		expect(await label('/library')).toBe('55% read');
-		expect(await label('/library?tab=all')).toBe('55% read');
+		expect(await label('/')).toBe('55% read');
 		expect(await label('/library/shelf/collection/stoics')).toBe('55% read');
 	});
 
 	test('a tab works before the page is interactive', async ({ browser, baseURL }) => {
 		const context = await browser.newContext({ baseURL, javaScriptEnabled: false });
 		const page = await context.newPage();
-		await page.goto('/library');
+		await page.goto('/');
 		await page.getByRole('tab', { name: 'Writers' }).click();
 		await expect(page).toHaveURL(/\?tab=authors$/);
 		await expect(page.getByRole('tab', { name: 'Writers' })).toHaveAttribute(
@@ -87,8 +94,8 @@ test.describe('Library', () => {
 		await context.close();
 	});
 
-	test('news and magazines never appear in Recently added', async ({ page }) => {
-		await page.goto('/library');
+	test('news and magazines never appear among the books', async ({ page }) => {
+		await page.goto('/');
 		await expect(page.getByText('The Evening Courier')).toHaveCount(0);
 		await page.waitForLoadState('networkidle'); // the tabs work once the page is interactive
 		await page.getByRole('tab', { name: 'News & magazines' }).click();
@@ -102,11 +109,11 @@ test.describe('Library', () => {
 				await page.setViewportSize({ width, height: 900 });
 				await page.emulateMedia({ colorScheme });
 				for (const path of [
-					'/library',
-					'/library?tab=authors',
-					'/library?tab=collections',
-					'/library?tab=news',
-					'/library?tab=all',
+					'/',
+					'/?tab=authors',
+					'/?tab=collections',
+					'/?tab=news',
+					'/?tab=books',
 					'/library/authors/jane-austen',
 					'/library/shelf/collection/poetry-drama',
 					'/book/george-eliot_middlemarch'

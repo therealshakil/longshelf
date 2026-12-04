@@ -35,7 +35,7 @@
 
 <main class="page">
 	<nav class="crumbs" aria-label="Breadcrumb">
-		<a href={resolve('/library')}>Library</a>
+		<a href={resolve('/')}>Library</a>
 		{#if author}<span aria-hidden="true">/</span><a
 				href={resolve('/library/authors/[id]', { id: author.id })}>{author.name}</a
 			>{/if}

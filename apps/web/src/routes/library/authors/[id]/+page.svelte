@@ -31,8 +31,8 @@
 
 <main class="page">
 	<nav class="crumbs" aria-label="Breadcrumb">
-		<a href={resolve('/library')}>Library</a><span aria-hidden="true">/</span><a
-			href="{resolve('/library')}?tab=authors">Writers</a
+		<a href={resolve('/')}>Library</a><span aria-hidden="true">/</span><a
+			href="{resolve('/')}?tab=authors">Writers</a
 		>
 	</nav>
 	<div class="top" class:no-portrait={!a.portrait}>

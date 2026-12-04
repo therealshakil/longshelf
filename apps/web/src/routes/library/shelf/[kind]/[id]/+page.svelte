@@ -26,8 +26,8 @@
 
 <main class="page">
 	<nav class="crumbs" aria-label="Breadcrumb">
-		<a href={resolve('/library')}>Library</a><span aria-hidden="true">/</span><a
-			href="{resolve('/library')}?tab={tabFor}">{s.kind === 'genre' ? 'Genres' : 'Collections'}</a
+		<a href={resolve('/')}>Library</a><span aria-hidden="true">/</span><a
+			href="{resolve('/')}?tab={tabFor}">{s.kind === 'genre' ? 'Genres' : 'Collections'}</a
 		>
 	</nav>
 	<div class="head">
