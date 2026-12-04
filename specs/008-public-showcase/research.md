@@ -159,6 +159,19 @@ for paid accounts ([budget alerts][ba]).
 **Why.** It keeps the owner's ruling (one account) while giving warning before the private library
 is affected.
 
+**Checked 2026-12-04 (T001a, owner in the dashboard).** The Notifications page is now
+Settings → Alerts. Its "product usage alert" offers only R2 Storage and R2 Class A and B
+operations; there is no Workers usage alert on the Free plan. The account already has a default
+budget alert and two Access service-token alerts.
+
+**Then (same day): a Monitor replaces decision 2.** Observability → Monitors (beta) is on the Free
+plan. The owner set a threshold monitor: dataset HTTP Requests (account-wide, no filter, so it
+over-counts rather than under-counts), Count rows, ≥ 42 a minute averaged over 1 hour (60,000 a
+day spread evenly), run every 15 minutes, repeat at most every 24 hours, email to the owner. It
+warns on pace, not on the day's running total. The usage-watch Worker is not built; T001 (c) and
+(d) are no longer needed for alerts. Workers Logs was not used: none of the Workers has logs on,
+and turning them on would store visitors' requests.
+
 ## R12. Where writer pages link out (amendment 4, calm council 2026-12-03)
 
 **Question.** The owner asked about Goodreads, or better and more open platforms, for Read more
