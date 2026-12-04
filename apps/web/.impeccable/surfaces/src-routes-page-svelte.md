@@ -1,24 +1,21 @@
 ---
-version: 2
+version: 3
 slug: "src-routes-page-svelte"
 primary_target: "src/routes/+page.svelte"
-related_targets: ["src/routes/library"]
+related_targets: ["src/routes/library/authors/[id]", "src/routes/library/shelf/[kind]/[id]"]
 ---
 
-# Home (Now reading)
+# The Library is home
 
-Scope: the home page (`/`, Operate). The library is its own page (`/library`, separate brief to follow); the reader gets its own round.
-Audience and job: the owner, picking up a book on phone, tablet or laptop, often in low light.
-Constraints: WCAG 2.2 AA, a 3px focus ring, follows the system light/dark setting, no decorative motion, sizes in rem.
-Feel-wrong list (owner): generic SaaS, busy or loud, twee bookishness, unpredictable layout.
-Approved design: `design-mocks/index.html` (owner approved 2026-11-18 after live review). It is the composition the build matches.
-Story so far panel approved 2026-11-18: side sheet (desktop) / bottom sheet (phone) opened from the ledger pill, at `design-mocks/index.html#recap`, with Ready, Writing, Unavailable and Too early states. Build it on the Bits UI Sheet (shadcn-svelte); the dashed mock-state switch is review chrome only.
+Scope: `/` (Operate), the one front page for both libraries (spec 011, DR-0016). `/library` redirects here. Author and shelf pages keep their own addresses and the earlier library brief's world.
+Audience and job: the owner picking up a book, or finding one that isn't in progress; on a public library, a visitor finding something to read.
+Constraints: WCAG 2.2 AA, a 3px focus ring, light and dark, no decorative motion, sizes in rem.
+Approved design: `design-mocks/library-home.html` (owner, live review 2026-12-05). It is the composition the build matches.
 
 ## Direction contract
 
-THESIS: Home is for reading, not browsing: the current book leads, the other books in progress follow as a quiet ledger, then suggestions. Refuses the cover-grid-first library home and the dashboard of stats.
-OWN-WORLD: Neutral grained paper (#F7F7F5 light, #1D1C1A dark), near-black ink, one oxblood accent (#7A2E3A light, #E29AA3 dark) for progress and links only. Literata for titles and headings, Atkinson Hyperlegible Next for apparatus. Hairline rules, soft offset shadows on covers, 2px cover corners, no cards. Wordmark "Ribbon." with an oxblood full stop.
-STORY: The owner sees where they are in the current book on every device, resumes in one tap, sees the other two or three books in progress, and gets a short shelf of suggestions from their own library, each with its reason.
-FIRST VIEWPORT: Header: wordmark, Home · Library switch, search ("Search, or ask your library"), sync status. Current book "Spread": 15rem cover left; right column with large title and author, a rule, a labelled table (Progress with % and chapter and bar, Elsewhere, Last read), and "Continue reading" aligned to the cover's bottom. Below: "Also reading" ledger rows (cover, title, author, % and chapter right, full-width bar, grey Kobo bar when present, Story so far pill, round resume cue); each row is one click target.
-FORM: Code-led build of the round-5 pick (Bedside Stack, since reworked in live review), seed:2979d04dc0dbed50. Below the fold: Read next, two rows of six with reasons and a not-now menu, then "Browse the library", then Latest news & magazines (newest issue per publication, New marks, link to the library tab; added 2026-11-18).
-FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+THESIS: one calm page. What you're reading is a few quiet rows; then one shelf of every book, in the order you choose. Refuses a separate dashboard home and the same book listed twice.
+FIRST VIEWPORT: header (wordmark, no nav on the owner's library, Library · About on a public one, a 20rem "Search" field, the update icon only within 7 days of an update). Owner: Reading, three bar-only rows with a grey Kobo tick, then "N more". Public: the library's line and count with a link to About, then Continuing once a visitor has started a book. Then the tabs: owner Books · Writers · Collections · Genres · News & magazines · Downloaded; public Collections first. Empty tabs are left out.
+BOOKS: Read next folded to one line at the top (owner, AI on; title and author only). A quiet word switch, Recent · Title · Author, and grid or list icons; chosen is ink with an oxblood underline; both remembered per device. Groups: This week then months, or letters. A scrubber rail (years and month marks under Recent) and a corner back-to-top button appear once the tabs scroll away.
+WRITERS: a list with portraits or initials plates, grouped by surname letter, with the same rail.
+QUIET: statuses on covers at normal weight, Finished muted; no reason lines on the front page.

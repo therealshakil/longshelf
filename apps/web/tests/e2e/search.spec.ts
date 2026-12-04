@@ -6,7 +6,7 @@ const results = (page: import('@playwright/test').Page) =>
 
 test('the header search finds books, shows why, and opens one', async ({ page }) => {
 	await page.goto('/');
-	const box = page.getByRole('searchbox', { name: 'Search your library' });
+	const box = page.getByRole('searchbox', { name: 'Search' });
 	await box.fill('war');
 	await box.press('Enter');
 	await expect(page).toHaveURL(/\/search\?q=war$/);

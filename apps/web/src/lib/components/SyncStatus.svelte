@@ -1,6 +1,8 @@
 <!--
-	Sync status: peripheral, icon plus text, never animated, and it sits in the header (FR-006).
-	It never floats over content.
+	The update icon in the header (spec 011 FR-010): an icon with a tooltip below it, "Updated 4 min
+	ago". It shows only after an update in the last 7 days, so a quiet library never looks stale.
+	Offline shows the same way, always. A sign-in problem stays a visible link, because it asks
+	something of the owner. Never animated; never floats over content.
 -->
 <script lang="ts">
 	import { resolve } from '$app/paths';
@@ -11,55 +13,105 @@
 
 	let { sync, now = new Date() }: { sync: SyncState; now?: Date } = $props();
 
+	const RECENT_DAYS = 7;
 	const minutes = $derived(
 		sync.lastSync
 			? Math.max(0, Math.round((now.getTime() - Date.parse(sync.lastSync)) / 60_000))
 			: null
 	);
 	const label = $derived.by(() => {
-		switch (sync.state) {
-			case 'syncing':
-				return 'Syncing';
-			case 'offline':
-				return 'Offline';
-			case 'attention':
-				return sync.reason === 'sign-in' ? 'Sign in again' : 'Sync needs attention';
-			default:
-				return minutes === null
-					? 'Synced'
-					: minutes < 1
-						? 'Synced just now'
-						: minutes < 60
-							? `Synced ${minutes} min ago`
-							: `Synced ${Math.round(minutes / 60)} h ago`;
-		}
+		if (sync.state === 'syncing') return 'Updating';
+		if (sync.state === 'offline') return 'Offline';
+		if (minutes === null) return 'Updated';
+		if (minutes < 1) return 'Updated just now';
+		if (minutes < 60) return `Updated ${minutes} min ago`;
+		if (minutes < 60 * 24) return `Updated ${Math.round(minutes / 60)} h ago`;
+		const days = Math.round(minutes / (60 * 24));
+		return `Updated ${days} ${days === 1 ? 'day' : 'days'} ago`;
 	});
+	const shown = $derived(
+		sync.state === 'offline' ||
+			sync.state === 'syncing' ||
+			(minutes !== null && minutes < RECENT_DAYS * 24 * 60)
+	);
 </script>
 
-<span class="sync flex items-center gap-1.5 text-sm text-text-muted" title="Last sync from Calibre">
-	{#if sync.state === 'offline'}
-		<CloudOff class="size-4 shrink-0" aria-hidden="true" />
-	{:else if sync.state === 'attention'}
+{#if sync.state === 'attention'}
+	<span class="attn">
 		<CircleAlert class="size-4 shrink-0" aria-hidden="true" />
-	{:else}
-		<RefreshCw class="size-4 shrink-0" aria-hidden="true" />
-	{/if}
-	{#if sync.reason === 'sign-in'}
-		<!-- A full page load, so Cloudflare Access can show its sign-in page. -->
-		<a class="sync-label" href={resolve('/')} data-sveltekit-reload>{label}</a>
-	{:else}
-		<span class="sync-label">{label}</span>
-	{/if}
-</span>
+		{#if sync.reason === 'sign-in'}
+			<!-- A full page load, so Cloudflare Access can show its sign-in page. -->
+			<a href={resolve('/')} data-sveltekit-reload>Sign in again</a>
+		{:else}
+			<span>Sync needs attention</span>
+		{/if}
+	</span>
+{:else if shown}
+	<span class="upd">
+		<button type="button" aria-describedby="upd-tip">
+			{#if sync.state === 'offline'}
+				<CloudOff class="size-5" aria-hidden="true" />
+			{:else}
+				<RefreshCw class="size-5" aria-hidden="true" />
+			{/if}
+			<span class="sr-only">Library updates</span>
+		</button>
+		<span class="tip" role="tooltip" id="upd-tip">{label}</span>
+	</span>
+{/if}
 
 <style>
+	.attn {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		font-size: var(--r-text-sm);
+		color: var(--r-text);
+	}
+	.upd {
+		position: relative;
+		margin-left: -1rem;
+	}
+	button {
+		display: grid;
+		place-items: center;
+		width: 2.75rem;
+		height: 2.75rem;
+		border-radius: var(--r-radius-pill);
+		color: var(--r-text-muted);
+		cursor: default;
+	}
+	button:hover,
+	button:focus-visible {
+		color: var(--r-ink);
+	}
+	button:focus-visible {
+		outline: var(--r-focus-width) solid var(--r-focus);
+		outline-offset: var(--r-focus-offset);
+	}
+	.tip {
+		position: absolute;
+		z-index: 25;
+		top: calc(100% + 0.35rem);
+		right: 0;
+		padding: 0.35rem 0.6rem;
+		border-radius: var(--r-radius-sm);
+		background: var(--r-ink);
+		color: var(--r-bg);
+		font-size: var(--r-text-xs);
+		white-space: nowrap;
+		visibility: hidden;
+		pointer-events: none;
+	}
+	.upd:hover .tip,
+	.upd:focus-within .tip {
+		visibility: visible;
+	}
+	/* On a phone the search drops to its own line, so the icon goes to the right of the wordmark's row. */
 	@media (max-width: 40rem) {
-		.sync-label {
-			position: absolute;
-			width: 1px;
-			height: 1px;
-			overflow: hidden;
-			clip-path: inset(50%);
+		.upd,
+		.attn {
+			margin-left: auto;
 		}
 	}
 </style>

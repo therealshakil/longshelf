@@ -73,3 +73,5 @@ it means deleting `.claude/skills/impeccable/` and `.impeccable/`.
 
 The challenger pass was done within the same session. The owner's approval of each page is
 the deciding pass.
+
+**2026-12-05:** the Home direction is replaced by DR-0016. The Library is home; Reading is compact rows above the tabs.

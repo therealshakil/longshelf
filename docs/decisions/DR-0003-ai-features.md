@@ -89,3 +89,5 @@ ASSUMPTION: about $5/month, not checked this session. The mirror spec may need t
 - OpenAI pricing (read 2026-11-18) — https://developers.openai.com/api/docs/pricing
 - Claude Code legal and compliance (subscription vs API keys) — https://code.claude.com/docs/en/legal-and-compliance
 - Claude model prices: Anthropic's model table, as cached 2026-11-03
+
+**2026-12-05:** Read next moves from Home into the Books tab, folded to one line, showing title and author without reasons (DR-0016, owner: reason lines weren't calm there). More like this keeps its reasons.

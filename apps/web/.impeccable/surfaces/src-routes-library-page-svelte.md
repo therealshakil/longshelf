@@ -7,6 +7,8 @@ related_targets: ["src/routes/library/authors/[id]", "src/routes/library/shelf/[
 
 # Library
 
+Superseded for the Library page itself by the front-page brief (`src-routes-page-svelte.md`, spec 011, DR-0016): the Library is now `/`. This brief still governs the author and shelf pages.
+
 Scope: the library page (`/library`, Operate) plus the author page and the shelf page (one collection or genre). Same world as Home.
 Audience and job: the owner finding a book that is not in progress, by recency, author, genre, collection or title, plus news issues fetched by Calibre.
 Constraints: WCAG 2.2 AA, 3px focus ring, light and dark, no decorative motion, sizes in rem.

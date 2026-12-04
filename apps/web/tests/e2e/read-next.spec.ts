@@ -29,20 +29,25 @@ async function stub(page: Page) {
 }
 
 const shelf = (page: Page, name: string) => page.getByRole('region', { name });
+/** Read next sits folded at the top of Books (spec 011 FR-008). */
+const fold = (page: Page) => page.locator('details', { hasText: 'Read next' });
 
-/** Arrive by a link, so the page loads in the browser where the API stubs apply. */
+/** Arrive by a link, so the page loads in the browser where the API stubs apply; open Read next. */
 async function goHome(page: Page) {
-	await page.goto('/library');
+	await page.goto('/search?q=emma');
 	await page.waitForLoadState('networkidle'); // hydrated, so the link navigates in the browser
-	await page.getByRole('link', { name: 'Home' }).first().click();
+	await page.getByRole('link', { name: 'Longshelf, library' }).click();
 	await expect(page).toHaveURL(/\/$/);
+	if (await fold(page).count()) await fold(page).locator('summary').click();
 }
 
-test('Read next shows reasons, hides a book, and undoes it', async ({ page }) => {
+test('Read next opens from its fold without reason lines, hides a book, and undoes it', async ({
+	page
+}) => {
 	await stub(page);
 	await goHome(page);
-	const next = shelf(page, 'Read next');
-	await expect(next.getByText('On your Reading List')).toBeVisible();
+	const next = fold(page);
+	await expect(next.getByText('On your Reading List')).toHaveCount(0);
 	await next.getByRole('link', { name: 'Jane Eyre' }).hover();
 	await next.getByRole('button', { name: 'Options for Jane Eyre' }).click();
 	await page.getByRole('menuitem', { name: /Not now/ }).click();
@@ -59,7 +64,7 @@ test('the menu works by keyboard, and a failed dismissal puts the book back', as
 	await stub(page);
 	await page.route('**/api/ai/dismiss', (r) => r.fulfill({ status: 500, body: 'no' }));
 	await goHome(page);
-	const next = shelf(page, 'Read next');
+	const next = fold(page);
 	await next.getByRole('button', { name: 'Options for Emma' }).focus();
 	await page.keyboard.press('Enter');
 	await expect(page.getByRole('menuitem', { name: /Never suggest/ })).toBeVisible();
@@ -72,7 +77,7 @@ test('the menu works by keyboard, and a failed dismissal puts the book back', as
 test('More like this appears on a book page and passes axe', async ({ page }) => {
 	await stub(page);
 	await goHome(page);
-	await shelf(page, 'Read next').getByRole('link', { name: 'Jane Eyre' }).click();
+	await fold(page).getByRole('link', { name: 'Jane Eyre' }).click();
 	await expect(page).toHaveURL(/\/book\/charlotte-bronte_jane-eyre$/);
 	const more = shelf(page, 'More like this in your library');
 	await expect(more.getByText('Another by Jane Austen')).toBeVisible();
@@ -89,7 +94,7 @@ test('on a phone the menu stays on screen and the page does not scroll sideways'
 	await stub(page);
 	await page.setViewportSize({ width: 390, height: 844 });
 	await goHome(page);
-	await shelf(page, 'Read next').getByRole('button', { name: 'Options for Jane Eyre' }).focus();
+	await fold(page).getByRole('button', { name: 'Options for Jane Eyre' }).focus();
 	await page.keyboard.press('Enter');
 	const box = await page.getByRole('menu').boundingBox();
 	expect(box!.x).toBeGreaterThanOrEqual(0);
@@ -102,5 +107,5 @@ test('with no suggestions the section is not shown', async ({ page }) => {
 	await stub(page);
 	await page.route('**/api/ai/read-next', (r) => r.fulfill({ status: 503, json: {} }));
 	await goHome(page);
-	await expect(page.getByRole('heading', { name: 'Read next' })).toHaveCount(0);
+	await expect(fold(page)).toHaveCount(0);
 });

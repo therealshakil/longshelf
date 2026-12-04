@@ -25,7 +25,7 @@ const place = (page: Page) =>
 	page.evaluate(() => localStorage.getItem('longshelf.reader.place.bram-stoker_dracula') ?? '');
 
 const library = (page: Page) =>
-	page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Library' }).click();
+	page.getByRole('link', { name: 'Longshelf, library' }).click();
 
 test('a downloaded book opens and reads with no connection', async ({ page, context }) => {
 	// The service worker's first install precaches the app shell: slower under the full parallel run.
@@ -60,10 +60,14 @@ test('a downloaded book opens and reads with no connection', async ({ page, cont
 	for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowLeft');
 	await expect.poll(() => place(page)).not.toBe(before);
 
-	// A book that isn't downloaded says so calmly, without an error page. Moby Dick is on Home's
-	// "Also reading" shelf in the sample library.
-	await page.goto('/');
-	await page.getByRole('link', { name: 'Moby Dick' }).first().click(); // straight to the reader
+	// A book that isn't downloaded says so calmly, without an error page. Moby Dick is fourth in
+	// Reading in the sample library, behind "1 more".
+	await page.goto('/', { waitUntil: 'networkidle' });
+	await page.getByRole('button', { name: /more$/ }).click();
+	await page
+		.locator('section.reading')
+		.getByRole('link', { name: /^Moby Dick/ })
+		.click(); // straight to the reader
 	await expect(page.getByRole('heading', { name: /isn’t on this device/ })).toBeVisible();
 	await expect(page.getByRole('link', { name: 'Back to the library' })).toBeVisible();
 });

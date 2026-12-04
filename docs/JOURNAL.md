@@ -1004,3 +1004,10 @@
 - **Takedown section hidden** at the owner's request until Email Routing forwards the address: `TAKEDOWN_CONTACT` is empty in `wrangler.showcase.jsonc`, with a note on what to set.
 - **Probe fixed:** it listed `/api/details` as absent on a public library, but the gate opens it on purpose for the writer pages (amendment 2, FR-033). It passed last night only because the lookups hadn't built the document yet. The probe now checks it's open, and that `/api/details/status` is absent. Public probe passes.
 - **Gap found:** the mock's public front page (Library first, the collection's line as heading, the writers row) and "Read" on book pages have no task; visitors land on the private app's empty Home. Proposed as T069.
+
+## 2026-12-05: Spec 011 built, the Library is home
+
+- **Design:** live review with impeccable on `design-mocks/library-home.html`; research and a calm council first (`specs/011-library-home/research.md`). The owner chose the scrubber over pages and Show more, bar-only Reading rows, the corner back-to-top, Read next folded into Books without reasons, Collections before Genres, empty tabs hidden, and the update icon only within 7 days. DR-0016.
+- **Built** on `011-library-home`: `/` is the Library, `/library` redirects with its tab. New `ReadingRows`, `BooksShelf`, `BookList`, `ShelfRail`, `BackToTop`, `lib/library/shelf.ts` and `prefs.ts`. Removed `CurrentBook`, `LedgerRow`, `WritersRow`, `LetterRail`.
+- **Checks:** unit 445 + 124 + 69 pass; typecheck and lint clean; e2e for the front page, library, Read next, genres, offline, AI-off and search pass (57, one skipped).
+- **Not yet checked:** the public front page with real data (needs a seeded public build); the full a11y matrix (`pnpm test:a11y`, on demand).

@@ -30,9 +30,7 @@
 		<div class="empty">
 			{#if data.q}<p class="lead">No books in your library match this.</p>{/if}
 			<p>Try a title, an author or a tag.</p>
-			<a href={resolve('/library')}
-				>Browse the library <ArrowRight class="size-4" aria-hidden="true" /></a
-			>
+			<a href={resolve('/')}>Browse the library <ArrowRight class="size-4" aria-hidden="true" /></a>
 		</div>
 	{/if}
 </main>

@@ -25,8 +25,8 @@
 				1
 					? '1 book is'
 					: `${count} books are`} on this device and open now.
-				<a href="{resolve('/library')}?tab=downloaded">See downloaded books</a>{:else}Nothing is
-				downloaded on this device yet, so books need a connection to open.{/if}</span
+				<a href="{resolve('/')}?tab=downloaded">See downloaded books</a>{:else}Nothing is downloaded
+				on this device yet, so books need a connection to open.{/if}</span
 		>
 	</p>
 {/if}

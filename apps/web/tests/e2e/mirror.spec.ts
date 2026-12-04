@@ -40,7 +40,7 @@ const axe = async (page: import('@playwright/test').Page) =>
 	).violations.map((v) => `${v.id} (${v.nodes.length})`);
 
 test('Library lists the uploaded books with covers', async ({ page }) => {
-	await page.goto('/library?tab=all');
+	await page.goto('/?tab=books');
 	for (const title of ['Dracula', 'Middlemarch', 'Paradise Lost', 'The King in Yellow'])
 		await expect(page.getByRole('link', { name: title, exact: true })).toBeVisible();
 	const cover = page.locator('img[src^="/api/covers/"]').first();
@@ -50,7 +50,7 @@ test('Library lists the uploaded books with covers', async ({ page }) => {
 });
 
 test('a book page lists its files, and a file saves under its title', async ({ page }) => {
-	await page.goto('/library?tab=all');
+	await page.goto('/?tab=books');
 	await page.getByRole('link', { name: 'The King in Yellow', exact: true }).click();
 	const pdf = page.getByRole('link', { name: 'PDF' });
 	await expect(pdf).toBeVisible();
@@ -60,7 +60,7 @@ test('a book page lists its files, and a file saves under its title', async ({ p
 });
 
 test('the reader opens a mirrored EPUB', async ({ page }) => {
-	await page.goto('/library?tab=all');
+	await page.goto('/?tab=books');
 	await page.getByRole('link', { name: 'Dracula', exact: true }).click();
 	const file = page.waitForResponse((r) => r.url().includes('/api/files/') && r.ok());
 	await page.getByRole('link', { name: /Start reading|Continue reading/ }).click();
@@ -79,7 +79,7 @@ test('after a first visit, the app reopens offline with the covers it has seen (
 	page,
 	context
 }) => {
-	await page.goto('/library?tab=all');
+	await page.goto('/?tab=books');
 	await page.evaluate(() => navigator.serviceWorker.ready);
 	// The first load installs the worker; the second is served through it and fills the caches.
 	await page.reload({ waitUntil: 'networkidle' });
@@ -94,7 +94,7 @@ test('after a first visit, the app reopens offline with the covers it has seen (
 	reopened.on('response', (r) => {
 		if (r.url().includes('/_app/immutable/')) fromWorker.push(r.fromServiceWorker());
 	});
-	await reopened.goto('/library?tab=all');
+	await reopened.goto('/?tab=books');
 	await expect(reopened.getByRole('heading', { name: 'Library', level: 1 })).toBeVisible();
 	expect(fromWorker.length).toBeGreaterThan(0);
 	expect(fromWorker.every(Boolean)).toBe(true);
@@ -110,7 +110,7 @@ test('after a first visit, the app reopens offline with the covers it has seen (
 // relative asset path once left deeper pages blank, and unanswered requests once held every page.
 test('the app starts offline and on a weak signal, at any page', async ({ page, context }) => {
 	test.setTimeout(120_000);
-	await page.goto('/library?tab=all');
+	await page.goto('/?tab=books');
 	await page.evaluate(() => navigator.serviceWorker.ready);
 	await page.reload();
 	await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
@@ -129,7 +129,7 @@ test('the app starts offline and on a weak signal, at any page', async ({ page, 
 		await p.close();
 	};
 	await context.setOffline(true);
-	for (const path of ['/', '/library?tab=all', book]) await opens(path);
+	for (const path of ['/', '/?tab=books', book]) await opens(path);
 	await context.setOffline(false);
 
 	// Every request hangs, the service worker's too (PW_EXPERIMENTAL_SERVICE_WORKER_NETWORK_EVENTS).
@@ -167,6 +167,6 @@ test('the mirror refuses an upload from another Calibre library', async ({ page 
 	);
 
 	// Nothing changed: the library still shows the test library's books.
-	await page.goto('/library?tab=all');
+	await page.goto('/?tab=books');
 	await expect(page.getByRole('link', { name: 'Dracula', exact: true })).toBeVisible();
 });

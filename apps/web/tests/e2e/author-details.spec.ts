@@ -158,7 +158,7 @@ test('a reprint shows both years; a book with one year shows one', async ({ page
 		page.getByText('First published 1897 · This edition 1995 · English · EPUB')
 	).toBeVisible();
 	expect(await axe(page)).toEqual([]);
-	await page.goto('/library?tab=all');
+	await page.goto('/?tab=books');
 	await page.getByRole('link', { name: 'Moby Dick; Or, The Whale', exact: true }).click();
 	await expect(page.getByText('Published 2001 · English · EPUB')).toBeVisible();
 });

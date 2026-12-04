@@ -21,7 +21,7 @@
 					? 'library'
 					: s.name.startsWith('Public')
 						? 'about'
-						: 'home'}
+						: 'library'}
 				info={s.name.startsWith('Public')
 					? {
 							name: 'Longshelf Diaspora',

@@ -135,7 +135,7 @@ components:
 
 **Creative North Star: "The Bedside Page"**
 
-Longshelf is a reading place before it is an application. The current book leads, the other books follow as a quiet ledger, and the interface recedes once a page is open. Neutral grained paper, near-black ink and a single oxblood accent carry every screen, so the same place looks and behaves the same on a phone, a tablet and a laptop.
+Longshelf is a reading place before it is an application. What you're reading leads as a few quiet rows, the shelf follows, and the interface recedes once a page is open. Neutral grained paper, near-black ink and a single oxblood accent carry every screen, so the same place looks and behaves the same on a phone, a tablet and a laptop.
 
 Literata gives titles and book text the voice of a printed book. Atkinson Hyperlegible Next handles the apparatus: labels, metadata, controls and progress. Structure comes from hairline rules, alignment and space. Book covers are the only objects that lift from the paper.
 
@@ -219,7 +219,7 @@ At 40rem and below, the header search takes its own row, tables stack and primar
 
 ### Named Rules
 
-**The Book Leads Rule.** On Home, the current book comes first. Do not put a grid, dashboard or stat above it.
+**The Reading Leads Rule.** On the Library, which is home (DR-0016), the books you're reading come first as compact rows, then the tabs. Do not put a grid, dashboard or stat above them.
 
 **The Same Place Rule.** Navigation, tabs and reader tools keep their order and position on every device and visit.
 

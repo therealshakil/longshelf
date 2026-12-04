@@ -245,7 +245,7 @@
 					{/if}
 					<li><button type="button" onclick={removeIt}>Remove from this device</button></li>
 					<li>
-						<a href="{resolve('/library')}?tab=downloaded" onclick={() => closeMenu(false)}
+						<a href="{resolve('/')}?tab=downloaded" onclick={() => closeMenu(false)}
 							>All downloads</a
 						>
 					</li>
