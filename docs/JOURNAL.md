@@ -979,4 +979,4 @@
 - **Worker secrets:** `ACCESS_TEAM_DOMAIN`, `ACCESS_AUD` and `CLI_CLIENT_ID` on `longshelf-diaspora`. Setting them created the Worker as an empty draft; it has no route until `deploy:showcase`.
 - **CLI:** the `showcase` target has its url, client id and secret; its library comes with T029.
 - **Dashboard links:** the new dashboard is at `/one/access-controls/...`; Cloudflare docs still say `access/apps`, which 404s. `docs/DEPLOY.md` now links the working pages.
-- **Left before launch:** Email Routing for `takedown@longshelf.org`, then T029 (fill and upload).
+- **Left before launch:** T029 (fill and upload). Email Routing for `takedown@longshelf.org` is paused at the owner's request (2026-12-04); it still needs doing before the public launch.
