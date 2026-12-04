@@ -132,11 +132,19 @@ async function publicProbe(base: string): Promise<never> {
 		say(r.status === 200 || r.status === 304, `open ${path}: ${r.status}`);
 		say(!r.cookie, `no cookie on ${path}`);
 	}
-	for (const path of [`/api/covers/${any}`, `/api/files/${any}`]) {
+	// The writer pages' details document is a public read (amendment 2, FR-033); 404 until the
+	// lookups first build it.
+	{
+		const r = await hit('/api/details');
+		say(r.status === 200 || r.status === 304 || r.status === 404, `open /api/details: ${r.status}`);
+		say(!r.cookie, 'no cookie on /api/details');
+	}
+	for (const path of [`/api/covers/${any}`, `/api/files/${any}`, `/api/portraits/${any}`]) {
 		const r = await hit(path);
 		say(r.status === 404, `open ${path} (unknown hash): ${r.status}`);
 	}
-	for (const path of ['/api/progress', '/api/ai/usage', '/api/details', `/api/portraits/${any}`]) {
+	// The lookups' status and switch belong to Settings, which a public library doesn't have.
+	for (const path of ['/api/progress', '/api/ai/usage', '/api/details/status']) {
 		const r = await hit(path);
 		say(r.status === 404, `not here ${path}: ${r.status}`);
 	}

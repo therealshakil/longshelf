@@ -997,3 +997,10 @@
 - **Fill fixes:** 10 minutes a download (four big Gutenberg EPUBs), and two retries on a refused connection (Standard Ebooks refuses bursts for a while).
 - **Result:** 441 books cover 448 list entries; five co-authored books are listed once per author (Walker's Appeal, the American Negro Academy papers, and others). Not available anywhere yet: The Fanatics and Their Eyes Were Watching God, both Wanted on Standard Ebooks.
 - **Uploaded:** 20 more books (86 MB), 0 problems. The public library has 441.
+
+## 2026-12-05: About page, Edition table and public header live (T030-T032)
+
+- **Deployed:** app version 1053c959, lookups d8086d31; no migrations.
+- **Takedown section hidden** at the owner's request until Email Routing forwards the address: `TAKEDOWN_CONTACT` is empty in `wrangler.showcase.jsonc`, with a note on what to set.
+- **Probe fixed:** it listed `/api/details` as absent on a public library, but the gate opens it on purpose for the writer pages (amendment 2, FR-033). It passed last night only because the lookups hadn't built the document yet. The probe now checks it's open, and that `/api/details/status` is absent. Public probe passes.
+- **Gap found:** the mock's public front page (Library first, the collection's line as heading, the writers row) and "Read" on book pages have no task; visitors land on the private app's empty Home. Proposed as T069.
