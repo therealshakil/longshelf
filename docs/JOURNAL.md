@@ -965,3 +965,10 @@
 - **Deployed:** app version 2d8f6efe, lookups fba99b94; migration `0007_mirror_identity.sql` applied. Access probe passes.
 - **Private library identity:** one upload (nothing changed, 674 books checked) recorded `Calibre Library` as the private mirror's library. Uploads from any other Calibre library are now refused.
 - **Next for 008:** T001 free-plan checks, T002 mock, T004 resources (owner).
+
+## 2026-12-04: Spec 008 amendment 4 deployed
+
+- **Done:** T064–T068. Both libraries share one writer page; notable works link to Wikipedia; Read more adds VIAF and Open Library.
+- **Fixed on the way:** the leather binding's light and shade became four depth tokens, so the token-only rule passes again.
+- **Checked:** unit tests, typecheck, lint, library e2e, and the writer-page e2e on a mirror build (5 passed).
+- **Deployed:** app version ddac95b7, lookups 231b0026; no migrations. Access probe passes. Existing writers pick up the new links on their next refresh.
