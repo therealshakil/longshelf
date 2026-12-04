@@ -138,8 +138,8 @@ export const AuthorSchema = AuthorRefSchema.extend({
 			title: z.string(),
 			year: z.string().optional(),
 			ownedBookId: z.string().optional(),
-			/** Why a work isn't here yet, in plain words (spec 008 FR-029). */
-			reason: z.string().optional(),
+			/** The work's English Wikipedia article (spec 008 FR-042). */
+			href: z.url({ protocol: /^https$/ }).optional(),
 		}),
 	),
 });

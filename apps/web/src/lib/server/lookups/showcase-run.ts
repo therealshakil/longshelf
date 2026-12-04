@@ -9,8 +9,8 @@ import type { AuthorDetails } from '@longshelf/shared/details';
 import { budgetLeft, BudgetSpent, RUN_BUDGET, SourceResting, type LookupCtx } from './http.ts';
 import { publish, removeAll, type WriterReview } from './publish.ts';
 import { REFRESH_HIT_MS } from './queue.ts';
-import { scanKey, type ShowcaseWriters } from './showcase-writers.ts';
-import { factsByItem, lifeDates, relatedByItem, type WdRelated } from './wikidata.ts';
+import { fingerprint, type ShowcaseWriters } from './showcase-writers.ts';
+import { factsByItem, lifeDates, relatedByItem, writerLinks, type WdRelated } from './wikidata.ts';
 import { fetchPhoto, intro, isFreeLicence, licence } from './wikipedia.ts';
 import { RUN_MS, type RunEnv } from './run.ts';
 
@@ -21,15 +21,10 @@ const RETRY_MS = 86_400_000;
 
 /**
  * What the run stores per writer in `author_detail.details`: the page's fields, plus what can
- * only be settled when the document is built (A2-5): which related writers are in the library,
- * and each work's reason, which moves with the calendar.
+ * only be settled when the document is built (A2-5): which related writers are in the library.
  */
 export interface StoredWriter extends AuthorDetails {
 	relatedFound?: (Pick<WdRelated, 'item' | 'name' | 'article' | 'how'> & { note?: string })[];
-	/** Works with `scan` set match a cleared HathiTrust scan. */
-	bibliography: { title: string; year?: string; scan?: true }[];
-	/** From Wikidata: a work dated after it gets no reason (amendment 3, FR-035). */
-	death?: number;
 }
 
 /** What links a related writer to this one, in plain words. `them` is this writer's surname. */
@@ -98,20 +93,14 @@ export async function runShowcaseLookups(
 		log: env.log
 	};
 	const start = now();
-	// The first run of a new year (UTC) rebuilds the page data even when no writer changed, so
-	// "Free in the US by <year>" moves on 1 January (spec 008 FR-036).
-	const newYear =
-		state.details_sha256 !== null &&
-		state.last_run_at !== null &&
-		new Date(state.last_run_at).getUTCFullYear() < new Date(start).getUTCFullYear();
 	// A changed review list (deployed with this Worker) rebuilds the page data on the next run
 	// (amendment 3, FR-037). Its fingerprint is kept beside the documents in R2.
 	const reviews = Object.fromEntries(
 		Object.entries(env.writers).flatMap(([name, w]) => (w.review ? [[name, w.review]] : []))
 	) as Record<string, WriterReview>;
-	const reviewKey = scanKey(JSON.stringify(reviews));
+	const reviewKey = fingerprint(JSON.stringify(reviews));
 	const reviewSeen = await (await env.bucket.get(REVIEW_MARKER))?.text();
-	let changed = (await forgetGone(db)) || newYear || reviewSeen !== reviewKey;
+	let changed = (await forgetGone(db)) || reviewSeen !== reviewKey;
 
 	const inLibrary = new Set(Object.values(env.writers).map((w) => w.qid));
 	for (const writer of await due(db, env.writers, start)) {
@@ -124,7 +113,7 @@ export async function runShowcaseLookups(
 		// Start a writer only when all of its requests fit, so none is asked twice.
 		if (budgetLeft(ctx) < PER_WRITER) break;
 		try {
-			const details = await lookUp(ctx, writer, env.writers[writer.name].scans, inLibrary);
+			const details = await lookUp(ctx, writer, inLibrary);
 			await write(db, writer.id, { state: 'matched', qid: writer.qid, now: now(), ...details });
 			changed = true;
 		} catch (err) {
@@ -200,18 +189,15 @@ async function due(db: D1Database, writers: ShowcaseWriters, now: number): Promi
 async function lookUp(
 	ctx: LookupCtx,
 	writer: Due,
-	scans: string[],
 	inLibrary: Set<string>
 ): Promise<{ details: StoredWriter; photo?: string }> {
 	const facts = await factsByItem(ctx, writer.qid);
 	const related = await relatedByItem(ctx, writer.qid, inLibrary);
 	const page = facts.article ? await intro(ctx, facts.article) : null;
 
-	const scanned = new Set(scans);
 	const them = surname(writer.name);
 	const details: StoredWriter = {
 		lifeDates: lifeDates(facts),
-		death: facts.death,
 		// A place named after the writer ("Zora Neale Hurston House") is a memorial, not a
 		// place that shaped them: left out.
 		places: facts.places
@@ -219,9 +205,7 @@ async function lookUp(
 			.map(({ year, label, place }) =>
 				year === undefined ? { label, place } : { year: String(year), label, place }
 			),
-		bibliography: facts.works.map((w) =>
-			scanned.has(scanKey(w.title)) ? { ...w, scan: true } : w
-		),
+		bibliography: facts.works,
 		relatedFound: related.map((r) => ({
 			item: r.item,
 			how: r.how,
@@ -229,29 +213,11 @@ async function lookUp(
 			article: r.article,
 			note: tieNote(r, them)
 		})),
-		links: [
-			...(page ? [{ label: 'Wikipedia', href: page.page }] : []),
-			...(facts.ids.loc
-				? [
-						{
-							label: 'Library of Congress',
-							href: `https://id.loc.gov/authorities/names/${facts.ids.loc}.html`
-						}
-					]
-				: []),
-			{ label: 'Wikidata', href: `https://www.wikidata.org/wiki/${writer.qid}` },
-			...(facts.ids.gutenberg
-				? [
-						{
-							label: 'Project Gutenberg',
-							href: `https://www.gutenberg.org/ebooks/author/${facts.ids.gutenberg}`
-						}
-					]
-				: []),
-			...(facts.ids.snac
-				? [{ label: 'SNAC', href: `https://snaccooperative.org/ark:/99166/${facts.ids.snac}` }]
-				: [])
-		]
+		links: writerLinks({
+			item: writer.qid,
+			article: page ? facts.article : undefined,
+			ids: facts.ids
+		})
 	};
 	if (!page) return { details };
 	details.bio = {

@@ -53,7 +53,7 @@ describe("details document", () => {
 				{
 					title: "Mules and Men",
 					year: "1935",
-					reason: "Free in the US by 2031",
+					href: "https://en.wikipedia.org/wiki/Mules_and_Men",
 				},
 			],
 		});
@@ -76,6 +76,9 @@ describe("details document", () => {
 			const links = structuredClone(spec007);
 			Object.assign(links.authors.a1, { links: [{ label: "X", href }] });
 			expect(DetailsDocumentSchema.safeParse(links).success).toBe(false);
+			const works = structuredClone(spec007);
+			Object.assign(works.authors.a1, { bibliography: [{ title: "X", href }] });
+			expect(DetailsDocumentSchema.safeParse(works).success).toBe(false);
 		}
 	});
 });

@@ -6,6 +6,19 @@
  */
 import { sourceFetch, type LookupCtx } from './http.ts';
 
+/** A work, with its English Wikipedia article where it has one (spec 008 FR-042). */
+export type WdWork = { title: string; year?: string; href?: string };
+
+/** Ids for the Read more links (spec 008 FR-043), where Wikidata holds them. */
+export interface WriterIds {
+	loc?: string;
+	gutenberg?: string;
+	snac?: string;
+	viaf?: string;
+	/** Open Library author id (P648), e.g. "OL21594A". */
+	openlibrary?: string;
+}
+
 export interface WdAuthor {
 	item: string;
 	birth?: number;
@@ -13,26 +26,60 @@ export interface WdAuthor {
 	description?: string;
 	/** English Wikipedia article title, e.g. "Jane_Austen". */
 	article?: string;
-	works: { title: string; year?: string }[];
+	works: WdWork[];
+	ids: WriterIds;
 }
 
 export const SPARQL_BATCH = 25;
 const ENDPOINT = 'https://query.wikidata.org/sparql';
 const ENTITY = 'http://www.wikidata.org/entity/';
 const ARTICLE = 'https://en.wikipedia.org/wiki/';
+const ENWIKI = '<https://en.wikipedia.org/>';
 
 /** Values are checked before they reach the query, so it holds IDs and nothing else. */
 const OLID = /^OL\d+A$/;
 const QID = /^Q\d+$/;
 
+export const wikipediaUrl = (article: string) => `${ARTICLE}${encodeURIComponent(article)}`;
+
+/**
+ * Read more, in FR-043's order: Wikipedia, Project Gutenberg, Open Library, Library of Congress,
+ * SNAC, VIAF. Wikidata comes last; the page credits it under the bio instead of listing it.
+ * One helper for both libraries' runs, so their pages link out the same way (FR-039).
+ */
+export function writerLinks(w: { item: string; article?: string; ids: WriterIds }) {
+	const { gutenberg, openlibrary, loc, snac, viaf } = w.ids;
+	const at = (label: string, href: string | false | undefined) => (href ? [{ label, href }] : []);
+	const id = encodeURIComponent;
+	return [
+		...at('Wikipedia', w.article && wikipediaUrl(w.article)),
+		...at(
+			'Project Gutenberg',
+			gutenberg && `https://www.gutenberg.org/ebooks/author/${id(gutenberg)}`
+		),
+		...at(
+			'Open Library',
+			openlibrary && OLID.test(openlibrary) && `https://openlibrary.org/authors/${openlibrary}`
+		),
+		...at('Library of Congress', loc && `https://id.loc.gov/authorities/names/${id(loc)}.html`),
+		...at('SNAC', snac && `https://snaccooperative.org/ark:/99166/${id(snac)}`),
+		...at('VIAF', viaf && `https://viaf.org/viaf/${id(viaf)}`),
+		{ label: 'Wikidata', href: `https://www.wikidata.org/wiki/${w.item}` }
+	];
+}
+
 export function sparql(values: string): string {
-	return `SELECT ?olid ?item (MIN(?b) AS ?birth) (MIN(?d) AS ?death) (SAMPLE(?ds) AS ?desc) (SAMPLE(?a) AS ?article) ?work (SAMPLE(?wl) AS ?workLabel) (MIN(?p) AS ?pub) WHERE {
+	return `SELECT ?olid ?item (MIN(?b) AS ?birth) (MIN(?d) AS ?death) (SAMPLE(?ds) AS ?desc) (SAMPLE(?a) AS ?article) (SAMPLE(?lc) AS ?loc) (SAMPLE(?gb) AS ?gutenberg) (SAMPLE(?sn) AS ?snac) (SAMPLE(?vf) AS ?viaf) ?work (SAMPLE(?wl) AS ?workLabel) (MIN(?p) AS ?pub) (SAMPLE(?wa) AS ?workArticle) WHERE {
 ${values}
 OPTIONAL { ?item wdt:P569 ?b }
 OPTIONAL { ?item wdt:P570 ?d }
 OPTIONAL { ?item schema:description ?ds FILTER(LANG(?ds) = "en") }
-OPTIONAL { ?a schema:about ?item ; schema:isPartOf <https://en.wikipedia.org/> }
-OPTIONAL { ?item wdt:P800 ?work . OPTIONAL { ?work rdfs:label ?wl FILTER(LANG(?wl) = "en") } OPTIONAL { ?work wdt:P577 ?p } }
+OPTIONAL { ?a schema:about ?item ; schema:isPartOf ${ENWIKI} }
+OPTIONAL { ?item wdt:P244 ?lc }
+OPTIONAL { ?item wdt:P1938 ?gb }
+OPTIONAL { ?item wdt:P3430 ?sn }
+OPTIONAL { ?item wdt:P214 ?vf }
+OPTIONAL { ?item wdt:P800 ?work . OPTIONAL { ?work rdfs:label ?wl FILTER(LANG(?wl) = "en") } OPTIONAL { ?work wdt:P577 ?p } OPTIONAL { ?wa schema:about ?work ; schema:isPartOf ${ENWIKI} } }
 } GROUP BY ?olid ?item ?work`;
 }
 
@@ -59,10 +106,7 @@ export function plausibleYear(year: number, birth?: number, death?: number): boo
 
 /** Groups the query's rows into authors, keyed by the Open Library ID or the item. */
 export function parseAuthors(bindings: Binding[]): Map<string, WdAuthor[]> {
-	const items = new Map<
-		string,
-		WdAuthor & { key: string; pubs: Map<string, number | undefined> }
-	>();
+	const items = new Map<string, WdAuthor & { key: string; pubs: Map<string, Pub> }>();
 	for (const b of bindings) {
 		const item = b.item?.value.replace(ENTITY, '');
 		if (!item) continue;
@@ -70,36 +114,48 @@ export function parseAuthors(bindings: Binding[]): Map<string, WdAuthor[]> {
 		const id = `${key} ${item}`;
 		let a = items.get(id);
 		if (!a) {
-			const article = b.article?.value;
 			a = {
 				key,
 				item,
 				birth: yearOf(b.birth?.value),
 				death: yearOf(b.death?.value),
 				description: b.desc?.value,
-				article: article?.startsWith(ARTICLE)
-					? decodeURIComponent(article.slice(ARTICLE.length))
-					: undefined,
+				article: articleTitle(b.article?.value),
 				works: [],
+				ids: {},
 				pubs: new Map()
 			};
+			// The Open Library id the writer was found by is their author page (FR-043).
+			if (b.olid?.value && OLID.test(b.olid.value)) a.ids.openlibrary = b.olid.value;
 			items.set(id, a);
 		}
+		for (const k of ['loc', 'gutenberg', 'snac', 'viaf'] as const) a.ids[k] ??= b[k]?.value;
 		const title = b.workLabel?.value;
-		if (title && !a.pubs.has(title)) a.pubs.set(title, yearOf(b.pub?.value));
+		if (title && !a.pubs.has(title))
+			a.pubs.set(title, {
+				year: yearOf(b.pub?.value),
+				article: articleTitle(b.workArticle?.value)
+			});
 	}
 	const out = new Map<string, WdAuthor[]>();
 	for (const { key, pubs, ...a } of items.values()) {
-		a.works = [...pubs]
-			.sort(([, x], [, y]) => (x ?? Infinity) - (y ?? Infinity))
-			.map(([title, year]) =>
-				year !== undefined && plausibleYear(year, a.birth, a.death)
-					? { title, year: showYear(year) }
-					: { title }
-			);
+		a.works = orderWorks(pubs, a.birth, a.death);
 		out.set(key, [...(out.get(key) ?? []), a]);
 	}
 	return out;
+}
+
+type Pub = { year?: number; article?: string };
+
+/** Oldest first; a year that looks like an edition's is left off (DR-0005). */
+function orderWorks(pubs: Map<string, Pub>, birth?: number, death?: number): WdWork[] {
+	return [...pubs]
+		.sort(([, x], [, y]) => (x.year ?? Infinity) - (y.year ?? Infinity))
+		.map(([title, { year, article }]) => ({
+			title,
+			...(year !== undefined && plausibleYear(year, birth, death) ? { year: showYear(year) } : {}),
+			...(article ? { href: wikipediaUrl(article) } : {})
+		}));
 }
 
 /** "1775–1817 · Author, novelist, writer", the shape the sample authors use. */
@@ -146,8 +202,11 @@ export async function byOpenLibraryIds(
 		if (q && QID.test(q)) viaOl.set(q, id);
 	}
 	if (viaOl.size) {
-		for (const [item, authors] of await query(ctx, byItems([...viaOl.keys()])))
-			found.set(viaOl.get(item)!, authors);
+		for (const [item, authors] of await query(ctx, byItems([...viaOl.keys()]))) {
+			const olid = viaOl.get(item)!;
+			for (const a of authors) a.ids.openlibrary ??= olid;
+			found.set(olid, authors);
+		}
 	}
 	return found;
 }
@@ -171,9 +230,8 @@ export interface WdWriter {
 	description?: string;
 	article?: string;
 	places: WdPlace[];
-	works: { title: string; year?: string }[];
-	/** Library of Congress, Project Gutenberg author and SNAC ids, where held. */
-	ids: { loc?: string; gutenberg?: string; snac?: string };
+	works: WdWork[];
+	ids: WriterIds;
 }
 
 export interface WdRelated {
@@ -205,7 +263,7 @@ const checkedItem = (qid: string) => {
 
 export function factsQuery(qid: string): string {
 	const item = checkedItem(qid);
-	return `SELECT ?kind ?v ?vLabel ?when WHERE {
+	return `SELECT ?kind ?v ?vLabel ?when ?a WHERE {
 { ${item} wdt:P569 ?when . BIND("birth" AS ?kind) }
 UNION { ${item} wdt:P570 ?when . BIND("death" AS ?kind) }
 UNION { ${item} wdt:P19 ?v . BIND("Born" AS ?kind) }
@@ -215,10 +273,12 @@ UNION { ${item} p:P551 ?s . ?s ps:P551 ?v . OPTIONAL { ?s pq:P580 ?when } BIND("
 UNION { ${item} wdt:P244 ?v . BIND("loc" AS ?kind) }
 UNION { ${item} wdt:P1938 ?v . BIND("gutenberg" AS ?kind) }
 UNION { ${item} wdt:P3430 ?v . BIND("snac" AS ?kind) }
+UNION { ${item} wdt:P214 ?v . BIND("viaf" AS ?kind) }
+UNION { ${item} wdt:P648 ?v . FILTER(REGEX(?v, "^OL[0-9]+A$")) BIND("openlibrary" AS ?kind) }
 UNION { ?v schema:about ${item} ; schema:isPartOf <https://en.wikipedia.org/> . BIND("article" AS ?kind) }
 UNION { ${item} schema:description ?v FILTER(LANG(?v) = "en") BIND("desc" AS ?kind) }
-UNION { ${item} wdt:P800 ?v . FILTER NOT EXISTS { ?v wdt:P31 wd:Q133492 } OPTIONAL { ?v wdt:P577 ?when } BIND("notable" AS ?kind) }
-UNION { { SELECT ?v (MIN(?pd) AS ?when) WHERE { ?v wdt:P50 ${item} . ?v wdt:P577 ?pd . FILTER NOT EXISTS { ?v wdt:P629 [] } FILTER NOT EXISTS { ?v wdt:P31 wd:Q13442814 } FILTER NOT EXISTS { ?v wdt:P31 wd:Q133492 } } GROUP BY ?v LIMIT ${WORKS_LIMIT} } BIND("work" AS ?kind) }
+UNION { ${item} wdt:P800 ?v . FILTER NOT EXISTS { ?v wdt:P31 wd:Q133492 } OPTIONAL { ?v wdt:P577 ?when } OPTIONAL { ?a schema:about ?v ; schema:isPartOf ${ENWIKI} } BIND("notable" AS ?kind) }
+UNION { { SELECT ?v (MIN(?pd) AS ?when) WHERE { ?v wdt:P50 ${item} . ?v wdt:P577 ?pd . FILTER NOT EXISTS { ?v wdt:P629 [] } FILTER NOT EXISTS { ?v wdt:P31 wd:Q13442814 } FILTER NOT EXISTS { ?v wdt:P31 wd:Q133492 } } GROUP BY ?v LIMIT ${WORKS_LIMIT} } OPTIONAL { ?a schema:about ?v ; schema:isPartOf ${ENWIKI} } BIND("work" AS ?kind) }
 SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
 }`;
 }
@@ -257,8 +317,8 @@ const unnamed = (label: string | undefined) => !label || QID.test(label);
 
 export function parseFacts(qid: string, bindings: Binding[]): WdWriter {
 	const w: WdWriter = { item: qid, places: [], works: [], ids: {} };
-	const notable = new Map<string, number | undefined>();
-	const dated = new Map<string, number | undefined>();
+	const notable = new Map<string, Pub>();
+	const dated = new Map<string, Pub>();
 	const seenPlace = new Set<string>();
 	for (const b of bindings) {
 		const kind = b.kind?.value;
@@ -269,7 +329,14 @@ export function parseFacts(qid: string, bindings: Binding[]): WdWriter {
 		else if (kind === 'death') w.death ??= when;
 		else if (kind === 'desc') w.description ??= v;
 		else if (kind === 'article') w.article ??= articleTitle(v);
-		else if (kind === 'loc' || kind === 'gutenberg' || kind === 'snac') w.ids[kind] ??= v;
+		else if (
+			kind === 'loc' ||
+			kind === 'gutenberg' ||
+			kind === 'snac' ||
+			kind === 'viaf' ||
+			kind === 'openlibrary'
+		)
+			w.ids[kind] ??= v;
 		else if (kind === 'Born' || kind === 'Died' || kind === 'Studied' || kind === 'Lived') {
 			if (unnamed(label) || seenPlace.has(`${kind} ${label}`)) continue;
 			seenPlace.add(`${kind} ${label}`);
@@ -277,7 +344,8 @@ export function parseFacts(qid: string, bindings: Binding[]): WdWriter {
 		} else if ((kind === 'notable' || kind === 'work') && !unnamed(label)) {
 			const into = kind === 'notable' ? notable : dated;
 			const prev = into.get(label!);
-			into.set(label!, prev === undefined ? when : Math.min(prev, when ?? prev));
+			const year = prev?.year === undefined ? when : Math.min(prev.year, when ?? prev.year);
+			into.set(label!, { year, article: prev?.article ?? articleTitle(b.a?.value) });
 		}
 	}
 	for (const p of w.places) {
@@ -294,14 +362,8 @@ export function parseFacts(qid: string, bindings: Binding[]): WdWriter {
 		.sort((a, b) => at(a) - at(b))
 		.slice(0, Math.max(0, PLACES_LIMIT - ends.length));
 	w.places = [...ends, ...middle].sort((a, b) => at(a) - at(b));
-	for (const [title, year] of dated) if (!notable.has(title)) notable.set(title, year);
-	w.works = [...notable]
-		.sort(([, x], [, y]) => (x ?? Infinity) - (y ?? Infinity))
-		.map(([title, year]) =>
-			year !== undefined && plausibleYear(year, w.birth, w.death)
-				? { title, year: showYear(year) }
-				: { title }
-		);
+	for (const [title, pub] of dated) if (!notable.has(title)) notable.set(title, pub);
+	w.works = orderWorks(notable, w.birth, w.death);
 	return w;
 }
 

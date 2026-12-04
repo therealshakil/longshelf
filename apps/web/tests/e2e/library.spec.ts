@@ -7,7 +7,7 @@ test.describe('Library', () => {
 		await page.goto('/library');
 		await expect(page.getByRole('tab')).toHaveText([
 			'Recently added',
-			'Authors',
+			'Writers',
 			'Genres',
 			'Collections',
 			'News & magazines',
@@ -25,7 +25,7 @@ test.describe('Library', () => {
 		page
 	}) => {
 		await page.goto('/library', { waitUntil: 'networkidle' }); // tabs need the page's script
-		await page.getByRole('tab', { name: 'Authors' }).click();
+		await page.getByRole('tab', { name: 'Writers' }).click();
 		await expect(page).toHaveURL(/\?tab=authors$/);
 		await page.keyboard.press('ArrowRight');
 		await expect(page.getByRole('tab', { name: 'Genres' })).toHaveAttribute(
@@ -43,7 +43,7 @@ test.describe('Library', () => {
 		page
 	}) => {
 		await page.goto('/library?tab=authors');
-		await page.getByRole('link', { name: /Jane Austen/ }).click();
+		await page.getByRole('tabpanel').getByRole('link', { name: /Jane Austen/ }).click();
 		await expect(page.getByRole('heading', { level: 1 })).toHaveText('Jane Austen');
 		await page.getByRole('link', { name: 'Pride and Prejudice' }).first().click();
 		await expect(page.getByRole('heading', { level: 1 })).toHaveText('Pride and Prejudice');
@@ -75,9 +75,9 @@ test.describe('Library', () => {
 		const context = await browser.newContext({ baseURL, javaScriptEnabled: false });
 		const page = await context.newPage();
 		await page.goto('/library');
-		await page.getByRole('tab', { name: 'Authors' }).click();
+		await page.getByRole('tab', { name: 'Writers' }).click();
 		await expect(page).toHaveURL(/\?tab=authors$/);
-		await expect(page.getByRole('tab', { name: 'Authors' })).toHaveAttribute(
+		await expect(page.getByRole('tab', { name: 'Writers' })).toHaveAttribute(
 			'aria-selected',
 			'true'
 		);

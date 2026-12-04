@@ -43,28 +43,6 @@ export interface ShowcaseBuild {
 	reviews?: Record<string, WriterReview>;
 }
 
-/**
- * Why a work isn't in the public library yet (spec 008 FR-029, A2-5). US rule (DR-0011): a work
- * first published in year Y is public domain from 1 January of Y + 96 (Y from 1931 to 1977;
- * earlier ones already are). "By" because a work whose copyright wasn't renewed can be free
- * sooner. A year after the writer's death is almost always a reprint, a collection or a
- * posthumous first edition, which the year alone can't settle: no reason (amendment 3, FR-035).
- * Published in 1978 or later in the writer's life, the term runs from their death.
- */
-export function notHereReason(
-	year: string | undefined,
-	scan: boolean,
-	nowYear: number,
-	death?: number
-): string | undefined {
-	if (scan) return 'A scan, waiting to be made readable';
-	const y = year && /^\d{4}$/.test(year) ? Number(year) : undefined;
-	if (y !== undefined && death !== undefined && y > death) return undefined;
-	if (y === undefined || y + 96 <= nowYear) return 'No free edition found yet';
-	if (y <= 1977) return `Free in the US by ${y + 96}`;
-	return 'Still in copyright';
-}
-
 const same = (list: string[] | undefined) => {
 	const set = new Set(list?.map((s) => s.toLowerCase()));
 	return (s: string) => set.has(s.toLowerCase());
@@ -77,16 +55,14 @@ const TIE_ORDER = ['coauthor', 'teacher', 'student', 'influencedBy', 'influenced
  * "age isn't the important factor, it is not a list of contemporaries"). Related writers are
  * direct ties first (wrote a work together, teacher or student, influence either way), in the
  * library or beyond it; a shared movement only fills the library places left, writers with the
- * most books here first. Pinned writers lead; hidden ones go. Then every work gets its reason
- * (the page shows reasons only for works not in the library).
+ * most books here first. Pinned writers lead; hidden ones go, and so do hidden works.
  */
 export function showcaseEntry(
 	stored: StoredWriter,
 	library: Map<string, { authorId: string; books: number }>,
-	nowYear: number,
 	review: WriterReview = {}
 ): AuthorDetails {
-	const { relatedFound = [], bibliography, places, lifeDates, death, ...rest } = stored;
+	const { relatedFound = [], bibliography, places, lifeDates, ...rest } = stored;
 	const hiddenRelated = same(review.related);
 	const hiddenPlace = same(review.places);
 	const hiddenWork = same(review.works);
@@ -126,12 +102,7 @@ export function showcaseEntry(
 		...(life ? { lifeDates: life } : {}),
 		...(shownPlaces?.length ? { places: shownPlaces } : {}),
 		...(related.length ? { related } : {}),
-		bibliography: bibliography
-			.filter((w) => !hiddenWork(w.title))
-			.map(({ scan, ...w }) => {
-				const reason = notHereReason(w.year, Boolean(scan), nowYear, death);
-				return reason ? { ...w, reason } : w;
-			})
+		bibliography: bibliography.filter((w) => !hiddenWork(w.title))
 	};
 }
 
@@ -181,14 +152,12 @@ export async function buildDocument(
 		for (const r of items.results)
 			library.set(r.wikidata, { authorId: r.author_id, books: books.get(r.author_id) ?? 0 });
 	}
-	const nowYear = new Date(now).getUTCFullYear();
 	for (const r of authors.results) {
 		const parsed = JSON.parse(r.details) as AuthorDetails | StoredWriter;
 		const details = opts.showcase
 			? showcaseEntry(
 					parsed as StoredWriter,
 					library,
-					nowYear,
 					opts.showcase.reviews?.[names.get(r.author_id) ?? '']
 				)
 			: (parsed as AuthorDetails);

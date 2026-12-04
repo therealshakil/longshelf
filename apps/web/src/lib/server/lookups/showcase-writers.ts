@@ -1,30 +1,23 @@
 /**
  * The public library's reviewed writers (spec 008 amendment 2, FR-026, A2-2): Calibre author name
- * to Wikidata item, from `docs/showcase/writers.csv`, plus each writer's HathiTrust scans from
- * `docs/showcase/first-release.csv` for the "not here yet" reasons (A2-5). Only checked rows count.
+ * to Wikidata item, from `docs/showcase/writers.csv`, with the owner's checked review rows
+ * (amendment 3). Only checked rows count.
  */
-import { titleKey } from '@longshelf/shared/library/bibliography';
 import type { WriterReview } from './publish.ts';
 
 export interface ShowcaseWriter {
 	qid: string;
-	/**
-	 * The writer's cleared HathiTrust scans, waiting for a later batch, as `scanKey`s. Only ever
-	 * compared, never shown, so fingerprints are enough and keep the titles' words out of the file.
-	 */
-	scans: string[];
 	/** What the owner has checked to hide from, or pin on, this writer's page. */
 	review?: WriterReview;
 }
 
 /**
- * A fingerprint of the work a title names: FNV-1a (32 bits, hex) of the shared `titleKey`, so
- * "The captain's daughter / by A. Pushkin" and "The Captain's Daughter" match. The same in Node
- * and the Worker, with no async crypto.
+ * FNV-1a (32 bits, hex) of a text: tells the run the review list changed. The same in Node and
+ * the Worker, with no async crypto.
  */
-export function scanKey(title: string): string {
+export function fingerprint(text: string): string {
 	let h = 0x811c9dc5;
-	for (const byte of new TextEncoder().encode(titleKey(title))) {
+	for (const byte of new TextEncoder().encode(text)) {
 		h ^= byte;
 		h = Math.imul(h, 0x01000193) >>> 0;
 	}
@@ -92,26 +85,13 @@ export function parseReviews(csv: string): Record<string, WriterReview> {
 	return out;
 }
 
-export function buildShowcaseWriters(
-	writersCsv: string,
-	releaseCsv: string,
-	reviewCsv = ''
-): ShowcaseWriters {
+export function buildShowcaseWriters(writersCsv: string, reviewCsv = ''): ShowcaseWriters {
 	const reviews = reviewCsv ? parseReviews(reviewCsv) : {};
-	const scans = new Map<string, string[]>();
-	for (const r of parseCsv(releaseCsv)) {
-		if (r.source !== 'HathiTrust' || !r.batch.startsWith('later')) continue;
-		const list = scans.get(r.author) ?? [];
-		const key = scanKey(r.title);
-		if (!list.includes(key)) list.push(key);
-		scans.set(r.author, list);
-	}
 	const out: ShowcaseWriters = {};
 	for (const r of parseCsv(writersCsv).sort((a, b) => a.author.localeCompare(b.author, 'en'))) {
 		if (!r.checked.trim() || !QID.test(r.qid)) continue;
 		out[r.author] = {
 			qid: r.qid,
-			scans: (scans.get(r.author) ?? []).sort(),
 			...(reviews[r.author] ? { review: reviews[r.author] } : {})
 		};
 	}

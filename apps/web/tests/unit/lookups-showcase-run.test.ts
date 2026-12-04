@@ -6,9 +6,8 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { DetailsDocumentSchema } from '@longshelf/shared/details';
 import fixtures from '../../src/lib/server/lookups/fixtures/showcase.json' with { type: 'json' };
-import { notHereReason } from '../../src/lib/server/lookups/publish.ts';
 import { runShowcaseLookups, surname } from '../../src/lib/server/lookups/showcase-run.ts';
-import { scanKey, type ShowcaseWriters } from '../../src/lib/server/lookups/showcase-writers.ts';
+import type { ShowcaseWriters } from '../../src/lib/server/lookups/showcase-writers.ts';
 import { mirrorEnv } from './mirror-env.ts';
 
 vi.setConfig({ testTimeout: 60_000 });
@@ -24,12 +23,9 @@ afterAll(() => env?.dispose());
 beforeEach(() => env.reset());
 
 const WRITERS: ShowcaseWriters = {
-	'Zora Neale Hurston': {
-		qid: 'Q220480',
-		scans: [scanKey('Mules and men / by Zora Neale Hurston')]
-	},
-	'Israel Campbell': { qid: 'Q126183287', scans: [] },
-	'Langston Hughes': { qid: 'Q188093', scans: [] }
+	'Zora Neale Hurston': { qid: 'Q220480' },
+	'Israel Campbell': { qid: 'Q126183287' },
+	'Langston Hughes': { qid: 'Q188093' }
 };
 
 const BOOKS = [
@@ -158,7 +154,7 @@ describe('runShowcaseLookups', () => {
 		expect(r.log.some((u) => u.includes('Someone'))).toBe(false);
 	});
 
-	it('builds the page: long bio with its article and licence, places, related writers, reasons', async () => {
+	it('builds the page: long bio with its article and licence, places, related writers, works and links', async () => {
 		await seed();
 		const r = runner();
 		for (let i = 0; i < 3; i++) {
@@ -188,16 +184,16 @@ describe('runShowcaseLookups', () => {
 		// Amendment 3, FR-034: movement peers only from the library, never beyond it.
 		expect(z.related?.some((x) => x.href && x.note === 'Harlem Renaissance')).toBe(false);
 		const work = (title: string) => z.bibliography.find((w) => w.title === title);
-		expect(work("Jonah's Gourd Vine")?.reason).toBe('Free in the US by 2030');
-		expect(work('Mules and Men')?.reason).toBe('A scan, waiting to be made readable');
-		// FR-035: dated after her death (1960), so a reprint or collection: no reason.
-		expect(work('Spunk')).toEqual({ title: 'Spunk', year: '1985' });
+		// Amendment 4, FR-042: works carry no reason, only their year and article where known.
+		expect(work("Jonah's Gourd Vine")).toEqual({ title: "Jonah's Gourd Vine", year: '1934' });
+		expect(z.bibliography.some((w) => 'reason' in w)).toBe(false);
+		// FR-043's order; Wikidata last, credited under the bio rather than listed.
 		expect(z.links?.map((l) => l.label)).toEqual([
 			'Wikipedia',
-			'Library of Congress',
-			'Wikidata',
 			'Project Gutenberg',
-			'SNAC'
+			'Library of Congress',
+			'SNAC',
+			'Wikidata'
 		]);
 
 		const c = (await currentDocument()).authors['a-campbell'];
@@ -241,28 +237,6 @@ describe('runShowcaseLookups', () => {
 		expect(z.lifeDates).toBe('1891–1960');
 	});
 
-	it('rebuilds the page data on 1 January, so "Free in the US by" moves with the year', async () => {
-		await seed();
-		const r = runner();
-		for (let i = 0; i < 3; i++) {
-			await r.run();
-			r.tick(5 * 60_000);
-		}
-		const poker = async () =>
-			(await currentDocument()).authors['a-hurston'].bibliography.find((w) => w.title === 'Poker!');
-		expect((await poker())?.reason).toBe('Free in the US by 2027');
-
-		r.tick(Date.parse('2026-12-31T23:58:00Z') - Date.parse('2026-12-01T12:15:00Z'));
-		const before = r.log.length;
-		await r.run();
-		expect((await poker())?.reason).toBe('Free in the US by 2027');
-
-		r.tick(5 * 60_000);
-		await r.run();
-		expect(r.log.length).toBe(before);
-		expect((await poker())?.reason).toBe('No free edition found yet');
-	});
-
 	it('asks nothing again until a refresh is due', async () => {
 		await seed();
 		const r = runner();
@@ -274,28 +248,6 @@ describe('runShowcaseLookups', () => {
 		r.tick(30 * 86_400_000);
 		await r.run();
 		expect(r.log.length).toBe(before);
-	});
-});
-
-describe('not here yet (FR-029)', () => {
-	it.each([
-		['1930', false, 'No free edition found yet'],
-		['1931', false, 'Free in the US by 2027'],
-		['1977', false, 'Free in the US by 2073'],
-		['1978', false, 'Still in copyright'],
-		[undefined, false, 'No free edition found yet'],
-		['1935', true, 'A scan, waiting to be made readable']
-	])('%s, scan %s: %s', (year, scan, reason) => {
-		expect(notHereReason(year, scan, 2026)).toBe(reason);
-	});
-
-	it('moves with the calendar: a 1931 book is free in 2027', () => {
-		expect(notHereReason('1931', false, 2027)).toBe('No free edition found yet');
-	});
-
-	it('gives no reason for a year after the writer died (amendment 3, FR-035)', () => {
-		expect(notHereReason('1985', false, 2026, 1960)).toBeUndefined();
-		expect(notHereReason('1960', false, 2026, 1960)).toBe('Free in the US by 2056');
 	});
 });
 

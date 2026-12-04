@@ -1,1430 +1,365 @@
 {
 	"Addie W. Hunton": {
-		"qid": "Q28828512",
-		"scans": []
+		"qid": "Q28828512"
 	},
 	"Alexander Crummell": {
-		"qid": "Q1766103",
-		"scans": ["897ba6e7", "e28d31ce", "ec238058", "f82ebb60"]
+		"qid": "Q1766103"
 	},
 	"Alexander Pushkin": {
-		"qid": "Q7200",
-		"scans": [
-			"041fbde5",
-			"05f10099",
-			"06957e32",
-			"08062d98",
-			"08581ab5",
-			"16a3db8f",
-			"18072e19",
-			"194b6b8f",
-			"1a7619b1",
-			"1be62693",
-			"1de756e1",
-			"2088215a",
-			"20c97eb2",
-			"21867062",
-			"23b3ee76",
-			"23b4db67",
-			"2791a91c",
-			"285cb87a",
-			"28e619bc",
-			"2a198aff",
-			"2aebebb5",
-			"3117582d",
-			"31d0be0b",
-			"34427cb8",
-			"3445d8f6",
-			"34b360ea",
-			"352d3de9",
-			"367d5632",
-			"36e305b0",
-			"37fc181a",
-			"3ee71004",
-			"3f92187b",
-			"40080235",
-			"42160e44",
-			"42ed2e48",
-			"4382b1d9",
-			"440af776",
-			"45536286",
-			"4554bb7f",
-			"46f79051",
-			"491b4a05",
-			"4c4a08e7",
-			"5091078d",
-			"5271c5c8",
-			"530dd265",
-			"5468b408",
-			"54efd4b5",
-			"5616460c",
-			"57fa0aab",
-			"5d46b56e",
-			"5d6b3c3b",
-			"5e833408",
-			"613e20a1",
-			"61a21b15",
-			"669dfea7",
-			"674f1f2d",
-			"69231b84",
-			"6938e74f",
-			"6b0f7561",
-			"6f2705dd",
-			"7055234e",
-			"71cfd7bb",
-			"7289f06e",
-			"777a2257",
-			"78378e04",
-			"78fb4e33",
-			"791b2d0b",
-			"79378f97",
-			"79ee4cb5",
-			"7aeb6214",
-			"7f035b66",
-			"803525b8",
-			"839a5ab2",
-			"84ec619a",
-			"851b3594",
-			"8530baa3",
-			"888caebb",
-			"89d031ca",
-			"90be7046",
-			"91debe6c",
-			"9296e91f",
-			"95249ab9",
-			"954d19f9",
-			"95691207",
-			"95846d87",
-			"965ac84c",
-			"98100a23",
-			"9c2f04f0",
-			"9f0ab9e4",
-			"a0963bc0",
-			"a1159e8b",
-			"a1626871",
-			"aaeef175",
-			"b2094cac",
-			"b4b6b5e1",
-			"b76b4deb",
-			"c0931593",
-			"c0a6e22c",
-			"c70afb93",
-			"c802805c",
-			"cbe1f088",
-			"cd551468",
-			"cd56bbb4",
-			"cf7aa599",
-			"d1a75df6",
-			"d2b0680a",
-			"d37ccd9c",
-			"d3e3e431",
-			"d49699a8",
-			"d6af0f66",
-			"d88f7ca3",
-			"d94a2b0b",
-			"db3a4395",
-			"e35b7b16",
-			"e3c308ad",
-			"e49f2d00",
-			"e5554277",
-			"e6380bda",
-			"e657076a",
-			"e779233c",
-			"e8bb6c06",
-			"e94f7e96",
-			"eccbb682",
-			"f0fa3eba",
-			"f180c12b",
-			"fc492325",
-			"fc7bc099",
-			"fcf51029"
-		]
+		"qid": "Q7200"
 	},
 	"Alexandre Dumas (fils)": {
-		"qid": "Q169150",
-		"scans": [
-			"01458112",
-			"015c4b06",
-			"02dea0f7",
-			"06f818ae",
-			"08f4bfd3",
-			"097a5d8f",
-			"098eec29",
-			"0a8cc4e6",
-			"0e073d49",
-			"163d69d2",
-			"1c832e75",
-			"1ccfd5e3",
-			"2d5842ab",
-			"2fa24338",
-			"31054b67",
-			"360d4c18",
-			"36ce7f44",
-			"3772bd7a",
-			"38663afb",
-			"390a9225",
-			"3bd4224b",
-			"3cab42a3",
-			"3face7cd",
-			"402413cb",
-			"45248b81",
-			"4578de5f",
-			"4915afb0",
-			"4c78f875",
-			"4d59a169",
-			"4d6e2fe0",
-			"55f5da1d",
-			"582840e6",
-			"5bf424d2",
-			"5d841599",
-			"5f85e28e",
-			"5fadcc9d",
-			"63afff52",
-			"65134161",
-			"65a863fe",
-			"683b3c28",
-			"687594f5",
-			"69252e9e",
-			"6ab42182",
-			"6b1004a7",
-			"6b11d73f",
-			"6b3a91c4",
-			"6bedef79",
-			"6f159549",
-			"6fee8ace",
-			"7b23dc94",
-			"7c942856",
-			"80937cbb",
-			"81aa6663",
-			"82bb9b30",
-			"83090104",
-			"840f13c9",
-			"841e6d70",
-			"85e456a1",
-			"86758fa2",
-			"86c31706",
-			"87c1fb93",
-			"8992dbe0",
-			"8a3f66f0",
-			"8acd43f2",
-			"8adbf75c",
-			"8b1760a0",
-			"8f7227c6",
-			"939e9400",
-			"93ba382b",
-			"9420407f",
-			"94e8c398",
-			"952c8997",
-			"9658668f",
-			"9c56dce2",
-			"a39090c1",
-			"a4fcc050",
-			"a686ea87",
-			"a6c2a3a4",
-			"ab6ba20e",
-			"ac4d2e1b",
-			"aed63cc3",
-			"b36196b9",
-			"b85d9bef",
-			"ba72f9dd",
-			"bafeeb1f",
-			"bd688956",
-			"c26ae842",
-			"c4288232",
-			"c9c839d1",
-			"cb67116f",
-			"cdedc18f",
-			"ce5697b3",
-			"d2876dc2",
-			"d29e9cb3",
-			"d8bddb1d",
-			"dc4f6221",
-			"dde278ac",
-			"ddf1704b",
-			"de7aa8c9",
-			"df09956b",
-			"dfdebce4",
-			"e1ded7d3",
-			"e39916e1",
-			"e7262f6e",
-			"e7552276",
-			"ea6f913f",
-			"ee6d2737",
-			"ef952ed1",
-			"f0830b52",
-			"f2f3e00b",
-			"f3e0c86d",
-			"f5f3f058",
-			"f906b412",
-			"fdb73389",
-			"fed1b5cf"
-		]
+		"qid": "Q169150"
 	},
 	"Alexandre Dumas (père)": {
-		"qid": "Q38337",
-		"scans": [
-			"00a021db",
-			"00bfc065",
-			"01394542",
-			"02d72d5a",
-			"02f0fde6",
-			"032d013b",
-			"03ff965c",
-			"044cacaf",
-			"05a14954",
-			"063691c9",
-			"06c697f1",
-			"06fa5971",
-			"0867ac0c",
-			"086d9fda",
-			"08d796de",
-			"095320b8",
-			"09960be4",
-			"0a124849",
-			"0ad10dd4",
-			"0b04e82f",
-			"0b0508c7",
-			"0ba26c17",
-			"0ba64c7d",
-			"0bc3189d",
-			"0be50020",
-			"0c0038c2",
-			"0c9812ee",
-			"0ce1d512",
-			"0d7945fe",
-			"0e4c00db",
-			"0e75aec4",
-			"0ef4adc1",
-			"0ef4e90b",
-			"0f58cafe",
-			"102a7c68",
-			"104dff82",
-			"104e903f",
-			"115094fc",
-			"11872829",
-			"121c2b37",
-			"13a41a10",
-			"145bf271",
-			"149a2ca6",
-			"155d008b",
-			"156eed00",
-			"158cebcf",
-			"1629c770",
-			"16680320",
-			"16be4453",
-			"17159a6c",
-			"1715eaf6",
-			"175ca2c4",
-			"17809641",
-			"1802d7ce",
-			"19bd706a",
-			"19d4dba5",
-			"1a775f68",
-			"1a950669",
-			"1a9a8cbd",
-			"1b0978ae",
-			"1ba00885",
-			"1bc230cb",
-			"1c69a8e5",
-			"1ce21d83",
-			"1cebecfd",
-			"1d946ae2",
-			"1daf8937",
-			"1dfa7647",
-			"1e266a88",
-			"1e51a39c",
-			"1e6edb05",
-			"1e805db4",
-			"1f1371d0",
-			"2105c898",
-			"21509bac",
-			"216547f4",
-			"220d9378",
-			"227393ee",
-			"230da555",
-			"235d94c4",
-			"237ca286",
-			"238ecf44",
-			"23ab9e84",
-			"23b99e54",
-			"23c6accf",
-			"23e0f689",
-			"2464e4be",
-			"24bee4d0",
-			"255d0533",
-			"25c26161",
-			"25fe2dd8",
-			"26564f38",
-			"268f32e3",
-			"26b78e01",
-			"26df1e2d",
-			"26faceac",
-			"2738fb90",
-			"27488d63",
-			"278610bc",
-			"27a214a0",
-			"27d060d7",
-			"285e8326",
-			"28664caa",
-			"289a1a90",
-			"2900eb15",
-			"29275dd0",
-			"2acbe4ac",
-			"2adef4df",
-			"2ae24275",
-			"2b101632",
-			"2b5a5b66",
-			"2cdc487c",
-			"2e004049",
-			"2e4a448b",
-			"2e7ccd19",
-			"2e91fb98",
-			"2f0b09b0",
-			"2f23de89",
-			"3039d294",
-			"30a0de60",
-			"30ddaad4",
-			"30e51639",
-			"3170b31c",
-			"3228daca",
-			"3247f1cd",
-			"3266c043",
-			"327cef04",
-			"3295c342",
-			"32a82078",
-			"32b2d6d6",
-			"32cdf76d",
-			"3373c3d9",
-			"33d26745",
-			"33d8d12b",
-			"3420c0b8",
-			"349e26b2",
-			"354fd67e",
-			"35ced5ad",
-			"36cfe02a",
-			"36ee397f",
-			"374c1949",
-			"37567e81",
-			"3917c32f",
-			"392968df",
-			"39436233",
-			"39971bf6",
-			"39ec15aa",
-			"3a352e72",
-			"3a8263db",
-			"3a875204",
-			"3b17d0e8",
-			"3b232940",
-			"3c13e0af",
-			"3c4861b7",
-			"3c79d40d",
-			"3cdd5a62",
-			"3dbc2914",
-			"3de247fb",
-			"3f24416e",
-			"3f3d9776",
-			"401be671",
-			"408cfb6f",
-			"413ffe8f",
-			"414b3877",
-			"431da83d",
-			"4322f369",
-			"4390f6ab",
-			"4399785f",
-			"44226169",
-			"44812b1b",
-			"448fe82d",
-			"44f47aeb",
-			"456dc145",
-			"460ceadb",
-			"46c7816e",
-			"46fb23ef",
-			"47656405",
-			"48c9bca5",
-			"4a1e9720",
-			"4a71108e",
-			"4a74b05c",
-			"4b05774d",
-			"4bc3dfa4",
-			"4c0b64be",
-			"4d1783db",
-			"4d6e2fe0",
-			"4dcd2492",
-			"4e3ee1e3",
-			"4ea5e35b",
-			"501360ce",
-			"50a6818c",
-			"528e1caf",
-			"52a7046e",
-			"52a86546",
-			"53159a45",
-			"53ef87f4",
-			"541fe3a9",
-			"5426f023",
-			"54339701",
-			"546db096",
-			"5482729f",
-			"555f4ca9",
-			"55da551e",
-			"565413df",
-			"568f4ba4",
-			"56bef188",
-			"56c8bd44",
-			"5756facd",
-			"5759ba41",
-			"5769ff52",
-			"57fc3b67",
-			"58338988",
-			"58c3a81f",
-			"5ae023a6",
-			"5b98068c",
-			"5c519e0e",
-			"5d8d93e5",
-			"5e07d9eb",
-			"5eed8987",
-			"5f11c413",
-			"5f5c0182",
-			"601aa0eb",
-			"6052b850",
-			"60c47e04",
-			"60df8140",
-			"62ad4f81",
-			"642b9a0d",
-			"6453f340",
-			"649e70df",
-			"65703068",
-			"66c56e7b",
-			"6794ce6e",
-			"69022b08",
-			"6953101d",
-			"6bd0f036",
-			"6be3c6fb",
-			"6cf46a88",
-			"6d7f4535",
-			"6e36bf90",
-			"6ea78ea1",
-			"6ed377c2",
-			"6fda6669",
-			"6ff5977b",
-			"70039370",
-			"717cc77e",
-			"72fb2e3e",
-			"7319e69e",
-			"732416b1",
-			"73ddafc2",
-			"73eb297c",
-			"745bcc9a",
-			"74c6be3d",
-			"752a0aa8",
-			"7541fc1c",
-			"75813579",
-			"75a2884c",
-			"75e8567d",
-			"7617eb82",
-			"76673393",
-			"76f7caf5",
-			"77ab06bd",
-			"77b90fff",
-			"78083ef8",
-			"78355045",
-			"787d8f53",
-			"78a874d3",
-			"78a8b3c6",
-			"7972cd20",
-			"7ad72624",
-			"7b0aac0a",
-			"7b43e92f",
-			"7ba9069a",
-			"7bfaf61d",
-			"7ca87b1f",
-			"7cf25696",
-			"7d532731",
-			"7dbcd911",
-			"7dbe2176",
-			"7dcd65e1",
-			"7e2da61f",
-			"7e486d1a",
-			"7f735296",
-			"7fe1b18d",
-			"801d4e9d",
-			"80a1b217",
-			"80c4bdbb",
-			"80daa746",
-			"811c9dc5",
-			"81302222",
-			"81fc26a9",
-			"83a32de2",
-			"83a7e2e1",
-			"84379fd7",
-			"8437a9ff",
-			"852aa490",
-			"853d78a1",
-			"8546d26c",
-			"85fff54f",
-			"8669c468",
-			"86b21457",
-			"88991320",
-			"88a07958",
-			"894a3e35",
-			"89771021",
-			"8a080290",
-			"8ac09531",
-			"8ac45d34",
-			"8c15bdd7",
-			"8d8b9048",
-			"8e08fdb9",
-			"8e86e0ac",
-			"8fb2b005",
-			"90900efa",
-			"90a57dce",
-			"90af983b",
-			"9113583d",
-			"91c04169",
-			"91e3f643",
-			"93228b3b",
-			"939a34d1",
-			"93a9d38b",
-			"93b5194b",
-			"94c724a4",
-			"95d69f9e",
-			"95d9319b",
-			"95d9478a",
-			"9629fa23",
-			"96b7ba78",
-			"9758bc71",
-			"97664961",
-			"9806ec17",
-			"99351485",
-			"997c0f0b",
-			"9a14d666",
-			"9a265704",
-			"9ac2a332",
-			"9b01f84f",
-			"9b3e423c",
-			"9b6454fa",
-			"9b97bc3b",
-			"9b9892e8",
-			"9c52eb78",
-			"9c56e4d6",
-			"9c72fe3b",
-			"9cc2f30f",
-			"9d42d6de",
-			"9da14195",
-			"9db7aee7",
-			"9dcff8c0",
-			"9eb72372",
-			"9edc1ebd",
-			"9f3e48e7",
-			"9f8b08bc",
-			"9faaa595",
-			"a08f710f",
-			"a102563d",
-			"a15e0491",
-			"a2817adf",
-			"a2a60146",
-			"a2c9bfd9",
-			"a2dc18cc",
-			"a386b31d",
-			"a42e6e7b",
-			"a533a161",
-			"a57e465a",
-			"a5fdc783",
-			"a6176f45",
-			"a6420a01",
-			"a6ce5420",
-			"a6ddc5ca",
-			"a71e90d5",
-			"a794d3b4",
-			"a7c4bf44",
-			"a804373d",
-			"a80a3a8a",
-			"a85b8734",
-			"a8d415ba",
-			"a98806e6",
-			"a9b6ff0a",
-			"a9e27d76",
-			"aa1b793e",
-			"ab1f42c6",
-			"ab247605",
-			"ae38d8d4",
-			"aeaea56a",
-			"aed3fa8c",
-			"af2cc5d8",
-			"af4c08e5",
-			"af7f7f31",
-			"b0bc0794",
-			"b0bf182d",
-			"b186412b",
-			"b26f7a96",
-			"b2891129",
-			"b2a70786",
-			"b2d388e0",
-			"b378f425",
-			"b3cc6508",
-			"b401a6ca",
-			"b58eae15",
-			"b6d0812b",
-			"b77b682e",
-			"b7ae11ab",
-			"b7b9c54e",
-			"b7c25199",
-			"b84196e9",
-			"b8b1f0bf",
-			"b9153250",
-			"ba0eebcd",
-			"ba8b3eb9",
-			"ba96c1f6",
-			"bad1e93f",
-			"bad899a8",
-			"bc49b0f7",
-			"bd9de479",
-			"bdd02d85",
-			"bdfe682b",
-			"be759562",
-			"be9db7c5",
-			"bed783f1",
-			"beede310",
-			"beff9239",
-			"bf44663c",
-			"bfbf8340",
-			"bff6ec6a",
-			"c00d0221",
-			"c04517a0",
-			"c0971f3a",
-			"c0a3ee5e",
-			"c12cad2a",
-			"c17079d7",
-			"c1e11f44",
-			"c26c625e",
-			"c2ea1807",
-			"c30563b2",
-			"c3f1270d",
-			"c4534cc6",
-			"c4620501",
-			"c4c68356",
-			"c5211ba1",
-			"c537df19",
-			"c70de6ab",
-			"c72f386d",
-			"c7a28c47",
-			"c7aacab5",
-			"c81b3c47",
-			"c828085d",
-			"c968c33e",
-			"c96bfbf3",
-			"c984e99b",
-			"c9d4a097",
-			"ca5dc137",
-			"cb19b57e",
-			"cccbdd02",
-			"cd0ac2cf",
-			"cdedc18f",
-			"ce1d8cda",
-			"ce231111",
-			"d0776aba",
-			"d0f5f8fb",
-			"d1249701",
-			"d132b7ea",
-			"d4bc97a0",
-			"d54dbfa7",
-			"d58e4780",
-			"d745663f",
-			"d7ee421f",
-			"d82629f4",
-			"d82a2b88",
-			"d84bef33",
-			"d8759944",
-			"d8f5140a",
-			"d959e538",
-			"da51050f",
-			"dae48079",
-			"dcd4b603",
-			"ddb8d6eb",
-			"dde278ac",
-			"de009216",
-			"def618d8",
-			"df183fd4",
-			"dfd53bf9",
-			"e062d5d7",
-			"e07191be",
-			"e0c30b34",
-			"e1244b70",
-			"e14cc820",
-			"e15392c5",
-			"e1cccb70",
-			"e1f936cc",
-			"e22d0f99",
-			"e2a9c20e",
-			"e2fea6bf",
-			"e34abca0",
-			"e37d0fab",
-			"e3bff43d",
-			"e41338b2",
-			"e448c6ec",
-			"e6c24a29",
-			"e76f04a1",
-			"e7e68451",
-			"e8164410",
-			"e870c686",
-			"e9117c87",
-			"e96c51d1",
-			"e9cd0308",
-			"eb6e0fbb",
-			"ec4de07f",
-			"ecc29d69",
-			"ece8643d",
-			"ed798c1d",
-			"ee550f62",
-			"ee5c7bf2",
-			"ef0bd898",
-			"ef2ee645",
-			"ef832ae6",
-			"eff9bed2",
-			"f0bc255e",
-			"f11c45b7",
-			"f168164a",
-			"f17cafb0",
-			"f18869a6",
-			"f270111b",
-			"f62eff34",
-			"f634b9a4",
-			"f63fa98f",
-			"f6522454",
-			"f661cde7",
-			"f6ca4e6c",
-			"f71d52bd",
-			"f7244fa5",
-			"f79e9d36",
-			"f7e5d3be",
-			"f7f76252",
-			"f84bde19",
-			"f8510a4f",
-			"f8931a64",
-			"f8a7b84b",
-			"f8b4e0dd",
-			"f9d73fc4",
-			"fa658ed8",
-			"fb29cd57",
-			"fb5f4747",
-			"fb83e907",
-			"fc8637ae",
-			"fc9ec0cf",
-			"fccdd584",
-			"fce174c7",
-			"fcf3b5f5",
-			"fd0b49f3",
-			"fd5b03bd",
-			"fe12f35a",
-			"ff8d6075",
-			"ffd24f59"
-		]
+		"qid": "Q38337"
 	},
 	"Alice Dunbar-Nelson": {
-		"qid": "Q3611679",
-		"scans": []
+		"qid": "Q3611679"
 	},
 	"Amelia E. Johnson": {
-		"qid": "Q21176955",
-		"scans": []
+		"qid": "Q21176955"
 	},
 	"Angelina Weld Grimké": {
-		"qid": "Q2849427",
-		"scans": ["294a72bb"]
+		"qid": "Q2849427"
 	},
 	"Anna Julia Cooper": {
-		"qid": "Q977118",
-		"scans": []
+		"qid": "Q977118"
 	},
 	"Annie L. Burton": {
-		"qid": "Q4769250",
-		"scans": []
+		"qid": "Q4769250"
 	},
 	"Archibald H. Grimké": {
-		"qid": "Q4786341",
-		"scans": []
+		"qid": "Q4786341"
 	},
 	"Arthur A. Schomburg": {
-		"qid": "Q2865928",
-		"scans": ["3bd001e2"]
+		"qid": "Q2865928"
 	},
 	"Austin Steward": {
-		"qid": "Q4823294",
-		"scans": []
+		"qid": "Q4823294"
 	},
 	"Benjamin Brawley": {
-		"qid": "Q4888733",
-		"scans": ["1ed4bbb8", "374bfc9b", "4f10990d", "7823c69f", "ab8bf390", "af9cc12b", "c8ed796e"]
+		"qid": "Q4888733"
 	},
 	"Booker T. Washington": {
-		"qid": "Q319871",
-		"scans": [
-			"01c0e801",
-			"0dd2325e",
-			"2094be2c",
-			"2a9956ac",
-			"2e8f0ced",
-			"3430c0d9",
-			"40c5bd6a",
-			"5097eac1",
-			"631f35fe",
-			"714a6d6f",
-			"71ba20c2",
-			"7270cd0c",
-			"768a6ad1",
-			"78059b75",
-			"7c23a45e",
-			"7d2441f3",
-			"a5532c8d",
-			"a7df9480",
-			"a8bdc414",
-			"a978026d",
-			"b3d5a685",
-			"bafda668",
-			"dcd1137d",
-			"e441a676",
-			"e7ad9ebd",
-			"efec9512",
-			"f0a5630a",
-			"f124c64a"
-		]
+		"qid": "Q319871"
 	},
 	"Briton Hammon": {
-		"qid": "Q4971510",
-		"scans": []
+		"qid": "Q4971510"
 	},
 	"Carter G. Woodson": {
-		"qid": "Q5047158",
-		"scans": []
+		"qid": "Q5047158"
 	},
 	"Charles Ball": {
-		"qid": "Q5075393",
-		"scans": []
+		"qid": "Q5075393"
 	},
 	"Charles W. Chesnutt": {
-		"qid": "Q506757",
-		"scans": ["045cbb5d", "1a60b3d3", "33df8e47", "d0ee490e", "ee81f2bd"]
+		"qid": "Q506757"
 	},
 	"Claude McKay": {
-		"qid": "Q1096967",
-		"scans": ["0252f6e1", "3f166dc6", "b84e98bf", "b92f86f2"]
+		"qid": "Q1096967"
 	},
 	"Countee Cullen": {
-		"qid": "Q1137066",
-		"scans": ["110b0a02", "2f6dcd7d", "3d7e6258", "be481613"]
+		"qid": "Q1137066"
 	},
 	"Daniel A. Payne": {
-		"qid": "Q5218405",
-		"scans": []
+		"qid": "Q5218405"
 	},
 	"David Walker": {
-		"qid": "Q1177046",
-		"scans": []
+		"qid": "Q1177046"
 	},
 	"Edward A. Johnson": {
-		"qid": "Q5341458",
-		"scans": ["25385ed4"]
+		"qid": "Q5341458"
 	},
 	"Effie Waller Smith": {
-		"qid": "Q5347476",
-		"scans": ["0581d567", "c3b15328"]
+		"qid": "Q5347476"
 	},
 	"Elizabeth Keckley": {
-		"qid": "Q5363058",
-		"scans": ["0c6b512e"]
+		"qid": "Q5363058"
 	},
 	"Emmett J. Scott": {
-		"qid": "Q19664691",
-		"scans": ["f2e01240"]
+		"qid": "Q19664691"
 	},
 	"Eric Walrond": {
-		"qid": "Q5386342",
-		"scans": []
+		"qid": "Q5386342"
 	},
 	"Frances Ellen Watkins Harper": {
-		"qid": "Q5478699",
-		"scans": ["55634c3f", "9fa69793", "abf74e06", "c225a601", "c45ba79a", "ed06b3f2"]
+		"qid": "Q5478699"
 	},
 	"Francis J. Grimké": {
-		"qid": "Q15492929",
-		"scans": ["1019c4ad", "34827416", "41ecf2d2", "748ca58e"]
+		"qid": "Q15492929"
 	},
 	"Frank J. Webb": {
-		"qid": "Q15438397",
-		"scans": []
+		"qid": "Q15438397"
 	},
 	"Frederick Douglass": {
-		"qid": "Q215562",
-		"scans": ["177b04ff", "8f018e10", "9a6275ff", "d0d6be41", "f354d911", "ff8117ff"]
+		"qid": "Q215562"
 	},
 	"George Moses Horton": {
-		"qid": "Q5542654",
-		"scans": []
+		"qid": "Q5542654"
 	},
 	"George Washington Carver": {
-		"qid": "Q296898",
-		"scans": ["181b7e55", "5cb5ec24", "a64f1916", "b25087aa", "f325b8b6", "f492f284", "fd3e9676"]
+		"qid": "Q296898"
 	},
 	"George Washington Williams": {
-		"qid": "Q3083858",
-		"scans": []
+		"qid": "Q3083858"
 	},
 	"Georgia Douglas Johnson": {
-		"qid": "Q5547461",
-		"scans": ["61fb3e31", "9640907b"]
+		"qid": "Q5547461"
 	},
 	"Gertrude Bustill Mossell": {
-		"qid": "Q5553286",
-		"scans": ["fa477ef8"]
+		"qid": "Q5553286"
 	},
 	"Gonçalves Dias": {
-		"qid": "Q611997",
-		"scans": ["39d4e03b", "61a14df0", "a2008715", "b4e1f78f"]
+		"qid": "Q611997"
 	},
 	"Hallie Quinn Brown": {
-		"qid": "Q5642978",
-		"scans": []
+		"qid": "Q5642978"
 	},
 	"Harriet E. Wilson": {
-		"qid": "Q3376165",
-		"scans": []
+		"qid": "Q3376165"
 	},
 	"Harriet Jacobs": {
-		"qid": "Q944063",
-		"scans": []
+		"qid": "Q944063"
 	},
 	"Henry Bibb": {
-		"qid": "Q3132629",
-		"scans": []
+		"qid": "Q3132629"
 	},
 	"Henry Box Brown": {
-		"qid": "Q3132652",
-		"scans": []
+		"qid": "Q3132652"
 	},
 	"Henry Highland Garnet": {
-		"qid": "Q3132833",
-		"scans": ["1a3aa5ee"]
+		"qid": "Q3132833"
 	},
 	"Henry O. Flipper": {
-		"qid": "Q3078422",
-		"scans": []
+		"qid": "Q3078422"
 	},
 	"Hubert Harrison": {
-		"qid": "Q11682630",
-		"scans": []
+		"qid": "Q11682630"
 	},
 	"Ida B. Wells": {
-		"qid": "Q289428",
-		"scans": ["bfa667ea"]
+		"qid": "Q289428"
 	},
 	"Ignatius Sancho": {
-		"qid": "Q1657368",
-		"scans": []
+		"qid": "Q1657368"
 	},
 	"Israel Campbell": {
-		"qid": "Q126183287",
-		"scans": []
+		"qid": "Q126183287"
 	},
 	"J. J. Thomas": {
-		"qid": "Q6241424",
-		"scans": []
+		"qid": "Q6241424"
 	},
 	"J. W. C. Pennington": {
-		"qid": "Q3161465",
-		"scans": []
+		"qid": "Q3161465"
 	},
 	"Jacob Stroyer": {
-		"qid": "Q15457682",
-		"scans": []
+		"qid": "Q15457682"
 	},
 	"James Albert Ukawsaw Gronniosaw": {
-		"qid": "Q3547868",
-		"scans": []
+		"qid": "Q3547868"
 	},
 	"James Mars": {
-		"qid": "Q110864112",
-		"scans": []
+		"qid": "Q110864112"
 	},
 	"James Weldon Johnson": {
-		"qid": "Q478450",
-		"scans": ["247b6f39", "35c1dcd5", "7bad7900", "91ef2eb8", "e490ffc5"]
+		"qid": "Q478450"
 	},
 	"Jarena Lee": {
-		"qid": "Q6160129",
-		"scans": []
+		"qid": "Q6160129"
 	},
 	"Jean Toomer": {
-		"qid": "Q1277467",
-		"scans": ["57373d38", "75907d07", "86f5bb00", "f716b7e8"]
+		"qid": "Q1277467"
 	},
 	"Jermain Wesley Loguen": {
-		"qid": "Q6182278",
-		"scans": []
+		"qid": "Q6182278"
 	},
 	"Jessie Redmon Fauset": {
-		"qid": "Q465624",
-		"scans": ["3ce21bcd", "516800f8", "db5de463", "ef28b94f"]
+		"qid": "Q465624"
 	},
 	"John Brown (fugitive)": {
-		"qid": "Q3181130",
-		"scans": []
+		"qid": "Q3181130"
 	},
 	"John Edward Bruce": {
-		"qid": "Q6231267",
-		"scans": ["1786cdce", "7211338d", "e8cb58f0"]
+		"qid": "Q6231267"
 	},
 	"John Jea": {
-		"qid": "Q6241732",
-		"scans": []
+		"qid": "Q6241732"
 	},
 	"John Roy Lynch": {
-		"qid": "Q459170",
-		"scans": []
+		"qid": "Q459170"
 	},
 	"John S. Jacobs": {
-		"qid": "Q60475135",
-		"scans": []
+		"qid": "Q60475135"
 	},
 	"Joseph Seamon Cotter Sr.": {
-		"qid": "Q6286923",
-		"scans": ["66ac8580", "f2db6c9b"]
+		"qid": "Q6286923"
 	},
 	"Joseph T. Wilson": {
-		"qid": "Q105124248",
-		"scans": []
+		"qid": "Q105124248"
 	},
 	"Josiah Henson": {
-		"qid": "Q9013442",
-		"scans": ["434754df", "57b598e9", "e68ee834"]
+		"qid": "Q9013442"
 	},
 	"Kate Drumgoold": {
-		"qid": "Q6375472",
-		"scans": []
+		"qid": "Q6375472"
 	},
 	"Kelly Miller": {
-		"qid": "Q11103183",
-		"scans": [
-			"021b899c",
-			"06ebfd56",
-			"08cac9b4",
-			"1b6cb4a3",
-			"2e7bb45f",
-			"449864db",
-			"497326b3",
-			"4d067ce6",
-			"52fe4973",
-			"5ef291b9",
-			"649aaa6c",
-			"657cfa08",
-			"791e0c8b",
-			"7ca8de2a",
-			"958e15d4",
-			"96ae4aa2",
-			"9dc30312",
-			"a11c0d36",
-			"b62c5451",
-			"b8ae8baf",
-			"bce7bcb0",
-			"bf35955a",
-			"cd5064a1",
-			"d0add52c",
-			"d0dfe891",
-			"d7425e9c",
-			"dc49d016",
-			"e355a433",
-			"e9d172c4",
-			"f85010aa"
-		]
+		"qid": "Q11103183"
 	},
 	"Langston Hughes": {
-		"qid": "Q188093",
-		"scans": ["0a195f16", "9965bbe4"]
+		"qid": "Q188093"
 	},
 	"Lewis Clarke": {
-		"qid": "Q6536429",
-		"scans": []
+		"qid": "Q6536429"
 	},
 	"Lima Barreto": {
-		"qid": "Q383442",
-		"scans": ["21c37079", "3ab3325d", "d0d69148", "e0c989d2", "f0737359"]
+		"qid": "Q383442"
 	},
 	"Louis Hughes": {
-		"qid": "Q18911226",
-		"scans": []
+		"qid": "Q18911226"
 	},
 	"Lucian B. Watkins": {
-		"qid": "Q110981523",
-		"scans": ["31131095", "af02866f"]
+		"qid": "Q110981523"
 	},
 	"Lucy A. Delaney": {
-		"qid": "Q6698268",
-		"scans": []
+		"qid": "Q6698268"
 	},
 	"Lunsford Lane": {
-		"qid": "Q6704454",
-		"scans": []
+		"qid": "Q6704454"
 	},
 	"Machado de Assis": {
-		"qid": "Q311145",
-		"scans": [
-			"0c6953a2",
-			"13284eb5",
-			"2b3b300b",
-			"3b84a1d8",
-			"4d84be2e",
-			"4d9623de",
-			"5e4236b1",
-			"7b75372f",
-			"842a4510",
-			"8e47b83a",
-			"98771b4b",
-			"b264ce20",
-			"c2840ff3",
-			"ccfc127c",
-			"ddae4334",
-			"e32f605a",
-			"e94aa328",
-			"f1951188",
-			"fce38d4e",
-			"ff39670a"
-		]
+		"qid": "Q311145"
 	},
 	"Martin R. Delany": {
-		"qid": "Q1046980",
-		"scans": []
+		"qid": "Q1046980"
 	},
 	"Mary Prince": {
-		"qid": "Q937246",
-		"scans": []
+		"qid": "Q937246"
 	},
 	"Mary Seacole": {
-		"qid": "Q963703",
-		"scans": []
+		"qid": "Q963703"
 	},
 	"Mary Weston Fordham": {
-		"qid": "Q6780949",
-		"scans": ["2ed780d9"]
+		"qid": "Q6780949"
 	},
 	"Matthew Henson": {
-		"qid": "Q976683",
-		"scans": []
+		"qid": "Q976683"
 	},
 	"Mattie J. Jackson": {
-		"qid": "Q6791807",
-		"scans": []
+		"qid": "Q6791807"
 	},
 	"Nancy Prince": {
-		"qid": "Q6962698",
-		"scans": []
+		"qid": "Q6962698"
 	},
 	"Nat Love": {
-		"qid": "Q3819256",
-		"scans": []
+		"qid": "Q3819256"
 	},
 	"Nat Turner": {
-		"qid": "Q329730",
-		"scans": ["90425504"]
+		"qid": "Q329730"
 	},
 	"Nella Larsen": {
-		"qid": "Q453665",
-		"scans": []
+		"qid": "Q453665"
 	},
 	"Noah Davis": {
-		"qid": "Q106777427",
-		"scans": []
+		"qid": "Q106777427"
 	},
 	"Olaudah Equiano": {
-		"qid": "Q379887",
-		"scans": ["7b24a4bd"]
+		"qid": "Q379887"
 	},
 	"Old Elizabeth": {
-		"qid": "Q72851983",
-		"scans": []
+		"qid": "Q72851983"
 	},
 	"Omar ibn Said": {
-		"qid": "Q2687711",
-		"scans": []
+		"qid": "Q2687711"
 	},
 	"Oscar Micheaux": {
-		"qid": "Q1354247",
-		"scans": ["03f590bf", "44426eef", "4ad9037a", "894b215f", "bec17b34"]
+		"qid": "Q1354247"
 	},
 	"Ottobah Cugoano": {
-		"qid": "Q726772",
-		"scans": []
+		"qid": "Q726772"
 	},
 	"Paul Cuffe": {
-		"qid": "Q3544162",
-		"scans": ["17e65a54"]
+		"qid": "Q3544162"
 	},
 	"Paul Laurence Dunbar": {
-		"qid": "Q974678",
-		"scans": [
-			"08d06af3",
-			"0fa2e115",
-			"10c775e3",
-			"156181e7",
-			"1e553ce8",
-			"1e61f8ae",
-			"2aa9e12e",
-			"2d3128e2",
-			"48ec5efc",
-			"4ad9a98f",
-			"5193813f",
-			"5c1956a9",
-			"637a6524",
-			"63f089dc",
-			"70def6c6",
-			"71c9d32d",
-			"76928686",
-			"7aca8d22",
-			"7e191780",
-			"b44d8674",
-			"bb9a4534",
-			"bc2eb1ae",
-			"e4b81bfb",
-			"ea03135a",
-			"f06328fc",
-			"f1557c68",
-			"f430f827",
-			"ff2673e8",
-			"ff96609f"
-		]
+		"qid": "Q974678"
 	},
 	"Pauline E. Hopkins": {
-		"qid": "Q7155037",
-		"scans": []
+		"qid": "Q7155037"
 	},
 	"Peter Randolph": {
-		"qid": "Q110220621",
-		"scans": []
+		"qid": "Q110220621"
 	},
 	"Phillis Wheatley": {
-		"qid": "Q257911",
-		"scans": ["3f4ac447", "c838f472"]
+		"qid": "Q257911"
 	},
 	"Rodolphe Desdunes": {
-		"qid": "Q23058864",
-		"scans": []
+		"qid": "Q23058864"
 	},
 	"Rudolph Fisher": {
-		"qid": "Q3446769",
-		"scans": ["85316616"]
+		"qid": "Q3446769"
 	},
 	"Sam Aleckson": {
-		"qid": "Q7407085",
-		"scans": []
+		"qid": "Q7407085"
 	},
 	"Sojourner Truth": {
-		"qid": "Q105180",
-		"scans": []
+		"qid": "Q105180"
 	},
 	"Sol Plaatje": {
-		"qid": "Q2143151",
-		"scans": ["32c2b948", "3536c81a", "77f50058"]
+		"qid": "Q2143151"
 	},
 	"Solomon Northup": {
-		"qid": "Q3489578",
-		"scans": []
+		"qid": "Q3489578"
 	},
 	"Sterling A. Brown": {
-		"qid": "Q3498772",
-		"scans": []
+		"qid": "Q3498772"
 	},
 	"Susie King Taylor": {
-		"qid": "Q14954671",
-		"scans": []
+		"qid": "Q14954671"
 	},
 	"Sutton E. Griggs": {
-		"qid": "Q7650256",
-		"scans": [
-			"10a0fcbf",
-			"11b6a5e2",
-			"3b0d3ce4",
-			"3e0fb91c",
-			"49dda0fa",
-			"5c0be9cf",
-			"b3beb469",
-			"bb3beaac",
-			"bc5276d6",
-			"bd2f9d05",
-			"ce98c2e3",
-			"cea3c33b",
-			"e17286dc"
-		]
+		"qid": "Q7650256"
 	},
 	"T. Thomas Fortune": {
-		"qid": "Q7807563",
-		"scans": ["89922dbd"]
+		"qid": "Q7807563"
 	},
 	"Thomas H. Jones": {
-		"qid": "Q17479533",
-		"scans": []
+		"qid": "Q17479533"
 	},
 	"Venture Smith": {
-		"qid": "Q7920418",
-		"scans": []
+		"qid": "Q7920418"
 	},
 	"W. E. B. Du Bois": {
-		"qid": "Q158060",
-		"scans": [
-			"01e71fd7",
-			"033e8a29",
-			"1427dfb0",
-			"24584950",
-			"32bd87c8",
-			"41ecf2d2",
-			"56b4d069",
-			"76aaea92",
-			"7ae8fc1b",
-			"9f2f6ee8",
-			"a218cb97",
-			"a5532c8d",
-			"b1dd8900",
-			"c1813be6",
-			"d0855226",
-			"e89d080e",
-			"f341fd17",
-			"f89de823"
-		]
+		"qid": "Q158060"
 	},
 	"Wallace Thurman": {
-		"qid": "Q1354130",
-		"scans": ["29f73863"]
+		"qid": "Q1354130"
 	},
 	"Walter White": {
-		"qid": "Q3565918",
-		"scans": ["5bb60239", "95d0728b", "bf3b933b", "c644015f", "e94aebc3", "ed7254d4"]
+		"qid": "Q3565918"
 	},
 	"William and Ellen Craft": {
-		"qid": "Q3051440",
-		"scans": []
+		"qid": "Q3051440"
 	},
 	"William Cooper Nell": {
-		"qid": "Q8007100",
-		"scans": []
+		"qid": "Q8007100"
 	},
 	"William Grimes": {
-		"qid": "Q22338544",
-		"scans": []
+		"qid": "Q22338544"
 	},
 	"William H. Ferris": {
-		"qid": "Q8010398",
-		"scans": []
+		"qid": "Q8010398"
 	},
 	"William Pickens": {
-		"qid": "Q8016870",
-		"scans": ["2224de5a", "324727fe", "c9f23f7c", "e484e235"]
+		"qid": "Q8016870"
 	},
 	"William Still": {
-		"qid": "Q3568976",
-		"scans": ["5ea7bacd"]
+		"qid": "Q3568976"
 	},
 	"William Wells Brown": {
-		"qid": "Q961244",
-		"scans": ["40c2d9fa", "bd4a20c1"]
+		"qid": "Q961244"
 	},
 	"Zora Neale Hurston": {
-		"qid": "Q220480",
-		"scans": []
+		"qid": "Q220480"
 	}
 }

@@ -1,47 +1,79 @@
 <!--
-	The lower half of a public library's writer page (spec 008 amendment 2, FR-028 to FR-031;
-	design-mocks/showcase.html part 2): works not here yet with their reason, life and places,
-	related writers in the library and beyond it, and where to read more. Each part is left out,
-	not shown empty, when nothing was found. Links leaving the site say so.
+	The lower half of a writer page, in either library (spec 008 amendments 2 and 4, FR-028 to
+	FR-031, FR-039 to FR-043; design-mocks/showcase.html parts 2 and 2b): notable works, life and
+	places, related writers in the library and beyond it, and where to read more. Each part is left
+	out, not shown empty, when nothing was found. Links leaving the site say so.
 -->
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import ArrowUpRight from '@lucide/svelte/icons/arrow-up-right';
-	import { shortWorkList, type Author } from '@longshelf/shared/library';
+	import {
+		shortWorkList,
+		statusLabel,
+		type Author,
+		type ReadStatus
+	} from '@longshelf/shared/library';
 
 	let {
 		author,
+		owned = new Map(),
 		portraits = {}
 	}: {
 		author: Author;
+		/** The writer's books here with their reading status, by book id. */
+		owned?: Map<string, { status: ReadStatus }>;
 		/** Portrait URLs of related writers in the library, by author id. */
 		portraits?: Record<string, string>;
 	} = $props();
 
+	// One list for both libraries (DR-0005, FR-041): a work here links to its book with its
+	// status; one not here is muted, its title linking to its Wikipedia article when it has one.
 	let expandedFor = $state<string | null>(null);
 	const expanded = $derived(expandedFor === author.id);
-	const notHere = $derived(author.bibliography.filter((w) => !w.ownedBookId));
-	const shortList = $derived(shortWorkList(notHere));
-	const works = $derived(expanded ? notHere : shortList);
+	const shortList = $derived(shortWorkList(author.bibliography));
+	const works = $derived(expanded ? author.bibliography : shortList);
 	const here = $derived(author.related?.filter((r) => r.authorId) ?? []);
 	const beyond = $derived(author.related?.filter((r) => r.href) ?? []);
+	// Wikidata is credited under the bio, so Read more leaves it out (FR-043).
+	const links = $derived(author.links?.filter((l) => l.label !== 'Wikidata') ?? []);
 </script>
 
-{#if notHere.length || author.places?.length}
+{#if author.bibliography.length || author.places?.length}
 	<div class="cols">
-		{#if notHere.length}
-			<section aria-labelledby="not-here">
-				<h2 class="section-h" id="not-here">Not here yet</h2>
+		{#if author.bibliography.length}
+			<section aria-labelledby="works-h">
+				<h2 class="section-h" id="works-h">Notable works</h2>
 				<ol class="bib">
 					{#each works as w (w.title)}
+						{@const mine = w.ownedBookId ? owned.get(w.ownedBookId) : undefined}
 						<li>
 							<span class="y">{w.year ?? '—'}</span>
-							<span class="t">{w.title}</span>
-							<span class="s">{w.reason ?? ''}</span>
+							{#if w.ownedBookId}
+								<a class="t own" href={resolve('/book/[id]', { id: w.ownedBookId })}>{w.title}</a>
+								<span
+									class="s"
+									class:active={mine?.status.kind === 'in-progress'}
+									class:done={mine?.status.kind === 'finished'}
+									>{(mine && statusLabel(mine.status)) ?? 'Here'}</span
+								>
+							{:else}
+								{#if w.href}
+									<a
+										class="t out"
+										href={w.href}
+										rel="external noopener"
+										aria-label="{w.title}, on Wikipedia, leaves this site"
+										>{w.title} <ArrowUpRight aria-hidden="true" /></a
+									>
+								{:else}
+									<span class="t">{w.title}</span>
+								{/if}
+								<span class="s">Not here yet</span>
+							{/if}
 						</li>
 					{/each}
 				</ol>
-				{#if shortList.length < notHere.length}
+				{#if shortList.length < author.bibliography.length}
 					<button
 						type="button"
 						class="more"
@@ -50,7 +82,7 @@
 						onclick={() => (expandedFor = expanded ? null : author.id)}
 					>
 						{expanded ? 'Show fewer' : 'Show all'}
-						{#if !expanded}<span>{notHere.length} works</span>{/if}
+						{#if !expanded}<span>{author.bibliography.length} works</span>{/if}
 					</button>
 				{/if}
 			</section>
@@ -112,10 +144,10 @@
 	{/if}
 {/if}
 
-{#if author.links?.length}
+{#if links.length}
 	<h2 class="section-h">Read more</h2>
 	<div class="ext">
-		{#each author.links as l (l.href)}
+		{#each links as l (l.href)}
 			<a href={l.href} rel="external noopener" aria-label="{l.label}, leaves this site"
 				>{l.label} <ArrowUpRight aria-hidden="true" /></a
 			>
@@ -175,6 +207,38 @@
 		font-size: var(--r-text-xs);
 		color: var(--r-text-muted);
 		text-align: right;
+	}
+	.t.own {
+		font-weight: var(--r-weight-title);
+		color: var(--r-ink);
+		text-decoration: none;
+	}
+	.t.own:hover {
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+	.t.out {
+		text-decoration: underline;
+		text-decoration-color: var(--r-border);
+		text-underline-offset: 0.2em;
+	}
+	.t.out:hover {
+		color: var(--r-ink);
+		text-decoration-color: currentColor;
+	}
+	.t.out :global(svg) {
+		display: inline-block;
+		width: 0.8em;
+		height: 0.8em;
+		margin-left: 0.15em;
+		vertical-align: -0.05em;
+	}
+	.s.active {
+		color: var(--r-accent);
+		font-weight: var(--r-weight-strong);
+	}
+	.s.done {
+		color: var(--r-text);
 	}
 	.places li {
 		display: grid;
@@ -326,7 +390,7 @@
 		}
 	}
 	@media (max-width: 40rem) {
-		/* The reason goes under the title, so the title keeps the width. */
+		/* The status goes under the title, so the title keeps the width. */
 		.bib li {
 			grid-template-columns: 3.25rem minmax(0, 1fr);
 			row-gap: 0.15rem;

@@ -181,11 +181,11 @@ mirror e2e identity refusal, the access probe's public variant).
 
 ### Amendment 4: one writer page for both libraries (FR-039 to FR-043)
 
-- [ ] T064 Shared types: a bibliography entry gains `href` (https, the work's Wikipedia article) and loses `reason` (`packages/shared/src/library/types.ts`, `details.test.ts`).
-- [ ] T065 Lookups, both runs: each work's English Wikipedia article from the same SPARQL query; the writer's VIAF (P214) and Open Library author id (P648) beside the stored Library of Congress, Gutenberg and SNAC ids; one `writerLinks` helper builds Read more in FR-043's order for both runs (`wikidata.ts`, `run.ts`, `showcase-run.ts`). Existing writers get them on their next refresh.
-- [ ] T066 Withdraw FR-029's reasons and FR-036's yearly rebuild: `notHereReason`, the scan matching and the new-year check go (`publish.ts`, `showcase-run.ts`); T057's test goes with them.
-- [ ] T067 One writer page: no `IS_PUBLIC` in `library/authors/[id]/+page.svelte`; the public words; " · N finished" on the life line when there are any; `WriterMore` holds one Notable works list (owned linked with status or "Here", the rest muted with "Not here yet", titles linking out where there is an article); Read more leaves Wikidata out (credited under the bio). `WritersRow` on both front pages.
-- [ ] T068 Design catalogue: `design/writer-more` gains the sparse private-shaped example beside Hurston (SC-013); unit and e2e tests updated; `grep IS_PUBLIC` in `.svelte` files is empty (SC-012).
+- [x] T064 Shared types: a bibliography entry gains `href` (https, the work's Wikipedia article) and loses `reason` (`packages/shared/src/library/types.ts`, `details.test.ts`).
+- [x] T065 Lookups, both runs: each work's English Wikipedia article from the same SPARQL query; the writer's VIAF (P214) and Open Library author id (P648) beside the stored Library of Congress, Gutenberg and SNAC ids; one `writerLinks` helper builds Read more in FR-043's order for both runs (`wikidata.ts`, `run.ts`, `showcase-run.ts`). Existing writers get them on their next refresh.
+- [x] T066 Withdraw FR-029's reasons and FR-036's yearly rebuild: `notHereReason`, the scan matching and the new-year check go (`publish.ts`, `showcase-run.ts`); T057's test goes with them.
+- [x] T067 One writer page: no `IS_PUBLIC` in `library/authors/[id]/+page.svelte`; the public words; " · N finished" on the life line when there are any; `WriterMore` holds one Notable works list (owned linked with status or "Here", the rest muted with "Not here yet", titles linking out where there is an article); Read more leaves Wikidata out (credited under the bio). `WritersRow` on both front pages.
+- [x] T068 Design catalogue: `design/writer-more` gains the sparse private-shaped example beside Hurston (SC-013); unit and e2e tests updated; `grep IS_PUBLIC` in `.svelte` files is empty (SC-012).
 
 ---
 

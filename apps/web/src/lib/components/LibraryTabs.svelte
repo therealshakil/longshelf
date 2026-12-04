@@ -7,7 +7,7 @@
 <script lang="ts" module>
 	export const TABS = [
 		{ id: 'recent', label: 'Recently added' },
-		{ id: 'authors', label: 'Authors' },
+		{ id: 'authors', label: 'Writers' },
 		{ id: 'genres', label: 'Genres' },
 		{ id: 'collections', label: 'Collections' },
 		{ id: 'news', label: 'News & magazines' },

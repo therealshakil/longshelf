@@ -19,7 +19,7 @@
 	import OfflineNote from '#lib/components/OfflineNote.svelte';
 	import WritersRow from '#lib/components/WritersRow.svelte';
 	import { headingLetter } from '#lib/library/letter-rail.ts';
-	import { IS_PUBLIC, library } from '#lib/library/index.ts';
+	import { library } from '#lib/library/index.ts';
 	import { downloads, list } from '#lib/offline/downloads.ts';
 	import { downloadedItems, type DownloadedItem } from '#lib/offline/downloaded.ts';
 	import { fileSize } from '#lib/library/format.ts';
@@ -94,7 +94,7 @@
 		<span class="text-sm text-text-muted">{data.total} books</span>
 	</div>
 
-	{#if IS_PUBLIC}<WritersRow authors={data.authors} />{/if}
+	<WritersRow authors={data.authors} />
 
 	<LibraryTabs current={tab} onSelect={select}>
 		{#snippet panel(id)}
