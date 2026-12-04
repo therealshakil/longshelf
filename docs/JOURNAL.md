@@ -972,3 +972,11 @@
 - **Fixed on the way:** the leather binding's light and shade became four depth tokens, so the token-only rule passes again.
 - **Checked:** unit tests, typecheck, lint, library e2e, and the writer-page e2e on a mirror build (5 passed).
 - **Deployed:** app version ddac95b7, lookups 231b0026; no migrations. Access probe passes. Existing writers pick up the new links on their next refresh.
+
+## 2026-12-04: Showcase upload access set up
+
+- **Owner, in the dashboard:** service token `longshelf-showcase-cli`, and an Access app `diaspora` on `diaspora.longshelf.org/api/ingest` with one Service Auth policy for that token. Reading has no Access app in front of it.
+- **Worker secrets:** `ACCESS_TEAM_DOMAIN`, `ACCESS_AUD` and `CLI_CLIENT_ID` on `longshelf-diaspora`. Setting them created the Worker as an empty draft; it has no route until `deploy:showcase`.
+- **CLI:** the `showcase` target has its url, client id and secret; its library comes with T029.
+- **Dashboard links:** the new dashboard is at `/one/access-controls/...`; Cloudflare docs still say `access/apps`, which 404s. `docs/DEPLOY.md` now links the working pages.
+- **Left before launch:** Email Routing for `takedown@longshelf.org`, then T029 (fill and upload).

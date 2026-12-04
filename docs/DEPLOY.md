@@ -150,11 +150,14 @@ account's free daily limits with the private library (spec 008 research R1).
    migrations to `longshelf-diaspora`, and deploys. `PUBLIC_READING` is `"1"` in that config only;
    any other value keeps the private rules, so nothing opens by accident.
 
-3. **Access for uploads only.** In [Zero Trust](https://one.dash.cloudflare.com) → Access →
-   Applications → Add → Self-hosted: domain `diaspora.longshelf.org`, path `api/ingest`. One policy:
-   **Service Auth**, include a new service token `longshelf-showcase-cli` (its own key, not the
-   private library's). Don't put an Access app on the whole site: reading must stay open. Then the
-   Worker's secrets, from this app's **Application values**:
+3. **Access for uploads only.** First the token: Service credentials (in the sidebar beside
+   Access applications, below), a new service token `longshelf-showcase-cli` (its own key, not the private library's).
+   Then [Access applications](https://dash.cloudflare.com/?to=/:account/one/access-controls/apps) →
+   Create new application → Self-hosted and private → Add public hostname: `diaspora` .
+   `longshelf.org` / `api/ingest`. One policy: action **Service Auth**, include Service Token
+   `longshelf-showcase-cli`. Don't put an Access app on the whole site: reading must stay open.
+   Then the Worker's secrets. The team domain is on [Access settings](https://dash.cloudflare.com/?to=/:account/one/access-controls/settings);
+   the AUD tag is under the app's **Additional settings**:
 
    ```sh
    pnpm exec wrangler secret put ACCESS_TEAM_DOMAIN -c wrangler.showcase.jsonc
