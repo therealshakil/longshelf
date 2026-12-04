@@ -107,28 +107,11 @@
 		position: relative;
 		overflow: hidden;
 		color: var(--r-on-leather);
-		background:
-			radial-gradient(120% 80% at 25% 15%, oklch(1 0 0 / 0.1), transparent 60%),
-			linear-gradient(
-				90deg,
-				oklch(0 0 0 / 0.28),
-				transparent 4%,
-				transparent 7%,
-				oklch(0 0 0 / 0.18) 7.6%,
-				oklch(1 0 0 / 0.07) 8.4%,
-				transparent 9.5%
-			),
-			var(--r-leather);
-		box-shadow:
-			var(--r-shadow-tile),
-			inset 0 0 0 1px oklch(0 0 0 / 0.18),
-			inset 0 0 6cqi oklch(0 0 0 / 0.25);
+		background: var(--r-leather-light), var(--r-leather);
+		box-shadow: var(--r-shadow-tile), var(--r-leather-edge);
 	}
 	.large .bind {
-		box-shadow:
-			var(--r-shadow-cover),
-			inset 0 0 0 1px oklch(0 0 0 / 0.18),
-			inset 0 0 6cqi oklch(0 0 0 / 0.25);
+		box-shadow: var(--r-shadow-cover), var(--r-leather-edge);
 	}
 	.bind::after {
 		content: '';
@@ -141,9 +124,7 @@
 	/* Offline the binding steps back: grey leather, no lift. Its words keep their contrast. */
 	.away .bind {
 		filter: grayscale(1) brightness(1.08);
-		box-shadow:
-			inset 0 0 0 1px oklch(0 0 0 / 0.18),
-			inset 0 0 6cqi oklch(0 0 0 / 0.25);
+		box-shadow: var(--r-leather-edge);
 	}
 	/* Padding in percent: container units on the container itself would refer to an outer one. */
 	.frame {
@@ -158,11 +139,9 @@
 		content: '';
 		position: absolute;
 		inset: 5.5cqi 5.5cqi 5.5cqi 9.5cqi;
-		border: 1px solid oklch(0 0 0 / 0.38);
+		border: 1px solid var(--r-leather-press);
 		border-radius: 1px;
-		box-shadow:
-			0 1px 0 oklch(1 0 0 / 0.1),
-			inset 0 1px 0 oklch(1 0 0 / 0.08);
+		box-shadow: var(--r-leather-press-lift);
 	}
 	.bt {
 		font-family: var(--r-font-reading);
@@ -180,8 +159,8 @@
 		display: block;
 		width: 22cqi;
 		height: 1px;
-		background: oklch(0 0 0 / 0.38);
-		box-shadow: 0 1px 0 oklch(1 0 0 / 0.12);
+		background: var(--r-leather-press);
+		box-shadow: var(--r-leather-press-lift);
 		margin: 8cqi 0 7cqi;
 	}
 	.ba {
