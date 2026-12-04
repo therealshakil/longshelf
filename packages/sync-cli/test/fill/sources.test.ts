@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import {
 	fetchGutenberg,
 	fetchStandardEbooks,
+	FetchError,
 	politeHttp,
 	seDownloads,
 	seFind,
@@ -109,5 +110,16 @@ describe('politeHttp', () => {
 		expect(await http.get('https://example.org/a')).not.toBeNull();
 		expect(await http.get('https://example.org/b')).toBeNull();
 		expect(times[1] - times[0]).toBeGreaterThanOrEqual(45);
+	});
+
+	it('turns a download that stops partway into a FetchError, so the run goes on', async () => {
+		// The timeout covers the body: a slow EPUB rejects while it's being read (2026-12-04 fill).
+		const body = new ReadableStream({
+			start(c) {
+				c.error(new DOMException('The operation was aborted due to timeout', 'TimeoutError'));
+			}
+		});
+		const http = politeHttp(0, (async () => new Response(body)) as typeof fetch);
+		await expect(http.get('https://example.org/slow.epub')).rejects.toBeInstanceOf(FetchError);
 	});
 });

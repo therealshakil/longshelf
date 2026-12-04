@@ -45,7 +45,12 @@ export function politeHttp(pauseMs = PAUSE_MS, fetchImpl: typeof fetch = fetch):
 			}
 			if (res.status === 404 || res.status === 410) return null;
 			if (!res.ok) throw new FetchError(`${new URL(url).host} answered ${res.status}`);
-			return res.arrayBuffer();
+			// The timeout covers the body too, so a slow download fails this book, not the run.
+			try {
+				return await res.arrayBuffer();
+			} catch (err) {
+				throw new FetchError(`download from ${new URL(url).host} stopped (${(err as Error).message})`);
+			}
 		}
 	};
 }
