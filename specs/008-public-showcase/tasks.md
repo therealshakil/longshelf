@@ -109,9 +109,9 @@ mirror e2e identity refusal, the access probe's public variant).
 
 **Independent Test**: from any page, reach About in one step; a DocSouth book page shows the UNC CC BY credit (SC-005, SC-006).
 
-- [ ] T030 [P] [US3] `apps/web/src/routes/about/+page.svelte` per the approved mock: collection, the US public-domain rule (DR-0011), sources, takedown contact from `TAKEDOWN_CONTACT`, name and line from `LIBRARY_NAME` and `LIBRARY_TAGLINE`. Public mode only; 404 on the private library.
-- [ ] T031 [P] [US3] Source and licence line on `apps/web/src/routes/book/[id]/+page.svelte` from `Book.source` via `packages/shared/src/library/sources.ts`, per the mock; nothing when `source` is unset (the private library).
-- [ ] T032 [US3] An About link reachable in one step from every public page (header or footer per the mock).
+- [X] T030 [P] [US3] (Done 2026-12-05: books and writers counted live; "to 1930" became "to the 1930s", since A Long Way From Home (1937) is in. Settings reach the page as a meta tag the server hook fills in, `#lib/library/info.ts`.) `apps/web/src/routes/about/+page.svelte` per the approved mock: collection, the US public-domain rule (DR-0011), sources, takedown contact from `TAKEDOWN_CONTACT`, name and line from `LIBRARY_NAME` and `LIBRARY_TAGLINE`. Public mode only; 404 on the private library.
+- [X] T031 [P] [US3] (Done 2026-12-05: in `BookHeader.svelte`; the licence words in `sources.ts` now match the mock.) Source and licence line on `apps/web/src/routes/book/[id]/+page.svelte` from `Book.source` via `packages/shared/src/library/sources.ts`, per the mock; nothing when `source` is unset (the private library).
+- [X] T032 [US3] (Done 2026-12-05: in the header, with the public header from the mock: the library's name, Library · About, "Search the library", no sync status.) An About link reachable in one step from every public page (header or footer per the mock).
 - [ ] T033 [US3] Design catalogue pages for the new components (the catalogue rule) and the public pages in the a11y matrix (`apps/web/tests/e2e/a11y.spec.ts`); an automated check that every book in the showcase catalogue has a `source` and every `docsouth` one renders the credit (SC-005).
 
 ---

@@ -4,6 +4,7 @@ import { env } from 'cloudflare:workers';
 import localCalibre from 'virtual:longshelf/calibre';
 import { accessConfig, devIdentity, identityOf } from '#lib/server/mirror/access.ts';
 import { decide, notHere, publicReadingFrom, refusal, ROBOTS } from '#lib/server/mirror/gate.ts';
+import { infoAttribute, infoFromVars, INFO_PLACEHOLDER } from '#lib/library/info.ts';
 
 /**
  * Every request needs the owner's Access sign-in, or the CLI's service token for /api/ingest/*
@@ -34,7 +35,10 @@ export const handle: Handle = async ({ event, resolve }) => {
 	if (decision === 'not-found') return notHere();
 	event.locals.identity = who;
 
-	const response = await resolve(event);
+	const info = infoAttribute(infoFromVars(vars));
+	const response = await resolve(event, {
+		transformPageChunk: ({ html }) => html.replace(INFO_PLACEHOLDER, info)
+	});
 	response.headers.set('x-robots-tag', ROBOTS);
 	return response;
 };

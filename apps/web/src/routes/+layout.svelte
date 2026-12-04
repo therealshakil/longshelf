@@ -2,7 +2,8 @@
 	import '../app.css';
 	import { page } from '$app/state';
 	import AppHeader from '#lib/components/AppHeader.svelte';
-	import { SYNCS_PLACES } from '#lib/library/index.ts';
+	import { IS_PUBLIC, SYNCS_PLACES } from '#lib/library/index.ts';
+	import { libraryInfo } from '#lib/library/info.ts';
 	import { flush, flushNow, onSendResult } from '#lib/reader/outbox.ts';
 	import { setOffline } from '#lib/offline/connection.svelte.ts';
 	import type { LayoutProps } from './$types';
@@ -63,13 +64,17 @@
 			? 'home'
 			: path.startsWith('/library') || path.startsWith('/book')
 				? 'library'
-				: null
+				: path === '/about'
+					? 'about'
+					: null
 	);
+	// A public library's name, line and takedown address (spec 008 FR-013).
+	const info = IS_PUBLIC ? libraryInfo() : null;
 </script>
 
 {#if framed}
 	<div class="mx-auto max-w-[90rem] px-[clamp(1rem,4vw,3.5rem)]">
-		<AppHeader {current} {sync} query={page.url.searchParams.get('q') ?? ''} />
+		<AppHeader {current} {sync} {info} query={page.url.searchParams.get('q') ?? ''} />
 		{@render children()}
 	</div>
 {:else}

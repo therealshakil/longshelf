@@ -43,7 +43,10 @@ test.describe('Library', () => {
 		page
 	}) => {
 		await page.goto('/library?tab=authors');
-		await page.getByRole('tabpanel').getByRole('link', { name: /Jane Austen/ }).click();
+		await page
+			.getByRole('tabpanel')
+			.getByRole('link', { name: /Jane Austen/ })
+			.click();
 		await expect(page.getByRole('heading', { level: 1 })).toHaveText('Jane Austen');
 		await page.getByRole('link', { name: 'Pride and Prejudice' }).first().click();
 		await expect(page.getByRole('heading', { level: 1 })).toHaveText('Pride and Prejudice');

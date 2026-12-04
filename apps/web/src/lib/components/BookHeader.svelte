@@ -3,14 +3,17 @@
 	and publication line; where you are on each device; then the actions. Continue reading is the
 	one primary action. Beside it, a quiet round Download (spec 006, DownloadButton), whose own menu
 	removes a download; the More menu holds rarer actions.
+	On a public library, an Edition table follows: where the book came from, its licence and any
+	credit the licence asks for (spec 008 FR-012, design-mocks/showcase.html part 3).
 -->
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import ArrowRight from '@lucide/svelte/icons/arrow-right';
+	import ArrowUpRight from '@lucide/svelte/icons/arrow-up-right';
 	import DownloadButton from '#lib/components/DownloadButton.svelte';
 	import Cover from '#lib/components/Cover.svelte';
 	import Ellipsis from '@lucide/svelte/icons/ellipsis';
-	import { READABLE_FORMATS, type BookWithPositions } from '@longshelf/shared/library';
+	import { READABLE_FORMATS, sourceInfo, type BookWithPositions } from '@longshelf/shared/library';
 	import {
 		deviceName,
 		lastReadLabel,
@@ -38,6 +41,8 @@
 	/** Spec 003 US2 scenario 4: no EPUB or KEPUB means no Read action, and a plain reason. */
 	const readable = $derived(book.formats.some((f) => READABLE_FORMATS.includes(f)));
 	let menuOpen = $state(false);
+	/** Null on the private library, whose books have no source. */
+	const source = $derived(sourceInfo(book.source));
 </script>
 
 <div class="top">
@@ -107,6 +112,32 @@
 				{/if}
 			</div>
 		</div>
+		{#if source}
+			<dl class="edition" aria-label="Edition">
+				<dt>Edition</dt>
+				<dd>
+					<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- the source's own site -->
+					<a href={source.url} rel="noopener"
+						>{source.name} <ArrowUpRight class="out" aria-hidden="true" /></a
+					>
+				</dd>
+				{#if source.credit}
+					<dt>Credit</dt>
+					<dd class="fine">{source.credit}</dd>
+				{/if}
+				<dt>Licence</dt>
+				{#if source.licenceUrl}
+					<dd>
+						<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- the licence's own page -->
+						<a href={source.licenceUrl} rel="noopener"
+							>{source.licence} <ArrowUpRight class="out" aria-hidden="true" /></a
+						>
+					</dd>
+				{:else}
+					<dd class="fine">{source.licence}</dd>
+				{/if}
+			</dl>
+		{/if}
 	</div>
 </div>
 
@@ -204,6 +235,38 @@
 	}
 	.more {
 		position: relative;
+	}
+	.edition {
+		display: grid;
+		grid-template-columns: 5.5rem minmax(0, 1fr);
+		gap: 0.75rem 1.5rem;
+		align-items: baseline;
+		margin: 2rem 0 0;
+		padding-top: 1.25rem;
+		border-top: 1px solid var(--r-border);
+		font-size: 0.9375rem;
+	}
+	.edition dt {
+		font-size: var(--r-text-sm);
+	}
+	.edition dd {
+		color: var(--r-ink);
+		font-variant-numeric: normal;
+	}
+	.edition a {
+		color: var(--r-ink);
+		font-weight: var(--r-weight-strong);
+	}
+	.edition :global(.out) {
+		display: inline;
+		width: 0.875rem;
+		height: 0.875rem;
+		color: var(--r-text-muted);
+		vertical-align: -0.1em;
+		margin-left: 0.15rem;
+	}
+	.edition .fine {
+		color: var(--r-text);
 	}
 	.icon {
 		display: grid;

@@ -1,6 +1,9 @@
 import type { Book } from "./types.ts";
 
-/** What a book page shows about where a public library's edition came from (spec 008 FR-012). */
+/**
+ * What a book page shows about where a public library's edition came from (spec 008 FR-012).
+ * Wording from the approved mock, design-mocks/showcase.html part 3.
+ */
 export interface SourceInfo {
 	/** The source's name, e.g. "Standard Ebooks". */
 	name: string;
@@ -8,6 +11,8 @@ export interface SourceInfo {
 	url: string;
 	/** The licence, in plain words. */
 	licence: string;
+	/** The licence's own page, when the licence is one to link (CC BY). */
+	licenceUrl?: string;
 	/** The credit the licence asks for, if any. */
 	credit?: string;
 }
@@ -18,7 +23,8 @@ const SOURCES: Record<Kind, (id: string) => SourceInfo> = {
 	standardebooks: (id) => ({
 		name: "Standard Ebooks",
 		url: `https://standardebooks.org/ebooks/${id}`,
-		licence: "Public domain in the US; Standard Ebooks' own work under CC0",
+		licence:
+			"Public domain in the US. Standard Ebooks’ own work is dedicated to the public domain (CC0).",
 	}),
 	gutenberg: (id) => ({
 		name: "Project Gutenberg",
@@ -29,8 +35,9 @@ const SOURCES: Record<Kind, (id: string) => SourceInfo> = {
 		name: "Documenting the American South",
 		url: `https://web.archive.org/web/2026/https://docsouth.unc.edu/${id}/`,
 		licence: "CC BY 4.0",
+		licenceUrl: "https://creativecommons.org/licenses/by/4.0/",
 		credit:
-			"the University Library at the University of North Carolina at Chapel Hill",
+			"The University Library at the University of North Carolina at Chapel Hill",
 	}),
 };
 

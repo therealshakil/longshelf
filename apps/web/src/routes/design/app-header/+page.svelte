@@ -7,12 +7,28 @@
 
 <EntryPage {meta}>
 	<StatesGrid
-		states={[{ name: 'Home current' }, { name: 'Library current' }, { name: 'Offline' }]}
+		states={[
+			{ name: 'Home current' },
+			{ name: 'Library current' },
+			{ name: 'Offline' },
+			{ name: 'Public library, About current' }
+		]}
 		wide
 	>
 		{#snippet children(s)}
 			<AppHeader
-				current={s.name === 'Library current' ? 'library' : 'home'}
+				current={s.name === 'Library current'
+					? 'library'
+					: s.name.startsWith('Public')
+						? 'about'
+						: 'home'}
+				info={s.name.startsWith('Public')
+					? {
+							name: 'Longshelf Diaspora',
+							tagline: 'Writers of African descent, in the public domain',
+							takedown: 'takedown@longshelf.org'
+						}
+					: null}
 				sync={s.name === 'Offline'
 					? { state: 'offline' }
 					: { state: 'up-to-date', lastSync: new Date(Date.now() - 240000).toISOString() }}
