@@ -980,3 +980,13 @@
 - **CLI:** the `showcase` target has its url, client id and secret; its library comes with T029.
 - **Dashboard links:** the new dashboard is at `/one/access-controls/...`; Cloudflare docs still say `access/apps`, which 404s. `docs/DEPLOY.md` now links the working pages.
 - **Left before launch:** T029 (fill and upload). Email Routing for `takedown@longshelf.org` is paused at the owner's request (2026-12-04); it still needs doing before the public launch.
+
+## 2026-12-04: Public library live (T029)
+
+- **Fill:** 421 of 451 books into `~/Calibre Showcase`, about 1 h 36 min of adding (13:33 to 15:09 UTC) over three runs. The first stopped at book 40 when a slow EPUB timed out mid-download; fixed so that fails only that book (commit 06f35dd, with a test).
+- **Not added, 30:** 13 are on Standard Ebooks' Wanted list, not produced yet (their pages say so; most are on Gutenberg, a list change for the owner). 4 are Gutenberg files too big for the 120 s timeout. About 13 are Standard Ebooks throttling us late in the run; it answers again now, so a later run should get them.
+- **Reporting quirk:** a Standard Ebooks book listed by author only is reported "not added" when the author page can't be fetched, even if it's already in (Banjo, Equiano). The count in Calibre is the truth.
+- **Deployed:** app version 431be851 on `diaspora.longshelf.org`, lookups 4cd37193; migrations applied to `longshelf-diaspora`.
+- **Uploaded:** 421 books (259 MB), 0 problems.
+- **Probes pass:** the public one (reads open, no cookie, writes refused) and the private one (still closed).
+- **Takedown address still paused,** so the About page's contact doesn't receive mail yet. Lookups start on their schedule (T055 watches the first fill).
