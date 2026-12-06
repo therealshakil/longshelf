@@ -1011,3 +1011,11 @@
 - **Built** on `011-library-home`: `/` is the Library, `/library` redirects with its tab. New `ReadingRows`, `BooksShelf`, `BookList`, `ShelfRail`, `BackToTop`, `lib/library/shelf.ts` and `prefs.ts`. Removed `CurrentBook`, `LedgerRow`, `WritersRow`, `LetterRail`.
 - **Checks:** unit 445 + 124 + 69 pass; typecheck and lint clean; e2e for the front page, library, Read next, genres, offline, AI-off and search pass (57, one skipped).
 - **Not yet checked:** the public front page with real data (needs a seeded public build); the full a11y matrix (`pnpm test:a11y`, on demand).
+
+## 2026-12-06: Genres from each library's own Calibre column
+
+- **Why:** the owner wants genres on the public library, chosen for that library: diaspora genres alongside the classic ones. Each library keeps its own list in a multi-value Calibre `genres` column (spec 002 R7); the private library's AI list of 41 is unchanged.
+- **Built:** the uploader reads the column into `Book.genres`; the snapshot builds genre shelves from it, so a library with AI off shows them; book pages show plain chips; the AI and Calibre notes appear only for suggestions. `apps/web/scripts/showcase-genres.ts` applies `docs/showcase/genres.json` through `calibredb`, dry run first.
+- **Diaspora genres:** 21 across all 441 books, drafted from titles, authors and subject headings, then checked by the content reviewer. It renamed "Protest & uplift" to "Rights & reform" and "Ghost stories" to "Supernatural", added War & service, and fixed placements (Fire in the Flint, Marrow of Tradition, Cane, the Crafts). "Slave narratives" kept as the standard scholarly name. Carver's sweet potato bulletin (LoC TX, home economics) is in Miscellany.
+- **Paul Cuffe:** the 1839 narrative is by the shipowner's son (born about 1795-96), so `writers.csv` now points to Q135511416, not his father Q3544162.
+- **Checks:** unit tests, typecheck and lint pass; e2e genres and AI-off pass (6). Deployed both the private app and the public library.
