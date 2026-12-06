@@ -61,7 +61,9 @@ export function politeHttp(
 			try {
 				return await res.arrayBuffer();
 			} catch (err) {
-				throw new FetchError(`download from ${new URL(url).host} stopped (${(err as Error).message})`);
+				throw new FetchError(
+					`download from ${new URL(url).host} stopped (${(err as Error).message})`
+				);
 			}
 		}
 	};
@@ -106,7 +108,9 @@ export function seFind(html: string, author: string, title: string): string | nu
 export function seDownloads(html: string): { epub?: string; kepub?: string } {
 	const links = [...html.matchAll(/href="([^"]*\/downloads\/[^"]+)"/g)].map((m) => m[1]);
 	return {
-		epub: links.find((l) => l.endsWith('.epub') && !l.endsWith('.kepub.epub') && !l.includes('_advanced')),
+		epub: links.find(
+			(l) => l.endsWith('.epub') && !l.endsWith('.kepub.epub') && !l.includes('_advanced')
+		),
 		kepub: links.find((l) => l.endsWith('.kepub.epub'))
 	};
 }
@@ -146,20 +150,52 @@ export async function resolveStandardEbooks(item: FillItem, http: Http): Promise
 	return path;
 }
 
+/** An EPUB (and a KEPUB) is a zip archive: it starts with "PK\x03\x04". */
+export const isZip = (body: ArrayBuffer | Uint8Array) => {
+	const b = new Uint8Array(body);
+	return b[0] === 0x50 && b[1] === 0x4b && b[2] === 0x03 && b[3] === 0x04;
+};
+
+/** The meta-refresh target on Standard Ebooks' "Your download has started" page, with its token. */
+export function seRefresh(html: string): string | null {
+	const m = /http-equiv="refresh"\s+content="\d+;\s*url=([^"]+)"/i.exec(html);
+	return m ? decodeEntities(m[1]) : null;
+}
+
+/**
+ * One Standard Ebooks file. Since late 2026 a download link answers with a thank-you page whose
+ * meta refresh carries a one-time token; follow it once. Anything that still isn't a zip is refused,
+ * so a web page is never saved as a book.
+ */
+async function seFile(link: string, http: Http): Promise<ArrayBuffer | null> {
+	let body = await http.get(new URL(link, STANDARD_EBOOKS).href);
+	if (body && !isZip(body)) {
+		const next = seRefresh(text(body));
+		body = next ? await http.get(new URL(next, STANDARD_EBOOKS).href) : null;
+	}
+	if (body && !isZip(body))
+		throw new FetchError(`Standard Ebooks sent a page, not a book, for ${link}`);
+	return body;
+}
+
 /** Standard Ebooks: find the book on its author's page, then download its EPUB and KEPUB. */
-export async function fetchStandardEbooks(item: FillItem, dir: string, http: Http): Promise<Fetched> {
+export async function fetchStandardEbooks(
+	item: FillItem,
+	dir: string,
+	http: Http
+): Promise<Fetched> {
 	const path = await resolveStandardEbooks(item, http);
 	const bookPage = await http.get(`${STANDARD_EBOOKS}/ebooks/${path}`);
 	if (!bookPage) throw new FetchError(`Standard Ebooks has no page at ${path}`);
 	const links = seDownloads(text(bookPage));
 	if (!links.epub) throw new FetchError(`no EPUB link on Standard Ebooks' page for ${path}`);
 	const files: Fetched['files'] = [];
-	const epub = await http.get(new URL(links.epub, STANDARD_EBOOKS).href);
+	const epub = await seFile(links.epub, http);
 	if (!epub) throw new FetchError(`the EPUB for ${path} wasn't there`);
 	writeFileSync(join(dir, 'book.epub'), Buffer.from(epub));
 	files.push({ format: 'EPUB', path: join(dir, 'book.epub') });
 	if (links.kepub) {
-		const kepub = await http.get(new URL(links.kepub, STANDARD_EBOOKS).href);
+		const kepub = await seFile(links.kepub, http);
 		if (kepub) {
 			writeFileSync(join(dir, 'book.kepub'), Buffer.from(kepub));
 			files.push({ format: 'KEPUB', path: join(dir, 'book.kepub') });

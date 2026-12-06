@@ -9,6 +9,7 @@ import {
 	politeHttp,
 	seDownloads,
 	seFind,
+	seRefresh,
 	titleKey,
 	type Http
 } from '../../src/fill/sources.ts';
@@ -25,6 +26,8 @@ const BOOK_PAGE = `
 <a href="/ebooks/claude-mckay/banjo/downloads/claude-mckay_banjo_advanced.epub">`;
 
 const enc = (s: string) => new TextEncoder().encode(s).buffer as ArrayBuffer;
+/** The start of a zip archive, which every EPUB is. */
+const ZIP = 'PK\u0003\u0004 book';
 
 function fakeHttp(pages: Record<string, string>) {
 	const asked: string[] = [];
@@ -53,7 +56,9 @@ afterEach(() => rmSync(dir, { recursive: true, force: true }));
 
 describe('Standard Ebooks', () => {
 	it('finds a book on its author page by title, ignoring a leading article and case', () => {
-		expect(seFind(AUTHOR_PAGE, 'claude-mckay', 'Home to Harlem')).toBe('claude-mckay/home-to-harlem');
+		expect(seFind(AUTHOR_PAGE, 'claude-mckay', 'Home to Harlem')).toBe(
+			'claude-mckay/home-to-harlem'
+		);
 		expect(seFind(AUTHOR_PAGE, 'claude-mckay', 'banjo')).toBe('claude-mckay/banjo');
 		expect(seFind(AUTHOR_PAGE, 'claude-mckay', 'Harlem Shadows')).toBeNull();
 		expect(titleKey('The Souls of Black Folk')).toBe('souls of black folk');
@@ -70,15 +75,47 @@ describe('Standard Ebooks', () => {
 		const { http, asked } = fakeHttp({
 			'https://standardebooks.org/ebooks/claude-mckay': AUTHOR_PAGE,
 			'https://standardebooks.org/ebooks/claude-mckay/banjo': BOOK_PAGE,
-			'https://standardebooks.org/ebooks/claude-mckay/banjo/downloads/claude-mckay_banjo.epub': 'epub',
+			'https://standardebooks.org/ebooks/claude-mckay/banjo/downloads/claude-mckay_banjo.epub': ZIP,
 			'https://standardebooks.org/ebooks/claude-mckay/banjo/downloads/claude-mckay_banjo.kepub.epub':
-				'kepub'
+				ZIP
 		});
 		const got = await fetchStandardEbooks(item({}), dir, http);
 		expect(got.id).toBe('claude-mckay/banjo');
 		expect(got.files.map((f) => f.format)).toEqual(['EPUB', 'KEPUB']);
 		expect(existsSync(join(dir, 'book.kepub'))).toBe(true);
 		expect(asked.some((u) => u.includes('_advanced'))).toBe(false);
+	});
+
+	// Since late 2026 a download link first answers with a thank-you page (checked 2026-12-06).
+	const THANKS = (to: string) =>
+		`<html><head><meta http-equiv="refresh" content="0; url=${to}" /></head></html>`;
+
+	it('follows the thank-you page to the file through its token', async () => {
+		const epub = '/ebooks/claude-mckay/banjo/downloads/claude-mckay_banjo.epub';
+		const kepub = '/ebooks/claude-mckay/banjo/downloads/claude-mckay_banjo.kepub.epub';
+		const { http } = fakeHttp({
+			'https://standardebooks.org/ebooks/claude-mckay': AUTHOR_PAGE,
+			'https://standardebooks.org/ebooks/claude-mckay/banjo': BOOK_PAGE,
+			[`https://standardebooks.org${epub}`]: THANKS(`${epub}?download-token=1.abc`),
+			[`https://standardebooks.org${epub}?download-token=1.abc`]: ZIP,
+			[`https://standardebooks.org${kepub}`]: THANKS(`${kepub}?download-token=2.def`),
+			[`https://standardebooks.org${kepub}?download-token=2.def`]: ZIP
+		});
+		const got = await fetchStandardEbooks(item({}), dir, http);
+		expect(got.files.map((f) => f.format)).toEqual(['EPUB', 'KEPUB']);
+		expect(seRefresh(THANKS('/x.epub?download-token=1.a&amp;b'))).toBe(
+			'/x.epub?download-token=1.a&b'
+		);
+	});
+
+	it('never saves a web page as a book', async () => {
+		const { http } = fakeHttp({
+			'https://standardebooks.org/ebooks/claude-mckay': AUTHOR_PAGE,
+			'https://standardebooks.org/ebooks/claude-mckay/banjo': BOOK_PAGE,
+			'https://standardebooks.org/ebooks/claude-mckay/banjo/downloads/claude-mckay_banjo.epub':
+				'<html>Your download has started</html>'
+		});
+		await expect(fetchStandardEbooks(item({}), dir, http)).rejects.toThrow(FetchError);
 	});
 });
 
