@@ -145,9 +145,11 @@
 							: 'No genres yet. Suggested genres appear here once AI features are switched on.'}
 					/>
 				{/if}
-				<p class="note">
-					Genres are suggested by AI and stay in Longshelf until you promote them to Calibre.
-				</p>
+				{#if data.ai}
+					<p class="note">
+						Genres are suggested by AI and stay in Longshelf until you promote them to Calibre.
+					</p>
+				{/if}
 			{:else if id === 'collections'}
 				<ul class="colls">
 					{#each data.collections as shelf (shelf.id)}

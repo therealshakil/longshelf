@@ -51,7 +51,10 @@ const unread = (book: Book): BookWithPositions => ({
 });
 
 /** "The Paper [Sat, 14 Nov 2026]" becomes its publication and issue label. */
-export function parseIssueTitle(title: string): { publication: string; label: string } {
+export function parseIssueTitle(title: string): {
+	publication: string;
+	label: string;
+} {
 	const m = /^(.*?)\s*\[([^\]]+)\]\s*$/.exec(title);
 	return m ? { publication: m[1], label: m[2] } : { publication: title, label: title };
 }
@@ -98,16 +101,23 @@ export function createSnapshotLibrary(
 		};
 	};
 
-	const collections = new Map<string, { name: string; books: Book[] }>();
-	for (const b of books) {
-		if (!b.collection) continue;
-		const id = slug(b.collection) || b.collection;
-		const entry = collections.get(id) ?? { name: b.collection, books: [] };
+	// Collections and genres both come from the library's own Calibre columns.
+	const shelfMaps: Record<ShelfKind, Map<string, { name: string; books: Book[] }>> = {
+		collection: new Map(),
+		genre: new Map()
+	};
+	const file = (kind: ShelfKind, name: string, b: Book) => {
+		const id = slug(name) || name;
+		const entry = shelfMaps[kind].get(id) ?? { name, books: [] };
 		entry.books.push(b);
-		collections.set(id, entry);
+		shelfMaps[kind].set(id, entry);
+	};
+	for (const b of books) {
+		if (b.collection) file('collection', b.collection, b);
+		for (const g of new Set(b.genres ?? [])) file('genre', g, b);
 	}
-	const summary = (id: string, name: string, list: Book[]): ShelfSummary => ({
-		kind: 'collection',
+	const summary = (kind: ShelfKind, id: string, name: string, list: Book[]): ShelfSummary => ({
+		kind,
 		id,
 		name,
 		count: list.length,
@@ -130,7 +140,11 @@ export function createSnapshotLibrary(
 	}
 	const periodicals = [...publications].map(([publication, list]) => {
 		const frequency = frequencyOf(list);
-		return { publication, frequency, issues: list.map((i) => ({ ...i, frequency })) };
+		return {
+			publication,
+			frequency,
+			issues: list.map((i) => ({ ...i, frequency }))
+		};
 	});
 
 	return {
@@ -154,7 +168,10 @@ export function createSnapshotLibrary(
 		async authors() {
 			return [...authorRefs.values()]
 				.sort((a, b) => a.sort.localeCompare(b.sort))
-				.map((a) => ({ author: toAuthor(a), bookCount: authorBooks.get(a.id)?.length ?? 0 }));
+				.map((a) => ({
+					author: toAuthor(a),
+					bookCount: authorBooks.get(a.id)?.length ?? 0
+				}));
 		},
 		async author(id) {
 			const ref = authorRefs.get(id);
@@ -163,18 +180,16 @@ export function createSnapshotLibrary(
 			return { author: toAuthor(ref), books: list, finishedCount: 0 };
 		},
 		async shelves(kind: ShelfKind) {
-			if (kind === 'genre') return [];
-			return [...collections]
-				.map(([id, c]) => summary(id, c.name, c.books))
-				.sort((a, b) => b.count - a.count);
+			return [...shelfMaps[kind]]
+				.map(([id, c]) => summary(kind, id, c.name, c.books))
+				.sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
 		},
 		async shelf(kind, id, sort) {
-			if (kind === 'genre') return null;
-			const entry = collections.get(id);
+			const entry = shelfMaps[kind].get(id);
 			if (!entry) return null;
 			const order = sort === 'author' ? byAuthor : sort === 'added' ? byAdded : byTitle;
 			const list = [...entry.books].sort(order);
-			return { ...summary(id, entry.name, list), books: list };
+			return { ...summary(kind, id, entry.name, list), books: list };
 		},
 		async allBooks() {
 			return [...books].sort(byTitle);

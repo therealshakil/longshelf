@@ -24,7 +24,10 @@ const details: DetailsDocument = {
 	authors: {
 		a1: {
 			lifeDates: '1775–1817 · English novelist',
-			bio: { text: 'Jane Austen was an English novelist.', source: 'https://en.wikipedia.org/wiki/Jane_Austen' },
+			bio: {
+				text: 'Jane Austen was an English novelist.',
+				source: 'https://en.wikipedia.org/wiki/Jane_Austen'
+			},
 			portrait: {
 				url: '/api/portraits/abc',
 				credit: 'Cassandra Austen',
@@ -43,7 +46,10 @@ const fileUrl = () => null;
 
 describe('createSnapshotLibrary with details (spec 007)', () => {
 	it('fills the author page and links the works the owner has', async () => {
-		const page = await createSnapshotLibrary(snapshot, { fileUrl, details }).author('a1');
+		const page = await createSnapshotLibrary(snapshot, {
+			fileUrl,
+			details
+		}).author('a1');
 		expect(page?.author).toMatchObject({
 			lifeDates: '1775–1817 · English novelist',
 			bio: { source: 'https://en.wikipedia.org/wiki/Jane_Austen' },
@@ -66,5 +72,38 @@ describe('createSnapshotLibrary with details (spec 007)', () => {
 		const page = await lib.author('a1');
 		expect(page?.author).toEqual({ ...austen, bibliography: [] });
 		expect((await lib.book('pp'))?.book.firstYear).toBeUndefined();
+	});
+});
+
+describe('createSnapshotLibrary genres (a library’s own Genres column)', () => {
+	const lib = createSnapshotLibrary(
+		{
+			readAt: '2026-12-06T00:00:00Z',
+			books: [
+				{
+					...book('pp', 'Pride and Prejudice', '1813'),
+					genres: ['Romance', 'Classics']
+				},
+				{ ...book('emma', 'Emma', '1815'), genres: ['Romance'] },
+				book('none', 'Untagged', '1900')
+			],
+			news: []
+		},
+		{ fileUrl }
+	);
+
+	it('lists one shelf per genre, largest first, with no suggested count', async () => {
+		const shelves = await lib.shelves('genre');
+		expect(shelves.map((s) => [s.id, s.name, s.count])).toEqual([
+			['romance', 'Romance', 2],
+			['classics', 'Classics', 1]
+		]);
+		expect(shelves[0].suggested).toBeUndefined();
+	});
+
+	it('opens a genre shelf sorted by title', async () => {
+		const shelf = await lib.shelf('genre', 'romance', 'title');
+		expect(shelf?.books.map((b) => b.id)).toEqual(['emma', 'pp']);
+		expect(await lib.shelf('genre', 'missing', 'title')).toBeNull();
 	});
 });

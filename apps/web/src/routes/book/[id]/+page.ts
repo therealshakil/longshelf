@@ -14,7 +14,7 @@ export const load: PageLoad = async ({ params, fetch, parent }) => {
 				loadSuggestions(fetch, `/api/ai/more-like/${id}`),
 				loadBookGenres(fetch, params.id)
 			])
-		: [[], []];
+		: [[], (book.book.genres ?? []).map((name) => ({ name, state: 'in_calibre' as const }))];
 	const [files, fileUrl] = await Promise.all([
 		library.files?.(params.id) ?? [],
 		library.bookFileUrl(params.id)

@@ -13,7 +13,7 @@ export const load: PageLoad = async ({ params, url, fetch, parent }) => {
 		kind === 'genre'
 			? ai
 				? await loadGenreShelf(fetch, params.id, sort)
-				: null
+				: await library.shelf('genre', params.id, sort)
 			: await library.shelf(kind, params.id, sort);
 	if (!shelf) error(404, 'That shelf isn’t in your library.');
 	return { shelf, sort, statuses: await statusesFor(shelf.books) };
