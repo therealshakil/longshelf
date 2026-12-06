@@ -155,10 +155,12 @@
 					{#each data.collections as shelf (shelf.id)}
 						<li><CollectionStack {shelf} /></li>
 					{/each}
-					<li class="none">
-						<b>No collection</b>
-						<span class="text-sm text-text-muted">{data.noCollection} books</span>
-					</li>
+					{#if data.noCollection}
+						<li class="none">
+							<b>No collection</b>
+							<span class="text-sm text-text-muted">{data.noCollection} books</span>
+						</li>
+					{/if}
 				</ul>
 				<p class="note">From Calibre’s Collection column. Longshelf never changes them.</p>
 			{:else if id === 'news'}

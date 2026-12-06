@@ -189,18 +189,21 @@ export function readCalibreSnapshot(
 							JOIN custom_column_${columnId} c ON c.id = l.value`),
 						(r) => String(r.value)
 					);
-		// Each library's own genres: a multi-value text column labelled genres (spec 002 R7).
-		const genreColumn = all(`SELECT id FROM custom_columns
-			WHERE label = 'genres' AND datatype = 'text' AND is_multiple = 1`)[0];
-		const genreId = genreColumn ? Number(genreColumn.id) : null;
-		const genres =
-			genreId === null
-				? new Map<number, string[]>()
-				: group(
-						all(`SELECT l.book, g.value FROM books_custom_column_${genreId}_link l
-							JOIN custom_column_${genreId} g ON g.id = l.value ORDER BY l.book, l.id`),
-						(r) => String(r.value)
-					);
+		// Multi-value text columns: each library's own genres (spec 002 R7), and chosen collections
+		// that let a book sit in several sets beside the single Collection column.
+		const multi = (label: string) => {
+			const column = all(`SELECT id FROM custom_columns
+				WHERE label = '${label}' AND datatype = 'text' AND is_multiple = 1`)[0];
+			if (!column) return new Map<number, string[]>();
+			const id = Number(column.id);
+			return group(
+				all(`SELECT l.book, v.value FROM books_custom_column_${id}_link l
+					JOIN custom_column_${id} v ON v.id = l.value ORDER BY l.book, l.id`),
+				(r) => String(r.value)
+			);
+		};
+		const genres = multi('genres');
+		const chosen = multi('collections');
 
 		const files: CalibreFiles = {
 			cover: new Map(),
@@ -238,6 +241,7 @@ export function readCalibreSnapshot(
 				description: description || undefined,
 				series: seriesName ? { name: seriesName, index: Number(r.series_index) } : undefined,
 				collection: collections.get(id),
+				collections: chosen.get(id),
 				genres: genres.get(id),
 				tags: bookTags,
 				formats: bookFormats.map((f) => f.format),

@@ -19,7 +19,9 @@ export const load: PageLoad = async ({ fetch, parent }) => {
 			ai ? loadSuggestions(fetch, '/api/ai/read-next') : []
 		]);
 	const statuses = await statusesFor(all);
-	const inCollection = new Set(all.filter((b) => b.collection).map((b) => b.id));
+	const inCollection = new Set(
+		all.filter((b) => b.collection || b.collections?.length).map((b) => b.id)
+	);
 	return {
 		reading: current ? [current, ...also] : also,
 		authors,

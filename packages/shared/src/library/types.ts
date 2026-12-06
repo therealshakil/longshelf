@@ -25,6 +25,8 @@ export const BookSchema = z.object({
 	series: z.object({ name: z.string(), index: z.number() }).optional(),
 	/** Calibre's single-value Collection column. Read only: Longshelf never writes it. */
 	collection: z.string().optional(),
+	/** Calibre's multi-value Collections column, beside the single one: a book in several chosen sets. Read only. */
+	collections: z.array(z.string()).optional(),
 	/** Calibre's multi-value Genres column: each library keeps its own list. Read only here. */
 	genres: z.array(z.string()).optional(),
 	tags: z.array(z.string()),

@@ -106,6 +106,8 @@ export function createSnapshotLibrary(
 		collection: new Map(),
 		genre: new Map()
 	};
+	/** Collections from the multi-value column: chosen sets, shown before the single-value ones. */
+	const chosen = new Set<string>();
 	const file = (kind: ShelfKind, name: string, b: Book) => {
 		const id = slug(name) || name;
 		const entry = shelfMaps[kind].get(id) ?? { name, books: [] };
@@ -114,6 +116,10 @@ export function createSnapshotLibrary(
 	};
 	for (const b of books) {
 		if (b.collection) file('collection', b.collection, b);
+		for (const c of new Set(b.collections ?? [])) {
+			file('collection', c, b);
+			chosen.add(slug(c) || c);
+		}
 		for (const g of new Set(b.genres ?? [])) file('genre', g, b);
 	}
 	const summary = (kind: ShelfKind, id: string, name: string, list: Book[]): ShelfSummary => ({
@@ -180,9 +186,12 @@ export function createSnapshotLibrary(
 			return { author: toAuthor(ref), books: list, finishedCount: 0 };
 		},
 		async shelves(kind: ShelfKind) {
+			// Chosen sets first, smallest first (the shortest list is the easiest way in), then the
+			// rest largest first.
+			const rank = (s: ShelfSummary) => (chosen.has(s.id) ? s.count : Infinity);
 			return [...shelfMaps[kind]]
 				.map(([id, c]) => summary(kind, id, c.name, c.books))
-				.sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+				.sort((a, b) => rank(a) - rank(b) || b.count - a.count || a.name.localeCompare(b.name));
 		},
 		async shelf(kind, id, sort) {
 			const entry = shelfMaps[kind].get(id);
@@ -208,7 +217,13 @@ export function createSnapshotLibrary(
 			return {
 				...unread(book),
 				details: [
-					{ label: 'Collection', value: book.collection ?? 'None' },
+					{
+						label: 'Collection',
+						value:
+							[...(book.collections ?? []), ...(book.collection ? [book.collection] : [])].join(
+								', '
+							) || 'None'
+					},
 					{ label: 'Added', value: added },
 					{ label: 'Publisher', value: book.publisher ?? 'Unknown' },
 					{ label: 'Tags', value: book.tags.join(', ') || 'None' }

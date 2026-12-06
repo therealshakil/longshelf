@@ -107,3 +107,38 @@ describe('createSnapshotLibrary genres (a library’s own Genres column)', () =>
 		expect(await lib.shelf('genre', 'missing', 'title')).toBeNull();
 	});
 });
+
+describe('createSnapshotLibrary chosen collections (multi-value)', () => {
+	const lib = createSnapshotLibrary(
+		{
+			readAt: '2026-12-06T00:00:00Z',
+			books: [
+				{
+					...book('pp', 'Pride and Prejudice', '1813'),
+					collection: 'Europe',
+					collections: ['Start here', 'Most read']
+				},
+				{ ...book('emma', 'Emma', '1815'), collection: 'Europe', collections: ['Most read'] },
+				{ ...book('per', 'Persuasion', '1817'), collection: 'Europe' }
+			],
+			news: []
+		},
+		{ fileUrl }
+	);
+
+	it('puts a book in several collections, chosen sets first and smallest first', async () => {
+		const shelves = await lib.shelves('collection');
+		expect(shelves.map((s) => [s.name, s.count])).toEqual([
+			['Start here', 1],
+			['Most read', 2],
+			['Europe', 3]
+		]);
+	});
+
+	it('lists every collection a book is in on its page', async () => {
+		const page = await lib.book('pp');
+		expect(page?.details.find((d) => d.label === 'Collection')?.value).toBe(
+			'Start here, Most read, Europe'
+		);
+	});
+});
