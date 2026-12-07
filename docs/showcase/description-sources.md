@@ -97,8 +97,11 @@ Layers, each optional and each with its own named source:
 1. **About this edition:** from the data; it exists already as the Edition table.
 2. **About the book:** Wikipedia (English, reached through the Wikidata work), Standard Ebooks,
    DocSouth summaries if UNC agrees, and DPLA where a library wrote one.
-3. **In its time:** one dated, credited quotation, chosen from the author's own preface
-   or a Black contemporary's review or essay. A sponsor's preface is used only when labelled.
+3. **In its time:** dated, credited quotations, as many as the record holds:
+   the author's own preface, Black contemporaries' reviews and essays, period notices.
+   A sponsor's preface is used only when labelled.
+   Where a book has a lot, the book page is designed around it (owner, 2026-12-07),
+   with a mock and a live review first.
 4. **One statement for the whole site,** on the About page:
    the books and the quoted voices are of their time, in their language.
    It's written once, by the owner.
@@ -126,7 +129,9 @@ Confidence: medium-high on the layers and the sources; medium on the yield, whic
 - UNC Library's answer on the summaries.
 - The harmful-language statements at NCSU and Yale, as models for ours.
 
-## Not settled
+## Settled by the owner
 
-AI translation of a human-written foreign Wikipedia intro: three advisors said no, two said it's the owner's call.
-The Wikidata route makes it rarely needed.
+- **No AI translation** (2026-12-07), including of human-written text.
+  Translated editions reach English sources through their Wikidata work.
+- **No limit of one quotation** (2026-12-07).
+  If the record is rich, the design makes room for it.
