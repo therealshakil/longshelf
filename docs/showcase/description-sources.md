@@ -1,0 +1,132 @@
+# Descriptions and context for the public library: sources
+
+Research and a calm council, 2026-12-07.
+Advisory: the owner locks.
+
+## The question
+
+How should the remaining 315 Gutenberg and DocSouth books get descriptions and context,
+thinking like a museum or research library?
+They come to about 290 distinct titles: 115 Dumas volumes, 12 Pushkin, 7 Machado de Assis
+and 231 English books.
+
+The owner's terms are human-written sources only, no AI-written or machine summaries,
+and any reusable licence with credit.
+Historic public-domain sources are welcome for background on the book, its period and its reception.
+
+Already done: 79 adapted Wikipedia introductions (CC BY-SA, credited)
+and 47 Standard Ebooks descriptions (CC0).
+
+## What the research found
+
+| Source | Terms | Verdict |
+| --- | --- | --- |
+| The book's own front matter (EPUB) | Public domain | Usable now; see the caution below |
+| Wikipedia, English | CC BY-SA 4.0 | In use; 84 of 394 matched |
+| Wikipedia, other languages | CC BY-SA 4.0 | Only with a human translation |
+| DocSouth summaries | Site terms: private or classroom use | Ask UNC Library first |
+| DPLA descriptions | CC0 | Promising; yield unchecked |
+| Open Library descriptions | CC0, provenance unclear | Out: the Equiano one copies Wikipedia |
+| Gutenberg summaries | AI-generated | Out |
+| Brawley, Simmons, Wells Brown, The Crisis | Public domain (pre-1930 US) | Period voices, quoted and dated |
+| Appletons' Cyclopaedia | Public domain | Out: known fictitious entries |
+| Smithsonian Open Access | CC0 | Context images and records, not book text |
+
+DocSouth's summaries are the best scholarly text found.
+The archived Jacobs summary is about 5,000 characters, signed by a named scholar, with works consulted.
+The site closed in March 2026 and the pages survive on the Wayback Machine,
+but its terms cover private and classroom use only, so a public site needs permission
+from the UNC University Library (wilsonlibrary@unc.edu).
+
+Sources:
+[DocSouth copyright statement](https://docsouth.unc.edu/permission/copyright.html) ·
+[DocSouth Data](https://docsouth.unc.edu/docsouthdata/) ·
+[DPLA metadata, CC0](https://pro.dp.la/hubs/metadata-application-profile) ·
+[Open Library licensing](https://openlibrary.org/help/faq/using) ·
+[Gutenberg's AI summaries](https://www.gutenbergnews.org/2025/pg-monthly-newsletter-april-june-2025) ·
+[Brawley on Gutenberg](https://www.gutenberg.org/ebooks/35063) ·
+[Men of Mark on HathiTrust](https://catalog.hathitrust.org/Record/100322621) ·
+[The Crisis on the Modernist Journals Project](https://modjourn.org/journal/crisis/) ·
+[1911 Britannica on Wikisource](https://en.wikisource.org/wiki/Wikisource:WikiProject_1911_Encyclop%C3%A6dia_Britannica) ·
+[Appletons' Cyclopaedia](https://en.wikipedia.org/wiki/Appletons%27_Cyclop%C3%A6dia_of_American_Biography) ·
+[Smithsonian Open Access](https://www.si.edu/openaccess/devtools) ·
+[Smithsonian interpretive writing guide](https://exhibits.si.edu/wp-content/uploads/2021/09/SI-Guide-to-Interpretive-Writing-for-Exhibitions.pdf).
+
+## The council
+
+Five advisors on different models, researched independently, then cross-reviewed anonymously.
+
+- **Subtractor:** the book's own front matter first; no new fetch pipelines yet. Moved to asking UNC once the signed summary turned up.
+- **Contrarian:** four layers on 290 books is about 1,160 curated passages, the overwork to avoid. Choosing an excerpt is framing: a period voice quoted bare speaks for the site.
+- **First-principles:** visitors need orientation, which libraries split into fields: an edition record, a summary, a short context label, and one site-wide statement on harmful language. Quote and credit; don't paraphrase.
+- **Visitor lens:** two or three true lines, then the book. Every layer is optional, and a book with only its edition record is complete. Never show "no description yet".
+- **Executor:** curation, not writing; most of the yield is already held. Start with front matter on about 20 English titles, dry run first.
+
+All five landed on the same core: optional layers, quote don't paraphrase, one site-wide statement, honest blanks.
+They split on AI translation of a human-written intro: three said no, two called it the owner's decision.
+
+## Blind spots
+
+The council converged fast, and easy agreement deserves a second look.
+
+**The front matter isn't neutral.**
+Many slave narratives open with a white sponsor's preface vouching for the author:
+Lydia Maria Child for Jacobs, Garrison and Phillips for Douglass.
+Scholars call these authenticating documents.
+Using one as the book's description would put a white sponsor's voice above the author's.
+So the author's own preface comes first,
+and a sponsor's introduction is quoted only when labelled as what it is.
+
+**The brief asked for breadth, and the room narrowed anyway.**
+The owner asked not to narrow to a few sources and to use historic sources for period and reception.
+The council drifted to "front matter plus Wikipedia".
+The richer seam is Black contemporaries writing about these books:
+Brawley (1918 and 1921), William Wells Brown's The Black Man (1863), Simmons's Men of Mark (1887),
+reviews in The Crisis (1910 to 1927), and Braithwaite's annual essays.
+These centre Black critical voices and are public domain.
+
+**Translations don't need translating.**
+Most Dumas, Pushkin and Machado editions are translations of works that already have English Wikipedia articles.
+Wikidata links each edition to its work, so the matcher can reach the English article without translating anything.
+The French Monte-Cristo missed its match today only because the search used the French title.
+
+## Recommendation
+
+Layers, each optional and each with its own named source:
+
+1. **About this edition:** from the data; it exists already as the Edition table.
+2. **About the book:** Wikipedia (English, reached through the Wikidata work), Standard Ebooks,
+   DocSouth summaries if UNC agrees, and DPLA where a library wrote one.
+3. **In its time:** one dated, credited quotation, chosen from the author's own preface
+   or a Black contemporary's review or essay. A sponsor's preface is used only when labelled.
+4. **One statement for the whole site,** on the About page:
+   the books and the quoted voices are of their time, in their language.
+   It's written once, by the owner.
+
+Blank is complete.
+Claude finds candidates and never writes prose.
+The content reviewer checks the selection, and the owner approves on a review page, as on 6 December.
+
+First slice, all two-way:
+
+- **Mechanical:** extend the matcher to reach English articles through each edition's Wikidata work.
+  This covers many translated Dumas, Pushkin and Machado volumes without new writing.
+- **Curated:** about 20 English titles, each with the author's preface or a Brawley or Crisis passage.
+- **One email:** ask UNC Library about the DocSouth summaries.
+
+Confidence: medium-high on the layers and the sources; medium on the yield, which is still unmeasured.
+
+## Verify queue
+
+- DPLA: how many of the 290 titles have a library-written description.
+- Brawley, Wells Brown and Simmons: which of our writers each one covers.
+- The Crisis reviews: whether the Internet Archive's full-text search finds reviews of our titles.
+- Braithwaite's essays: public-domain status by year.
+- Wikidata: how many Dumas, Pushkin and Machado editions link to a work with an English article.
+- UNC Library's answer on the summaries.
+- The harmful-language statements at NCSU and Yale, as models for ours.
+
+## Not settled
+
+AI translation of a human-written foreign Wikipedia intro: three advisors said no, two said it's the owner's call.
+The Wikidata route makes it rarely needed.
