@@ -126,7 +126,7 @@ Confidence: medium-high on the layers and the sources; medium on the yield, whic
 - The Crisis reviews: whether the Internet Archive's full-text search finds reviews of our titles.
 - Braithwaite's essays: public-domain status by year.
 - Wikidata: how many Dumas, Pushkin and Machado editions link to a work with an English article.
-- UNC Library's answer on the summaries.
+- UNC Library's answer on the summaries: asked 2026-12-07 (wilsonlibrary@unc.edu, all 34 DocSouth books).
 - The harmful-language statements at NCSU and Yale, as models for ours.
 
 ## Settled by the owner
