@@ -1027,3 +1027,10 @@
 
 - **Settled:** the owner confirmed the 6 Dec decision. Descriptions and covers for the public library may come from any openly reusable source (CC0, CC BY, CC BY-SA, public domain), with a credit line in the Calibre comments. This replaces "public domain only" in the 6 Dec entry. The books themselves stay public domain only (spec 008).
 - **Still out:** generated or AI-written descriptions, Gutenberg's automatic summaries among them, and modern publisher blurbs and edition covers.
+
+## 2026-12-07: Wikipedia descriptions and Commons covers, finished
+
+- **Resolver kept:** the 6 Dec run lived in a session scratchpad that was cleared after 32 of about 77 descriptions were written. It is now `apps/web/scripts/showcase-wikipedia.ts` (match, details, apply), resumable, with working files in `~/.local/share/longshelf/showcase-research/wikipedia/`. A match counts only when the article's Wikidata item names the book's own author.
+- **Result:** the rerun matched the same 84 of 394 Gutenberg and DocSouth books. 79 now carry an adapted Wikipedia introduction (CC BY-SA 4.0, credited and linked); 5 stay blank (The Weary Blues, Clotelle, The Black Tulip and two with errors). 16 generated covers were replaced with free Commons title pages or first-edition covers.
+- **Checked by eye:** Twenty Years After keeps its cover, since the Commons image is a 1925 scene with no title. Wikipedia's typo "They authors" in The Man Farthest Down is corrected.
+- **Not yet uploaded** to the public library.
