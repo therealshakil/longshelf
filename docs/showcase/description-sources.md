@@ -108,6 +108,8 @@ Layers, each optional and each with its own named source:
    Each passage is a figure: the quotation, then who, the work, and how they stood to the book
    ("Writing in 1921, 92 years after the book appeared, looking back").
    No period-language line above the passages (owner).
+   A credit can carry one short, sourced line where the authorship needs it,
+   such as Keckley's "Edited by James Redpath" (owner, 2026-12-07).
    The 29 approved books are in `~/.local/share/longshelf/showcase-research/voices/choices.json`.
    Storage leaning, for the spec: a Calibre custom column holding JSON, read like genres and collections.
 4. **One statement for the whole site,** on the About page:
