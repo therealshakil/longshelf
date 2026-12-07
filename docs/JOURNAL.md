@@ -1034,3 +1034,8 @@
 - **Result:** the rerun matched the same 84 of 394 Gutenberg and DocSouth books. 79 now carry an adapted Wikipedia introduction (CC BY-SA 4.0, credited and linked); 5 stay blank (The Weary Blues, Clotelle, The Black Tulip and two with errors). 16 generated covers were replaced with free Commons title pages or first-edition covers.
 - **Checked by eye:** Twenty Years After keeps its cover, since the Commons image is a 1925 scene with no title. Wikipedia's typo "They authors" in The Man Farthest Down is corrected.
 - **Not yet uploaded** to the public library.
+
+## 2026-12-07: Translated editions reach English Wikipedia through Wikidata
+
+- **Two new routes** in `showcase-wikipedia.ts`: a Wikidata search in the book's own language that follows an edition to its work, then the language's own Wikipedia and its link to English. Both keep the title and author checks. No translation (owner, 2026-12-07).
+- **Yield:** 8 more books (the French and Italian Monte-Cristo, the French Three Musketeers), 87 with Wikipedia text in all. Most Finnish and Italian Dumas translations and the Portuguese Machado editions have no Wikidata link to their work; the author check correctly refused Esaú e Jacó, whose item is the biblical pair.

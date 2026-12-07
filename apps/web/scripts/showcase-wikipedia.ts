@@ -51,8 +51,22 @@ const MAX = 750; // characters of description
 const DROP =
 	/Kessinger|Random House|Project Gutenberg|new edition appeared|new translation|nigger/i;
 
-type Book = { id: number; title: string; author: string; path: string; has_cover: number };
-type Match = { id: number; short: string; article?: string; qid?: string; why?: string };
+type Book = {
+	id: number;
+	title: string;
+	author: string;
+	path: string;
+	has_cover: number;
+	lang: string | null;
+};
+type Match = {
+	id: number;
+	short: string;
+	article?: string;
+	qid?: string;
+	why?: string;
+	langRoute?: number | boolean; // language routes tried; true = route 1 (older runs)
+};
 type Detail = {
 	id: number;
 	title: string;
@@ -99,7 +113,10 @@ function books(): Book[] {
 	const d = new DatabaseSync(join(LIB, 'metadata.db'), { readOnly: true, timeout: 5000 });
 	return d
 		.prepare(
-			`SELECT b.id, b.title, b.author_sort AS author, b.path, b.has_cover FROM books b
+			`SELECT b.id, b.title, b.author_sort AS author, b.path, b.has_cover,
+			  (SELECT l.lang_code FROM books_languages_link k JOIN languages l ON l.id = k.lang_code
+			   WHERE k.book = b.id LIMIT 1) AS lang
+			 FROM books b
 			 WHERE NOT EXISTS (SELECT 1 FROM identifiers i WHERE i.book = b.id AND i.type = 'standardebooks')
 			 ORDER BY b.id`
 		)
@@ -109,6 +126,7 @@ function books(): Book[] {
 // ---- match ----
 
 type Entity = {
+	id?: string;
 	claims?: Record<string, { mainsnak?: { datavalue?: { value?: { id?: string } } } }[]>;
 	sitelinks?: { enwiki?: { title: string } };
 	labels?: { en?: { value: string } };
@@ -142,11 +160,97 @@ async function byAuthor(e: Entity, book: Book) {
 	);
 }
 
+// Wikidata language codes for the library's non-English books (Calibre stores ISO 639-2).
+const LANG: Record<string, string> = {
+	fra: 'fr',
+	fin: 'fi',
+	ita: 'it',
+	por: 'pt',
+	rus: 'ru',
+	spa: 'es',
+	epo: 'eo',
+	deu: 'de'
+};
+
+// 3. A translated edition: search Wikidata in the book's own language, follow an edition to the
+// work it translates (P629), and take that work's English article. Nothing is translated.
+async function byLanguage(b: Book, short: string) {
+	const wl = LANG[b.lang ?? ''];
+	if (!wl) return null;
+	const w = await getJson(
+		`https://www.wikidata.org/w/api.php?action=wbsearchentities&format=json&language=${wl}&uselang=${wl}&type=item&limit=7&search=` +
+			encodeURIComponent(short)
+	);
+	await sleep(1000);
+	for (const e of await entities((w.search ?? []).map((r: Api) => r.id))) {
+		for (const x of [e, ...(await entities(claimIds(e, 'P629')))]) {
+			const link = x.sitelinks?.enwiki?.title;
+			if (link && (await byAuthor(x, b))) return { article: link, qid: x.id };
+		}
+	}
+	// 4. The language's own Wikipedia: an article whose title starts like the book's, then its
+	// link to English through Wikidata. Most Finnish and Italian titles aren't Wikidata labels.
+	const s = await getJson(
+		`https://${wl}.wikipedia.org/w/api.php?action=query&list=search&format=json&srlimit=5&srsearch=` +
+			encodeURIComponent(`${short} ${b.author.split(',')[0].split('&')[0].trim()}`)
+	);
+	await sleep(1000);
+	const want = norm(short)
+		.replace(/ (i|ii|iii|iv|v|vi)$/, '')
+		.split(' ')
+		.slice(0, 3)
+		.join(' ');
+	for (const r of s.query?.search ?? []) {
+		if (!sameTitle(want, norm(r.title.replace(/\s*\(.*\)$/, '')))) continue;
+		const p = await getJson(
+			`https://${wl}.wikipedia.org/w/api.php?action=query&format=json&redirects=1&prop=pageprops&ppprop=wikibase_item&titles=` +
+				encodeURIComponent(r.title)
+		);
+		await sleep(1000);
+		const qid = (Object.values(p.query.pages)[0] as Api)?.pageprops?.wikibase_item;
+		const [e] = qid ? await entities([qid]) : [];
+		if (!e) continue;
+		for (const x of [e, ...(await entities(claimIds(e, 'P629')))]) {
+			const link = x.sitelinks?.enwiki?.title;
+			if (link && (await byAuthor(x, b))) return { article: link, qid: x.id };
+		}
+	}
+	return null;
+}
+const LANG_ROUTES = 3;
+
+// Spelling variants pass (Esau e Jacob / Esaú e Jacó, Venti anni / Vent'anni); a different
+// distinctive word fails (capitaine Paul / capitaine Pamphile). Words of four letters or more
+// must all match on their first four; two thirds of all the words must match.
+function sameTitle(want: string, title: string) {
+	const a = want.split(' ').filter(Boolean);
+	const b = title.split(' ').filter(Boolean);
+	if (!a.length) return false;
+	const hit = (w: string) =>
+		b.some((t) => t === w || (w.length >= 4 && t.slice(0, 4) === w.slice(0, 4)));
+	return (
+		a.filter((w) => w.length >= 4).every(hit) &&
+		a.filter(hit).length >= Math.ceil((a.length * 2) / 3)
+	);
+}
+const routesTried = (m: Match) => (m.langRoute === true ? 1 : Number(m.langRoute ?? 0));
+
 async function match() {
 	const done: Match[] = load('matches.json', []);
-	const seen = new Set(done.map((m) => m.id));
 	for (const b of books()) {
-		if (seen.has(b.id)) continue;
+		const old = done.find((m) => m.id === b.id);
+		if (old) {
+			// Earlier runs had no language route: try it once on unmatched translations.
+			if (old.article || routesTried(old) >= LANG_ROUTES || !LANG[b.lang ?? '']) continue;
+			const r = await byLanguage(b, old.short);
+			old.langRoute = LANG_ROUTES;
+			if (r) Object.assign(old, r);
+			save('matches.json', done);
+			console.log(
+				`${r ? 'matched' : 'none   '} ${b.id} | ${old.short}${r ? ' → ' + r.article : ''}`
+			);
+			continue;
+		}
 		const short = shortTitle(b.title);
 		const m: Match = { id: b.id, short };
 		// 1. Wikipedia search by short title and surname; the article title must start like the book's.
@@ -189,6 +293,11 @@ async function match() {
 					break;
 				}
 			}
+		}
+		if (!m.article && LANG[b.lang ?? '']) {
+			const r = await byLanguage(b, short);
+			m.langRoute = LANG_ROUTES;
+			if (r) Object.assign(m, r);
 		}
 		done.push(m);
 		save('matches.json', done);
