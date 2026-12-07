@@ -127,7 +127,7 @@ details.rest[open]>summary{margin-bottom:1.5rem}
 <p class="council"><b>Council:</b> the Subtractor and the visitor lens leaned here. The Contrarian moved here from a separate page. Against it: a closed section hides the voice a museum would lead with.</p>
 </section>
 
-<section class="part" aria-labelledby="pb"><h2 id="pb">B. Open, after About</h2>
+<section class="part" aria-labelledby="pb"><h2 id="pb">B. Open, after About (chosen 7 Dec)</h2>
 <p class="why">The middle. <b>A section of its own</b>, same weight as About. The first passage shows in full; any more wait behind one line that says how many. Page height stays near the same at any count.</p>
 <div class="frame" data-opt="b"></div>
 <p class="council"><b>Council:</b> First-principles and the Executor leaned here, and it's where the room converged: date order, the credit outside the quotation, and how each writer stood to the book said in words.</p>
@@ -180,7 +180,6 @@ function figure(v, b, cls = '') {
 }
 const span = (b) => { const ys = b.voices.map((v) => v.year); const lo = Math.min(...ys), hi = Math.max(...ys); return lo === hi ? `${lo}` : `${lo} to ${hi}`; };
 const count = (n) => n === 1 ? 'One passage' : `${n} passages`;
-const NOTE = `<p class="note">Their words, as first printed. <a href="#">About period language</a></p>`;
 
 function head(b) {
  return `<p class="crumb"><a href="#">Library</a> / <a href="#">${esc(b.author)}</a></p>
@@ -198,20 +197,20 @@ const side = `<aside><h2 class="sec-h">Details</h2><dl class="details"><dt>Langu
 const tail = `<p class="more-like">More like this, unchanged</p>`;
 
 function optA(b) {
- const body = `<details class="fold"><summary>${icon('chev', 'i chev')}<b>In its time</b><span>${count(b.voices.length)}, ${span(b)}</span></summary>${NOTE}<div class="voices">${b.voices.map((v) => figure(v, b)).join('')}</div></details>`;
+ const body = `<details class="fold"><summary>${icon('chev', 'i chev')}<b>In its time</b><span>${count(b.voices.length)}, ${span(b)}</span></summary><div class="voices">${b.voices.map((v) => figure(v, b)).join('')}</div></details>`;
  return head(b).replace('%LEAD%', '') + `<div class="cols"><div>${about(b)}${body}</div>${side}</div>${tail}`;
 }
 function optB(b) {
  const [first, ...rest] = b.voices;
  const more = rest.length ? `<details class="rest"><summary>${icon('chev', 'i chev')}${rest.length === 1 ? 'One more passage' : `${rest.length} more passages`} <span>${rest.map((v) => v.year).join(', ')}</span></summary><div class="voices">${rest.map((v) => figure(v, b)).join('')}</div></details>` : '';
- const body = `<h2 class="sec-h">In its time</h2>${NOTE}<div class="voices">${figure(first, b)}${more}</div>`;
+ const body = `<h2 class="sec-h">In its time</h2><div class="voices">${figure(first, b)}${more}</div>`;
  return head(b).replace('%LEAD%', '') + `<div class="cols"><div>${about(b)}${body}</div>${side}</div>${tail}`;
 }
 function optC(b) {
  const [first, ...rest] = b.voices;
  const long = first.text.join(' ').split(' ').length > 90;
  const lead = `<div class="lead">${figure(first, b, long ? 'clip' : '').replace('</blockquote>', '</blockquote>' + (long ? `<p class="readon"><button aria-expanded="false" data-open>Read the whole passage</button></p>` : ''))}</div>`;
- const restSec = rest.length ? `<h2 class="sec-h">In its time</h2>${NOTE}<div class="voices">${rest.map((v) => figure(v, b)).join('')}</div>` : '';
+ const restSec = rest.length ? `<h2 class="sec-h">In its time</h2><div class="voices">${rest.map((v) => figure(v, b)).join('')}</div>` : '';
  return head(b).replace('%LEAD%', lead) + `<div class="cols"><div>${b.about ? about(b) : ''}${restSec}</div>${side}</div>${tail}`;
 }
 

@@ -102,6 +102,14 @@ Layers, each optional and each with its own named source:
    A sponsor's preface is used only when labelled.
    Where a book has a lot, the book page is designed around it (owner, 2026-12-07),
    with a mock and a live review first.
+   Layout chosen 2026-12-07, option B of [the mock](../../design-mocks/in-its-time.html):
+   its own section after About, the first passage open, the rest behind one line that counts them.
+   With no description, the voices take About's place.
+   Each passage is a figure: the quotation, then who, the work, and how they stood to the book
+   ("Writing in 1921, 92 years after the book appeared, looking back").
+   No period-language line above the passages (owner).
+   The 29 approved books are in `~/.local/share/longshelf/showcase-research/voices/choices.json`.
+   Storage leaning, for the spec: a Calibre custom column holding JSON, read like genres and collections.
 4. **One statement for the whole site,** on the About page:
    the books and the quoted voices are of their time, in their language.
    It's written once, by the owner.
