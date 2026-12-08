@@ -29,7 +29,7 @@ The plan is small enough to live here: one route moves, a few components change,
 
 ## Amendment 1 (locked 2026-12-08)
 
-- [ ] T015 `ContinueShelf.svelte` for the public library: covers, a thin progress line, titles in two lines, sideways scroll, one link per book, the away state; "Continue reading" and "Kept on this device." (FR-012, FR-013).
+- [X] T015 `ContinueShelf.svelte` for the public library: covers, a thin progress line, titles in two lines, sideways scroll, one link per book, the away state; "Continue reading" and "Kept on this device." (FR-012, FR-013).
 - [ ] T016 The public front page uses it; the owner's library keeps ReadingRows (FR-014). e2e and axe for the public front page with books started.
-- [ ] T017 Deploy the public library; check it live at 390 and 1280, light and dark.
+- [X] T017 Deploy the public library; check it live at 390 and 1280, light and dark.
 
