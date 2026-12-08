@@ -19,3 +19,29 @@ Owner's answers (2026-11-28):
 
 - Suggest books, authors and tags.
 - Show small covers beside book suggestions (the spec 006 cover stand-in where there's none).
+
+## Black periodicals in the public library (parked 2026-12-08)
+
+The owner asked whether the periodicals found for In its time could be downloaded and shown in the
+public library as news and magazines, as the private library shows them.
+Parked until it's specced properly, as an amendment to spec 008.
+
+Owner's brief (2026-12-08):
+
+- Find as many Black periodicals in the public domain as there are: African or US, in English.
+- Only then spec how they're shown.
+
+Known so far (`docs/showcase/description-sources.md`, periodicals spike):
+
+- The Crisis, 1910 to 1922: every issue as a PDF, through the Modernist Journals Project (Brown University's repository).
+- The Colored American Magazine, 1900 to 1909: near-complete on the Internet Archive, PDF and full text.
+- A.M.E. Church Review: some 1900s issues on the Internet Archive.
+- Still to look for: Opportunity, The Messenger, The Voice of the Negro, Black newspapers, and African papers in English (for example the Gold Coast, Lagos and South African press).
+
+What the spec will need to settle:
+
+- The private library's News & magazines tab exists, but it's switched off for the public library.
+- The issues are scanned PDFs; the reader opens EPUB only, so PDF reading (foliate-js has it) or download-only.
+- Storage against R2's free 10 GB: measure the issues first.
+- Where they sit on the public front page, with a mock and a live review before any code.
+- Public-domain status per title and year: US works published before 1931; African titles by their own terms.
