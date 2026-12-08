@@ -465,7 +465,10 @@
 				"work": "Narrative of the Life and Adventures of Henry Bibb, an American Slave, Written by Himself",
 				"url": "https://www.gutenberg.org/ebooks/15398",
 				"text": [
-					"THIS work has been written during irregular intervals, while I have been travelling and laboring for the emancipation of my enslaved countrymen. The reader will remember that I make no pretension to literature; for I can truly say, that I have been educated in the school of adversity, whips, and chains. Experience and observation have been my principal teachers, with the exception of three weeks schooling which I have had the good fortune to receive since my escape from the \"grave yard of the mind,\" or the dark prison of human bondage. And nothing but untiring perseverance has enabled me to prepare this volume for the public eye; and I trust by the aid of Divine Providence to be able to make it intelligible and instructive. I thank God for the blessings of Liberty—the contrast is truly great between freedom and slavery. To be changed from a chattel to a human being, is no light matter, though the process with myself practically was very simple. And if I could reach the ears of every slave to-day, throughout the whole continent of America, I would teach the same lesson, I would sound it in the ears of every hereditary bondman, \"break your chains and fly for freedom!\""
+					"This work has been written during irregular intervals, while I have been travelling and laboring for the emancipation of my enslaved countrymen. The reader will remember that I make no pretension to literature; for I can truly say, that I have been educated in the school of adversity, whips, and chains. Experience and observation have been my principal teachers, with the exception of three weeks schooling which I have had the good fortune to receive since my escape from the \"grave yard of the mind,\" or the dark prison of human bondage. And nothing but untiring perseverance has enabled me to prepare this volume for the public eye; and I trust by the aid of Divine Providence to be able to make it intelligible and instructive. I thank God for the blessings of Liberty—the contrast is truly great between freedom and slavery. To be changed from a chattel to a human being, is no light matter, though the process with myself practically was very simple. And if I could reach the ears of every slave to-day, throughout the whole continent of America, I would teach the same lesson, I would sound it in the ears of every hereditary bondman, \"break your chains and fly for freedom!\""
+				],
+				"fixes": [
+					"a drop capital set in capitals"
 				]
 			}
 		]
@@ -698,8 +701,11 @@
 				"work": "Henry Ossian Flipper, the Colored Cadet at West Point Autobiography of Lieut. Henry Ossian…",
 				"url": "https://www.gutenberg.org/ebooks/2448",
 				"text": [
-					"THE following pages were written by request. They claim to give an accurate and impartial narrative of my four years' life while a cadet at West Point, as well as a general idea of the institution there. They are almost an exact transcription of notes taken at various times during those four years. Any inconsistencies, real or apparent, in my opinions or in the impressions made upon me, are due to the fact that they were made at different times at a place where the feelings of all were constantly undergoing material change.",
+					"The following pages were written by request. They claim to give an accurate and impartial narrative of my four years' life while a cadet at West Point, as well as a general idea of the institution there. They are almost an exact transcription of notes taken at various times during those four years. Any inconsistencies, real or apparent, in my opinions or in the impressions made upon me, are due to the fact that they were made at different times at a place where the feelings of all were constantly undergoing material change.",
 					"They do not pretend to merit. Neither are they written for the purpose of criticising the Military Academy or those in any way connected with it."
+				],
+				"fixes": [
+					"a drop capital set in capitals"
 				]
 			}
 		]
@@ -933,9 +939,10 @@
 				"work": "Running a Thousand Miles for Freedom Or, The Escape of William and Ellen Craft from Slavery",
 				"url": "https://www.gutenberg.org/ebooks/585",
 				"text": [
-					"HAVING heard while in Slavery that \"God made of one blood all nations of men,\" and also that the American Declaration of Independence says, that \"We hold these truths to be self-evident, that all men are created equal; that they are endowed by their Creator with certain inalienable rights; that among these, are life, liberty, and the pursuit of happiness;\" we could not understand by what right we were held as \"chattels.\" Therefore, we felt perfectly justified in undertaking the dangerous and exciting task of \"running a thousand miles\" in order to obtain those rights which are so vividly set forth in the Declaration."
+					"Having heard while in Slavery that \"God made of one blood all nations of men,\" and also that the American Declaration of Independence says, that \"We hold these truths to be self-evident, that all men are created equal; that they are endowed by their Creator with certain inalienable rights; that among these, are life, liberty, and the pursuit of happiness;\" we could not understand by what right we were held as \"chattels.\" Therefore, we felt perfectly justified in undertaking the dangerous and exciting task of \"running a thousand miles\" in order to obtain those rights which are so vividly set forth in the Declaration."
 				],
 				"fixes": [
+					"a drop capital set in capitals",
 					"a word split by a line break"
 				]
 			}

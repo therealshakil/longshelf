@@ -93,6 +93,7 @@ const MENDS_2: [RegExp, string][] = [
 	[/\btrie\b/g, 'the'],
 	[/\brg11\b/g, '1911']
 ];
+const DROPCAP = 'a drop capital set in capitals';
 /** A drop capital printed in capitals reads as sentence case: "THE General" → "The General". */
 function dropcap(line: string) {
 	const words = line.split(' ');
@@ -110,12 +111,10 @@ const mend = (s: string, round2 = false) =>
 	MENDS.reduce(
 		(t, [re, to]) => t.replace(re, to),
 		flat(
-			round2
-				? MENDS_2.reduce((t, [re, to]) => t.replace(re, to), s)
-						.split('\n')
-						.map(dropcap)
-						.join('\n')
-				: s
+			(round2 ? MENDS_2.reduce((t, [re, to]) => t.replace(re, to), s) : s)
+				.split('\n')
+				.map(dropcap)
+				.join('\n')
 		)
 	);
 
@@ -171,6 +170,12 @@ function build(library: string) {
 				const period = p.kind === 'period' && !p.vkind ? PERIOD_KIND[p.source] : undefined;
 				if (p.kind === 'period' && !period && !p.vkind)
 					throw new Error(`No kind set for ${p.source}.`);
+				// A passage that opens on its source's first paragraph loses the drop capital's capitals
+				const text = joinPicks(p.units, picks, p.unit);
+				const opened = picks.includes(0) ? dropcap(text[0]) : text[0];
+				const fixes = [...p.fixes];
+				if (opened !== text[0] && !fixes.includes(DROPCAP)) fixes.push(DROPCAP);
+				text[0] = opened;
 				return [
 					{
 						kind: p.vkind ?? period?.kind ?? 'preface',
@@ -179,8 +184,8 @@ function build(library: string) {
 						work: period?.work ?? (p.vkind ? p.source : b.title),
 						url: period ? p.url! : (p.url ?? info.url),
 						...((p.note ?? period?.note) ? { note: (p.note ?? period?.note)! } : {}),
-						text: joinPicks(p.units, picks, p.unit),
-						...(p.fixes.length ? { fixes: p.fixes } : {})
+						text,
+						...(fixes.length ? { fixes: fixes.sort() } : {})
 					}
 				];
 			});
