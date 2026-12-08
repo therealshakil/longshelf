@@ -18,7 +18,7 @@ export const CoverSchema = z.object({
 /** A passage's kind, set in the record when it's chosen, never guessed (spec 008 FR-045a). */
 export const VOICE_KINDS = {
 	preface: "Preface",
-	sponsor: "Sponsor's introduction",
+	sponsor: "Sponsor’s introduction",
 	review: "Review",
 	essay: "Essay",
 	history: "Literary history",

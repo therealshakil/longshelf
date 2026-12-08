@@ -23,18 +23,24 @@
 
 	const first = $derived(voices[0]);
 	const rest = $derived(voices.slice(1));
+	/** Keeps an initial with the name after it ("W. E. B. Du Bois"); the wording stays as quoted. */
+	const keep = (s: string) => s.replace(/\b([A-Z]\.) (?=[A-Z])/g, '$1\u00a0');
+	/** A paragraph that opens on a quotation mark hangs it in the margin, so the text edge stays straight. */
+	const hangs = (s: string) => /^[“‘"']/.test(s);
 </script>
 
 {#snippet figure(v: Voice)}
 	<figure class="voice">
 		<blockquote cite={v.url} lang={v.lang}>
-			{#each v.text as p, i (i)}<p>{p}</p>{/each}
+			{#each v.text as p, i (i)}<p class:hang={hangs(p)}>{keep(p)}</p>{/each}
 		</blockquote>
 		<figcaption>
 			{#if writers[v.who]}
-				<a class="who" href={resolve('/library/authors/[id]', { id: writers[v.who] })}>{v.who}</a>
+				<a class="who" href={resolve('/library/authors/[id]', { id: writers[v.who] })}
+					>{keep(v.who)}</a
+				>
 			{:else}
-				<span class="who">{v.who}</span>
+				<span class="who">{keep(v.who)}</span>
 			{/if}
 			{#if v.kind !== 'preface'}
 				<span class="work"
@@ -88,6 +94,9 @@
 		color: var(--r-ink);
 		text-wrap: pretty;
 	}
+	blockquote p.hang {
+		text-indent: -0.42em;
+	}
 	blockquote p + p {
 		margin-top: 0.8rem;
 	}
@@ -99,12 +108,13 @@
 		padding-left: 1.25rem;
 		font-size: var(--r-text-sm);
 		line-height: 1.45;
+		text-wrap: pretty;
 	}
 	.who {
 		color: var(--r-ink);
+		font-weight: var(--r-weight-strong);
 	}
 	a.who {
-		font-weight: var(--r-weight-strong);
 		text-underline-offset: 0.2em;
 	}
 	.work,
@@ -133,7 +143,10 @@
 		display: flex;
 		align-items: center;
 		gap: 0.6rem;
+		width: fit-content;
 		min-height: 2.75rem;
+		padding-inline: 0.25rem 0.5rem;
+		margin-inline-start: -0.25rem;
 		font-weight: var(--r-weight-strong);
 		color: var(--r-ink);
 		font-size: var(--r-text-sm);
