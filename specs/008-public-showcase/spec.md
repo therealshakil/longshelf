@@ -4,7 +4,7 @@
 
 **Created**: 2026-11-28
 
-**Status**: Locked (owner, 2026-11-29, after the amendment for a separate showcase Calibre library). Amendment 2 (author pages, below) locked by the owner 2026-11-30; mock approved the same day. Amendment 3 (reviewed writer facts) locked by the owner 2026-12-01. Amendment 4 (one writer page for both libraries) locked by the owner 2026-12-03. Amendment 5 (In its time) locked by the owner 2026-12-08, with the kind label mock approved the same day
+**Status**: Locked (owner, 2026-11-29, after the amendment for a separate showcase Calibre library). Amendment 2 (author pages, below) locked by the owner 2026-11-30; mock approved the same day. Amendment 3 (reviewed writer facts) locked by the owner 2026-12-01. Amendment 4 (one writer page for both libraries) locked by the owner 2026-12-03. Amendment 5 (In its time) locked by the owner 2026-12-08, with the kind label mock approved the same day; FR-052 to FR-054 (first years) added by the owner the same day
 
 **Input**: User description: "Spec 007, public showcase library. A second, public deployment of
 Longshelf on its own subdomain that anyone can browse and read without signing in. It holds
@@ -259,6 +259,17 @@ never paraphrased, and Claude writes none of the text.
   quoted voices are of their time and in their language. The owner writes it; until then the
   About page shows nothing in its place.
 
+- **FR-052** (owner, 2026-12-08, after the live check found 351 of 441 public books showing a
+  Gutenberg release year such as "Published 2004"): Each book's first-published year lives in a
+  Calibre integer column `first_published`, written through `calibredb`, dry run first. The
+  uploader reads it as the book's first year, so the book page reads "First published 1915 · This
+  edition 2004", and In its time works out its gaps from it (FR-045).
+- **FR-053**: Every first year names its source: the book's own title page or imprint first,
+  then a matched Wikipedia article or Standard Ebooks' own data. No year is guessed. A book with
+  no sourced year stays blank.
+- **FR-054**: A book with an edition year but no first year shows "This edition 2004", not
+  "Published 2004", when it has a public source edition (Standard Ebooks, Gutenberg, DocSouth).
+
 ### Success criteria (amendment 5)
 
 - **SC-014**: All 29 approved books show In its time on the public library, with every passage
@@ -267,6 +278,7 @@ never paraphrased, and Claude writes none of the text.
   the source text it cites.
 - **SC-016**: The book page with In its time passes the a11y matrix in light and dark, and its
   "more passages" line is a disclosure reachable and operable by keyboard.
+- **SC-017**: No public book page says "Published" with a year after its writer's death.
 
 ### Not in this amendment
 

@@ -265,8 +265,17 @@ after About, per the mock, from the same markup in both libraries.
   and the upload names it (FR-049). About 60 KB across 29 books in the catalogue; fine at this size,
   and worth moving to a per-book file if a library grows past a few hundred books with passages.
 - **A5-5, the relation words in one tested helper**, `voiceRelation(voice, book)` in
-  `apps/web/src/lib/library/format.ts`, from the year and the book's `firstYear ?? pubYear`.
-  With neither year, the gap is left out ("Literary history, written in 1921").
+  `apps/web/src/lib/library/format.ts`, from the year and the book's `firstYear` only: an edition
+  year would give a wrong gap. With no first year, the gap is left out ("Literary history,
+  written in 1921").
+- **A5-8, first years** (FR-052 to FR-054, added 2026-12-08). An integer column `first_published`,
+  read by `calibre.ts` into `Book.firstYear`, which the publication line already uses; the details
+  document's Open Library year still wins where it exists, as today. The record is
+  `docs/showcase/first-years.json`, keyed by source identifier: `{ year, from }`, where `from`
+  names the title page, the Wikipedia article or the Standard Ebooks page. Filled by a script
+  that reads each book's own text for an imprint year (title page, "Entered according to Act of
+  Congress", copyright line), then the matched Wikipedia introductions; every proposed year goes
+  through a dry run the owner sees. The 29 In its time books go first, already sourced.
 - **A5-6, the writer link.** `who` links to a writer page when the catalogue has an author with that
   exact name. No new field.
 - **A5-7, the site statement** (FR-051) is static copy on the About page, added when the owner writes
@@ -293,4 +302,6 @@ apps/web/src/lib/library/format.ts             # voiceRelation
 apps/web/src/lib/components/Voices.svelte      # new, per the mock
 apps/web/src/routes/book/[id]/+page.svelte     # placement
 apps/web/src/routes/design/voices/             # design catalogue page
+docs/showcase/first-years.json                 # new: sourced first years (A5-8)
+apps/web/scripts/showcase-first-years.ts       # new: propose, then write to Calibre
 ```

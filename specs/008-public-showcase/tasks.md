@@ -200,6 +200,10 @@ mirror e2e identity refusal, the access probe's public variant).
 - [ ] T077 `showcase-voices.ts write`: make the column if it's missing, then `calibredb set_custom` per book, dry run first, on the showcase library. Upload, deploy, check the 29 books (SC-014). `docs/JOURNAL.md` and the `docs/PLAN.md` row.
 - [ ] T078 Impeccable finish review of the live book page against the mock; fix what it finds.
 - [ ] T079 (Waits for the owner's words.) The site statement on the About page (FR-051).
+- [ ] T080 [P] `calibre.ts` reads the `first_published` integer column into `Book.firstYear`; the snapshot keeps the details document's year where it has one. `publicationLine` says "This edition" for a book with a source and no first year (FR-054). Tests.
+- [ ] T081 `apps/web/scripts/showcase-first-years.ts propose`: imprint years from each book's own text, then the matched Wikipedia introductions, into a review list; `docs/showcase/first-years.json` starts with the 29 In its time books, already sourced.
+- [ ] T082 Owner looks at the proposed years (dry run); accepted rows join `first-years.json`.
+- [ ] T083 `showcase-first-years.ts write`: make the column if missing, `calibredb set_custom`, dry run first. Upload with T077. Check SC-017 on the live catalogue.
 
 ---
 
@@ -210,7 +214,7 @@ mirror e2e identity refusal, the access probe's public variant).
 - US3 needs T002 and T006. US4 needs T029's library to exclude from.
 - Phase 7 after US1–US3. T036 needs T001; T037 needs T001.
 - US5 (Phase 8): T041 → T042 → T043. T044, T045, T046, T050 can start now; T047 after T044–T046; T048 after T047; T049 after T043 and T048. T051 → T052, T053 → T054. T055 needs T029 and T042. T039 covers the writer pages too.
-- Amendment 5: T069, T070, T074 together; T071 and T072 after T070; T073 after T069; T075 after T073 and T074; T076 after T075; T077 after T071, T072 and T075; T078 after T077. T079 any time once the owner has written it.
+- Amendment 5: T069, T070, T074 together; T071 and T072 after T070; T073 after T069; T075 after T073 and T074; T076 after T075; T077 after T071, T072 and T075; T078 after T077. T079 any time once the owner has written it. T080 and T081 any time; T082 after T081; T083 after T080 and T082.
 
 ## Parallel examples
 
