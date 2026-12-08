@@ -197,13 +197,13 @@ mirror e2e identity refusal, the access probe's public variant).
 - [x] T074 [P] `voiceRelation` in `format.ts` with tests: preface signed before and after first publication, the same year, one year, 30 or more ("looking back"), no book year.
 - [x] T075 `Voices.svelte` per the mock's option B: figures, credit with kind, writer link by exact name, "N more passages" disclosure with years. Book page: after About; in About's place with no "no description" line when there is no description (FR-044). No `IS_PUBLIC` (FR-050).
 - [x] T076 Design catalogue page `design/voices` with the mock's four cases, light and dark; the page joins the a11y matrix (SC-016).
-- [ ] T077 `showcase-voices.ts write`: make the column if it's missing, then `calibredb set_custom` per book, dry run first, on the showcase library. Upload, deploy, check the 29 books (SC-014). `docs/JOURNAL.md` and the `docs/PLAN.md` row.
+- [x] T077 `showcase-voices.ts write`: make the column if it's missing, then `calibredb set_custom` per book, dry run first, on the showcase library. Upload, deploy, check the 29 books (SC-014). `docs/JOURNAL.md` and the `docs/PLAN.md` row.
 - [ ] T078 Impeccable finish review of the live book page against the mock; fix what it finds.
 - [ ] T079 (Waits for the owner's words.) The site statement on the About page (FR-051).
 - [x] T080 [P] `calibre.ts` reads the `first_published` integer column into `Book.firstYear`; the sourced Calibre year wins over the details document's. `publicationLine` says "This edition" for a book with a source and no first year (FR-054). Tests.
 - [x] T081 `apps/web/scripts/showcase-first-years.ts propose`: imprint years from each book's own text, then the matched Wikipedia introductions, into a review list; `docs/showcase/first-years.json` starts with the 29 In its time books, already sourced.
 - [x] T082 Owner looks at the proposed years (dry run); accepted rows join `first-years.json`.
-- [ ] T083 `showcase-first-years.ts write`: make the column if missing, `calibredb set_custom`, dry run first. Upload with T077. Check SC-017 on the live catalogue.
+- [x] T083 `showcase-first-years.ts write`: make the column if missing, `calibredb set_custom`, dry run first. Upload with T077. Check SC-017 on the live catalogue.
 
 ---
 

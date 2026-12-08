@@ -1039,3 +1039,14 @@
 
 - **Two new routes** in `showcase-wikipedia.ts`: a Wikidata search in the book's own language that follows an edition to its work, then the language's own Wikipedia and its link to English. Both keep the title and author checks. No translation (owner, 2026-12-07).
 - **Yield:** 8 more books (the French and Italian Monte-Cristo, the French Three Musketeers), 87 with Wikipedia text in all. Most Finnish and Italian Dumas translations and the Portuguese Machado editions have no Wikidata link to their work; the author check correctly refused Esaú e Jacó, whose item is the biblical pair.
+
+## 2026-12-08: In its time and first years, live on the public library
+
+- **Spec 008 amendment 5** locked by the owner, with the kind label added to the approved mock (option B). FR-052 to FR-054 added the same day after a live check found 351 of 441 public books showing Gutenberg's release year as "Published 2004".
+- **Built:** Calibre columns `voices` (long text, JSON) and `first_published` (integer), read by the uploader; `Voices.svelte` on the book page, same markup in both libraries; "This edition" for a public book's release year; design catalogue page `design/voices`. A sourced Calibre year wins over the lookups'.
+- **In its time:** 29 books, 30 passages (21 author's prefaces, 7 Brawley literary history, 2 essays). `showcase-voices.ts check` finds all 40 passage parts word for word in their sources (SC-015).
+- **Content reviewer's fixes:** Brawley's The Negro in Literature and Art passages come from the 1918 chapters, so they read "written in 1918" with the note "Quoted from the revised edition of 1921". The sentence about Woodson moved from Williams's page to Woodson's, where it names the "He". The Black Man is Essay, not Literary history. Williams's History is 1883, from its title page (preface signed November 1882).
+- **Left as the owner chose:** the Dunbar-Nelson passage keeps the two Wheatley sentences. The reviewer suggests cutting them or using Brawley's sentence on St. Rocque instead.
+- **First years:** 186 of 441 books, each with its source in `docs/showcase/first-years.json`: 29 checked by hand, then 157 of 182 proposals kept (Standard Ebooks colophons, title pages and imprints, Wikipedia). 25 left blank: reprints (Grimes 1855, first 1825; Sojourner Truth 1875, first 1850), translations' copyright years, serial copyrights, and Mule Bone (written 1930, published 1991). The other 255 show "This edition".
+- **Shipped:** Calibre backed up first (`showcase-research/metadata-before-voices-2026-12-08.db`), columns written through `calibredb`, public library deployed (version afd1f8de), catalogue uploaded (441 updated, 0 problems). Live check: Woodson's page reads "First published 1915 · This edition 2004" with both passages.
+- **Not done:** the private library's deploy (same code; nothing there uses the new columns yet); T078's finish review; T079, the site statement, waits for the owner's words.
