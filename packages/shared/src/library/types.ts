@@ -40,6 +40,14 @@ export const VoiceSchema = z.object({
 	text: z.array(z.string().min(1)).min(1),
 	/** The small fixes made to the source text, each listed (FR-048). */
 	fixes: z.array(z.string().min(1)).optional(),
+	/**
+	 * The passage's language when it isn't English, as a BCP 47 tag ("fr", "pt-BR"), so browsers
+	 * offer to translate it and screen readers pronounce it (owner, 2026-12-08). Quoted as written.
+	 */
+	lang: z
+		.string()
+		.regex(/^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/)
+		.optional(),
 });
 export type Voice = z.infer<typeof VoiceSchema>;
 /** A Voices column cell: one book's passages, at least one. */

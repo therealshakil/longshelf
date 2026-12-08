@@ -270,6 +270,10 @@ never paraphrased, and Claude writes none of the text.
 - **FR-054**: A book with an edition year but no first year shows "This edition 2004", not
   "Published 2004", when it has a public source edition (Standard Ebooks, Gutenberg, DocSouth).
 
+- **FR-055** (owner, 2026-12-08): A passage in another language is quoted as written, in its own
+  language, marked with its language tag so browsers offer to translate it and screen readers
+  pronounce it. Longshelf never translates it. Sources are Black contemporaries only, for now.
+
 ### Success criteria (amendment 5)
 
 - **SC-014**: All 29 approved books show In its time on the public library, with every passage

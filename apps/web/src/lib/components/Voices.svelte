@@ -27,7 +27,7 @@
 
 {#snippet figure(v: Voice)}
 	<figure class="voice">
-		<blockquote cite={v.url}>
+		<blockquote cite={v.url} lang={v.lang}>
 			{#each v.text as p, i (i)}<p>{p}</p>{/each}
 		</blockquote>
 		<figcaption>

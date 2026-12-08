@@ -26,6 +26,11 @@ describe("VoiceSchema (spec 008 amendment 5)", () => {
 		expect(VoiceSchema.safeParse({ ...brawley, url: "http://example.org/" }).success).toBe(false);
 	});
 
+	it("takes a language tag for a passage quoted in its own language", () => {
+		expect(VoiceSchema.safeParse({ ...brawley, lang: "pt-BR" }).success).toBe(true);
+		expect(VoiceSchema.safeParse({ ...brawley, lang: "Portuguese" }).success).toBe(false);
+	});
+
 	it("names every kind for visitors", () => {
 		expect(Object.values(VOICE_KINDS)).toEqual([
 			"Preface",
