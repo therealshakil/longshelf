@@ -1,7 +1,8 @@
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { DatabaseSync } from 'node:sqlite';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { isbn13, readCalibreSnapshot } from '../src/calibre.ts';
 import { BOOK, LIBRARY_ID, makeLibrary, NEWS } from './make-library.ts';
 
@@ -85,5 +86,53 @@ describe('spec 008: library identity and book source', () => {
 			id: '45958529-a177-4976-97f0-dbba82fbc5c3',
 			name: 'library'
 		});
+	});
+});
+
+describe('spec 008 amendment 5: first year and In its time', () => {
+	const voice = {
+		kind: 'history',
+		who: 'Benjamin Brawley',
+		year: 1921,
+		work: 'The Negro in Literature and Art in the United States',
+		url: 'https://www.gutenberg.org/ebooks/35063',
+		text: ['A passage, quoted.']
+	};
+	const withColumns = (voices: string) => {
+		const other = mkdtempSync(join(tmpdir(), 'longshelf-cli-'));
+		makeLibrary(other);
+		const db = new DatabaseSync(join(other, 'metadata.db'));
+		db.exec(`
+			INSERT INTO custom_columns VALUES (7, 'first_published', 'int', 0), (8, 'voices', 'comments', 0);
+			CREATE TABLE custom_column_7 (id INTEGER PRIMARY KEY, book INTEGER, value INTEGER);
+			CREATE TABLE custom_column_8 (id INTEGER PRIMARY KEY, book INTEGER, value TEXT);
+			INSERT INTO custom_column_7 (book, value) VALUES (1, 1859);
+		`);
+		db.prepare('INSERT INTO custom_column_8 (book, value) VALUES (1, ?)').run(voices);
+		db.close();
+		return other;
+	};
+
+	it('reads the sourced first year and the passages', () => {
+		const other = withColumns(JSON.stringify([voice]));
+		const [book] = readCalibreSnapshot(other).snapshot.books;
+		expect(book.firstYear).toBe('1859');
+		expect(book.voices).toEqual([voice]);
+		rmSync(other, { recursive: true, force: true });
+	});
+
+	it('leaves both out when a library has neither column', () => {
+		const [book] = readCalibreSnapshot(root).snapshot.books;
+		expect(book.firstYear).toBeUndefined();
+		expect(book.voices).toBeUndefined();
+	});
+
+	it('drops a cell that is not valid, and says which book', () => {
+		const other = withColumns('[{"kind":"summary"}]');
+		const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+		expect(readCalibreSnapshot(other).snapshot.books[0].voices).toBeUndefined();
+		expect(warn).toHaveBeenCalledWith(expect.stringContaining('A Tale of Two Cities'));
+		warn.mockRestore();
+		rmSync(other, { recursive: true, force: true });
 	});
 });

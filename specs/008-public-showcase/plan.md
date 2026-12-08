@@ -269,8 +269,8 @@ after About, per the mock, from the same markup in both libraries.
   year would give a wrong gap. With no first year, the gap is left out ("Literary history,
   written in 1921").
 - **A5-8, first years** (FR-052 to FR-054, added 2026-12-08). An integer column `first_published`,
-  read by `calibre.ts` into `Book.firstYear`, which the publication line already uses; the details
-  document's Open Library year still wins where it exists, as today. The record is
+  read by `calibre.ts` into `Book.firstYear`, which the publication line already uses. The sourced
+  Calibre year wins over the details document's Open Library year where both exist. The record is
   `docs/showcase/first-years.json`, keyed by source identifier: `{ year, from }`, where `from`
   names the title page, the Wikipedia article or the Standard Ebooks page. Filled by a script
   that reads each book's own text for an imprint year (title page, "Entered according to Act of

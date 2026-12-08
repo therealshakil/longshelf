@@ -70,7 +70,9 @@ export function createSnapshotLibrary(
 	snapshot: LibrarySnapshot,
 	{ now = new Date(), fileUrl, details }: SnapshotOptions
 ): LibrarySource {
+	// A sourced year from Calibre's First published column wins over the lookups' (spec 008 FR-052).
 	const withFirstYear = (b: Book): Book => {
+		if (b.firstYear) return b;
 		const firstYear = details?.works[b.id]?.firstYear;
 		return firstYear ? { ...b, firstYear } : b;
 	};

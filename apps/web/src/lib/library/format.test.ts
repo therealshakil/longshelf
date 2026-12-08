@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { agoLabel, publicationLine, restingNote } from './format.ts';
+import { agoLabel, publicationLine, restingNote, voiceRelation } from './format.ts';
 
 describe('publicationLine (spec 007 T027)', () => {
 	it('shows both years when the work is older than the edition', () => {
@@ -42,5 +42,47 @@ describe('Settings wording (spec 007 T030)', () => {
 		expect(restingNote(['wikidata', 'commons'])).toBe(
 			'Wikidata and Wikimedia Commons aren’t answering just now. It’ll try again later.'
 		);
+	});
+});
+
+describe('spec 008 amendment 5: years on public books', () => {
+	const src = { kind: 'gutenberg', id: '11089' };
+	it('calls a public edition’s date its edition, not its publication (FR-054)', () => {
+		expect(publicationLine({ pubYear: '2004', formats: ['EPUB'], source: src })).toBe(
+			'This edition 2004 · English · EPUB'
+		);
+		expect(
+			publicationLine({ firstYear: '1915', pubYear: '2004', formats: ['EPUB'], source: src })
+		).toBe('First published 1915 · This edition 2004 · English · EPUB');
+		expect(
+			publicationLine({ firstYear: '1829', pubYear: '1829', formats: ['EPUB'], source: src })
+		).toBe('Published 1829 · English · EPUB');
+	});
+});
+
+describe('voiceRelation (spec 008 FR-045)', () => {
+	it('dates a preface, signed when it came before the book', () => {
+		expect(voiceRelation({ kind: 'preface', year: 1874 }, '1875')).toBe('Preface, signed 1874');
+		expect(voiceRelation({ kind: 'preface', year: 1915 }, '1915')).toBe('Preface, 1915');
+		expect(voiceRelation({ kind: 'preface', year: 1919 }, undefined)).toBe('Preface, 1919');
+	});
+
+	it('says how long after the book a writer wrote', () => {
+		expect(voiceRelation({ kind: 'review', year: 1900 }, '1900')).toBe(
+			'Review, written in 1900, the year the book appeared'
+		);
+		expect(voiceRelation({ kind: 'notice', year: 1901 }, '1900')).toBe(
+			'Notice, written in 1901, a year after the book appeared'
+		);
+		expect(voiceRelation({ kind: 'history', year: 1921 }, '1900')).toBe(
+			'Literary history, written in 1921, 21 years after the book appeared'
+		);
+		expect(voiceRelation({ kind: 'history', year: 1921 }, '1829')).toBe(
+			'Literary history, written in 1921, 92 years after the book appeared, looking back'
+		);
+	});
+
+	it('leaves the gap out with no first year, never using an edition year', () => {
+		expect(voiceRelation({ kind: 'essay', year: 1919 }, undefined)).toBe('Essay, written in 1919');
 	});
 });

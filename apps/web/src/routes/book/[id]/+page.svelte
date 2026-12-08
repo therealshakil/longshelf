@@ -8,6 +8,7 @@
 	import BookHeader from '#lib/components/BookHeader.svelte';
 	import GenreChips from '#lib/components/GenreChips.svelte';
 	import ReadNextShelf from '#lib/components/ReadNextShelf.svelte';
+	import Voices from '#lib/components/Voices.svelte';
 	import { fileSize } from '#lib/library/format.ts';
 	import { downloads, entryFor } from '#lib/offline/downloads.ts';
 	import type { PageProps } from './$types';
@@ -26,6 +27,7 @@
 	const fileBytes = $derived(data.file?.size ?? keptSize);
 	const item = $derived(data.book);
 	const author = $derived(item.book.authors[0]);
+	const voices = $derived(item.book.voices ?? []);
 	const paras = $derived((item.book.description ?? '').split(/\n\s*\n/).filter(Boolean));
 </script>
 
@@ -44,17 +46,30 @@
 	<BookHeader {item} file={data.file} />
 
 	<div class="cols">
-		<section aria-labelledby="about-h">
-			<h2 id="about-h" class="section-h">About this book</h2>
-			{#if paras.length}
-				<div class="desc">
-					{#each paras as p, i (i)}<p>{p}</p>{/each}
-				</div>
-				<p class="src">Description from Calibre</p>
-			{:else}
-				<p class="text-text-muted">There’s no description for this book in Calibre.</p>
+		<div>
+			<!-- With no description, In its time takes About's place (spec 008 FR-044). -->
+			{#if paras.length || !voices.length}
+				<section aria-labelledby="about-h">
+					<h2 id="about-h" class="section-h">About this book</h2>
+					{#if paras.length}
+						<div class="desc">
+							{#each paras as p, i (i)}<p>{p}</p>{/each}
+						</div>
+						<p class="src">Description from Calibre</p>
+					{:else}
+						<p class="text-text-muted">There’s no description for this book in Calibre.</p>
+					{/if}
+				</section>
 			{/if}
-		</section>
+			{#if voices.length}
+				<section aria-labelledby="time-h">
+					<h2 id="time-h" class="section-h">In its time</h2>
+					{#key item.book.id}
+						<Voices {voices} firstYear={item.book.firstYear} writers={data.writers} />
+					{/key}
+				</section>
+			{/if}
+		</div>
 		<aside>
 			{#if data.genres.length}
 				<h2 class="section-h">Genres</h2>

@@ -15,6 +15,36 @@ export const CoverSchema = z.object({
 	alt: z.string(),
 });
 
+/** A passage's kind, set in the record when it's chosen, never guessed (spec 008 FR-045a). */
+export const VOICE_KINDS = {
+	preface: "Preface",
+	sponsor: "Sponsor's introduction",
+	review: "Review",
+	essay: "Essay",
+	history: "Literary history",
+	notice: "Notice",
+} as const;
+
+/** One quoted passage for In its time (spec 008 amendment 5, plan A5-2). Quoted, never written. */
+export const VoiceSchema = z.object({
+	kind: z.enum(Object.keys(VOICE_KINDS) as [keyof typeof VOICE_KINDS]),
+	who: z.string().min(1),
+	year: z.number().int().min(1000).max(3000),
+	/** The work quoted from; for a preface, the book itself. */
+	work: z.string().min(1),
+	/** Its public-domain source. */
+	url: z.url({ protocol: /^https$/ }),
+	/** One short sourced line on authorship, e.g. "Edited by James Redpath" (FR-046). */
+	note: z.string().min(1).optional(),
+	/** Paragraphs, verbatim; non-adjacent sentences joined with " … " (FR-048). */
+	text: z.array(z.string().min(1)).min(1),
+	/** The small fixes made to the source text, each listed (FR-048). */
+	fixes: z.array(z.string().min(1)).optional(),
+});
+export type Voice = z.infer<typeof VoiceSchema>;
+/** A Voices column cell: one book's passages, at least one. */
+export const VoicesSchema = z.array(VoiceSchema).min(1);
+
 export const BookSchema = z.object({
 	id: z.string().min(1),
 	title: z.string().min(1),
@@ -29,6 +59,8 @@ export const BookSchema = z.object({
 	collections: z.array(z.string()).optional(),
 	/** Calibre's multi-value Genres column: each library keeps its own list. Read only here. */
 	genres: z.array(z.string()).optional(),
+	/** Calibre's long-text Voices column: In its time, in date order (spec 008 amendment 5). Read only. */
+	voices: VoicesSchema.optional(),
 	tags: z.array(z.string()),
 	formats: z.array(z.string()),
 	addedAt: z.iso.date(),
@@ -43,7 +75,10 @@ export const BookSchema = z.object({
 		.string()
 		.regex(/^\d{13}$/)
 		.optional(),
-	/** The work's first-published year, from the mirror's lookups (spec 007). Browser only: never uploaded. */
+	/**
+	 * The work's first-published year: from Calibre's First published column where a library keeps
+	 * one (spec 008 FR-052), otherwise added in the browser from the mirror's lookups (spec 007).
+	 */
 	firstYear: z.string().optional(),
 	/** Where a public library's edition came from, from Calibre's identifiers (spec 008). */
 	source: z
