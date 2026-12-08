@@ -1,4 +1,121 @@
 {
+	"docsouth:church/johnson": {
+		"title": "A School History of the Negro Race in America, from 1619 to 1890, with a Short Introduction as to the Origin of the Race",
+		"voices": [
+			{
+				"kind": "preface",
+				"who": "Edward A. Johnson",
+				"year": 1890,
+				"work": "A School History of the Negro Race in America, from 1619 to 1890, with a Short Introduction as to the Origin of the Race",
+				"url": "https://web.archive.org/web/2026/https://docsouth.unc.edu/church/johnson/",
+				"text": [
+					"To the many thousand colored teachers in our country is this book dedicated. During my experience of eleven years as a teacher, I have often felt that the children of the race ought to study some work that would give them a little information on the many brave deeds and noble characters of their own race. I have often observed the sin of omission and commission on the part of white authors, most of whom seem to have written exclusively for white children, and studiously left out the many creditable deeds of the Negro. The general tone of most of the histories taught in our schools has been that of the inferiority of the Negro, whether actually said in so many words, or left to be implied from the highest laudation of the deeds of one race to the complete exclusion of those of the other. It must, indeed, be a stimulus to any people to be able to refer to their ancestors as distinguished in deeds of valor, and peculiarly so to the colored people. But how must the little colored child feel when he has completed the assigned course of U. S. History and in it found not one word of credit, not one word of favorable comment for even one among the millions of his foreparents who have lived through nearly three centuries of his country's history! The Negro is hardly given a passing notice in many of the histories taught in the schools; he is credited with no heritage of valor; he is mentioned only as a slave, while true historical records prove him to have been among the most patriotic of patriots, among the bravest of soldiers, and constantly a God-fearing, faithful producer of the nation's wealth. Though a slave to this government, his was the first blood shed in its defense in those days when a foreign foe threatened its destruction. In each of the American wars the Negro was faithful — yes, faithful to a land not his own in point of rights and freedom, but, indeed, a land that, after he had shouldered his musket to defend, rewarded him with a renewed term of slavery. Patriotism and valor under such circumstances possess a peculiar merit and beauty. But such is the truth of history; and may I not hope that the study of this little work by the boys and girls of the race will inspire in them a new self-respect and confidence. Much, of course, will depend on you, dear teachers, into whose hands I hope to place this book. By your efforts and those of the children, you are to teach, from the truth of history, that complexions do not govern patriotism, valor and sterling integrity."
+				],
+				"fixes": [
+					"a space before punctuation"
+				]
+			}
+		]
+	},
+	"docsouth:church/payne": {
+		"title": "History of the African Methodist Episcopal Church.",
+		"voices": [
+			{
+				"kind": "preface",
+				"who": "Daniel A. Payne",
+				"year": 1891,
+				"work": "History of the African Methodist Episcopal Church.",
+				"url": "https://web.archive.org/web/2026/https://docsouth.unc.edu/church/payne/",
+				"text": [
+					"The General Conference of the African Methodist Episcopal Church, seeing the necessity and desirability of having the history of the rise and progress of the Church set forth clearly and concisely for the benefit of its ministers and members, authorized Rev. George Hogarth, the General Book Steward and editor of the Magazine from 1840 to 1848, to publish a work entitled, “The Rise and Progress of the African Methodist Episcopal Church,” with a revision of the life and death of Bishop Allen. Mr. Hogarth, for various reasons, never accomplished the work which had been thus assigned to him. He had frequently called upon the ministers of the Connection to furnish him with the documents, and other data necessary for him to go on with the history, but owing to the general apathy on the subject no response was made to his inquiries, and at the date of his death nothing had been done."
+				],
+				"fixes": [
+					"a drop capital set in capitals"
+				]
+			}
+		]
+	},
+	"docsouth:church/payne70": {
+		"title": "Recollections of Seventy Years",
+		"voices": [
+			{
+				"kind": "sponsor",
+				"who": "Francis J. Grimké",
+				"year": 1888,
+				"work": "Recollections of Seventy Years",
+				"url": "https://web.archive.org/web/2026/https://docsouth.unc.edu/church/payne70/",
+				"text": [
+					"The following volume will be welcomed by thousands. No man of our race has had a wider influence, or has contributed more toward the intellectual, moral, and spiritual elevation of our people than the author of these memoirs. For more than forty years he has been before the public, and for more than thirty years has filled the high and responsible position which he at present occupies. During all these years his name has been associated only with that which is highest and purest and best. Ever ready to lend a helping hand in every worthy cause; indefatigable in his efforts in the cause of education, morals, and religion, he has justly earned for himself an exceptionally high place in the respect and esteem of thousands. Lifted above all selfish aims and desires, above all personal ambitions or love of glory, he has thought only of the work to be done—how it could be best effected, and where he could be most useful. And as a result he has made himself felt in many quarters, and has set in operation influences that will continue to be felt for good for generations to come. In the A. M. E. Church especially he has been the great central figure for years. It is not too much to say that to him, more than to any other man, is to be traced its present prosperous condition. No one can read his earnest appeals in behalf of an educated ministry, and remember his indefatigable efforts in behalf of Wilberforce University, without being made to feel how different the history of this great Church might have been without his influence."
+				],
+				"fixes": [
+					"a drop capital set in capitals"
+				]
+			}
+		]
+	},
+	"docsouth:neh/aleckson": {
+		"title": "Before the War, and After the Union. An Autobiography",
+		"voices": [
+			{
+				"kind": "preface",
+				"who": "Sam Aleckson",
+				"year": 1929,
+				"work": "Before the War, and After the Union. An Autobiography",
+				"url": "https://web.archive.org/web/2026/https://docsouth.unc.edu/neh/aleckson/",
+				"text": [
+					"“When I began this unpretentious narrative, I was almost sightless. I had just recovered from a severe attack of illness, during which for a time I became totally blind, and after I was better my eyes seemed hopelessly affected. This I endeavored to conceal as I had to earn my bread, but so frequently did I pass my most intimate friends on the street without the slightest show of recognition that I was forced to admit I was almost blind. I was then urged to consult an eminent physician of the town who gave special attention to ailments of the eye, and after a complete examination, he informed me that my eyes were in such condition that glasses would do me no good, and with a show of sincere sympathy said, “I am sorry for you, but within six months you will be totally blind.”"
+				]
+			}
+		]
+	},
+	"docsouth:neh/brown52": {
+		"title": "Three Years in Europe: Or, Places I Have Seen and People I Have Met",
+		"voices": [
+			{
+				"kind": "preface",
+				"who": "William Wells Brown",
+				"year": 1852,
+				"work": "Three Years in Europe: Or, Places I Have Seen and People I Have Met",
+				"url": "https://web.archive.org/web/2026/https://docsouth.unc.edu/neh/brown52/",
+				"text": [
+					"While I feel conscious that most of the contents of these Letters will be interesting chiefly to American readers, yet I may indulge the hope, that the fact of their being the first production of a Fugitive Slave, as a history of travels, may carry with them novelty enough to secure for them, to some extent, the attention of the reading public of Great Britain. Most of the letters were written for the private perusal of a few personal friends in America; some were contributed to “Frederick Douglass's paper,” a journal published in the United States. In a printed circular sent some weeks since to some of my friends, asking subscriptions to this volume, I stated the reasons for its publication: these need not be repeated here. To those who so promptly and kindly responded to that appeal, I tender my most sincere thanks. It is with no little diffidence that I lay these letters before the public; for I am not blind to the fact, that they must contain many errors; and to those who shall find fault with them on that account, it may not be too much for me to ask them kindly to remember, that the author was a slave in one of the Southern States of America, until he had attained the age of twenty years; and that the education he has acquired, was by his own exertions, he never having had a day's schooling in his life."
+				],
+				"fixes": [
+					"a drop capital set in capitals"
+				]
+			}
+		]
+	},
+	"docsouth:neh/brownbox": {
+		"title": "Narrative of the Life of Henry Box Brown, Written by Himself",
+		"voices": [
+			{
+				"kind": "preface",
+				"who": "Henry Box Brown",
+				"year": 1851,
+				"work": "Narrative of the Life of Henry Box Brown, Written by Himself",
+				"url": "https://web.archive.org/web/2026/https://docsouth.unc.edu/neh/brownbox/",
+				"text": [
+					"So much has already been written concerning the evils of slavery, and by men so much more able to portray its horrid form than I am, that I might well be excused if I were to remain altogether silent on the subject; but however much has been written, however much has been said, and however much has been done, I feel impelled by the voice of my own conscience, from the recent experience which I have had of the alarming extent to which the traffic in human beings is carried on, and the cruelties, both bodily and mental, to which men in the condition of slaves are continually subjected, and also from the hardening and blasting influences which this traffic produces on the character of those who thus treat as goods and chattels the bodies and souls of their fellows, to add yet one other testimony of, and protest against, the foul blot on the state of morals, of religion, and of cultivation in the American republic. For I feel convinced that enough has not been written, enough has not been said, enough has not been done, while nearly four millions of human beings, possessing immortal souls, are, in chains, dragging out their existence in the southern states. They are keenly alive to the heaven born voice of liberty, and require the illumination of the grace of Almighty God. Having, myself, been in that same position, but by the blessing of God having been enabled to snap my chains and escape to a land of liberty—I owe it as a sacred duty to the cause of humanity, that I should devote my life to the redemption of my fellow men."
+				]
+			}
+		]
+	},
+	"docsouth:neh/brownhal": {
+		"title": "Homespun Heroines and Other Women of Distinction",
+		"voices": [
+			{
+				"kind": "preface",
+				"who": "Hallie Quinn Brown",
+				"year": 1926,
+				"work": "Homespun Heroines and Other Women of Distinction",
+				"url": "https://web.archive.org/web/2026/https://docsouth.unc.edu/neh/brownhal/",
+				"text": [
+					"This book is presented as an evidence of appreciation and as a token of regard to the history-making women of our race."
+				]
+			}
+		]
+	},
 	"docsouth:neh/campbell": {
 		"title": "An Autobiography",
 		"voices": [
@@ -10,6 +127,39 @@
 				"url": "https://web.archive.org/web/2026/https://docsouth.unc.edu/neh/campbell/",
 				"text": [
 					"But my mission is not yet finished. Three of my children are yet in the land, treading the wine-press and making bricks without straw. And as time rolls on, I see the oppressor's rod becoming heavier, and the shackles becoming tighter and tighter around them, and my heart yearns for them, and my prayers are often and earnest for their liberation."
+				]
+			}
+		]
+	},
+	"docsouth:neh/chesnutt": {
+		"title": "Frederick Douglass",
+		"voices": [
+			{
+				"kind": "preface",
+				"who": "Charles W. Chesnutt",
+				"year": 1899,
+				"work": "Frederick Douglass",
+				"url": "https://web.archive.org/web/2026/https://docsouth.unc.edu/neh/chesnutt/",
+				"text": [
+					"Frederick Douglass lived so long, and played so conspicuous a part on the world's stage, that it would be impossible, in a work of the size of this, to do more than touch upon the salient features of his career, to suggest the respects in which he influenced the course of events in his lifetime, and to epitomize for the readers of another generation the judgment of his contemporaries as to his genius and his character."
+				]
+			}
+		]
+	},
+	"docsouth:neh/flipper": {
+		"title": "The Colored Cadet at West Point",
+		"voices": [
+			{
+				"kind": "preface",
+				"who": "Henry O. Flipper",
+				"year": 1878,
+				"work": "The Colored Cadet at West Point",
+				"url": "https://web.archive.org/web/2026/https://docsouth.unc.edu/neh/flipper/",
+				"text": [
+					"The following pages were written by request. They claim to give an accurate and impartial narrative of my four years' life while a cadet at West Point, as well as a general idea of the institution there. They are almost an exact transcription of notes taken at various times during those four years. Any inconsistencies, real or apparent, in my opinions or in the impressions made upon me, are due to the fact that they were made at different times at a place where the feelings of all were constantly undergoing material change."
+				],
+				"fixes": [
+					"a drop capital set in capitals"
 				]
 			}
 		]
@@ -28,6 +178,54 @@
 				],
 				"fixes": [
 					"a space before punctuation"
+				]
+			}
+		]
+	},
+	"docsouth:neh/randol55": {
+		"title": "Sketches of Slave Life: Or, Illustrations of the \"Peculiar Institution\"",
+		"voices": [
+			{
+				"kind": "preface",
+				"who": "Peter Randolph",
+				"year": 1855,
+				"work": "Sketches of Slave Life: Or, Illustrations of the \"Peculiar Institution\"",
+				"url": "https://web.archive.org/web/2026/https://docsouth.unc.edu/neh/randol55/",
+				"text": [
+					"In giving the following “SKETCHES OF SLAVE LIFE” to the public, the writer hopes that, whatever may be their literary defects, they will help to increase the sympathy now so widely felt for the poor crushed and perishing slaves in this land—a land most untruly styled “the home of the free and the brave.” He has known what it is to be a slave; and now that he has been set free, it is the ruling desire of his heart to do something, however feeble it may be, towards effecting the emancipation of the millions of his afflicted brethren, who are still held in the galling chains of bondage at the South. Remembering that he has never had any education, except such as he has been able to pick up for himself, the readers of this little work (especially in view of its object) will kindly overlook such errors of style as may be found in it."
+				]
+			}
+		]
+	},
+	"docsouth:neh/randolph": {
+		"title": "From Slave Cabin to the Pulpit",
+		"voices": [
+			{
+				"kind": "preface",
+				"who": "Peter Randolph",
+				"year": 1893,
+				"work": "From Slave Cabin to the Pulpit",
+				"url": "https://web.archive.org/web/2026/https://docsouth.unc.edu/neh/randolph/",
+				"text": [
+					"In giving the following sketches of my life to the public, I sincerely hope that literary defects, and errors of style, will be kindly overlooked. Though I have endeavored to improve myself, yet I cannot boast of an education, as my readers will doubtless see. These sketches of my life, since Emancipation, given in a simple style, illustrate, I think, some phases of the “Southern Question”. They consist mainly of my own experience and observation in the South and North, as a slave and freeman."
+				],
+				"fixes": [
+					"a drop capital set in capitals"
+				]
+			}
+		]
+	},
+	"docsouth:neh/stroyer": {
+		"title": "Sketches of My Life in the South. Part I",
+		"voices": [
+			{
+				"kind": "preface",
+				"who": "Jacob Stroyer",
+				"year": 1879,
+				"work": "Sketches of My Life in the South. Part I",
+				"url": "https://web.archive.org/web/2026/https://docsouth.unc.edu/neh/stroyer/",
+				"text": [
+					"There have been many books written on slavery by some of the best writers of this country, and yet, the author of this little work ventures the statement that there are many interesting facts which have been omitted."
 				]
 			}
 		]
@@ -63,6 +261,22 @@
 			}
 		]
 	},
+	"gutenberg:11057": {
+		"title": "The Wife of his Youth and Other Stories of the Color Line, and Selected Essays",
+		"voices": [
+			{
+				"kind": "history",
+				"who": "Benjamin Brawley",
+				"year": 1918,
+				"work": "The Negro in Literature and Art in the United States",
+				"url": "https://www.gutenberg.org/ebooks/35063",
+				"note": "Quoted from the revised edition of 1921",
+				"text": [
+					"Most famous of all these stories, however, is \"The Wife of his Youth,\" a simple work of art of great intensity."
+				]
+			}
+		]
+	},
 	"gutenberg:11089": {
 		"title": "The Education of the Negro Prior to 1861 A History of the Education of the Colored People…",
 		"voices": [
@@ -91,6 +305,152 @@
 				],
 				"fixes": [
 					"a space before punctuation"
+				]
+			}
+		]
+	},
+	"gutenberg:11137": {
+		"title": "Twenty-Two Years a Slave, and Forty Years a Freeman Embracing a Correspondence of Several…",
+		"voices": [
+			{
+				"kind": "preface",
+				"who": "Austin Steward",
+				"year": 1856,
+				"work": "Twenty-Two Years a Slave, and Forty Years a Freeman Embracing a Correspondence of Several…",
+				"url": "https://www.gutenberg.org/ebooks/11137",
+				"text": [
+					"The author does not think that any apology is necessary for this issue of his Life and History. He believes that American Slavery is now the great question before the American People: that it is not merely a political question, coming up before the country as the grand element in the making of a President, and then to be laid aside for four years; but that its moral bearings are of such a nature that the Patriot, the Philanthropist, and all good men agree that it is an evil of so much magnitude, that longer to permit it, is to wink at sin, and to incur the righteous judgments of God. The late outrages and aggressions of the slave power to possess itself of new soil, and extend the influence of the hateful and God-provoking \"Institution,\" is a practical commentary upon its benefits and the moral qualities of those who seek to sustain and extend it. The author is therefore the more willing—nay, anxious, to lay alongside of such arguments the history of his own life and experiences as a slave, that those who read may know what are some of the characteristics of that highly favored institution, which is sought to be preserved and perpetuated. \"Facts are stubborn things,\"—and this is the reason why all systems, religious, moral, or social, which are founded in injustice, and supported by fraud and robbery, suffer so much by faithful exposition."
+				],
+				"fixes": [
+					"a space before punctuation"
+				]
+			}
+		]
+	},
+	"gutenberg:12101": {
+		"title": "A Social History of the American Negro Being a History of the Negro Problem in the United States",
+		"voices": [
+			{
+				"kind": "preface",
+				"who": "Benjamin Brawley",
+				"year": 1921,
+				"work": "A Social History of the American Negro Being a History of the Negro Problem in the United States",
+				"url": "https://www.gutenberg.org/ebooks/12101",
+				"text": [
+					"In the following pages an effort is made to give fresh treatment to the history of the Negro people in the United States, and to present this from a distinct point of view, the social. It is now forty years since George W. Williams completed his History of the Negro Race in America, and while there have been many brilliant studies of periods or episodes since that important work appeared, no one book has again attempted to treat the subject comprehensively, and meanwhile the race has passed through some of its most critical years in America. The more outstanding political phases of the subject, especially in the period before the Civil War, have been frequently considered; and in any account of the Negro people themselves the emphasis has almost always been upon political and military features. Williams emphasizes this point of view, and his study of legal aspects is not likely soon to be superseded. A noteworthy point about the history of the Negro, however, is that laws on the statute-books have not necessarily been regarded, public opinion and sentiment almost always insisting on being considered. It is necessary accordingly to study the actual life of the Negro people in itself and in connection with that of the nation, and something like this the present work endeavors to do. It thus becomes not only a Social History of the race, but also the first formal effort toward a History of the Negro Problem in America."
+				],
+				"fixes": [
+					"a space before punctuation"
+				]
+			}
+		]
+	},
+	"gutenberg:14555": {
+		"title": "William Lloyd Garrison, the Abolitionist",
+		"voices": [
+			{
+				"kind": "preface",
+				"who": "Archibald H. Grimké",
+				"year": 1891,
+				"work": "William Lloyd Garrison, the Abolitionist",
+				"url": "https://www.gutenberg.org/ebooks/14555",
+				"text": [
+					"The author of this volume desires by way of preface to say just two things:—firstly, that it is his earnest hope that this record of a hero may be an aid to brave and true living in the Republic, so that the problems knocking at its door for solution may find the heads, the hands, and the hearts equal to the performance of the duties imposed by them upon the men and women of this generation. William Lloyd Garrison was brave and true. Bravery and truth were the secret of his marvelous career and achievements. May his countrymen and countrywomen imitate his example and be brave and true, not alone in emergent moments, but in everyday things as well."
+				]
+			}
+		]
+	},
+	"gutenberg:14975": {
+		"title": "Southern Horrors: Lynch Law in All Its Phases",
+		"voices": [
+			{
+				"kind": "preface",
+				"who": "Ida B. Wells",
+				"year": 1892,
+				"work": "Southern Horrors: Lynch Law in All Its Phases",
+				"url": "https://www.gutenberg.org/ebooks/14975",
+				"text": [
+					"The greater part of what is contained in these pages was published in the New York Age June 25, 1892, in explanation of the editorial which the Memphis whites considered sufficiently infamous to justify the destruction of my paper, the Free Speech."
+				],
+				"fixes": [
+					"a space before punctuation"
+				]
+			},
+			{
+				"kind": "sponsor",
+				"who": "Frederick Douglass",
+				"year": 1892,
+				"work": "Southern Horrors: Lynch Law in All Its Phases",
+				"url": "https://www.gutenberg.org/ebooks/14975",
+				"note": "A letter to Ida B. Wells, printed at the front of the pamphlet",
+				"text": [
+					"Let me give you thanks for your faithful paper on the lynch abomination now generally practiced against colored people in the South. There has been no word equal to it in convincing power. … Brave woman! you have done your people and mine a service which can neither be weighed nor measured."
+				]
+			}
+		]
+	},
+	"gutenberg:14976": {
+		"title": "Mob Rule in New Orleans Robert Charles and His Fight to Death, the Story of His Life…",
+		"voices": [
+			{
+				"kind": "preface",
+				"who": "Ida B. Wells-Barnett",
+				"year": 1900,
+				"work": "Mob Rule in New Orleans Robert Charles and His Fight to Death, the Story of His Life…",
+				"url": "https://www.gutenberg.org/ebooks/14976",
+				"text": [
+					"Immediately after the awful barbarism which disgraced the State of Georgia in April of last year, during which time more than a dozen colored people were put to death with unspeakable barbarity, I published a full report showing that Sam Hose, who was burned to death during that time, never committed a criminal assault, and that he killed his employer in self-defense."
+				],
+				"fixes": [
+					"a space before punctuation"
+				]
+			}
+		]
+	},
+	"gutenberg:15118": {
+		"title": "The Narrative of Lunsford Lane, Formerly of Raleigh, N.C",
+		"voices": [
+			{
+				"kind": "preface",
+				"who": "Lunsford Lane",
+				"year": 1842,
+				"work": "The Narrative of Lunsford Lane, Formerly of Raleigh, N.C",
+				"url": "https://www.gutenberg.org/ebooks/15118",
+				"text": [
+					"I have been solicited by very many friends, to give my narrative to the public. Whatever my own judgment might be, I should yield to theirs. In compliance, therefore, with this general request, and in the hope that these pages may produce an impression favorable to my countrymen in bondage; also that I may realize something from the sale of my work towards the support of a numerous family, I have committed this publication to press. It might have been made two or three, or even six times larger, without diminishing from the interest of any one of its pages— indeed with an increased interest —but the want of the pecuniary means, and other considerations, have induced me to present it as here seen. Should another edition be called for, and should my friends advise, the work will then be extended to a greater length."
+				]
+			}
+		]
+	},
+	"gutenberg:15130": {
+		"title": "The Fugitive Blacksmith or, Events in the History of James W. C. Pennington, Pastor of a…",
+		"voices": [
+			{
+				"kind": "preface",
+				"who": "J. W. C. Pennington",
+				"year": 1849,
+				"work": "The Fugitive Blacksmith or, Events in the History of James W. C. Pennington, Pastor of a…",
+				"url": "https://www.gutenberg.org/ebooks/15130",
+				"text": [
+					"The brief narrative I here introduce to the public, consists of outline notes originally thrown together to guide my memory when lecturing on this part of the subject of slavery. This will account for its style, and will also show that the work is not full."
+				],
+				"fixes": [
+					"a space before punctuation"
+				]
+			}
+		]
+	},
+	"gutenberg:15359": {
+		"title": "The Negro",
+		"voices": [
+			{
+				"kind": "preface",
+				"who": "W. E. B. Du Bois",
+				"year": 1915,
+				"work": "The Negro",
+				"url": "https://www.gutenberg.org/ebooks/15359",
+				"text": [
+					"The time has not yet come for a complete history of the Negro peoples. Archæological research in Africa has just begun, and many sources of information in Arabian, Portuguese, and other tongues are not fully at our command; and, too, it must frankly be confessed, racial prejudice against darker peoples is still too strong in so-called civilized centers for judicial appraisement of the peoples of Africa. Much intensive monographic work in history and science is needed to clear mooted points and quiet the controversialist who mistakes present personal desire for scientific proof."
 				]
 			}
 		]
@@ -129,6 +489,39 @@
 			}
 		]
 	},
+	"gutenberg:16158": {
+		"title": "The Facts of Reconstruction",
+		"voices": [
+			{
+				"kind": "preface",
+				"who": "John Roy Lynch",
+				"year": 1913,
+				"work": "The Facts of Reconstruction",
+				"url": "https://www.gutenberg.org/ebooks/16158",
+				"text": [
+					"The author of this book is one of the few remaining links in the chain by which the present generation is connected with the reconstruction period,—the most important and eventful period in our country's history."
+				]
+			}
+		]
+	},
+	"gutenberg:16516": {
+		"title": "Walker's Appeal, with a Brief Sketch of His Life And Also Garnet's Address to the Slaves of the United States of America",
+		"voices": [
+			{
+				"kind": "sponsor",
+				"who": "Henry Highland Garnet",
+				"year": 1848,
+				"work": "Walker's Appeal, with a Brief Sketch of His Life And Also Garnet's Address to the Slaves of the United States of America",
+				"url": "https://www.gutenberg.org/ebooks/16516",
+				"text": [
+					"Such is the very high esteem which is entertained for the memory of David Walker, and so general is the desire to preserve his \"Appeal,\" that the subscriber has undertaken, and performed the task of re-publication, with a brief notice of his life, having procured permission from his widow, Mrs. Dewson."
+				],
+				"fixes": [
+					"a space before punctuation"
+				]
+			}
+		]
+	},
 	"gutenberg:16810": {
 		"title": "Black and White: Land, Labor, and Politics in the South",
 		"voices": [
@@ -140,6 +533,24 @@
 				"url": "https://www.gutenberg.org/ebooks/16810",
 				"text": [
 					"The primal purpose in publishing this work is to show that the social problems in the South are, in the main, the same as those which afflict every civilized country on the globe; and that the future conflict in that section will not be racial or political in character, but between capital on the one hand and labor on the other, with the odds largely in favor of nonproductive wealth because of the undue advantage given the latter by the pernicious monopoly in land which limits production and forces population disastrously upon subsistence. My purpose is to show that poverty and misfortune make no invidious distinctions of \"race, color, or previous condition,\" but that wealth unduly centralized oppresses all alike; therefore, that the labor elements of the whole United States should sympathize with the same elements in the South, and in some favorable contingency effect some unity of organization and action, which shall subserve the common interest of the common class."
+				]
+			}
+		]
+	},
+	"gutenberg:17154": {
+		"title": "The Condition, Elevation, Emigration, and Destiny of the Colored People of the United States",
+		"voices": [
+			{
+				"kind": "preface",
+				"who": "Martin R. Delany",
+				"year": 1852,
+				"work": "The Condition, Elevation, Emigration, and Destiny of the Colored People of the United States",
+				"url": "https://www.gutenberg.org/ebooks/17154",
+				"text": [
+					"The author of this little volume has no other apology for offering it to the public, than the hurried manner in which it has been composed. Being detained in the city of New York on business, he seized the opportunity of a tedious delay, and wrote the work in the inside of one month, attending to other business through the day, and lecturing on physiology sometimes in the evening. The reader will therefore not entertain an idea of elegance of language and terseness of style, such as should rule the sentences of every composition, by whomsoever written."
+				],
+				"fixes": [
+					"a space before punctuation"
 				]
 			}
 		]
@@ -174,6 +585,32 @@
 			}
 		]
 	},
+	"gutenberg:18338": {
+		"title": "The Complete Poems of Paul Laurence Dunbar",
+		"voices": [
+			{
+				"kind": "essay",
+				"who": "James Weldon Johnson",
+				"year": 1922,
+				"work": "his preface to The Book of American Negro Poetry",
+				"url": "https://archive.org/details/bookofamericanne01john",
+				"text": [
+					"Paul Laurence Dunbar stands out as the first poet from the Negro race in the United States to show a combined mastery over poetic material and poetic technique, to reveal innate literary distinction in what he wrote, and to maintain a high level of performance."
+				]
+			},
+			{
+				"kind": "essay",
+				"who": "William Stanley Braithwaite",
+				"year": 1925,
+				"work": "The Negro in American Literature",
+				"url": "https://archive.org/details/the-new-negro",
+				"note": "From The New Negro, 1925, reprinted from The Crisis",
+				"text": [
+					"The two chief qualities in Dunbar’s work are, however, pathos and humor, and in these he expresses that dilemma of soul that characterized the race between the Civil War and the end of the nineteenth century. The poetry of Dunbar is true to the life of the Negro and expresses characteristically — what he felt and knew to be the temper and condition of his people."
+				]
+			}
+		]
+	},
 	"gutenberg:19746": {
 		"title": "The Colonel’s Dream",
 		"voices": [
@@ -193,6 +630,34 @@
 			}
 		]
 	},
+	"gutenberg:202": {
+		"title": "My Bondage and My Freedom",
+		"voices": [
+			{
+				"kind": "sponsor",
+				"who": "James McCune Smith",
+				"year": 1855,
+				"work": "My Bondage and My Freedom",
+				"url": "https://www.gutenberg.org/ebooks/202",
+				"text": [
+					"The life of Frederick Douglass, recorded in the pages which follow, is not merely an example of self-elevation under the most adverse circumstances; it is, moreover, a noble vindication of the highest aims of the American anti-slavery movement. The real object of that movement is not only to disenthrall, it is, also, to bestow upon the Negro the exercise of all those rights, from the possession of which he has been so long debarred."
+				],
+				"fixes": [
+					"a space before punctuation"
+				]
+			},
+			{
+				"kind": "essay",
+				"who": "William Wells Brown",
+				"year": 1873,
+				"work": "The Rising Son",
+				"url": "https://www.gutenberg.org/ebooks/64971",
+				"text": [
+					"“My Bondage and My Freedom,” a work published by Mr. Douglass a few years ago, besides giving a fresh impulse to anti-slavery literature, showed upon its pages the untiring industry of the ripe scholar."
+				]
+			}
+		]
+	},
 	"gutenberg:21634": {
 		"title": "The Life and Adventures of Nat Love Better Known in the Cattle Country as \"Deadwood Dick\"",
 		"voices": [
@@ -204,6 +669,21 @@
 				"url": "https://www.gutenberg.org/ebooks/21634",
 				"text": [
 					"While many things contained in this record happened many years ago, they are as fresh in my memory as if they happened but yesterday. I have tried to record events simply as they are, without attempting to varnish over the bad spots or draw on my imagination to fill out a chapter at the cost of the truth. It has been my aim to record things just as they happened, believing they will prove of greater interest thereby; and if I am able to add to the interest and enjoyment of a single reader I will consider myself well repaid for the time and labor of preparing this history."
+				]
+			}
+		]
+	},
+	"gutenberg:21851": {
+		"title": "History of the Negro Race in America from 1619 to 1880",
+		"voices": [
+			{
+				"kind": "preface",
+				"who": "George Washington Williams",
+				"year": 1882,
+				"work": "History of the Negro Race in America from 1619 to 1880",
+				"url": "https://www.gutenberg.org/ebooks/21851",
+				"text": [
+					"This second volume brings the History of the Negro Race In America from 1800 down to 1880. It consists of six parts and twenty-nine chapters. Few memories can cover this eventful period of American history. Commencing its career with the Republic, slavery grew with its growth and strengthened with its strength. The dark spectre kept pace and company with liberty until separated by the sword. Beginning with the struggle for restriction or extension of slavery, I have striven to record, in the spirit of honest and impartial historical inquiry, all the events of this period belonging properly to my subject. The development and decay of anti-slavery sentiment at the South; the pious efforts of the good Quakers to ameliorate the condition of the slaves; the service of Negroes as soldiers and sailors; the anti-slavery agitation movement; the insurrections of slaves; the national legislation on the slavery question; the John Brown movement; the war for the Union; the valorous conduct of Negro soldiers; the emancipation proclamations; the reconstruction of the late Confederate States; the errors of reconstruction; the results of emancipation; vital, prison, labor, educational, financial, and social statistics; the exodus—cause and effect; and a sober prophecy of the future,—are all faithfully recorded."
 				]
 			}
 		]
@@ -220,6 +700,24 @@
 				"text": [
 					"THE following pages were written by request. They claim to give an accurate and impartial narrative of my four years' life while a cadet at West Point, as well as a general idea of the institution there. They are almost an exact transcription of notes taken at various times during those four years. Any inconsistencies, real or apparent, in my opinions or in the impressions made upon me, are due to the fact that they were made at different times at a place where the feelings of all were constantly undergoing material change.",
 					"They do not pretend to merit. Neither are they written for the purpose of criticising the Military Academy or those in any way connected with it."
+				]
+			}
+		]
+	},
+	"gutenberg:24627": {
+		"title": "Booker T. Washington, Builder of a Civilization",
+		"voices": [
+			{
+				"kind": "sponsor",
+				"who": "Robert R. Moton",
+				"year": 1916,
+				"work": "Booker T. Washington, Builder of a Civilization",
+				"url": "https://www.gutenberg.org/ebooks/24627",
+				"text": [
+					"In the passing of a character so unique as Dr. Booker T. Washington, many of us, his friends, were anxious that his biography should be written by those best qualified to do so. It is therefore a source of gratification to us of his own race to have an account of Dr. Washington's career set forth in a form at once accurate and readable, such as will inspire unborn generations of Negroes and others to love and appreciate all mankind of whatever race or color. It is especially gratifying that this biography has been prepared by the two people in all America best fitted, by antecedents and by intimate acquaintance and association with Dr. Washington, to undertake it. Mr. Lyman Beecher Stowe is the grandson of Harriet Beecher Stowe, whose \"Uncle Tom's Cabin\" had a very direct influence on the abolition of slavery, and Mr. Emmett J. Scott was Dr. Washington's loyal and trusted secretary for eighteen years."
+				],
+				"fixes": [
+					"a drop capital set in capitals"
 				]
 			}
 		]
@@ -243,6 +741,36 @@
 			}
 		]
 	},
+	"gutenberg:26507": {
+		"title": "The Future of the American Negro",
+		"voices": [
+			{
+				"kind": "preface",
+				"who": "Booker T. Washington",
+				"year": 1899,
+				"work": "The Future of the American Negro",
+				"url": "https://www.gutenberg.org/ebooks/26507",
+				"text": [
+					"In giving this volume to the public, I deem it fair to say that I have yielded to the oft-repeated requests that I put in some more definite and permanent form the ideas regarding the Negro and his future which I have expressed many times on the public platform and through the public press and magazines."
+				]
+			}
+		]
+	},
+	"gutenberg:31339": {
+		"title": "The Black Phalanx African American soldiers in the War of Independence, the War of 1812, and the Civil War",
+		"voices": [
+			{
+				"kind": "preface",
+				"who": "Joseph T. Wilson",
+				"year": 1888,
+				"work": "The Black Phalanx African American soldiers in the War of Independence, the War of 1812, and the Civil War",
+				"url": "https://www.gutenberg.org/ebooks/31339",
+				"text": [
+					"It was a dark, stormy night in the winter of 1882, when less than a hundred men, all of whom had served their country in crushing the great Rebellion of 1861-'65, gathered around a camp-fire. The white and the colored American were there; so were the German, Frenchman, and Irishman,—all American citizens,—all veterans of the last war. The empty sleeve, the absent leg, the sabred face, the bullet-scarred body of the many, told the story of the service they had seen. It was the annual Encampment of the Department of Virginia, Grand Army of the Republic, and the comrades of Farragut Post had tastefully arranged their quarters for the occasion."
+				]
+			}
+		]
+	},
 	"gutenberg:36033": {
 		"title": "Overshadowed",
 		"voices": [
@@ -254,6 +782,24 @@
 				"url": "https://www.gutenberg.org/ebooks/36033",
 				"text": [
 					"The task assigned to the Negroes of the United States is unique in the history of mankind."
+				],
+				"fixes": [
+					"a space before punctuation"
+				]
+			}
+		]
+	},
+	"gutenberg:38783": {
+		"title": "Women of Achievement Written for the Fireside Schools",
+		"voices": [
+			{
+				"kind": "preface",
+				"who": "Benjamin Brawley",
+				"year": 1919,
+				"work": "Women of Achievement Written for the Fireside Schools",
+				"url": "https://www.gutenberg.org/ebooks/38783",
+				"text": [
+					"In the history of the Negro race in America no more heroic work has been done than that performed by the Negro woman. The great responsibilities of life have naturally drifted to the men; but who can measure the patience, the love, the self-sacrifice of those who in a more humble way have labored for their people and even in the midst of war striven most earnestly to keep the home-fires burning? Even before emancipation a strong character had made herself felt in more than one community; and to-day, whether in public life, social service, education, missions, business, literature, music, or even the professions and scholarship, the Negro woman is making her way and reflecting credit upon a race that for so many years now has been struggling to the light."
 				],
 				"fixes": [
 					"a space before punctuation"
@@ -291,6 +837,39 @@
 				"url": "https://www.gutenberg.org/ebooks/38963",
 				"text": [
 					"The importance of the church in the life of the Negro justifies the publication of this brief account of the development of the institution. For many years the various denominations have been writing treatises bearing on their own particular work, but hitherto there has been no effort to study the achievements of all of these groups as parts of the same institution and to show the evolution of it from the earliest period to the present time. This is the objective of this volume."
+				]
+			}
+		]
+	},
+	"gutenberg:39237": {
+		"title": "The Conquest",
+		"voices": [
+			{
+				"kind": "preface",
+				"who": "Oscar Micheaux",
+				"year": 1913,
+				"work": "The Conquest",
+				"url": "https://www.gutenberg.org/ebooks/39237",
+				"text": [
+					"This is a true story of a negro who was discontented and the circumstances that were the outcome of that discontent."
+				]
+			}
+		]
+	},
+	"gutenberg:4068": {
+		"title": "Froudacity; West Indian Fables by James Anthony Froude Explained by J. J. Thomas",
+		"voices": [
+			{
+				"kind": "preface",
+				"who": "J. J. Thomas",
+				"year": 1889,
+				"work": "Froudacity; West Indian Fables by James Anthony Froude Explained by J. J. Thomas",
+				"url": "https://www.gutenberg.org/ebooks/4068",
+				"text": [
+					"Last year had well advanced towards its middle—in fact it was already April, 1888—before Mr. Froude's book of travels in the West Indies became known and generally accessible to readers in those Colonies."
+				],
+				"fixes": [
+					"a page number"
 				]
 			}
 		]
@@ -362,6 +941,21 @@
 			}
 		]
 	},
+	"gutenberg:59114": {
+		"title": "My Southern Home: Or, the South and Its People",
+		"voices": [
+			{
+				"kind": "preface",
+				"who": "William Wells Brown",
+				"year": 1880,
+				"work": "My Southern Home: Or, the South and Its People",
+				"url": "https://www.gutenberg.org/ebooks/59114",
+				"text": [
+					"No attempt has been made to create heroes or heroines, or to appeal to the imagination or the heart."
+				]
+			}
+		]
+	},
 	"gutenberg:60484": {
 		"title": "Character Building Being Addresses Delivered on Sunday Evenings to the Students of Tuskegee Institute",
 		"voices": [
@@ -377,6 +971,68 @@
 				],
 				"fixes": [
 					"a space before punctuation"
+				]
+			}
+		]
+	},
+	"gutenberg:62799": {
+		"title": "John Brown",
+		"voices": [
+			{
+				"kind": "preface",
+				"who": "W. E. B. Du Bois",
+				"year": 1909,
+				"work": "John Brown",
+				"url": "https://www.gutenberg.org/ebooks/62799",
+				"text": [
+					"After the work of Sanborn, Hinton, Connelley, and Redpath, the only excuse for another life of John Brown is an opportunity to lay new emphasis upon the material which they have so carefully collected, and to treat these facts from a different point of view. The view-point adopted in this book is that of the little known but vastly important inner development of the Negro American. John Brown worked not simply for Black Men—he worked with them; and he was a companion of their daily life, knew their faults and virtues, and felt, as few white Americans have felt, the bitter tragedy of their lot. The story of John Brown, then, cannot be complete unless due emphasis is given this phase of his activity. Unfortunately, however, few written records of these friendships and this long continued intimacy exist, so that little new material along these lines can be adduced. For the most part one must be content with quoting the authors mentioned (and I have quoted them freely), and other writers like Anderson, Featherstonhaugh, Barry, Hunter, Boteler, Douglass and Hamilton. But even in the absence of special material the great broad truths are clear, and this book is at once a record of and a tribute to the man who of all Americans has perhaps come nearest to touching the real souls of black folk."
+				]
+			}
+		]
+	},
+	"gutenberg:64504": {
+		"title": "Working With the Hands Being a Sequel to \"Up from Slavery,\" Covering the Author's…",
+		"voices": [
+			{
+				"kind": "preface",
+				"who": "Booker T. Washington",
+				"year": 1904,
+				"work": "Working With the Hands Being a Sequel to \"Up from Slavery,\" Covering the Author's…",
+				"url": "https://www.gutenberg.org/ebooks/64504",
+				"text": [
+					"I shall be more than repaid if these chapters will serve the purpose of helping forward the cause of education, even though their aid be remote and indirect."
+				],
+				"fixes": [
+					"a space before punctuation"
+				]
+			}
+		]
+	},
+	"gutenberg:64883": {
+		"title": "The Black Man: His Antecedents, His Genius, and His Achievements",
+		"voices": [
+			{
+				"kind": "preface",
+				"who": "William Wells Brown",
+				"year": 1863,
+				"work": "The Black Man: His Antecedents, His Genius, and His Achievements",
+				"url": "https://www.gutenberg.org/ebooks/64883",
+				"text": [
+					"The calumniators and traducers of the Negro are to be found, mainly, among two classes. The first and most relentless are those who have done them the greatest injury, by being instrumental in their enslavement and consequent degradation. They delight to descant upon the \"natural inferiority\" of the blacks, and claim that we were destined only for a servile condition, entitled neither to liberty nor the legitimate pursuit of happiness. The second class are those who are ignorant of the characteristics of the race, and are the mere echoes of the first. To meet and refute these misrepresentations, and to supply a deficiency, long felt in the community, of a work containing sketches of individuals who, by their own genius, capacity, and intellectual development, have surmounted the many obstacles which slavery and prejudice have thrown in their way, and raised themselves to positions of honor and influence, this volume was written. The characters represented in most of these biographies are for the first time put in print. The author's long sojourn in Europe, his opportunity of research amid the archives of England and France, and his visit to the West Indies, have given him the advantage of information respecting the blacks seldom acquired."
+				],
+				"fixes": [
+					"a space before punctuation"
+				]
+			},
+			{
+				"kind": "review",
+				"who": "Frederick Douglass",
+				"year": 1863,
+				"work": "his own paper",
+				"url": "https://www.gutenberg.org/ebooks/64971",
+				"note": "As quoted by Alonzo D. Moore in The Rising Son, 1873",
+				"text": [
+					"“Though Mr. Brown’s book may stand alone upon its own merits, and stand strong, yet while reading its interesting pages,—abounding in fact and argument, replete with eloquence, logic, and learning, clothed with simple yet eloquent language,—it is hard to repress the inquiry, Whence has this man this knowledge? He seems to have read and remembered nearly everything which has been written and said respecting the ability of the negro, and has condensed and arranged the whole into an admirable argument, calculated both to interest and convince.”"
 				]
 			}
 		]
@@ -436,6 +1092,21 @@
 			}
 		]
 	},
+	"gutenberg:69835": {
+		"title": "The Negro and the nation",
+		"voices": [
+			{
+				"kind": "preface",
+				"who": "Hubert Harrison",
+				"year": 1917,
+				"work": "The Negro and the nation",
+				"url": "https://www.gutenberg.org/ebooks/69835",
+				"text": [
+					"This little book is made up of articles contributed several years ago to radical newspapers and magazines like The Call, The Truth-Seeker, Zukunft, and The International Socialist Review. They are re-published in this form, partly to preserve a portion of the author’s early work, but mainly because they help to throw into strong relief the present situation of the Negro in present day America, and to show how that situation re-acts upon the mind of the Negro. That is the great need of the Negro at this time."
+				]
+			}
+		]
+	},
 	"gutenberg:70985": {
 		"title": "The life of John Thompson, a fugitive slave",
 		"voices": [
@@ -447,6 +1118,24 @@
 				"url": "https://www.gutenberg.org/ebooks/70985",
 				"text": [
 					"It would be an unprecedented act to send into the world a work of the magnitude of this volume, without a preface; and I am glad to avail myself of the opportunity, which custom not only allows but prescribes, to say something of the work before you. Its history is as follows: It was suggested to me about two years since, after relating to many the main facts relative to my bondage and escape to the land of freedom, that it would be a desirable thing to put these facts into permanent form. I first sought to discover what had been said by other partners in bondage once, but in freedom now, and from what States they came. I found many of my brethren from other and remote States, had written on the subject, but scarcely any from Maryland. I am aware that now, when public opinion makes it no martyrdom to denounce slavery, there are multitudes of men that grow bold, and wield a powerful weapon against this great evil; and even school boys daringly denounce a system, the enormity of which they cannot appreciate, surely I thought it may be permitted to one who has worn the galling yoke of bondage, to say something of its pains, and something of that freedom which, if he should not succeed in accurately defining, he can truly say he will ever admire and love."
+				]
+			}
+		]
+	},
+	"gutenberg:71893": {
+		"title": "Life and times of Frederick Douglass",
+		"voices": [
+			{
+				"kind": "sponsor",
+				"who": "George L. Ruffin",
+				"year": 1881,
+				"work": "Life and times of Frederick Douglass",
+				"url": "https://www.gutenberg.org/ebooks/71893",
+				"text": [
+					"Douglass’ life has been a romance—and a fragrance—to the age. There has been just enough mystery about his origin and escape from slavery to throw a charm about them. The odd proceedings in the purchase of his freedom after his escape from slavery; his movements in connection with the John Brown raid at Harper’s Ferry and his subsequent flight across the ocean are romantic as anything which took place among the crags and cliffs, the Roderick Dhus and Douglasses of the Lady of the Lake; while the pure life he has led and his spotless character are sweet by contrast with the lives of mere politicians and time serving statesmen. It is well to contemplate one like him, who has had “hair breadth escapes.” It is inspiring to know that the day of self-sacrifice and self-development are not passed."
+				],
+				"fixes": [
+					"a space before punctuation"
 				]
 			}
 		]
@@ -485,6 +1174,24 @@
 			}
 		]
 	},
+	"gutenberg:79604": {
+		"title": "The work of the Afro-American woman",
+		"voices": [
+			{
+				"kind": "sponsor",
+				"who": "Benjamin F. Lee",
+				"year": 1894,
+				"work": "The work of the Afro-American woman",
+				"url": "https://www.gutenberg.org/ebooks/79604",
+				"text": [
+					"Mrs. Mossell has continued this interesting list with The Work of the Afro-American Woman. When the women of any race become intelligent and active in literary pursuits, that race has acquired the greatest guarantee of success. This book will not only have that influence upon the world which comes from the consideration mentioned above, but, being thoughtfully prepared with a view to impressing a growing race with the importance of a correct life and independent thought, it must add largely to the educative cause of that race."
+				],
+				"fixes": [
+					"a space before punctuation"
+				]
+			}
+		]
+	},
 	"gutenberg:9941": {
 		"title": "Biography of a Slave, Being the Experiences of Rev. Charles Thompson",
 		"voices": [
@@ -497,6 +1204,292 @@
 				"text": [
 					"In publishing this book I hope to do good not only to my own race, but to all who may read it. I am not a book-maker, and make no pretensions to literary attainments; and I have made no efforts to create for myself a place in the literary, book-making ranks. I claim for my book truthfulness and honesty of purpose, and upon that basis it must succeed or fail. The Biography of a Slave is called for by a very large number of my immediate acquaintances, and, I am assured, will meet with such reception as to justify the expense I have incurred in having it printed and bound. To the members of the United Brethren Church, white as well as colored, I look for help in the sale and circulation of my work, yet I am satisfied I will receive commendable patronage from members of all Christian churches everywhere.",
 					"I am indebted to William H. Rhodes, Esq., attorney at law, of Newman, Douglas County, Illinois, for his valuable assistance in the preparation of my manuscript for the printer. He has re-written the whole of it for me, and has otherwise assisted me in the matter of placing the book before the public."
+				]
+			}
+		]
+	},
+	"standardebooks:anna-julia-cooper/a-voice-from-the-south": {
+		"title": "A Voice from the South",
+		"voices": [
+			{
+				"kind": "history",
+				"who": "Gertrude Bustill Mossell",
+				"year": 1894,
+				"work": "The Work of the Afro-American Woman",
+				"url": "https://www.gutenberg.org/ebooks/79604",
+				"text": [
+					"Mrs. Anna J. Cooper, author of “A Voice from the South by a Black Woman of the South,” has given to the world one of the finest contributions yet made toward the solution of the Negro problem."
+				],
+				"fixes": [
+					"a space before punctuation"
+				]
+			}
+		]
+	},
+	"standardebooks:booker-t-washington/up-from-slavery": {
+		"title": "Up from Slavery",
+		"voices": [
+			{
+				"kind": "history",
+				"who": "Benjamin Brawley",
+				"year": 1918,
+				"work": "The Negro in Literature and Art in the United States",
+				"url": "https://www.gutenberg.org/ebooks/35063",
+				"note": "Quoted from the revised edition of 1921",
+				"text": [
+					"The most widely known work in this field, however, is \"Up From Slavery,\" by Booker T. Washington. The unaffected and simple style of this book has made it a model of personal writing, and it is by reason of merit that the work has gained unusual currency."
+				]
+			}
+		]
+	},
+	"standardebooks:charles-w-chesnutt/the-conjure-woman": {
+		"title": "The Conjure Woman",
+		"voices": [
+			{
+				"kind": "history",
+				"who": "Benjamin Brawley",
+				"year": 1918,
+				"work": "The Negro in Literature and Art in the United States",
+				"url": "https://www.gutenberg.org/ebooks/35063",
+				"note": "Quoted from the revised edition of 1921",
+				"text": [
+					"While in North Carolina Mr. Chesnutt studied to good purpose the dialect, manners, and superstitions of the Negro people of the state. In 1887 he began in the Atlantic Monthly the series of stories which was afterwards brought together in the volume entitled, \"The Conjure Woman.\""
+				]
+			}
+		]
+	},
+	"standardebooks:charles-w-chesnutt/the-marrow-of-tradition": {
+		"title": "The Marrow of Tradition",
+		"voices": [
+			{
+				"kind": "history",
+				"who": "Benjamin Brawley",
+				"year": 1918,
+				"work": "The Negro in Literature and Art in the United States",
+				"url": "https://www.gutenberg.org/ebooks/35063",
+				"note": "Quoted from the revised edition of 1921",
+				"text": [
+					"In \"The Marrow of Tradition\" the main theme is the relations of two women, one white and one colored, whose father, the same white man, had in time been married to the mother of each. The novel touches upon almost every phase of the Negro Problem. It is a powerful plea, but perhaps too much a novel of purpose to satisfy the highest standards of art."
+				]
+			}
+		]
+	},
+	"standardebooks:frances-ellen-watkins-harper/iola-leroy": {
+		"title": "Iola Leroy",
+		"voices": [
+			{
+				"kind": "history",
+				"who": "Gertrude Bustill Mossell",
+				"year": 1894,
+				"work": "The Work of the Afro-American Woman",
+				"url": "https://www.gutenberg.org/ebooks/79604",
+				"text": [
+					"“Iola, or The Shadows Uplifted,” is in Mrs. Harper’s happiest vein. The scene is laid in the South, and carries us through the various stages of race history from slavery to this present day."
+				]
+			}
+		]
+	},
+	"standardebooks:frederick-douglass/narrative-of-the-life-of-frederick-douglass": {
+		"title": "Narrative of the Life of Frederick Douglass",
+		"voices": [
+			{
+				"kind": "essay",
+				"who": "William Wells Brown",
+				"year": 1863,
+				"work": "The Black Man: His Antecedents, His Genius, and His Achievements",
+				"url": "https://www.gutenberg.org/ebooks/64883",
+				"text": [
+					"The narrative of his life, published in 1845, gave a new impetus to the black man's literature. All other stories of fugitive slaves faded away before the beautifully written, highly descriptive, and thrilling memoir of Frederick Douglass. Other narratives had only brought before the public a few heart-rending scenes connected with the person described."
+				]
+			}
+		]
+	},
+	"standardebooks:jean-toomer/cane": {
+		"title": "Cane",
+		"voices": [
+			{
+				"kind": "essay",
+				"who": "William Stanley Braithwaite",
+				"year": 1925,
+				"work": "The Negro in American Literature",
+				"url": "https://archive.org/details/the-new-negro",
+				"note": "From The New Negro, 1925, reprinted from The Crisis",
+				"text": [
+					"Finally in Jean Toomer, the author of Cane, we come upon the very first artist of the race, who with all an artist’s passion and sympathy for life, its hurts, its sympathies, its desires, its joys, its defeats and strange yearnings, can write about the Negro without the surrender or compromise of the artist’s vision."
+				],
+				"fixes": [
+					"a misread number"
+				]
+			}
+		]
+	},
+	"standardebooks:matthew-henson/a-negro-explorer-at-the-north-pole": {
+		"title": "A Negro Explorer at the North Pole",
+		"voices": [
+			{
+				"kind": "history",
+				"who": "Benjamin Brawley",
+				"year": 1918,
+				"work": "The Negro in Literature and Art in the United States",
+				"url": "https://www.gutenberg.org/ebooks/35063",
+				"note": "Quoted from the revised edition of 1921",
+				"text": [
+					"John Mercer Langston's \"From the Virginia Plantation to the National Capitol\" is interesting and serviceable; special interest attaches to Matthew Henson's \"A Negro Explorer at the North Pole\"; while Maud Cuney Hare's \"Norris Wright Cuney\" was a distinct contribution to the history of Southern politics."
+				]
+			}
+		]
+	},
+	"standardebooks:paul-laurence-dunbar/the-sport-of-the-gods": {
+		"title": "The Sport of the Gods",
+		"voices": [
+			{
+				"kind": "history",
+				"who": "Benjamin Brawley",
+				"year": 1918,
+				"work": "The Negro in Literature and Art in the United States",
+				"url": "https://www.gutenberg.org/ebooks/35063",
+				"note": "Quoted from the revised edition of 1921",
+				"text": [
+					"Dunbar's novels are generally weaker than his short stories, though \"The Sport of the Gods,\" because of its study of a definite phase of life, rises above the others."
+				]
+			},
+			{
+				"kind": "essay",
+				"who": "William Stanley Braithwaite",
+				"year": 1925,
+				"work": "The Negro in American Literature",
+				"url": "https://archive.org/details/the-new-negro",
+				"note": "From The New Negro, 1925, reprinted from The Crisis",
+				"text": [
+					"In Dunbar’s case, had he lived, I think his literary growth would have been in the evolution of the Race novel as indicated in The Uncalled and the Sport of the Gods. The former was, I think, the most ambitious literary effort of Dunbar; the latter was his most significant; significant because, thrown against the background of New York City, it displayed the life of the race as a unit, swayed by currents of existence, of which it was and was not a part."
+				],
+				"fixes": [
+					"a stray mark",
+					"a word split by a line break"
+				]
+			}
+		]
+	},
+	"standardebooks:phillis-wheatley/poems-on-various-subjects-religious-and-moral": {
+		"title": "Poems on Various Subjects, Religious and Moral",
+		"voices": [
+			{
+				"kind": "history",
+				"who": "Benjamin Brawley",
+				"year": 1918,
+				"work": "The Negro in Literature and Art in the United States",
+				"url": "https://www.gutenberg.org/ebooks/35063",
+				"note": "Quoted from the revised edition of 1921",
+				"text": [
+					"Before she went back to Boston, however, arrangements were made for the publication of her volume, \"Poems on Various Subjects, Religious and Moral,\" of which more must be said. While the book does not of course contain the later scattered poems, it is the only collection ever brought together by Phillis Wheatley, and the book by which she is known."
+				],
+				"fixes": [
+					"a word split by a line break"
+				]
+			},
+			{
+				"kind": "essay",
+				"who": "James Weldon Johnson",
+				"year": 1922,
+				"work": "his preface to The Book of American Negro Poetry",
+				"url": "https://archive.org/details/bookofamericanne01john",
+				"text": [
+					"Phillis Wheatley has never been given her rightful place in American literature. By some sort of conspiracy she is kept out of most of the books, especially the text-books on literature used in the schools."
+				],
+				"fixes": [
+					"a misread letter"
+				]
+			}
+		]
+	},
+	"standardebooks:w-e-b-du-bois/the-quest-of-the-silver-fleece": {
+		"title": "The Quest of the Silver Fleece",
+		"voices": [
+			{
+				"kind": "history",
+				"who": "Benjamin Brawley",
+				"year": 1918,
+				"work": "The Negro in Literature and Art in the United States",
+				"url": "https://www.gutenberg.org/ebooks/35063",
+				"note": "Quoted from the revised edition of 1921",
+				"text": [
+					"\"The Quest of the Silver Fleece,\" the novel, appeared in 1911. This story has three main themes: the economic position of the Negro agricultural laborer, the subsidizing of a certain kind of Negro schools, and Negro life and society in the city of Washington."
+				],
+				"fixes": [
+					"a space before punctuation"
+				]
+			},
+			{
+				"kind": "essay",
+				"who": "William Stanley Braithwaite",
+				"year": 1925,
+				"work": "The Negro in American Literature",
+				"url": "https://archive.org/details/the-new-negro",
+				"note": "From The New Negro, 1925, reprinted from The Crisis",
+				"text": [
+					"Between The Souls of Black Folk and Darkwater, published four years ago, Dr. Du Bois has written a number of books, none more notable, in my opinion, than his novel The Quest of the Silver Fleece, in which he made Cotton the great protagonist of fate in the lives of the Southern people, both white and black. I only know of one other such attempt and accomplishment in American fiction—that of Frank Norris—and I am somehow of the opinion that when the great epic novel of the South is written this book will prove to have been its forerunner."
+				]
+			}
+		]
+	},
+	"standardebooks:w-e-b-du-bois/the-souls-of-black-folk": {
+		"title": "The Souls of Black Folk",
+		"voices": [
+			{
+				"kind": "history",
+				"who": "Benjamin Brawley",
+				"year": 1918,
+				"work": "The Negro in Literature and Art in the United States",
+				"url": "https://www.gutenberg.org/ebooks/35063",
+				"note": "Quoted from the revised edition of 1921",
+				"text": [
+					"In 1903 fourteen essays, most of which had already appeared in such magazines as the Atlantic and the World's Work, were brought together in a volume entitled, \"The Souls of Black Folk.\" The remarkable style of this book has made it the most important work in classic English yet written by a Negro."
+				],
+				"fixes": [
+					"a space before punctuation"
+				]
+			},
+			{
+				"kind": "essay",
+				"who": "James Weldon Johnson",
+				"year": 1922,
+				"work": "his preface to The Book of American Negro Poetry",
+				"url": "https://archive.org/details/bookofamericanne01john",
+				"text": [
+					"One of the great books written in this country since the Civil War is the work of a colored man, \"The Souls of Black Folk,\" by W. E. B. Du Bois."
+				],
+				"fixes": [
+					"a doubled quotation mark"
+				]
+			},
+			{
+				"kind": "essay",
+				"who": "William Stanley Braithwaite",
+				"year": 1925,
+				"work": "The Negro in American Literature",
+				"url": "https://archive.org/details/the-new-negro",
+				"note": "From The New Negro, 1925, reprinted from The Crisis",
+				"text": [
+					"The Souls of Black Folk was the book of an era; it was a painful book, a book of tortured dreams woven into the fabric of the sociologist’s document. This book has more profoundly influenced the spiritual temper of the race than any other written in its generation."
+				]
+			}
+		]
+	},
+	"standardebooks:walter-white/the-fire-in-the-flint": {
+		"title": "The Fire in the Flint",
+		"voices": [
+			{
+				"kind": "essay",
+				"who": "William Stanley Braithwaite",
+				"year": 1925,
+				"work": "The Negro in American Literature",
+				"url": "https://archive.org/details/the-new-negro",
+				"note": "From The New Negro, 1925, reprinted from The Crisis",
+				"text": [
+					"Mr. Walter White’s novel The Fire in the Flint is a swift moving straightforward story of the contemporary conflicts of black manhood in the South. Coming from the experienced observation of the author, himself an investigator of many lynchings and riots, it is a social document story of first-hand significance and importance; too vital to be labelled and dismissed as propaganda, yet for the same reason too unvarnished and realistic a story to be great art."
+				],
+				"fixes": [
+					"a misread number"
 				]
 			}
 		]

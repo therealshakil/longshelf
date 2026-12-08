@@ -1050,3 +1050,11 @@
 - **First years:** 186 of 441 books, each with its source in `docs/showcase/first-years.json`: 29 checked by hand, then 157 of 182 proposals kept (Standard Ebooks colophons, title pages and imprints, Wikipedia). 25 left blank: reprints (Grimes 1855, first 1825; Sojourner Truth 1875, first 1850), translations' copyright years, serial copyrights, and Mule Bone (written 1930, published 1991). The other 255 show "This edition".
 - **Shipped:** Calibre backed up first (`showcase-research/metadata-before-voices-2026-12-08.db`), columns written through `calibredb`, public library deployed (version afd1f8de), catalogue uploaded (441 updated, 0 problems). Live check: Woodson's page reads "First published 1915 · This edition 2004" with both passages.
 - **Not done:** the private library's deploy (same code; nothing there uses the new columns yet); T078's finish review; T079, the site statement, waits for the owner's words.
+
+## 2026-12-08: In its time, round two
+
+53 more books on the public library have In its time, all from Black writers of the time (owner).
+New sources: Mossell (1894), Johnson's 1922 preface, Braithwaite in The New Negro (1925), Brawley's Social History, The Rising Son, and introductions by Black contemporaries, labelled as such.
+The content reviewer caught a Roosevelt preface credited to Scott, a Douglass letter on the wrong book and year, and Mossell's credit, all fixed before writing.
+`showcase-voices.ts` now reads every review round; all 102 quoted parts were found in their sources.
+Details: `docs/showcase/description-sources.md`.

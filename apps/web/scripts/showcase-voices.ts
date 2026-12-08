@@ -8,8 +8,9 @@
  *   node scripts/showcase-voices.ts write "/path/to/Calibre Showcase"   dry run: lists changes
  *   node scripts/showcase-voices.ts write "/path/to/Calibre Showcase" --write
  *
- * The review files live in ~/.local/share/longshelf/showcase-research/voices/ (candidates.json,
- * choices.json, the source texts in text/). Close Calibre before writing, then upload the library.
+ * The review files live in ~/.local/share/longshelf/showcase-research/voices/, one pair per round
+ * (candidates.json and choices.json, then candidates-round2.json and choices-round2.json), with the
+ * source texts in text/ and sources/flat/. Close Calibre before writing, then upload the library.
  */
 import { spawnSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -36,6 +37,10 @@ interface Candidate {
 		suggested: number[];
 		fixes: string[];
 		note?: string | null;
+		/** Round two on: the voice kind, set when the passage was chosen (plan A5-2). */
+		vkind?: Voice['kind'];
+		/** Round two on: the source text, relative to the research folder. */
+		file?: string;
 	}[];
 }
 type Choices = Record<string, { decision?: string; picks?: Record<string, number[]> }>;
@@ -76,8 +81,56 @@ const MENDS: [RegExp, string][] = [
 	[/" Unfettered "/g, '"Unfettered"'],
 	[/\s+([,;:.!?])(?=\s|$)/g, '$1']
 ];
+/** Round two's mends (build_round2.py FIXES), for the scanned and Gutenberg texts it quotes. */
+const MENDS_2: [RegExp, string][] = [
+	[/^\[\d+\]\s*/gm, ''],
+	[/‘lution/g, 'lution'],
+	[/'The former/g, 'The former'],
+	[/\bPhlUis\b/g, 'Phillis'],
+	[/''/g, '"'],
+	[/\bcon tain\b/g, 'contain'],
+	[/\bfuolsl\*/g, 'fools!'],
+	[/\btrie\b/g, 'the'],
+	[/\brg11\b/g, '1911']
+];
+/** A drop capital printed in capitals reads as sentence case: "THE General" → "The General". */
+function dropcap(line: string) {
+	const words = line.split(' ');
+	let n = 0;
+	while (n < Math.min(3, words.length - 1) && /^[A-Z]{2,}$/.test(words[n])) n++;
+	if (!n || (/^[A-Z]+$/.test(words[n]) && words[n] !== 'I')) return line;
+	const fixed = [
+		words[0][0] + words[0].slice(1).toLowerCase(),
+		...words.slice(1, n).map((w) => w.toLowerCase())
+	];
+	return [...fixed, ...words.slice(n)].join(' ');
+}
 const flat = (s: string) => s.replace(/\s+/g, ' ').trim();
-const mend = (s: string) => MENDS.reduce((t, [re, to]) => t.replace(re, to), flat(s));
+const mend = (s: string, round2 = false) =>
+	MENDS.reduce(
+		(t, [re, to]) => t.replace(re, to),
+		flat(
+			round2
+				? MENDS_2.reduce((t, [re, to]) => t.replace(re, to), s)
+						.split('\n')
+						.map(dropcap)
+						.join('\n')
+				: s
+		)
+	);
+
+/** Each round's candidates with the owner's choices. */
+const ROUNDS = [
+	['candidates.json', 'choices.json'],
+	['candidates-round2.json', 'choices-round2.json']
+] as const;
+const rounds = () =>
+	ROUNDS.map(([c, ch]) => ({
+		candidates: JSON.parse(readFileSync(join(RESEARCH, c), 'utf8')) as Candidate[],
+		choices: JSON.parse(readFileSync(join(RESEARCH, ch), 'utf8')) as Choices
+	}));
+/** The author's own words come first in a year, before a sponsor's or a critic's (FR-046). */
+const order = (v: Voice) => (v.kind === 'preface' ? 0 : 1);
 
 /** Picked units in order: runs of neighbours joined, gaps marked with " … " (FR-048). */
 export function joinPicks(units: string[], picks: number[], unit: 'sentence' | 'paragraph') {
@@ -103,40 +156,40 @@ function sourceKeys(library: string) {
 }
 
 function build(library: string) {
-	const candidates: Candidate[] = JSON.parse(
-		readFileSync(join(RESEARCH, 'candidates.json'), 'utf8')
-	);
-	const choices: Choices = JSON.parse(readFileSync(join(RESEARCH, 'choices.json'), 'utf8'));
 	const keys = sourceKeys(library);
 	const record: Record_ = {};
-	for (const b of candidates) {
-		const choice = choices[String(b.id)];
-		if (choice?.decision !== 'use') continue;
-		const source = keys.get(b.id);
-		const info = source && sourceInfo(source as never);
-		if (!source || !info) throw new Error(`${b.title} has no public source identifier.`);
-		const voices = b.passages.flatMap((p, pi): Voice[] => {
-			const picks = choice.picks?.[String(pi)] ?? p.suggested;
-			if (!picks.length) return [];
-			const period = p.kind === 'period' ? PERIOD_KIND[p.source] : undefined;
-			if (p.kind === 'period' && !period) throw new Error(`No kind set for ${p.source}.`);
-			return [
-				{
-					kind: period?.kind ?? 'preface',
-					who: p.who,
-					year: period?.year ?? p.year,
-					work: period?.work ?? b.title,
-					url: period ? p.url! : info.url,
-					...((p.note ?? period?.note) ? { note: (p.note ?? period?.note)! } : {}),
-					text: joinPicks(p.units, picks, p.unit),
-					...(p.fixes.length ? { fixes: p.fixes } : {})
-				}
-			];
-		});
-		if (!voices.length) continue;
-		voices.sort((a, b) => a.year - b.year);
-		record[`${source.kind}:${source.id}`] = { title: b.title, voices: VoicesSchema.parse(voices) };
-	}
+	for (const { candidates, choices } of rounds())
+		for (const b of candidates) {
+			const choice = choices[String(b.id)];
+			if (choice?.decision !== 'use') continue;
+			const source = keys.get(b.id);
+			const info = source && sourceInfo(source as never);
+			if (!source || !info) throw new Error(`${b.title} has no public source identifier.`);
+			const voices = b.passages.flatMap((p, pi): Voice[] => {
+				const picks = choice.picks?.[String(pi)] ?? p.suggested;
+				if (!picks.length) return [];
+				const period = p.kind === 'period' && !p.vkind ? PERIOD_KIND[p.source] : undefined;
+				if (p.kind === 'period' && !period && !p.vkind)
+					throw new Error(`No kind set for ${p.source}.`);
+				return [
+					{
+						kind: p.vkind ?? period?.kind ?? 'preface',
+						who: p.who,
+						year: period?.year ?? p.year,
+						work: period?.work ?? (p.vkind ? p.source : b.title),
+						url: period ? p.url! : (p.url ?? info.url),
+						...((p.note ?? period?.note) ? { note: (p.note ?? period?.note)! } : {}),
+						text: joinPicks(p.units, picks, p.unit),
+						...(p.fixes.length ? { fixes: p.fixes } : {})
+					}
+				];
+			});
+			if (!voices.length) continue;
+			const key = `${source.kind}:${source.id}`;
+			const all = [...(record[key]?.voices ?? []), ...voices];
+			all.sort((a, b) => a.year - b.year || order(a) - order(b));
+			record[key] = { title: b.title, voices: VoicesSchema.parse(all) };
+		}
 	const sorted = Object.fromEntries(Object.entries(record).sort(([a], [b]) => a.localeCompare(b)));
 	writeFileSync(RECORD, JSON.stringify(sorted, null, '\t') + '\n');
 	console.log(`${Object.keys(sorted).length} books written to docs/showcase/voices.json.`);
@@ -150,10 +203,14 @@ function check(library?: string) {
 	const byKey = library
 		? new Map([...sourceKeys(library)].map(([book, s]) => [`${s.kind}:${s.id}`, book]))
 		: null;
-	const candidates: Candidate[] = JSON.parse(
-		readFileSync(join(RESEARCH, 'candidates.json'), 'utf8')
-	);
+	const candidates = rounds().flatMap((r) => r.candidates);
 	const byTitle = new Map(candidates.map((c) => [c.title, c.id]));
+	// Round two names its source file on each passage
+	const files = new Map(
+		candidates.flatMap((c) =>
+			c.passages.filter((p) => p.file).map((p) => [`${c.title}|${p.who}|${p.year}`, p.file!])
+		)
+	);
 	let problems = 0;
 	let sentences = 0;
 	for (const [key, { title, voices }] of Object.entries(record)) {
@@ -162,8 +219,9 @@ function check(library?: string) {
 			const period = Object.values(PERIOD_KIND).find(
 				(p) => p.work === v.work && v.kind !== 'preface'
 			);
-			const file = period ? period.text : `book-${book}.txt`;
-			const source = mend(readFileSync(join(RESEARCH, 'text', file), 'utf8'));
+			const listed = files.get(`${title}|${v.who}|${v.year}`);
+			const file = listed ?? join('text', period ? period.text : `book-${book}.txt`);
+			const source = mend(readFileSync(join(RESEARCH, file), 'utf8'), !!listed);
 			for (const part of v.text.flatMap((p) => p.split(' … '))) {
 				sentences++;
 				if (!source.includes(flat(part))) {

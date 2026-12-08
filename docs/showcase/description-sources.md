@@ -176,3 +176,28 @@ Cautions:
 - A Book Review Digest extract is quoted as it appears there, credited to the paper and date, "as excerpted in Book Review Digest". Where the full review is open, it's quoted from the original instead.
 - Reviews in other languages are quoted in their own language (owner, 2026-12-08).
 - US works published before 1931 are in the public domain; later ones are left out.
+
+## In its time, round two (2026-12-08)
+
+Black contemporary sources only (owner). 53 more books, 62 passages, live the same day; 82 books in all.
+The owner took the suggestions as they stood, after the content reviewer's findings were applied.
+
+Books of the time quoted, all public domain:
+
+- Gertrude Bustill Mossell, The Work of the Afro-American Woman (1894), and Bishop Benjamin F. Lee's introduction to it ([Gutenberg 79604](https://www.gutenberg.org/ebooks/79604)).
+- James Weldon Johnson, preface to The Book of American Negro Poetry (1922), [Internet Archive scan](https://archive.org/details/bookofamericanne01john).
+- William Stanley Braithwaite, "The Negro in American Literature", in The New Negro (1925), reprinted from The Crisis, [Internet Archive scan](https://archive.org/details/the-new-negro).
+- Benjamin Brawley, A Social History of the American Negro (1921), beside his literary history.
+- William Wells Brown, The Rising Son (1873), with Frederick Douglass on The Black Man as quoted in Alonzo D. Moore's memoir.
+- Introductions by Black contemporaries, labelled as such: James McCune Smith, George L. Ruffin, Frederick Douglass (his 1892 letter in Southern Horrors), Henry Highland Garnet, Francis J. Grimké, Robert R. Moton, Benjamin F. Lee.
+- 37 authors' own prefaces.
+
+Left out, with the reason:
+
+- White introductions and editors (Stowe, Max Eastman, Brander Matthews, the slave narratives' white editors), for now.
+- Prefaces whose writer isn't confirmed: Violets, Two Colored Women, Homespun Heroines' foreword, Mattie Jackson, Louis Hughes, Kelly Miller's foreword to Gay's book, the Gift of Black Folk series foreword.
+- Content reviewer findings: Scott's "preface" is Theodore Roosevelt's; Washington's Frederick Douglass is held to be ghostwritten; Nell's preface is mostly Whittier's words; Mossell's Equiano and Wheatley lines carry factual slips; Simmons on Dumas is truncated and the scan is garbled; Alonzo D. Moore's race is unconfirmed, so his line on Clotelle waits.
+- Passages about a writer rather than the book (Johnson on Pushkin, Wells Brown on Dumas).
+- Mossell is credited as Gertrude Bustill Mossell: "N. F." was her husband's initials (content reviewer).
+
+Scanned texts are quoted with their mends listed on each passage; drop capitals printed in capitals read in sentence case.
