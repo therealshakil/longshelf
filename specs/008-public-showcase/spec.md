@@ -4,7 +4,7 @@
 
 **Created**: 2026-11-28
 
-**Status**: Locked (owner, 2026-11-29, after the amendment for a separate showcase Calibre library). Amendment 2 (author pages, below) locked by the owner 2026-11-30; mock approved the same day. Amendment 3 (reviewed writer facts) locked by the owner 2026-12-01. Amendment 4 (one writer page for both libraries) locked by the owner 2026-12-03
+**Status**: Locked (owner, 2026-11-29, after the amendment for a separate showcase Calibre library). Amendment 2 (author pages, below) locked by the owner 2026-11-30; mock approved the same day. Amendment 3 (reviewed writer facts) locked by the owner 2026-12-01. Amendment 4 (one writer page for both libraries) locked by the owner 2026-12-03. Amendment 5 (In its time) drafted 2026-12-08, waiting for the owner to lock it
 
 **Input**: User description: "Spec 007, public showcase library. A second, public deployment of
 Longshelf on its own subdomain that anyone can browse and read without signing in. It holds
@@ -210,6 +210,71 @@ library's author pages as they are".
 - Council record: research R12. To check during build: Open Library
   author pages carry no buy links (only work pages were checked); how many works have an article.
 - The writers row shows on the private front page when its writers have portraits.
+
+## Amendment 5 (draft, 2026-12-08): In its time
+
+From the description-sources research and council (`docs/showcase/description-sources.md`,
+2026-12-07). The owner's choices, all 2026-12-07: option B of `design-mocks/in-its-time.html`;
+no limit of one quotation; no period-language line above the passages; a credit may carry one
+short sourced line, such as Keckley's "Edited by James Redpath". The owner approved passages for
+29 books on the review page (`~/.local/share/longshelf/showcase-research/voices/choices.json`).
+
+A book page can show dated, credited passages from the book's own time or about it: the
+author's own preface, Black contemporaries' reviews and essays, period notices. They are quoted,
+never paraphrased, and Claude writes none of the text.
+
+### Functional requirements (amendment 5)
+
+- **FR-044**: A book with passages MUST show an "In its time" section after About this book: a
+  heading, the first passage open, and the rest behind one line that counts them and lists their
+  years ("2 more passages 1921, 1925"; "One more passage" for one). A book with no description
+  shows In its time in About's place, with no "no description" line. A book with no passages
+  shows no section.
+- **FR-045**: Each passage is a figure: the quotation as a blockquote, then the writer, the work
+  (as a citation, linked to its public-domain source), and how the writer stood to the book, built
+  from the years as in the mock: "In the book's preface, signed 1874" when the preface predates
+  first publication, "In the book's preface, 1915" otherwise, and for others "Writing in 1921,
+  92 years after the book appeared", adding ", looking back" at 30 years or more. The writer's
+  name links to their writer page when the library has one.
+- **FR-046**: A credit MAY carry one short line from a named source where the authorship needs it
+  (Keckley: "Edited by James Redpath"). It is shown as written, never generated.
+- **FR-047**: A sponsor's preface (a white sponsor vouching for the author, such as Child for
+  Jacobs) is used only when its credit says what it is, and never before the author's own words.
+- **FR-048**: Passages are kept verbatim from the source text. Sentences picked from one passage
+  that are not adjacent in the source are joined with " … ". Only the fixes listed in the record
+  (such as a stray space before punctuation) are made, and each is listed.
+- **FR-049**: Passages live in each library's Calibre, in a long-text custom column `voices`
+  holding JSON, written through `calibredb set_custom` from the approved record, dry run first,
+  like genres and collections. The uploader reads it into the catalogue, checked by a Zod schema
+  in `packages/shared`; a book whose JSON fails the check shows no section, and the uploader
+  names the book.
+- **FR-050**: Both libraries render the section from the same markup (FR-039). The private
+  library shows it only if its own Calibre has the column.
+- **FR-051**: The About page MAY carry one statement for the whole site, that the books and the
+  quoted voices are of their time and in their language. The owner writes it; until then the
+  About page shows nothing in its place.
+
+### Success criteria (amendment 5)
+
+- **SC-014**: All 29 approved books show In its time on the public library, with every passage
+  and credit as approved.
+- **SC-015**: A check over the record finds every passage sentence, after its listed fixes, in
+  the source text it cites.
+- **SC-016**: The book page with In its time passes the a11y matrix in light and dark, and its
+  "more passages" line is a disclosure reachable and operable by keyboard.
+
+### Not in this amendment
+
+- More books. Finding and approving passages for the other titles is curation, done the same
+  way, and needs no new code.
+- DPLA, DocSouth summaries and the other About sources: they fill About this book, not this
+  section.
+
+### Open questions
+
+- The column name: `voices`, or something plainer such as `period_passages`.
+- Whether a passage needs a "kind" shown to visitors (preface, review, notice), or whether the
+  relation line is enough, as in the mock.
 
 ## User Scenarios & Testing *(mandatory)*
 
