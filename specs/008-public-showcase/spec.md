@@ -4,7 +4,7 @@
 
 **Created**: 2026-11-28
 
-**Status**: Locked (owner, 2026-11-29, after the amendment for a separate showcase Calibre library). Amendment 2 (author pages, below) locked by the owner 2026-11-30; mock approved the same day. Amendment 3 (reviewed writer facts) locked by the owner 2026-12-01. Amendment 4 (one writer page for both libraries) locked by the owner 2026-12-03. Amendment 5 (In its time) drafted 2026-12-08, open questions answered the same day, waiting for the owner to lock it
+**Status**: Locked (owner, 2026-11-29, after the amendment for a separate showcase Calibre library). Amendment 2 (author pages, below) locked by the owner 2026-11-30; mock approved the same day. Amendment 3 (reviewed writer facts) locked by the owner 2026-12-01. Amendment 4 (one writer page for both libraries) locked by the owner 2026-12-03. Amendment 5 (In its time) locked by the owner 2026-12-08, with the kind label mock approved the same day
 
 **Input**: User description: "Spec 007, public showcase library. A second, public deployment of
 Longshelf on its own subdomain that anyone can browse and read without signing in. It holds
@@ -211,7 +211,7 @@ library's author pages as they are".
   author pages carry no buy links (only work pages were checked); how many works have an article.
 - The writers row shows on the private front page when its writers have portraits.
 
-## Amendment 5 (draft, 2026-12-08): In its time
+## Amendment 5 (locked 2026-12-08): In its time
 
 From the description-sources research and council (`docs/showcase/description-sources.md`,
 2026-12-07). The owner's choices, all 2026-12-07: option B of `design-mocks/in-its-time.html`;

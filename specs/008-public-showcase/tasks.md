@@ -187,6 +187,20 @@ mirror e2e identity refusal, the access probe's public variant).
 - [x] T067 One writer page: no `IS_PUBLIC` in `library/authors/[id]/+page.svelte`; the public words; " · N finished" on the life line when there are any; `WriterMore` holds one Notable works list (owned linked with status or "Here", the rest muted with "Not here yet", titles linking out where there is an article); Read more leaves Wikidata out (credited under the bio). `WritersRow` on both front pages.
 - [x] T068 Design catalogue: `design/writer-more` gains the sparse private-shaped example beside Hurston (SC-013); unit and e2e tests updated; `grep IS_PUBLIC` in `.svelte` files is empty (SC-012).
 
+### Amendment 5: In its time (FR-044 to FR-051)
+
+- [ ] T069 [P] Shared types: `VoiceSchema` (A5-2) and an optional `voices` on `BookSchema` in `packages/shared/src/library/types.ts`, with tests: a good record passes, an unknown kind or empty text fails.
+- [ ] T070 [P] `apps/web/scripts/showcase-voices.ts build`: the review page's files → `docs/showcase/voices.json`, keyed by source identifier, picks joined with " … " where not adjacent, author passages as `preface`. The 9 period passages' kinds are set by hand in the file.
+- [ ] T071 `showcase-voices.ts check` (SC-015): every sentence, after its listed fixes, is found in the cited source text. Fails loudly, names the passage. Run once on the 29 books.
+- [ ] T072 Content reviewer on `voices.json`: kinds, credits, notes (Keckley), any sponsor preface. Owner looks at its findings.
+- [ ] T073 `calibre.ts` reads the `voices` long-text column into `Book.voices`; a bad cell is dropped and named in the upload output (FR-049). Test with the test library.
+- [ ] T074 [P] `voiceRelation` in `format.ts` with tests: preface signed before and after first publication, the same year, one year, 30 or more ("looking back"), no book year.
+- [ ] T075 `Voices.svelte` per the mock's option B: figures, credit with kind, writer link by exact name, "N more passages" disclosure with years. Book page: after About; in About's place with no "no description" line when there is no description (FR-044). No `IS_PUBLIC` (FR-050).
+- [ ] T076 Design catalogue page `design/voices` with the mock's four cases, light and dark; the page joins the a11y matrix (SC-016).
+- [ ] T077 `showcase-voices.ts write`: make the column if it's missing, then `calibredb set_custom` per book, dry run first, on the showcase library. Upload, deploy, check the 29 books (SC-014). `docs/JOURNAL.md` and the `docs/PLAN.md` row.
+- [ ] T078 Impeccable finish review of the live book page against the mock; fix what it finds.
+- [ ] T079 (Waits for the owner's words.) The site statement on the About page (FR-051).
+
 ---
 
 ## Dependencies
@@ -196,6 +210,7 @@ mirror e2e identity refusal, the access probe's public variant).
 - US3 needs T002 and T006. US4 needs T029's library to exclude from.
 - Phase 7 after US1–US3. T036 needs T001; T037 needs T001.
 - US5 (Phase 8): T041 → T042 → T043. T044, T045, T046, T050 can start now; T047 after T044–T046; T048 after T047; T049 after T043 and T048. T051 → T052, T053 → T054. T055 needs T029 and T042. T039 covers the writer pages too.
+- Amendment 5: T069, T070, T074 together; T071 and T072 after T070; T073 after T069; T075 after T073 and T074; T076 after T075; T077 after T071, T072 and T075; T078 after T077. T079 any time once the owner has written it.
 
 ## Parallel examples
 

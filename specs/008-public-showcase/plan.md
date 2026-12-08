@@ -230,3 +230,67 @@ apps/web/src/lib/server/mirror/gate.ts            # open list
 apps/web/src/routes/library/authors/[id]/         # new sections per the mock
 apps/web/src/routes/library/+page.svelte          # writers row (public only)
 ```
+
+## Amendment 5: In its time (planned 2026-12-08)
+
+Spec: amendment 5, locked 2026-12-08 (FR-044 to FR-051, SC-014 to SC-016).
+Mock: option B of `design-mocks/in-its-time.html`, with the kind label (approved 2026-12-08).
+Research and council: `docs/showcase/description-sources.md`.
+
+### Summary
+
+The 29 approved books' passages become one reviewed file in the repo. A script writes each book's
+passages into a long-text Calibre column `voices`, through `calibredb`, dry run first. The uploader
+reads the column into the catalogue like genres, checked by a Zod schema. The book page shows them
+after About, per the mock, from the same markup in both libraries.
+
+### Decisions
+
+- **A5-1, the record is a file in the repo.** `docs/showcase/voices.json`, built once from the review
+  page's files (`candidates.json` and `choices.json` in the showcase research folder), keyed by the
+  book's source identifier (`gutenberg:23` style), not the Calibre id, so a rebuilt library keeps it.
+  The texts are public domain, so it's safe in the public repo, beside `genres.json`.
+- **A5-2, the shape.** Per book, an array in date order of
+  `{ kind, who, year, work, url, note?, text: string[], fixes?: string[] }`.
+  `kind` is one of `preface`, `sponsor`, `review`, `essay`, `history`, `notice`, shown as Preface,
+  Sponsor's introduction, Review, Essay, Literary history, Notice. `text` is paragraphs, with
+  non-adjacent sentences already joined by " … " (FR-048). The 21 author passages are `preface`;
+  the 9 period ones get their kind from their source, set by hand and checked by the content
+  reviewer (Brawley's two books, Wells Brown's The Black Man).
+- **A5-3, the column.** Calibre long text (`comments` datatype), label `voices`, heading "In its time",
+  made once with `calibredb add_custom_column`. The cell holds the book's array as JSON. Calibre has
+  no JSON type; long text is what `#comments`-style columns are for, and the uploader never writes it.
+- **A5-4, read like genres.** `calibre.ts` reads the column by label; `BookSchema` gains
+  `voices: VoiceSchema[]` (optional). A cell that fails to parse or validate is dropped for that book
+  and the upload names it (FR-049). About 60 KB across 29 books in the catalogue; fine at this size,
+  and worth moving to a per-book file if a library grows past a few hundred books with passages.
+- **A5-5, the relation words in one tested helper**, `voiceRelation(voice, book)` in
+  `apps/web/src/lib/library/format.ts`, from the year and the book's `firstYear ?? pubYear`.
+  With neither year, the gap is left out ("Literary history, written in 1921").
+- **A5-6, the writer link.** `who` links to a writer page when the catalogue has an author with that
+  exact name. No new field.
+- **A5-7, the site statement** (FR-051) is static copy on the About page, added when the owner writes
+  it. Nothing until then.
+
+### Constitution Check (amendment 5)
+
+| Principle | Status | How |
+|---|---|---|
+| I. Calm & low-load | Pass | One passage open, the rest behind one counted line; no section when empty. |
+| V. Adopt before building | Pass | Reuses the genres path: Calibre column, uploader, catalogue, `calibredb` script. |
+| VIII. Cite or mark assumption | Pass | Every passage names its writer, work, year and source link; fixes are listed. |
+| IX. Economy | Pass | £0; no new request at page view, no new dependency. |
+| XI. Honest by construction | Pass | Quoted verbatim, checked against the source text (SC-015); nothing generated. |
+
+### Source changes (amendment 5)
+
+```text
+docs/showcase/voices.json                      # new: the reviewed record
+apps/web/scripts/showcase-voices.ts            # new: build, check, write to Calibre
+packages/shared/src/library/types.ts           # VoiceSchema, Book.voices
+packages/sync-cli/src/calibre.ts               # read the voices column
+apps/web/src/lib/library/format.ts             # voiceRelation
+apps/web/src/lib/components/Voices.svelte      # new, per the mock
+apps/web/src/routes/book/[id]/+page.svelte     # placement
+apps/web/src/routes/design/voices/             # design catalogue page
+```
