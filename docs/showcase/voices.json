@@ -18,7 +18,7 @@
 		"title": "The Colored Patriots of the American Revolution",
 		"voices": [
 			{
-				"kind": "history",
+				"kind": "essay",
 				"who": "William Wells Brown",
 				"year": 1863,
 				"work": "The Black Man: His Antecedents, His Genius, and His Achievements",
@@ -38,9 +38,10 @@
 			{
 				"kind": "history",
 				"who": "Benjamin Brawley",
-				"year": 1921,
+				"year": 1918,
 				"work": "The Negro in Literature and Art in the United States",
 				"url": "https://www.gutenberg.org/ebooks/35063",
+				"note": "Quoted from the revised edition of 1921",
 				"text": [
 					"Some of Horton's friends became interested in him and desired to help him publish a volume of his poems, so that from the sale of these he might purchase his freedom and go to the new colony of Liberia. … Horton's master, however, demanded for him an exorbitant price, and when \"The Hope of Liberty\" appeared in 1829 it had nothing of the sale that was hoped for. … Several reprintings of his poems were made, however, and one of these was bound with the 1838 edition of Phillis Wheatley's poems."
 				]
@@ -81,11 +82,12 @@
 			{
 				"kind": "history",
 				"who": "Benjamin Brawley",
-				"year": 1921,
+				"year": 1918,
 				"work": "The Negro in Literature and Art in the United States",
 				"url": "https://www.gutenberg.org/ebooks/35063",
+				"note": "Quoted from the revised edition of 1921",
 				"text": [
-					"He has also written \"The Education of the Negro Prior to 1861,\" a work in the most scientific spirit of modern historical study, to which a companion volume for the later period is expected."
+					"Dr. Woodson is the editor of the Journal of Negro History, a quarterly magazine that began to appear in 1916, and that has already published several articles of the first order of merit. He has also written \"The Education of the Negro Prior to 1861,\" a work in the most scientific spirit of modern historical study, to which a companion volume for the later period is expected."
 				],
 				"fixes": [
 					"a space before punctuation"
@@ -114,11 +116,12 @@
 			{
 				"kind": "history",
 				"who": "Benjamin Brawley",
-				"year": 1921,
+				"year": 1918,
 				"work": "The Negro in Literature and Art in the United States",
 				"url": "https://www.gutenberg.org/ebooks/35063",
+				"note": "Quoted from the revised edition of 1921",
 				"text": [
-					"The epoch-making work in history, however, was the two-volume \"History of the Negro Race in America,\" by George W. Williams, which was issued in 1883. This work was the exploration of a new field and the result of seven years of study. The historian more than once wrote subjectively, but his work was, on the whole, written with unusually good taste. After thirty years some of his pages have, of course, been superseded; but his work is even yet the great storehouse for students of Negro history. … Dr. Woodson is the editor of the Journal of Negro History, a quarterly magazine that began to appear in 1916, and that has already published several articles of the first order of merit."
+					"The epoch-making work in history, however, was the two-volume \"History of the Negro Race in America,\" by George W. Williams, which was issued in 1883. This work was the exploration of a new field and the result of seven years of study. The historian more than once wrote subjectively, but his work was, on the whole, written with unusually good taste. After thirty years some of his pages have, of course, been superseded; but his work is even yet the great storehouse for students of Negro history."
 				],
 				"fixes": [
 					"a space before punctuation"
@@ -177,9 +180,10 @@
 			{
 				"kind": "history",
 				"who": "Benjamin Brawley",
-				"year": 1921,
+				"year": 1918,
 				"work": "The Negro in Literature and Art in the United States",
 				"url": "https://www.gutenberg.org/ebooks/35063",
+				"note": "Quoted from the revised edition of 1921",
 				"text": [
 					"\"The Colonel's Dream\" is a sad story of the failure of high ideals. Colonel Henry French is a man who, born in the South, achieves success in New York and returns to his old home for a little vacation, only to find himself face to face with all the problems that one meets in a backward Southern town. \"He dreamed of a regenerated South, filled with thriving industries, and thronged with a prosperous and happy people, where every man, having enough for his needs, was willing that every other man should have the same; where law and order should prevail unquestioned, and where every man could enter, through the golden door of hope, the field of opportunity, where lay the prizes of life, which all might have an equal chance to win or lose.\" Becoming interested in the injustice visited upon the Negroes in the courts, and in the employment of white children in the cotton-mills, Colonel French encounters opposition to his benevolent plans, opposition which finally sends him back to New York defeated."
 				],
@@ -297,9 +301,10 @@
 			{
 				"kind": "history",
 				"who": "Benjamin Brawley",
-				"year": 1921,
+				"year": 1918,
 				"work": "The Negro in Literature and Art in the United States",
 				"url": "https://www.gutenberg.org/ebooks/35063",
+				"note": "Quoted from the revised edition of 1921",
 				"text": [
 					"Of the novels, \"The House Behind the Cedars\" is commonly given first place. In the story of the heroine, Rena Walden, are treated some of the most subtle and searching questions raised by the color-line. … The novel, especially in its last pages, moves with an intensity that is an unmistakable sign of power. It is Mr. Chesnutt's most sustained treatment of the subject for which he has become best known, that is, the delicate and tragic situation of those who live on the border-line of the races; and it is the best work of fiction yet written by a member of the race in America. … Mr. Chesnutt writes in simple, clear English, and his methods might well be studied by younger writers who desire to treat, in the guise of fiction, the many searching questions that one meets to-day in the life of the South."
 				],
@@ -382,9 +387,10 @@
 			{
 				"kind": "history",
 				"who": "Benjamin Brawley",
-				"year": 1921,
+				"year": 1918,
 				"work": "The Negro in Literature and Art in the United States",
 				"url": "https://www.gutenberg.org/ebooks/35063",
+				"note": "Quoted from the revised edition of 1921",
 				"text": [
 					"\"The Rising Son,\" by William Wells Brown, was an account of \"the antecedents and advancement of the colored race\"; the work gave considerable attention to Africa, Hayti, and the colonies, and was quite scholarly in method."
 				],
@@ -466,9 +472,10 @@
 			{
 				"kind": "history",
 				"who": "Benjamin Brawley",
-				"year": 1921,
+				"year": 1918,
 				"work": "The Negro in Literature and Art in the United States",
 				"url": "https://www.gutenberg.org/ebooks/35063",
+				"note": "Quoted from the revised edition of 1921",
 				"text": [
 					"The short stories of Dunbar would have been sufficient to make his reputation, even if he had not written his poems. One of the best technically is \"Jimsella,\" from the \"Folks from Dixie\" volume. This story exhibits the pathos of the life of unskilled Negroes in the North, and the leading of a little child. In the sureness with which it moves to its conclusion it is a beautiful work of art."
 				],

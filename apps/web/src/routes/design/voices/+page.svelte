@@ -8,9 +8,10 @@
 	const brawley = {
 		who: 'Benjamin Brawley',
 		kind: 'history',
-		year: 1921,
+		year: 1918,
 		work: 'The Negro in Literature and Art in the United States',
-		url: 'https://www.gutenberg.org/ebooks/35063'
+		url: 'https://www.gutenberg.org/ebooks/35063',
+		note: 'Quoted from the revised edition of 1921'
 	} as const;
 	const writers = { 'Benjamin Brawley': 'sample-brawley' };
 
@@ -28,7 +29,7 @@
 		{
 			...brawley,
 			text: [
-				'He has also written “The Education of the Negro Prior to 1861,” a work in the most scientific spirit of modern historical study, to which a companion volume for the later period is expected.'
+				'Dr. Woodson is the editor of the Journal of Negro History, a quarterly magazine that began to appear in 1916, and that has already published several articles of the first order of merit. He has also written "The Education of the Negro Prior to 1861," a work in the most scientific spirit of modern historical study, to which a companion volume for the later period is expected.'
 			]
 		}
 	];

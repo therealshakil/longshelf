@@ -16,6 +16,6 @@ export const meta: CatalogueMeta = {
 		III: ['pass', 'One passage open at a time; the rest wait behind one line that says how many.'],
 		IV: ['n/a', 'Nothing to remember.'],
 		V: ['pass', 'Every passage names its free public-domain source; never a shop.'],
-		VI: ['pass', 'Plain words for time: “21 years after the book appeared”.']
+		VI: ['pass', 'Plain words for time: “18 years after the book appeared”.']
 	})
 };

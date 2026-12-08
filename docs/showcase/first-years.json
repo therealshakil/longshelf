@@ -1,11 +1,75 @@
 {
+	"docsouth:church/johnson": {
+		"year": 1890,
+		"from": "the book’s copyright entry"
+	},
+	"docsouth:church/payne": {
+		"year": 1891,
+		"from": "the book’s copyright entry"
+	},
+	"docsouth:church/payne70": {
+		"year": 1888,
+		"from": "the book’s copyright entry"
+	},
+	"docsouth:fpn/jones": {
+		"year": 1862,
+		"from": "the book’s copyright entry"
+	},
+	"docsouth:neh/aleckson": {
+		"year": 1929,
+		"from": "the book’s copyright line"
+	},
+	"docsouth:neh/ballslavery": {
+		"year": 1837,
+		"from": "the book’s copyright entry"
+	},
+	"docsouth:neh/brownbox": {
+		"year": 1851,
+		"from": "the book’s imprint"
+	},
 	"docsouth:neh/campbell": {
 		"year": 1861,
 		"from": "the book’s title page"
 	},
+	"docsouth:neh/chesnutt": {
+		"year": 1899,
+		"from": "the book’s copyright line"
+	},
+	"docsouth:neh/clarke": {
+		"year": 1845,
+		"from": "the book’s copyright entry"
+	},
+	"docsouth:neh/cugoano": {
+		"year": 1787,
+		"from": "the book’s imprint"
+	},
+	"docsouth:neh/douglass1853": {
+		"year": 1852,
+		"from": "Wikipedia, The Heroic Slave"
+	},
+	"docsouth:neh/flipper": {
+		"year": 1878,
+		"from": "the book’s copyright line"
+	},
+	"docsouth:neh/jbrown": {
+		"year": 1855,
+		"from": "Wikipedia, Slave Life in Georgia"
+	},
+	"docsouth:neh/loguen": {
+		"year": 1859,
+		"from": "the book’s copyright entry"
+	},
 	"docsouth:neh/nell": {
 		"year": 1855,
 		"from": "the book’s title page"
+	},
+	"docsouth:neh/randol55": {
+		"year": 1855,
+		"from": "the book’s imprint"
+	},
+	"docsouth:neh/stroyer": {
+		"year": 1879,
+		"from": "the book’s copyright entry"
 	},
 	"docsouth:southlit/horton": {
 		"year": 1829,
@@ -15,21 +79,73 @@
 		"year": 1918,
 		"from": "the book’s preface, signed March 1918"
 	},
+	"gutenberg:11030": {
+		"year": 1861,
+		"from": "the book’s imprint"
+	},
 	"gutenberg:11089": {
 		"year": 1915,
 		"from": "the first edition, as its preface was dated (owner, 2026-12-07)"
+	},
+	"gutenberg:13798": {
+		"year": 1836,
+		"from": "Wikipedia, The Captain's Daughter"
+	},
+	"gutenberg:13819": {
+		"year": 1857,
+		"from": "Wikipedia, The Companions of Jehu"
+	},
+	"gutenberg:13856": {
+		"year": 1845,
+		"from": "Wikipedia, La Reine Margot (novel)"
+	},
+	"gutenberg:13857": {
+		"year": 1845,
+		"from": "Wikipedia, La Reine Margot (novel)"
+	},
+	"gutenberg:13951": {
+		"year": 1844,
+		"from": "Wikipedia, The Three Musketeers"
+	},
+	"gutenberg:15118": {
+		"year": 1842,
+		"from": "the book’s copyright entry"
+	},
+	"gutenberg:15263": {
+		"year": 1872,
+		"from": "the book’s imprint"
+	},
+	"gutenberg:15359": {
+		"year": 1915,
+		"from": "Wikipedia, The Negro"
 	},
 	"gutenberg:15398": {
 		"year": 1849,
 		"from": "the book’s title page"
 	},
+	"gutenberg:15454": {
+		"year": 1899,
+		"from": "Wikipedia, Imperium in Imperio"
+	},
 	"gutenberg:15735": {
-		"year": 1882,
-		"from": "Wikipedia, George Washington Williams; Brawley (1921) says 1883, to check"
+		"year": 1883,
+		"from": "the book’s title page (Vol. 1, G. P. Putnam’s Sons, 1883; preface signed November 1882)"
+	},
+	"gutenberg:15902": {
+		"year": 1931,
+		"from": "the book’s copyright line"
+	},
+	"gutenberg:16158": {
+		"year": 1913,
+		"from": "the book’s copyright line"
 	},
 	"gutenberg:16810": {
 		"year": 1884,
 		"from": "the book’s title page"
+	},
+	"gutenberg:17693": {
+		"year": 1864,
+		"from": "Wikipedia, La Sanfelice"
 	},
 	"gutenberg:17700": {
 		"year": 1896,
@@ -39,25 +155,185 @@
 		"year": 1891,
 		"from": "Wikipedia, Lucy Delaney"
 	},
+	"gutenberg:18006": {
+		"year": 1845,
+		"from": "Wikipedia, Le Chevalier de Maison-Rouge"
+	},
+	"gutenberg:18028": {
+		"year": 1843,
+		"from": "Wikipedia, The Conspirators (Dumas and Maquet novel)"
+	},
+	"gutenberg:18199": {
+		"year": 1849,
+		"from": "Wikipedia, The Queen's Necklace"
+	},
+	"gutenberg:18200": {
+		"year": 1849,
+		"from": "Wikipedia, The Queen's Necklace"
+	},
+	"gutenberg:18271": {
+		"year": 1843,
+		"from": "Wikipedia, Georges (novel)"
+	},
+	"gutenberg:18401": {
+		"year": 1864,
+		"from": "Wikipedia, La Sanfelice"
+	},
+	"gutenberg:18402": {
+		"year": 1864,
+		"from": "Wikipedia, La Sanfelice"
+	},
+	"gutenberg:18586": {
+		"year": 1864,
+		"from": "Wikipedia, La Sanfelice"
+	},
+	"gutenberg:18713": {
+		"year": 1895,
+		"from": "the book’s copyright line"
+	},
+	"gutenberg:18773": {
+		"year": 1864,
+		"from": "Wikipedia, La Sanfelice"
+	},
+	"gutenberg:18826": {
+		"year": 1864,
+		"from": "Wikipedia, La Sanfelice"
+	},
+	"gutenberg:1910": {
+		"year": 1850,
+		"from": "Wikipedia, The Black Tulip"
+	},
+	"gutenberg:19179": {
+		"year": 1919,
+		"from": "the book’s copyright line"
+	},
 	"gutenberg:19746": {
 		"year": 1905,
 		"from": "the book’s title page"
+	},
+	"gutenberg:20122": {
+		"year": 1849,
+		"from": "Wikipedia, The Queen's Necklace"
+	},
+	"gutenberg:202": {
+		"year": 1855,
+		"from": "Wikipedia, My Bondage and My Freedom"
+	},
+	"gutenberg:21017": {
+		"year": 1864,
+		"from": "Wikipedia, La Sanfelice"
+	},
+	"gutenberg:21040": {
+		"year": 1921,
+		"from": "the book’s copyright line"
+	},
+	"gutenberg:21191": {
+		"year": 1864,
+		"from": "Wikipedia, La Sanfelice"
 	},
 	"gutenberg:21634": {
 		"year": 1907,
 		"from": "the book’s title page"
 	},
+	"gutenberg:2419": {
+		"year": 1848,
+		"from": "Wikipedia, The Lady of the Camellias"
+	},
 	"gutenberg:2448": {
 		"year": 1878,
 		"from": "the book’s title page"
+	},
+	"gutenberg:24576": {
+		"year": 1947,
+		"from": "the book’s copyright line"
+	},
+	"gutenberg:24627": {
+		"year": 1916,
+		"from": "the book’s copyright line"
+	},
+	"gutenberg:24863": {
+		"year": 1836,
+		"from": "Wikipedia, The Captain's Daughter"
 	},
 	"gutenberg:24968": {
 		"year": 1868,
 		"from": "Wikipedia, Elizabeth Keckley"
 	},
+	"gutenberg:26507": {
+		"year": 1899,
+		"from": "the book’s copyright line"
+	},
+	"gutenberg:27384": {
+		"year": 1845,
+		"from": "Wikipedia, The Regent's Daughter"
+	},
+	"gutenberg:27385": {
+		"year": 1843,
+		"from": "Wikipedia, The Conspirators (Dumas and Maquet novel)"
+	},
+	"gutenberg:31268": {
+		"year": 1898,
+		"from": "the book’s imprint"
+	},
+	"gutenberg:31279": {
+		"year": 1897,
+		"from": "the book’s imprint"
+	},
+	"gutenberg:31290": {
+		"year": 1901,
+		"from": "the book’s imprint"
+	},
+	"gutenberg:31299": {
+		"year": 1915,
+		"from": "the book’s imprint"
+	},
+	"gutenberg:31315": {
+		"year": 1911,
+		"from": "the book’s imprint"
+	},
+	"gutenberg:31322": {
+		"year": 1920,
+		"from": "the book’s imprint"
+	},
+	"gutenberg:31330": {
+		"year": 1908,
+		"from": "the book’s imprint"
+	},
+	"gutenberg:31331": {
+		"year": 1913,
+		"from": "the book’s imprint"
+	},
+	"gutenberg:35025": {
+		"year": 1920,
+		"from": "the book’s copyright line"
+	},
+	"gutenberg:35045": {
+		"year": 1894,
+		"from": "the book’s copyright entry"
+	},
+	"gutenberg:35063": {
+		"year": 1918,
+		"from": "the book’s copyright line"
+	},
+	"gutenberg:35399": {
+		"year": 1907,
+		"from": "the book’s copyright line"
+	},
+	"gutenberg:35449": {
+		"year": 1905,
+		"from": "the book’s imprint"
+	},
 	"gutenberg:36033": {
 		"year": 1901,
 		"from": "the book’s title page"
+	},
+	"gutenberg:37885": {
+		"year": 1844,
+		"from": "Wikipedia, The Three Musketeers"
+	},
+	"gutenberg:38783": {
+		"year": 1919,
+		"from": "the book’s copyright line"
 	},
 	"gutenberg:38830": {
 		"year": 1902,
@@ -67,6 +343,34 @@
 		"year": 1921,
 		"from": "the book’s title page"
 	},
+	"gutenberg:39237": {
+		"year": 1913,
+		"from": "the book’s copyright entry"
+	},
+	"gutenberg:39238": {
+		"year": 1917,
+		"from": "the book’s copyright line"
+	},
+	"gutenberg:39548": {
+		"year": 1915,
+		"from": "the book’s copyright line"
+	},
+	"gutenberg:4068": {
+		"year": 1889,
+		"from": "Wikipedia, Froudacity"
+	},
+	"gutenberg:41590": {
+		"year": 1912,
+		"from": "the book’s copyright line"
+	},
+	"gutenberg:41881": {
+		"year": 1844,
+		"from": "Wikipedia, The Corsican Brothers"
+	},
+	"gutenberg:45125": {
+		"year": 1913,
+		"from": "the book’s copyright line"
+	},
 	"gutenberg:472": {
 		"year": 1900,
 		"from": "Wikipedia, The House Behind the Cedars (book)"
@@ -75,44 +379,368 @@
 		"year": 1867,
 		"from": "the book’s title page"
 	},
+	"gutenberg:5089": {
+		"year": 1831,
+		"from": "Wikipedia, Boris Godunov (play)"
+	},
+	"gutenberg:53101": {
+		"year": 1874,
+		"from": "Wikipedia, A Mão e a Luva"
+	},
+	"gutenberg:53609": {
+		"year": 1849,
+		"from": "the book’s copyright entry"
+	},
+	"gutenberg:54126": {
+		"year": 1848,
+		"from": "Wikipedia, The Lady of the Camellias"
+	},
+	"gutenberg:54829": {
+		"year": 1881,
+		"from": "Wikipedia, The Posthumous Memoirs of Brás Cubas"
+	},
+	"gutenberg:55682": {
+		"year": 1891,
+		"from": "Wikipedia, Quincas Borba"
+	},
+	"gutenberg:55752": {
+		"year": 1899,
+		"from": "Wikipedia, Dom Casmurro"
+	},
+	"gutenberg:56054": {
+		"year": 1844,
+		"from": "Wikipedia, The Three Musketeers"
+	},
 	"gutenberg:56972": {
 		"year": 1904,
 		"from": "the book’s title page"
+	},
+	"gutenberg:58211": {
+		"year": 1844,
+		"from": "Wikipedia, The Three Musketeers"
+	},
+	"gutenberg:58427": {
+		"year": 1864,
+		"from": "Wikipedia, La Sanfelice"
 	},
 	"gutenberg:585": {
 		"year": 1860,
 		"from": "Wikipedia, Running a Thousand Miles for Freedom"
 	},
+	"gutenberg:59114": {
+		"year": 1880,
+		"from": "the book’s copyright line"
+	},
+	"gutenberg:59116": {
+		"year": 1895,
+		"from": "the book’s imprint"
+	},
 	"gutenberg:60484": {
 		"year": 1902,
 		"from": "the book’s title page"
+	},
+	"gutenberg:60641": {
+		"year": 1844,
+		"from": "Wikipedia, The Three Musketeers"
+	},
+	"gutenberg:60642": {
+		"year": 1844,
+		"from": "Wikipedia, The Three Musketeers"
+	},
+	"gutenberg:60643": {
+		"year": 1844,
+		"from": "Wikipedia, The Three Musketeers"
+	},
+	"gutenberg:60644": {
+		"year": 1844,
+		"from": "Wikipedia, The Three Musketeers"
+	},
+	"gutenberg:60847": {
+		"year": 1881,
+		"from": "Wikipedia, The Posthumous Memoirs of Brás Cubas"
+	},
+	"gutenberg:61953": {
+		"year": 1900,
+		"from": "the book’s copyright entry"
+	},
+	"gutenberg:62799": {
+		"year": 1909,
+		"from": "the book’s copyright line"
+	},
+	"gutenberg:63579": {
+		"year": 1850,
+		"from": "the book’s copyright entry"
+	},
+	"gutenberg:63790": {
+		"year": 1909,
+		"from": "the book’s copyright line"
+	},
+	"gutenberg:64504": {
+		"year": 1904,
+		"from": "the book’s copyright line"
+	},
+	"gutenberg:64883": {
+		"year": 1863,
+		"from": "the book’s copyright entry"
 	},
 	"gutenberg:64971": {
 		"year": 1873,
 		"from": "the book’s copyright entry (this printing 1882)"
 	},
+	"gutenberg:64989": {
+		"year": 1922,
+		"from": "the book’s copyright line"
+	},
+	"gutenberg:65112": {
+		"year": 1920,
+		"from": "the book’s copyright line"
+	},
+	"gutenberg:65519": {
+		"year": 1858,
+		"from": "Wikipedia, The Escape; or, A Leap for Freedom"
+	},
+	"gutenberg:66398": {
+		"year": 1924,
+		"from": "the book’s copyright line"
+	},
+	"gutenberg:67162": {
+		"year": 1876,
+		"from": "Wikipedia, Helena (Machado de Assis novel)"
+	},
+	"gutenberg:68090": {
+		"year": 1850,
+		"from": "Wikipedia, The Black Tulip"
+	},
 	"gutenberg:688": {
 		"year": 1899,
 		"from": "Wikipedia, Alice Dunbar Nelson"
+	},
+	"gutenberg:69248": {
+		"year": 1895,
+		"from": "the book’s copyright line"
+	},
+	"gutenberg:69453": {
+		"year": 1862,
+		"from": "the book’s imprint"
 	},
 	"gutenberg:69712": {
 		"year": 1920,
 		"from": "the book’s title page"
 	},
+	"gutenberg:70087": {
+		"year": 1902,
+		"from": "the book’s copyright line"
+	},
+	"gutenberg:70543": {
+		"year": 1925,
+		"from": "the book’s copyright line"
+	},
+	"gutenberg:7079": {
+		"year": 1857,
+		"from": "Wikipedia, The Companions of Jehu"
+	},
 	"gutenberg:70985": {
 		"year": 1856,
 		"from": "the book’s title page"
+	},
+	"gutenberg:71171": {
+		"year": 1937,
+		"from": "the book’s copyright line"
+	},
+	"gutenberg:71465": {
+		"year": 1926,
+		"from": "the book’s copyright line"
+	},
+	"gutenberg:71744": {
+		"year": 1937,
+		"from": "the book’s copyright line"
+	},
+	"gutenberg:71893": {
+		"year": 1881,
+		"from": "Wikipedia, Life and Times of Frederick Douglass"
 	},
 	"gutenberg:73499": {
 		"year": 1902,
 		"from": "the book’s title page"
 	},
+	"gutenberg:74029": {
+		"year": 1848,
+		"from": "Wikipedia, The Lady of the Camellias"
+	},
+	"gutenberg:74745": {
+		"year": 1926,
+		"from": "the book’s copyright line"
+	},
 	"gutenberg:74993": {
 		"year": 1898,
 		"from": "the book’s title page"
 	},
+	"gutenberg:9262": {
+		"year": 1843,
+		"from": "Wikipedia, Le Corricolo"
+	},
 	"gutenberg:9941": {
 		"year": 1875,
 		"from": "the book’s title page"
+	},
+	"standardebooks:alexander-pushkin/eugene-onegin/henry-spalding": {
+		"year": 1837,
+		"from": "Standard Ebooks’ colophon"
+	},
+	"standardebooks:alexandre-dumas/the-black-tulip/p-f-collier-and-son": {
+		"year": 1850,
+		"from": "Standard Ebooks’ colophon"
+	},
+	"standardebooks:alexandre-dumas/the-count-of-monte-cristo/chapman-and-hall": {
+		"year": 1844,
+		"from": "Standard Ebooks’ colophon"
+	},
+	"standardebooks:alexandre-dumas/the-three-musketeers/william-robson": {
+		"year": 1844,
+		"from": "Standard Ebooks’ colophon"
+	},
+	"standardebooks:alexandre-dumas/the-wolf-leader/alfred-allinson": {
+		"year": 1857,
+		"from": "Standard Ebooks’ colophon"
+	},
+	"standardebooks:alexandre-dumas/twenty-years-after/estes-and-lauriat": {
+		"year": 1845,
+		"from": "Standard Ebooks’ colophon"
+	},
+	"standardebooks:anna-julia-cooper/a-voice-from-the-south": {
+		"year": 1892,
+		"from": "Standard Ebooks’ colophon"
+	},
+	"standardebooks:booker-t-washington/up-from-slavery": {
+		"year": 1901,
+		"from": "Standard Ebooks’ colophon"
+	},
+	"standardebooks:charles-w-chesnutt/the-conjure-woman": {
+		"year": 1899,
+		"from": "Standard Ebooks’ colophon"
+	},
+	"standardebooks:charles-w-chesnutt/the-marrow-of-tradition": {
+		"year": 1901,
+		"from": "Standard Ebooks’ colophon"
+	},
+	"standardebooks:claude-mckay/banjo": {
+		"year": 1929,
+		"from": "Standard Ebooks’ colophon"
+	},
+	"standardebooks:claude-mckay/home-to-harlem": {
+		"year": 1928,
+		"from": "Standard Ebooks’ colophon"
+	},
+	"standardebooks:frances-ellen-watkins-harper/iola-leroy": {
+		"year": 1892,
+		"from": "Standard Ebooks’ colophon"
+	},
+	"standardebooks:frederick-douglass/narrative-of-the-life-of-frederick-douglass": {
+		"year": 1845,
+		"from": "Standard Ebooks’ colophon"
+	},
+	"standardebooks:harriet-e-wilson/our-nig": {
+		"year": 1859,
+		"from": "Standard Ebooks’ colophon"
+	},
+	"standardebooks:james-weldon-johnson/the-autobiography-of-an-ex-colored-man": {
+		"year": 1912,
+		"from": "Standard Ebooks’ colophon"
+	},
+	"standardebooks:jean-toomer/cane": {
+		"year": 1923,
+		"from": "Standard Ebooks’ colophon"
+	},
+	"standardebooks:jessie-redmon-fauset/plum-bun": {
+		"year": 1928,
+		"from": "Standard Ebooks’ colophon"
+	},
+	"standardebooks:jessie-redmon-fauset/there-is-confusion": {
+		"year": 1924,
+		"from": "Standard Ebooks’ colophon"
+	},
+	"standardebooks:josiah-henson/father-hensons-story-of-his-own-life": {
+		"year": 1858,
+		"from": "Standard Ebooks’ colophon"
+	},
+	"standardebooks:langston-hughes/not-without-laughter": {
+		"year": 1930,
+		"from": "Standard Ebooks’ colophon"
+	},
+	"standardebooks:mary-seacole/wonderful-adventures-of-mrs-seacole-in-many-lands": {
+		"year": 1857,
+		"from": "Standard Ebooks’ colophon"
+	},
+	"standardebooks:mary-weston-fordham/magnolia-leaves": {
+		"year": 1897,
+		"from": "Standard Ebooks’ colophon"
+	},
+	"standardebooks:matthew-henson/a-negro-explorer-at-the-north-pole": {
+		"year": 1912,
+		"from": "Standard Ebooks’ colophon"
+	},
+	"standardebooks:nella-larsen/quicksand": {
+		"year": 1928,
+		"from": "Standard Ebooks’ colophon"
+	},
+	"standardebooks:olaudah-equiano/the-interesting-narrative-of-the-life-of-olaudah-equiano": {
+		"year": 1789,
+		"from": "Standard Ebooks’ colophon"
+	},
+	"standardebooks:paul-laurence-dunbar/the-sport-of-the-gods": {
+		"year": 1902,
+		"from": "Standard Ebooks’ colophon"
+	},
+	"standardebooks:paul-laurence-dunbar/the-uncalled": {
+		"year": 1898,
+		"from": "Standard Ebooks’ colophon"
+	},
+	"standardebooks:pauline-e-hopkins/contending-forces": {
+		"year": 1900,
+		"from": "Standard Ebooks’ colophon"
+	},
+	"standardebooks:phillis-wheatley/poems-on-various-subjects-religious-and-moral": {
+		"year": 1773,
+		"from": "Standard Ebooks’ colophon"
+	},
+	"standardebooks:rudolph-fisher/the-walls-of-jericho": {
+		"year": 1928,
+		"from": "Standard Ebooks’ colophon"
+	},
+	"standardebooks:solomon-northup/twelve-years-a-slave": {
+		"year": 1853,
+		"from": "Standard Ebooks’ colophon"
+	},
+	"standardebooks:w-e-b-du-bois/dark-princess": {
+		"year": 1928,
+		"from": "Standard Ebooks’ colophon"
+	},
+	"standardebooks:w-e-b-du-bois/darkwater": {
+		"year": 1920,
+		"from": "Standard Ebooks’ colophon"
+	},
+	"standardebooks:w-e-b-du-bois/the-quest-of-the-silver-fleece": {
+		"year": 1911,
+		"from": "Standard Ebooks’ colophon"
+	},
+	"standardebooks:w-e-b-du-bois/the-souls-of-black-folk": {
+		"year": 1903,
+		"from": "Standard Ebooks’ colophon"
+	},
+	"standardebooks:wallace-thurman/the-blacker-the-berry": {
+		"year": 1929,
+		"from": "Standard Ebooks’ colophon"
+	},
+	"standardebooks:walter-white/flight": {
+		"year": 1926,
+		"from": "Standard Ebooks’ colophon"
+	},
+	"standardebooks:walter-white/the-fire-in-the-flint": {
+		"year": 1924,
+		"from": "Standard Ebooks’ colophon"
+	},
+	"standardebooks:william-wells-brown/clotel": {
+		"year": 1853,
+		"from": "Standard Ebooks’ colophon"
 	}
 }

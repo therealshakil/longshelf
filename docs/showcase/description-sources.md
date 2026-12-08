@@ -111,6 +111,11 @@ Layers, each optional and each with its own named source:
    A credit can carry one short, sourced line where the authorship needs it,
    such as Keckley's "Edited by James Redpath" (owner, 2026-12-07).
    The 29 approved books are in `~/.local/share/longshelf/showcase-research/voices/choices.json`.
+   The record is `docs/showcase/voices.json`, built by `apps/web/scripts/showcase-voices.ts`.
+   Credit notes and their sources: Keckley, "Edited by James Redpath"
+   ([Wikipedia, Elizabeth Keckley](https://en.wikipedia.org/wiki/Elizabeth_Keckley));
+   Brawley's The Negro in Literature and Art, "Quoted from the revised edition of 1921":
+   the quoted chapters are the 1918 edition's, its preface signed 1917 (content reviewer, 2026-12-08).
    Storage leaning, for the spec: a Calibre custom column holding JSON, read like genres and collections.
 4. **One statement for the whole site,** on the About page:
    the books and the quoted voices are of their time, in their language.

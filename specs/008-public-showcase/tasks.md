@@ -192,7 +192,7 @@ mirror e2e identity refusal, the access probe's public variant).
 - [x] T069 [P] Shared types: `VoiceSchema` (A5-2) and an optional `voices` on `BookSchema` in `packages/shared/src/library/types.ts`, with tests: a good record passes, an unknown kind or empty text fails.
 - [x] T070 [P] `apps/web/scripts/showcase-voices.ts build`: the review page's files → `docs/showcase/voices.json`, keyed by source identifier, picks joined with " … " where not adjacent, author passages as `preface`. The 9 period passages' kinds are set by hand in the file.
 - [x] T071 `showcase-voices.ts check` (SC-015): every sentence, after its listed fixes, is found in the cited source text. Fails loudly, names the passage. Run once on the 29 books.
-- [ ] T072 Content reviewer on `voices.json`: kinds, credits, notes (Keckley), any sponsor preface. Owner looks at its findings.
+- [x] T072 Content reviewer on `voices.json`: kinds, credits, notes (Keckley), any sponsor preface. Owner looks at its findings.
 - [x] T073 `calibre.ts` reads the `voices` long-text column into `Book.voices`; a bad cell is dropped and named in the upload output (FR-049). Test with the test library.
 - [x] T074 [P] `voiceRelation` in `format.ts` with tests: preface signed before and after first publication, the same year, one year, 30 or more ("looking back"), no book year.
 - [x] T075 `Voices.svelte` per the mock's option B: figures, credit with kind, writer link by exact name, "N more passages" disclosure with years. Book page: after About; in About's place with no "no description" line when there is no description (FR-044). No `IS_PUBLIC` (FR-050).
@@ -202,7 +202,7 @@ mirror e2e identity refusal, the access probe's public variant).
 - [ ] T079 (Waits for the owner's words.) The site statement on the About page (FR-051).
 - [x] T080 [P] `calibre.ts` reads the `first_published` integer column into `Book.firstYear`; the sourced Calibre year wins over the details document's. `publicationLine` says "This edition" for a book with a source and no first year (FR-054). Tests.
 - [x] T081 `apps/web/scripts/showcase-first-years.ts propose`: imprint years from each book's own text, then the matched Wikipedia introductions, into a review list; `docs/showcase/first-years.json` starts with the 29 In its time books, already sourced.
-- [ ] T082 Owner looks at the proposed years (dry run); accepted rows join `first-years.json`.
+- [x] T082 Owner looks at the proposed years (dry run); accepted rows join `first-years.json`.
 - [ ] T083 `showcase-first-years.ts write`: make the column if missing, `calibredb set_custom`, dry run first. Upload with T077. Check SC-017 on the live catalogue.
 
 ---

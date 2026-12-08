@@ -42,19 +42,27 @@ type Choices = Record<string, { decision?: string; picks?: Record<string, number
 type Record_ = Record<string, { title: string; voices: Voice[] }>;
 
 /** A period source's kind, set by hand and checked by the content reviewer (plan A5-2, T072). */
-const PERIOD_KIND: Record<string, { kind: Voice['kind']; work: string; text: string }> = {
+const PERIOD_KIND: Record<
+	string,
+	{ kind: Voice['kind']; work: string; text: string; year?: number; note?: string }
+> = {
 	'The Negro in Literature and Art in the United States (revised edition)': {
 		kind: 'history',
 		work: 'The Negro in Literature and Art in the United States',
-		text: 'brawley-lit.txt'
+		text: 'brawley-lit.txt',
+		// The quoted chapters are the 1918 edition's (preface signed 1917); the 1921 revision added
+		// ch. XIII only (content reviewer, 2026-12-08). We quote the 1921 text, and say so.
+		year: 1918,
+		note: 'Quoted from the revised edition of 1921'
 	},
 	'Women of Achievement': {
 		kind: 'essay',
 		work: 'Women of Achievement',
 		text: 'brawley-women.txt'
 	},
+	// Biographical sketches, not a literary history (content reviewer, 2026-12-08).
 	'The Black Man: His Antecedents, His Genius, and His Achievements': {
-		kind: 'history',
+		kind: 'essay',
 		work: 'The Black Man: His Antecedents, His Genius, and His Achievements',
 		text: 'brown-blackman.txt'
 	}
@@ -116,10 +124,10 @@ function build(library: string) {
 				{
 					kind: period?.kind ?? 'preface',
 					who: p.who,
-					year: p.year,
+					year: period?.year ?? p.year,
 					work: period?.work ?? b.title,
 					url: period ? p.url! : info.url,
-					...(p.note ? { note: p.note } : {}),
+					...((p.note ?? period?.note) ? { note: (p.note ?? period?.note)! } : {}),
 					text: joinPicks(p.units, picks, p.unit),
 					...(p.fixes.length ? { fixes: p.fixes } : {})
 				}
