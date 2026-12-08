@@ -1,6 +1,6 @@
 <!--
 	The Library is home (spec 011; design-mocks/library-home.html). The owner's library opens on
-	Reading, then the tabs; a public library on its line and count, Continuing once a visitor has
+	Reading, then the tabs; a public library on its line and count, Continue reading (a shelf of covers) once a visitor has
 	started a book, then the tabs with Collections first. A tab with nothing in it isn't shown.
 	Books is the one list of every book (US2, US3); Read next sits folded at its top (US4).
 	Notes about where data comes from sit quietly at the bottom of their tab.
@@ -14,6 +14,7 @@
 	import BookGrid from '#lib/components/BookGrid.svelte';
 	import BooksShelf from '#lib/components/BooksShelf.svelte';
 	import ReadingRows from '#lib/components/ReadingRows.svelte';
+	import ContinueShelf from '#lib/components/ContinueShelf.svelte';
 	import ReadNextShelf from '#lib/components/ReadNextShelf.svelte';
 	import AuthorList from '#lib/components/AuthorList.svelte';
 	import CollectionStack from '#lib/components/CollectionStack.svelte';
@@ -114,7 +115,7 @@
 				no account. <a href={resolve('/about')}>About the collection</a>
 			</p>
 		</div>
-		<ReadingRows items={data.reading} heading="Continuing" note="On this device" />
+		<ContinueShelf items={data.reading} />
 	{:else}
 		<h1 class="sr-only">Library</h1>
 		<ReadingRows items={data.reading} heading="Reading" />

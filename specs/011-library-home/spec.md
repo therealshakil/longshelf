@@ -74,7 +74,7 @@ The Writers tab lists writers with their portrait, or a quiet initials plate whe
 ### User Story 6 - The public library's front page (Priority: P2)
 
 A visitor lands on the library's line and a count, then the tabs, with Collections first.
-"Continuing" shows above the tabs only once they have started a book on this device.
+"Continuing" shows above the tabs only once they have started a book on this device (Amendment 1: "Continue reading", as covers).
 
 ### Edge Cases
 
@@ -121,6 +121,15 @@ A visitor lands on the library's line and a count, then the tabs, with Collectio
 
 - DR-0002: "Home is for reading: the current book leads" gives way to DR-0016.
 - DR-0003: Read next was "shown on Home" with a reason per book. It moves into Books, without reasons there.
+
+## Amendment 1 (locked 2026-12-08): Continue reading, as covers
+
+Owner, 2026-12-08: "I want an impeccable redesign session for the continuing experience. I want it more minimal."
+Three directions were drafted in `design-mocks/continuing.html`; the owner chose B, covers, asked for the wording to be researched, and locked the result ("accept your findings, spec, lock, build").
+
+- **FR-012**: On a public library, the section above the tabs is a shelf of covers, not rows: each book's cover, its progress as one thin oxblood line under it, and its title in at most two lines. No author, no rules, no "N more": the line scrolls sideways when it holds more than fit. Each book is one link to the reader; its name says the title, the author and the percentage. A book that needs a connection keeps the cover's away state and says so in its name.
+- **FR-013**: The heading is "Continue reading", the same words as the button on a book page (research: Apple Books names this section "Continue Reading"; Baymard found a bare "Continue" ambiguous; NN/g prefers a verb with its noun; "In progress" reads as a task list). Under the covers, one quiet line: "Kept on this device." It replaces the "On this device" note beside the heading.
+- **FR-014**: The owner's Reading rows (FR-002) stay as they are: they carry the other device's tick and follow the Reading Leads Rule.
 
 ## Constitution Check
 
