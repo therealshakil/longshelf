@@ -150,6 +150,11 @@ Confidence: medium-high on the layers and the sources; medium on the yield, whic
   Translated editions reach English sources through their Wikidata work.
 - **No limit of one quotation** (2026-12-07).
   If the record is rich, the design makes room for it.
+- **Passages in their own language** (2026-12-08): a French, Portuguese or Russian review is quoted
+  as written, marked with its language so browsers offer to translate it.
+  Still no AI translation by us.
+- **Black contemporary sources only, for now** (2026-12-08): the Black press and Black writers of the
+  time. White mainstream papers, Book Review Digest among them, are left out for now.
 
 ## Periodicals of the time (spike, 2026-12-08)
 
@@ -167,7 +172,7 @@ A quick look, one request per source, to see what's open:
 
 Cautions:
 
-- Most of Book Review Digest's papers are white and mainstream, and some extracts use the period's racist language. Each passage is chosen with care, the Black press first.
+- Most of Book Review Digest's papers are white and mainstream, and some extracts use the period's racist language. Left out for now: Black contemporary sources only (owner, 2026-12-08).
 - A Book Review Digest extract is quoted as it appears there, credited to the paper and date, "as excerpted in Book Review Digest". Where the full review is open, it's quoted from the original instead.
-- Reviews in French or Portuguese can't be used: no AI translation (owner, 2026-12-07). English reviews of the translations can.
+- Reviews in other languages are quoted in their own language (owner, 2026-12-08).
 - US works published before 1931 are in the public domain; later ones are left out.
