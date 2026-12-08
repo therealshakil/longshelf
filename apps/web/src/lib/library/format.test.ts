@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { agoLabel, publicationLine, restingNote, voiceRelation } from './format.ts';
+import { agoLabel, curlyQuotes, publicationLine, restingNote, voiceRelation } from './format.ts';
 
 describe('publicationLine (spec 007 T027)', () => {
 	it('shows both years when the work is older than the edition', () => {
@@ -84,5 +84,22 @@ describe('voiceRelation (spec 008 FR-045)', () => {
 
 	it('leaves the gap out with no first year, never using an edition year', () => {
 		expect(voiceRelation({ kind: 'essay', year: 1919 }, undefined)).toBe('Essay, written in 1919');
+	});
+});
+
+describe('curlyQuotes (spec 008 amendment 5, display only)', () => {
+	it('opens and closes double quotes around a title', () => {
+		expect(curlyQuotes('a volume entitled, "The Souls of Black Folk." The')).toBe(
+			'a volume entitled, “The Souls of Black Folk.” The'
+		);
+	});
+	it('turns apostrophes and single quotes the right way', () => {
+		expect(curlyQuotes("the World's Work, 'the Age'")).toBe('the World’s Work, ‘the Age’');
+		expect(curlyQuotes('"\'Tis so," he said')).toBe('“‘Tis so,” he said');
+	});
+	it('leaves curly quotes and plain text alone', () => {
+		expect(curlyQuotes('“Iola,” is in Mrs. Harper’s vein')).toBe(
+			'“Iola,” is in Mrs. Harper’s vein'
+		);
 	});
 });

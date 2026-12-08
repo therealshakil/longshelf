@@ -126,3 +126,16 @@ export function voiceRelation(voice: Pick<Voice, 'kind' | 'year'>, firstYear?: s
 					: `${gap} years after the book appeared`;
 	return `${kind}, written in ${voice.year}, ${when}${gap >= 30 ? ', looking back' : ''}`;
 }
+
+/**
+ * Typographer's quotes for a quoted passage, on display only: the record keeps its source's
+ * straight marks, and the wording is unchanged (owner, 2026-12-08). An opening mark follows the
+ * start, a space, a bracket or a dash; every other single mark is an apostrophe or a closing one.
+ */
+export function curlyQuotes(s: string): string {
+	return s
+		.replace(/(^|[\s([{—–-])"/g, '$1“')
+		.replace(/"/g, '”')
+		.replace(/(^|[\s([{—–-“])'/g, '$1‘')
+		.replace(/'/g, '’');
+}

@@ -7,7 +7,7 @@
 	import { resolve } from '$app/paths';
 	import ChevronRight from '@lucide/svelte/icons/chevron-right';
 	import { VOICE_KINDS, type Voice } from '@longshelf/shared/library';
-	import { voiceRelation } from '#lib/library/format.ts';
+	import { curlyQuotes, voiceRelation } from '#lib/library/format.ts';
 
 	let {
 		voices,
@@ -32,7 +32,7 @@
 {#snippet figure(v: Voice)}
 	<figure class="voice">
 		<blockquote cite={v.url} lang={v.lang}>
-			{#each v.text as p, i (i)}<p class:hang={hangs(p)}>{keep(p)}</p>{/each}
+			{#each v.text as p, i (i)}<p class:hang={hangs(p)}>{curlyQuotes(keep(p))}</p>{/each}
 		</blockquote>
 		<figcaption>
 			{#if writers[v.who]}
@@ -46,11 +46,11 @@
 				<span class="work"
 					>in <cite
 						><!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- its public-domain source, off the site -->
-						<a href={v.url} rel="external">{v.work}</a></cite
+						<a href={v.url} rel="external">{curlyQuotes(v.work)}</a></cite
 					></span
 				>
 			{/if}
-			{#if v.note}<span class="note">{v.note}</span>{/if}
+			{#if v.note}<span class="note">{curlyQuotes(v.note)}</span>{/if}
 			<span class="rel"
 				><span class="kind">{VOICE_KINDS[v.kind]}</span>{voiceRelation(v, firstYear).slice(
 					VOICE_KINDS[v.kind].length

@@ -8,6 +8,7 @@ import {
 	type GenreState
 } from '@longshelf/shared/ai';
 import { bookSortKey, type Book, type Shelf, type ShelfSummary } from '@longshelf/shared/library';
+import { stackSample } from '@longshelf/shared/library/snapshot';
 import { library } from '#lib/library/index.ts';
 
 export type BookGenre = BookGenres['genres'][number];
@@ -48,7 +49,7 @@ export function shelvesFrom(
 				id: genreSlug(name),
 				name,
 				count: list.length,
-				sample: sorted.slice(0, 3),
+				sample: stackSample(sorted),
 				suggested: list.filter((x) => x.state !== 'in_calibre').length,
 				books: sorted
 			};
