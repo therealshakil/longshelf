@@ -28,10 +28,13 @@ Parked until it's specced properly, as an amendment to spec 008.
 
 Owner's brief (2026-12-08):
 
-- Find as many Black periodicals in the public domain as there are: African or US, in English.
+- Find as many Black periodicals in the public domain as there are, from across the diaspora (Africa, the US, the Caribbean, Britain, Canada and beyond), focused on English.
 - Only then spec how they're shown.
+- The search started 2026-12-08, on the owner's word; the scope widened from Africa and the US to the whole diaspora the same day.
 
-Known so far (`docs/showcase/description-sources.md`, periodicals spike):
+Search results, 2026-12-08: `docs/showcase/periodicals-sources.md` (18 runs ready, about 130 GB as scanned).
+
+Known before the search (`docs/showcase/description-sources.md`, periodicals spike):
 
 - The Crisis, 1910 to 1922: every issue as a PDF, through the Modernist Journals Project (Brown University's repository).
 - The Colored American Magazine, 1900 to 1909: near-complete on the Internet Archive, PDF and full text.
