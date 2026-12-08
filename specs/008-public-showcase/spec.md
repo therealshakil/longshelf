@@ -4,7 +4,7 @@
 
 **Created**: 2026-11-28
 
-**Status**: Locked (owner, 2026-11-29, after the amendment for a separate showcase Calibre library). Amendment 2 (author pages, below) locked by the owner 2026-11-30; mock approved the same day. Amendment 3 (reviewed writer facts) locked by the owner 2026-12-01. Amendment 4 (one writer page for both libraries) locked by the owner 2026-12-03. Amendment 5 (In its time) drafted 2026-12-08, waiting for the owner to lock it
+**Status**: Locked (owner, 2026-11-29, after the amendment for a separate showcase Calibre library). Amendment 2 (author pages, below) locked by the owner 2026-11-30; mock approved the same day. Amendment 3 (reviewed writer facts) locked by the owner 2026-12-01. Amendment 4 (one writer page for both libraries) locked by the owner 2026-12-03. Amendment 5 (In its time) drafted 2026-12-08, open questions answered the same day, waiting for the owner to lock it
 
 **Input**: User description: "Spec 007, public showcase library. A second, public deployment of
 Longshelf on its own subdomain that anyone can browse and read without signing in. It holds
@@ -236,6 +236,11 @@ never paraphrased, and Claude writes none of the text.
   first publication, "In the book's preface, 1915" otherwise, and for others "Writing in 1921,
   92 years after the book appeared", adding ", looking back" at 30 years or more. The writer's
   name links to their writer page when the library has one.
+- **FR-045a** (owner, 2026-12-08: "show kind"): Each passage shows its kind, as a short label from
+  a fixed list: Preface (the author's own), Sponsor's introduction, Review, Essay, Literary
+  history, Notice. The kind is set in the record when the passage is chosen, never guessed from
+  the text. Where the label sits is settled in the mock before the build: an update to option B
+  of `design-mocks/in-its-time.html`, reviewed live.
 - **FR-046**: A credit MAY carry one short line from a named source where the authorship needs it
   (Keckley: "Edited by James Redpath"). It is shown as written, never generated.
 - **FR-047**: A sponsor's preface (a white sponsor vouching for the author, such as Child for
@@ -270,11 +275,10 @@ never paraphrased, and Claude writes none of the text.
 - DPLA, DocSouth summaries and the other About sources: they fill About this book, not this
   section.
 
-### Open questions
+### Settled (owner, 2026-12-08)
 
-- The column name: `voices`, or something plainer such as `period_passages`.
-- Whether a passage needs a "kind" shown to visitors (preface, review, notice), or whether the
-  relation line is enough, as in the mock.
+- The column is called `voices`.
+- Each passage shows its kind (FR-045a).
 
 ## User Scenarios & Testing *(mandatory)*
 
