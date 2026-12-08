@@ -150,3 +150,24 @@ Confidence: medium-high on the layers and the sources; medium on the yield, whic
   Translated editions reach English sources through their Wikidata work.
 - **No limit of one quotation** (2026-12-07).
   If the record is rich, the design makes room for it.
+
+## Periodicals of the time (spike, 2026-12-08)
+
+The owner asked whether periodicals and review magazines from public libraries could give more period voices.
+A quick look, one request per source, to see what's open:
+
+| Source | Holds | Access | Use |
+| --- | --- | --- | --- |
+| [Book Review Digest](https://archive.org/details/bookreviewdigest19128hwwi), 1905 to 1930 | Extracts from each book's reviews, naming paper and date | Internet Archive; the Boston Public Library's scans, not in copyright, full text | A finding aid. The 1912 volume quotes the New York Times (20 May 1912) on The Autobiography of an Ex-Colored Man, and The Dial and The Independent on Henson |
+| [The Colored American Magazine](https://archive.org/search?query=title%3A%22colored+american+magazine%22), 1900 to 1909 | A Black monthly; Pauline Hopkins was literary editor 1900 to 1904 | Internet Archive, near-complete run | Reviews and notices of books of that decade |
+| [The Crisis](https://modjourn.org/journal/crisis/), 1910 to 1922 | Du Bois's NAACP monthly, with book notices | Modernist Journals Project, every issue, US public domain | Reviews of the 1910s books |
+| The A.M.E. Church Review | Some issues, 1900 to 1909 | Internet Archive (Payne Theological Seminary, Wellesley) | Occasional reviews |
+| Chronicling America, Library of Congress | Newspapers, Black papers among them | Refuses automated requests from here (403) | Not used; a person can search it in a browser |
+| HathiTrust full-text search | The Dial, The Nation and more | Refuses automated requests from here (403) | Not used |
+
+Cautions:
+
+- Most of Book Review Digest's papers are white and mainstream, and some extracts use the period's racist language. Each passage is chosen with care, the Black press first.
+- A Book Review Digest extract is quoted as it appears there, credited to the paper and date, "as excerpted in Book Review Digest". Where the full review is open, it's quoted from the original instead.
+- Reviews in French or Portuguese can't be used: no AI translation (owner, 2026-12-07). English reviews of the translations can.
+- US works published before 1931 are in the public domain; later ones are left out.
