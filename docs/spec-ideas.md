@@ -32,6 +32,8 @@ Owner's brief (2026-12-08):
 - Only then spec how they're shown.
 - The search started 2026-12-08, on the owner's word; the scope widened from Africa and the US to the whole diaspora the same day.
 
+Parked again 2026-12-08 after the search, on the owner's word; the spec comes next when it's picked up.
+
 Search results, 2026-12-08: `docs/showcase/periodicals-sources.md` (18 runs ready, about 130 GB as scanned).
 
 Known before the search (`docs/showcase/description-sources.md`, periodicals spike):
