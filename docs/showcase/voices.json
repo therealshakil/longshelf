@@ -1,0 +1,497 @@
+{
+	"docsouth:neh/campbell": {
+		"title": "An Autobiography",
+		"voices": [
+			{
+				"kind": "preface",
+				"who": "Israel Campbell",
+				"year": 1861,
+				"work": "An Autobiography",
+				"url": "https://web.archive.org/web/2026/https://docsouth.unc.edu/neh/campbell/",
+				"text": [
+					"But my mission is not yet finished. Three of my children are yet in the land, treading the wine-press and making bricks without straw. And as time rolls on, I see the oppressor's rod becoming heavier, and the shackles becoming tighter and tighter around them, and my heart yearns for them, and my prayers are often and earnest for their liberation."
+				]
+			}
+		]
+	},
+	"docsouth:neh/nell": {
+		"title": "The Colored Patriots of the American Revolution",
+		"voices": [
+			{
+				"kind": "history",
+				"who": "William Wells Brown",
+				"year": 1863,
+				"work": "The Black Man: His Antecedents, His Genius, and His Achievements",
+				"url": "https://www.gutenberg.org/ebooks/64883",
+				"text": [
+					"Besides contributing occasionally to the columns of the Liberator, Frederick Douglass's paper, the Anglo-African, and other journals, Mr. Nell is the author of the \"Colored Patriots of the American Revolution,\" a book filled with interesting incidents connected with the history of the blacks of this country, past and present."
+				],
+				"fixes": [
+					"a space before punctuation"
+				]
+			}
+		]
+	},
+	"docsouth:southlit/horton": {
+		"title": "The Hope of Liberty. Containing a Number of Poetical Pieces",
+		"voices": [
+			{
+				"kind": "history",
+				"who": "Benjamin Brawley",
+				"year": 1921,
+				"work": "The Negro in Literature and Art in the United States",
+				"url": "https://www.gutenberg.org/ebooks/35063",
+				"text": [
+					"Some of Horton's friends became interested in him and desired to help him publish a volume of his poems, so that from the sale of these he might purchase his freedom and go to the new colony of Liberia. … Horton's master, however, demanded for him an exorbitant price, and when \"The Hope of Liberty\" appeared in 1829 it had nothing of the sale that was hoped for. … Several reprintings of his poems were made, however, and one of these was bound with the 1838 edition of Phillis Wheatley's poems."
+				]
+			}
+		]
+	},
+	"gutenberg:10968": {
+		"title": "A Century of Negro Migration",
+		"voices": [
+			{
+				"kind": "preface",
+				"who": "Carter G. Woodson",
+				"year": 1918,
+				"work": "A Century of Negro Migration",
+				"url": "https://www.gutenberg.org/ebooks/10968",
+				"text": [
+					"In treating this movement of the Negroes, the writer does not presume to say the last word on the subject. The exodus of the Negroes from the South has just begun. The blacks have recently realized that they have freedom of body and they will now proceed to exercise that right. To presume, therefore, to exhaust the treatment of this movement in its incipiency is far from the intention of the writer. The aim here is rather to direct attention to this new phase of Negro American life which will doubtless prove to be the most significant event in our local history since the Civil War."
+				]
+			}
+		]
+	},
+	"gutenberg:11089": {
+		"title": "The Education of the Negro Prior to 1861 A History of the Education of the Colored People…",
+		"voices": [
+			{
+				"kind": "preface",
+				"who": "Carter G. Woodson",
+				"year": 1915,
+				"work": "The Education of the Negro Prior to 1861 A History of the Education of the Colored People…",
+				"url": "https://www.gutenberg.org/ebooks/11089",
+				"text": [
+					"About two years ago the author decided to set forth in a small volume the leading facts of the development of Negro education, thinking that he would have to deal largely with the movement since the Civil War. In looking over documents for material to furnish a background for recent achievements in this field, he discovered that he would write a much more interesting book should he confine himself to the ante-bellum period. In fact, the accounts of the successful strivings of Negroes for enlightenment under most adverse circumstances read like beautiful romances of a people in an heroic age."
+				],
+				"fixes": [
+					"a space before punctuation"
+				]
+			},
+			{
+				"kind": "history",
+				"who": "Benjamin Brawley",
+				"year": 1921,
+				"work": "The Negro in Literature and Art in the United States",
+				"url": "https://www.gutenberg.org/ebooks/35063",
+				"text": [
+					"He has also written \"The Education of the Negro Prior to 1861,\" a work in the most scientific spirit of modern historical study, to which a companion volume for the later period is expected."
+				],
+				"fixes": [
+					"a space before punctuation"
+				]
+			}
+		]
+	},
+	"gutenberg:15398": {
+		"title": "Narrative of the Life and Adventures of Henry Bibb, an American Slave, Written by Himself",
+		"voices": [
+			{
+				"kind": "preface",
+				"who": "Henry Bibb",
+				"year": 1849,
+				"work": "Narrative of the Life and Adventures of Henry Bibb, an American Slave, Written by Himself",
+				"url": "https://www.gutenberg.org/ebooks/15398",
+				"text": [
+					"THIS work has been written during irregular intervals, while I have been travelling and laboring for the emancipation of my enslaved countrymen. The reader will remember that I make no pretension to literature; for I can truly say, that I have been educated in the school of adversity, whips, and chains. Experience and observation have been my principal teachers, with the exception of three weeks schooling which I have had the good fortune to receive since my escape from the \"grave yard of the mind,\" or the dark prison of human bondage. And nothing but untiring perseverance has enabled me to prepare this volume for the public eye; and I trust by the aid of Divine Providence to be able to make it intelligible and instructive. I thank God for the blessings of Liberty—the contrast is truly great between freedom and slavery. To be changed from a chattel to a human being, is no light matter, though the process with myself practically was very simple. And if I could reach the ears of every slave to-day, throughout the whole continent of America, I would teach the same lesson, I would sound it in the ears of every hereditary bondman, \"break your chains and fly for freedom!\""
+				]
+			}
+		]
+	},
+	"gutenberg:15735": {
+		"title": "History of the Negro Race in America from 1619 to 1880",
+		"voices": [
+			{
+				"kind": "history",
+				"who": "Benjamin Brawley",
+				"year": 1921,
+				"work": "The Negro in Literature and Art in the United States",
+				"url": "https://www.gutenberg.org/ebooks/35063",
+				"text": [
+					"The epoch-making work in history, however, was the two-volume \"History of the Negro Race in America,\" by George W. Williams, which was issued in 1883. This work was the exploration of a new field and the result of seven years of study. The historian more than once wrote subjectively, but his work was, on the whole, written with unusually good taste. After thirty years some of his pages have, of course, been superseded; but his work is even yet the great storehouse for students of Negro history. … Dr. Woodson is the editor of the Journal of Negro History, a quarterly magazine that began to appear in 1916, and that has already published several articles of the first order of merit."
+				],
+				"fixes": [
+					"a space before punctuation"
+				]
+			}
+		]
+	},
+	"gutenberg:16810": {
+		"title": "Black and White: Land, Labor, and Politics in the South",
+		"voices": [
+			{
+				"kind": "preface",
+				"who": "T. Thomas Fortune",
+				"year": 1884,
+				"work": "Black and White: Land, Labor, and Politics in the South",
+				"url": "https://www.gutenberg.org/ebooks/16810",
+				"text": [
+					"The primal purpose in publishing this work is to show that the social problems in the South are, in the main, the same as those which afflict every civilized country on the globe; and that the future conflict in that section will not be racial or political in character, but between capital on the one hand and labor on the other, with the odds largely in favor of nonproductive wealth because of the undue advantage given the latter by the pernicious monopoly in land which limits production and forces population disastrously upon subsistence. My purpose is to show that poverty and misfortune make no invidious distinctions of \"race, color, or previous condition,\" but that wealth unduly centralized oppresses all alike; therefore, that the labor elements of the whole United States should sympathize with the same elements in the South, and in some favorable contingency effect some unity of organization and action, which shall subserve the common interest of the common class."
+				]
+			}
+		]
+	},
+	"gutenberg:17700": {
+		"title": "The Suppression of the African Slave Trade to the United States of America 1638-1870",
+		"voices": [
+			{
+				"kind": "preface",
+				"who": "W. E. B. Du Bois",
+				"year": 1896,
+				"work": "The Suppression of the African Slave Trade to the United States of America 1638-1870",
+				"url": "https://www.gutenberg.org/ebooks/17700",
+				"text": [
+					"This monograph was begun during my residence as Rogers Memorial Fellow at Harvard University, and is based mainly upon a study of the sources, i.e., national, State, and colonial statutes, Congressional documents, reports of societies, personal narratives, etc. The collection of laws available for this research was, I think, nearly complete; on the other hand, facts and statistics bearing on the economic side of the study have been difficult to find, and my conclusions are consequently liable to modification from this source."
+				]
+			}
+		]
+	},
+	"gutenberg:17820": {
+		"title": "From the Darkness Cometh the Light, or Struggles for Freedom",
+		"voices": [
+			{
+				"kind": "preface",
+				"who": "Lucy A. Delaney",
+				"year": 1891,
+				"work": "From the Darkness Cometh the Light, or Struggles for Freedom",
+				"url": "https://www.gutenberg.org/ebooks/17820",
+				"text": [
+					"So many of my friends have urged me to give a short sketch of my varied life that I have consented, and herewith present it for the consideration of my readers. Those who were with me in the days of slavery will appreciate these pages, for though they cannot recur with any happiness to the now \"shadowy past, or renew the unrenewable,\" the unaccountable longing for the aged to look backward and review the events of their youth will find an answering chord in this little book."
+				]
+			}
+		]
+	},
+	"gutenberg:19746": {
+		"title": "The Colonel’s Dream",
+		"voices": [
+			{
+				"kind": "history",
+				"who": "Benjamin Brawley",
+				"year": 1921,
+				"work": "The Negro in Literature and Art in the United States",
+				"url": "https://www.gutenberg.org/ebooks/35063",
+				"text": [
+					"\"The Colonel's Dream\" is a sad story of the failure of high ideals. Colonel Henry French is a man who, born in the South, achieves success in New York and returns to his old home for a little vacation, only to find himself face to face with all the problems that one meets in a backward Southern town. \"He dreamed of a regenerated South, filled with thriving industries, and thronged with a prosperous and happy people, where every man, having enough for his needs, was willing that every other man should have the same; where law and order should prevail unquestioned, and where every man could enter, through the golden door of hope, the field of opportunity, where lay the prizes of life, which all might have an equal chance to win or lose.\" Becoming interested in the injustice visited upon the Negroes in the courts, and in the employment of white children in the cotton-mills, Colonel French encounters opposition to his benevolent plans, opposition which finally sends him back to New York defeated."
+				],
+				"fixes": [
+					"a word split by a line break"
+				]
+			}
+		]
+	},
+	"gutenberg:21634": {
+		"title": "The Life and Adventures of Nat Love Better Known in the Cattle Country as \"Deadwood Dick\"",
+		"voices": [
+			{
+				"kind": "preface",
+				"who": "Nat Love",
+				"year": 1907,
+				"work": "The Life and Adventures of Nat Love Better Known in the Cattle Country as \"Deadwood Dick\"",
+				"url": "https://www.gutenberg.org/ebooks/21634",
+				"text": [
+					"While many things contained in this record happened many years ago, they are as fresh in my memory as if they happened but yesterday. I have tried to record events simply as they are, without attempting to varnish over the bad spots or draw on my imagination to fill out a chapter at the cost of the truth. It has been my aim to record things just as they happened, believing they will prove of greater interest thereby; and if I am able to add to the interest and enjoyment of a single reader I will consider myself well repaid for the time and labor of preparing this history."
+				]
+			}
+		]
+	},
+	"gutenberg:2448": {
+		"title": "Henry Ossian Flipper, the Colored Cadet at West Point Autobiography of Lieut. Henry Ossian…",
+		"voices": [
+			{
+				"kind": "preface",
+				"who": "Henry O. Flipper",
+				"year": 1878,
+				"work": "Henry Ossian Flipper, the Colored Cadet at West Point Autobiography of Lieut. Henry Ossian…",
+				"url": "https://www.gutenberg.org/ebooks/2448",
+				"text": [
+					"THE following pages were written by request. They claim to give an accurate and impartial narrative of my four years' life while a cadet at West Point, as well as a general idea of the institution there. They are almost an exact transcription of notes taken at various times during those four years. Any inconsistencies, real or apparent, in my opinions or in the impressions made upon me, are due to the fact that they were made at different times at a place where the feelings of all were constantly undergoing material change.",
+					"They do not pretend to merit. Neither are they written for the purpose of criticising the Military Academy or those in any way connected with it."
+				]
+			}
+		]
+	},
+	"gutenberg:24968": {
+		"title": "Behind the Scenes; or, Thirty years a slave, and Four Years in the White House",
+		"voices": [
+			{
+				"kind": "preface",
+				"who": "Elizabeth Keckley",
+				"year": 1868,
+				"work": "Behind the Scenes; or, Thirty years a slave, and Four Years in the White House",
+				"url": "https://www.gutenberg.org/ebooks/24968",
+				"note": "Edited by James Redpath",
+				"text": [
+					"I have often been asked to write my life, as those who know me know that it has been an eventful one. At last I have acceded to the importunities of my friends, and have hastily sketched some of the striking incidents that go to make up my history. My life, so full of romance, may sound like a dream to the matter-of-fact reader, nevertheless everything I have written is strictly true; much has been omitted, but nothing has been exaggerated. … And yet a wrong was inflicted upon me; a cruel custom deprived me of my liberty, and since I was robbed of my dearest right, I would not have been human had I not rebelled against the robbery."
+				],
+				"fixes": [
+					"a space before punctuation"
+				]
+			}
+		]
+	},
+	"gutenberg:36033": {
+		"title": "Overshadowed",
+		"voices": [
+			{
+				"kind": "preface",
+				"who": "Sutton E. Griggs",
+				"year": 1901,
+				"work": "Overshadowed",
+				"url": "https://www.gutenberg.org/ebooks/36033",
+				"text": [
+					"The task assigned to the Negroes of the United States is unique in the history of mankind."
+				],
+				"fixes": [
+					"a space before punctuation"
+				]
+			}
+		]
+	},
+	"gutenberg:38830": {
+		"title": "Unfettered",
+		"voices": [
+			{
+				"kind": "preface",
+				"who": "Sutton E. Griggs",
+				"year": 1902,
+				"work": "Unfettered",
+				"url": "https://www.gutenberg.org/ebooks/38830",
+				"text": [
+					"It is the aim of \"Unfettered\" to lead the reader into the inner life of the Negro race and lay bare the aspirations that are fructifying there.",
+					"Those who come to these pages in quest of pen pictures of either angels or demons, are not likely to find what they seek, for our story has to do with human beings, simply. That is, we should say, with the exception of—but you will make your own exceptions when the tale is fully told."
+				],
+				"fixes": [
+					"spaces inside quotation marks"
+				]
+			}
+		]
+	},
+	"gutenberg:38963": {
+		"title": "The History of the Negro Church",
+		"voices": [
+			{
+				"kind": "preface",
+				"who": "Carter G. Woodson",
+				"year": 1921,
+				"work": "The History of the Negro Church",
+				"url": "https://www.gutenberg.org/ebooks/38963",
+				"text": [
+					"The importance of the church in the life of the Negro justifies the publication of this brief account of the development of the institution. For many years the various denominations have been writing treatises bearing on their own particular work, but hitherto there has been no effort to study the achievements of all of these groups as parts of the same institution and to show the evolution of it from the earliest period to the present time. This is the objective of this volume."
+				]
+			}
+		]
+	},
+	"gutenberg:472": {
+		"title": "The House Behind the Cedars",
+		"voices": [
+			{
+				"kind": "history",
+				"who": "Benjamin Brawley",
+				"year": 1921,
+				"work": "The Negro in Literature and Art in the United States",
+				"url": "https://www.gutenberg.org/ebooks/35063",
+				"text": [
+					"Of the novels, \"The House Behind the Cedars\" is commonly given first place. In the story of the heroine, Rena Walden, are treated some of the most subtle and searching questions raised by the color-line. … The novel, especially in its last pages, moves with an intensity that is an unmistakable sign of power. It is Mr. Chesnutt's most sustained treatment of the subject for which he has become best known, that is, the delicate and tragic situation of those who live on the border-line of the races; and it is the best work of fiction yet written by a member of the race in America. … Mr. Chesnutt writes in simple, clear English, and his methods might well be studied by younger writers who desire to treat, in the guise of fiction, the many searching questions that one meets to-day in the life of the South."
+				],
+				"fixes": [
+					"a word split by a line break"
+				]
+			}
+		]
+	},
+	"gutenberg:50130": {
+		"title": "The Negro in the American Rebellion: His Heroism and His Fidelity",
+		"voices": [
+			{
+				"kind": "preface",
+				"who": "William Wells Brown",
+				"year": 1867,
+				"work": "The Negro in the American Rebellion: His Heroism and His Fidelity",
+				"url": "https://www.gutenberg.org/ebooks/50130",
+				"text": [
+					"Feeling anxious to preserve for future reference an account of the part which the Negro took in suppressing the Slaveholders’ Rebellion, I have been induced to write this work. In doing so, it occurred to me that a sketch of the condition of the race previous to the commencement of the war would not be uninteresting to the reader."
+				]
+			}
+		]
+	},
+	"gutenberg:56972": {
+		"title": "Light Ahead for the Negro",
+		"voices": [
+			{
+				"kind": "preface",
+				"who": "Edward A. Johnson",
+				"year": 1904,
+				"work": "Light Ahead for the Negro",
+				"url": "https://www.gutenberg.org/ebooks/56972",
+				"text": [
+					"The author dedicates this work to the thousands of sympathetic and well wishing friends of the Negro race. He is trying to show how the Negro problem can be solved in peace and good will rather than by brutality. His idea is that the Golden Rule furnishes the only solution."
+				]
+			}
+		]
+	},
+	"gutenberg:585": {
+		"title": "Running a Thousand Miles for Freedom Or, The Escape of William and Ellen Craft from Slavery",
+		"voices": [
+			{
+				"kind": "preface",
+				"who": "William Craft",
+				"year": 1860,
+				"work": "Running a Thousand Miles for Freedom Or, The Escape of William and Ellen Craft from Slavery",
+				"url": "https://www.gutenberg.org/ebooks/585",
+				"text": [
+					"HAVING heard while in Slavery that \"God made of one blood all nations of men,\" and also that the American Declaration of Independence says, that \"We hold these truths to be self-evident, that all men are created equal; that they are endowed by their Creator with certain inalienable rights; that among these, are life, liberty, and the pursuit of happiness;\" we could not understand by what right we were held as \"chattels.\" Therefore, we felt perfectly justified in undertaking the dangerous and exciting task of \"running a thousand miles\" in order to obtain those rights which are so vividly set forth in the Declaration."
+				],
+				"fixes": [
+					"a word split by a line break"
+				]
+			}
+		]
+	},
+	"gutenberg:60484": {
+		"title": "Character Building Being Addresses Delivered on Sunday Evenings to the Students of Tuskegee Institute",
+		"voices": [
+			{
+				"kind": "preface",
+				"who": "Booker T. Washington",
+				"year": 1902,
+				"work": "Character Building Being Addresses Delivered on Sunday Evenings to the Students of Tuskegee Institute",
+				"url": "https://www.gutenberg.org/ebooks/60484",
+				"text": [
+					"A number of years ago, when the Tuskegee Normal and Industrial Institute was quite small, with only a few dozen students and two or three teachers, I began the practice of giving what were called Sunday Evening Talks to the students and teachers. These addresses were always delivered in a conversational tone and much in the same manner that I would speak to my own children around my fireside. As the institution gradually grew from year to year, friends suggested that these addresses ought to be preserved, and for that reason during the past few years they have been stenographically reported. For the purpose of this book they have been somewhat revised; and I am greatly indebted to my secretary, Mr. Emmett J. Scott, and to Mr. Max Bennett Thrasher, for assisting me in the revision and in putting them into proper shape for publication; and to Mr. T. Thomas Fortune for suggesting that these addresses be published in book form.",
+					"In these addresses I have attempted from week to week to speak straight to the hearts of our students and teachers and visitors concerning the problems and questions that confront them in their daily life here in the South. The most encouraging thing in connection with the making of these addresses has been the close attention which the students and teachers and visitors have always paid, and the hearty way in which they have spoken to me of the help that they have received from them."
+				],
+				"fixes": [
+					"a space before punctuation"
+				]
+			}
+		]
+	},
+	"gutenberg:64971": {
+		"title": "The Rising Son; or, the Antecedents and Advancement of the Colored Race",
+		"voices": [
+			{
+				"kind": "history",
+				"who": "Benjamin Brawley",
+				"year": 1921,
+				"work": "The Negro in Literature and Art in the United States",
+				"url": "https://www.gutenberg.org/ebooks/35063",
+				"text": [
+					"\"The Rising Son,\" by William Wells Brown, was an account of \"the antecedents and advancement of the colored race\"; the work gave considerable attention to Africa, Hayti, and the colonies, and was quite scholarly in method."
+				],
+				"fixes": [
+					"a space before punctuation"
+				]
+			}
+		]
+	},
+	"gutenberg:688": {
+		"title": "The Goodness of St. Rocque, and Other Stories",
+		"voices": [
+			{
+				"kind": "essay",
+				"who": "Benjamin Brawley",
+				"year": 1919,
+				"work": "Women of Achievement",
+				"url": "https://www.gutenberg.org/ebooks/38783",
+				"text": [
+					"The first Negro woman to strike the public imagination was Phillis Wheatley, who even as a young girl wrote acceptable verse. Her Poems on Various Subjects published in 1773 at once attracted attention, and it was fitting that the first Negro woman to become distinguished in America should be one of outstanding piety and nobility of soul. … In the wider field of prose—including especially stories, essays, and sketches—Mrs. Alice Moore Dunbar-Nelson is prominent. In 1899 she produced The Goodness of St. Rocque, and other stories, and since then has continued her good work in various ways."
+				],
+				"fixes": [
+					"a space before punctuation"
+				]
+			}
+		]
+	},
+	"gutenberg:69712": {
+		"title": "When Africa awakes The \"inside story\" of the stirrings and strivings of the new Negro in the Western world",
+		"voices": [
+			{
+				"kind": "preface",
+				"who": "Hubert Harrison",
+				"year": 1920,
+				"work": "When Africa awakes The \"inside story\" of the stirrings and strivings of the new Negro in the Western world",
+				"url": "https://www.gutenberg.org/ebooks/69712",
+				"text": [
+					"The most serious aspect of this new situation is the racial one. The white world has been playing with the catch-words of democracy while ruthlessly ruling an overwhelming majority of black, brown and yellow peoples to whom these catchwords were never intended to apply. But these many-colored millions have taken part in the war “to make the world safe for democracy,” and they are now insisting that democracy shall be made safe for them. This, in plain English, their white overlords do not intend to concede. “The undictated development of all peoples” was, at best, intended “for white people only.” Thus, white civilization is brought face to face with a crisis out of which may easily grow military conflicts of tremendous scope and, more remotely, the passing of international control out of the hands of a few white nations."
+				],
+				"fixes": [
+					"a space before punctuation"
+				]
+			}
+		]
+	},
+	"gutenberg:70985": {
+		"title": "The life of John Thompson, a fugitive slave",
+		"voices": [
+			{
+				"kind": "preface",
+				"who": "John Thompson",
+				"year": 1856,
+				"work": "The life of John Thompson, a fugitive slave",
+				"url": "https://www.gutenberg.org/ebooks/70985",
+				"text": [
+					"It would be an unprecedented act to send into the world a work of the magnitude of this volume, without a preface; and I am glad to avail myself of the opportunity, which custom not only allows but prescribes, to say something of the work before you. Its history is as follows: It was suggested to me about two years since, after relating to many the main facts relative to my bondage and escape to the land of freedom, that it would be a desirable thing to put these facts into permanent form. I first sought to discover what had been said by other partners in bondage once, but in freedom now, and from what States they came. I found many of my brethren from other and remote States, had written on the subject, but scarcely any from Maryland. I am aware that now, when public opinion makes it no martyrdom to denounce slavery, there are multitudes of men that grow bold, and wield a powerful weapon against this great evil; and even school boys daringly denounce a system, the enormity of which they cannot appreciate, surely I thought it may be permitted to one who has worn the galling yoke of bondage, to say something of its pains, and something of that freedom which, if he should not succeed in accurately defining, he can truly say he will ever admire and love."
+				]
+			}
+		]
+	},
+	"gutenberg:73499": {
+		"title": "Reminiscences of my life in camp with the 33d United States colored troops, late 1st S. C. Volunteers",
+		"voices": [
+			{
+				"kind": "preface",
+				"who": "Susie King Taylor",
+				"year": 1902,
+				"work": "Reminiscences of my life in camp with the 33d United States colored troops, late 1st S. C. Volunteers",
+				"url": "https://www.gutenberg.org/ebooks/73499",
+				"text": [
+					"In 1900 I received a letter from a gentleman, sent from the Executive Mansion at St. Paul, Minn., saying Colonel Trowbridge had told him I was about to write a book, and when it was published he wanted one of the first copies. This, coming from a total stranger, gave me more confidence, so I now present these reminiscences to you, hoping they may prove of some interest, and show how much service and good we can do to each other, and what sacrifices we can make for our liberty and rights, and that there were “loyal women,” as well as men, in those days, who did not fear shell or shot, who cared for the sick and dying; women who camped and fared as the boys did, and who are still caring for the comrades in their declining years."
+				]
+			}
+		]
+	},
+	"gutenberg:74993": {
+		"title": "Folks from Dixie",
+		"voices": [
+			{
+				"kind": "history",
+				"who": "Benjamin Brawley",
+				"year": 1921,
+				"work": "The Negro in Literature and Art in the United States",
+				"url": "https://www.gutenberg.org/ebooks/35063",
+				"text": [
+					"The short stories of Dunbar would have been sufficient to make his reputation, even if he had not written his poems. One of the best technically is \"Jimsella,\" from the \"Folks from Dixie\" volume. This story exhibits the pathos of the life of unskilled Negroes in the North, and the leading of a little child. In the sureness with which it moves to its conclusion it is a beautiful work of art."
+				],
+				"fixes": [
+					"a word split by a line break"
+				]
+			}
+		]
+	},
+	"gutenberg:9941": {
+		"title": "Biography of a Slave, Being the Experiences of Rev. Charles Thompson",
+		"voices": [
+			{
+				"kind": "preface",
+				"who": "Charles Thompson",
+				"year": 1874,
+				"work": "Biography of a Slave, Being the Experiences of Rev. Charles Thompson",
+				"url": "https://www.gutenberg.org/ebooks/9941",
+				"text": [
+					"In publishing this book I hope to do good not only to my own race, but to all who may read it. I am not a book-maker, and make no pretensions to literary attainments; and I have made no efforts to create for myself a place in the literary, book-making ranks. I claim for my book truthfulness and honesty of purpose, and upon that basis it must succeed or fail. The Biography of a Slave is called for by a very large number of my immediate acquaintances, and, I am assured, will meet with such reception as to justify the expense I have incurred in having it printed and bound. To the members of the United Brethren Church, white as well as colored, I look for help in the sale and circulation of my work, yet I am satisfied I will receive commendable patronage from members of all Christian churches everywhere.",
+					"I am indebted to William H. Rhodes, Esq., attorney at law, of Newman, Douglas County, Illinois, for his valuable assistance in the preparation of my manuscript for the printer. He has re-written the whole of it for me, and has otherwise assisted me in the matter of placing the book before the public."
+				]
+			}
+		]
+	}
+}
