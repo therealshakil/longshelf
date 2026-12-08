@@ -1058,3 +1058,12 @@ New sources: Mossell (1894), Johnson's 1922 preface, Braithwaite in The New Negr
 The content reviewer caught a Roosevelt preface credited to Scott, a Douglass letter on the wrong book and year, and Mossell's credit, all fixed before writing.
 `showcase-voices.ts` now reads every review round; all 102 quoted parts were found in their sources.
 Details: `docs/showcase/description-sources.md`.
+
+## 2026-12-08: Gutenberg's generated covers taken out of the public library
+
+The owner prefers the site's own binding to Project Gutenberg's generated covers (the cyan and magenta pattern), and a calm council agreed, four to one.
+167 books lost theirs; real covers stay (volunteer scans and title pages, Standard Ebooks, the 20 Commons covers).
+A cover counts as generated only when the EPUB names it "<ebook number>-cover.png" as its cover image, for the book's own Gutenberg number; nothing is guessed from the picture.
+calibredb can set a cover but not remove one, so `apps/web/scripts/showcase-covers.ts` removes them through Calibre's own library API (calibre-debug); the owner agreed to that reading of principle 2.
+Rerun it after adding Gutenberg books. Copies of the removed covers: `~/.local/share/longshelf/showcase-research/covers-removed/`; database backup beside it.
+In its time's finish review (T078) also landed: names bold whether linked or not, initials kept with names, hanging opening quotes, a focus ring fitted to the summary.
