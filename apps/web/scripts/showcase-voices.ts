@@ -210,7 +210,7 @@ function write(library: string, apply: boolean) {
 	if (!column) console.log(apply ? 'Adding the Voices column.' : 'Would add the Voices column.');
 	for (const c of changes)
 		console.log(
-			`${titles.get(c.book)}: ${c.next ? `${JSON.parse(c.next).length} passages` : '(none)'}`
+			`${titles.get(c.book)}: ${c.next ? (JSON.parse(c.next).length === 1 ? 'one passage' : `${JSON.parse(c.next).length} passages`) : '(none)'}`
 		);
 	console.log(`${changes.length} books ${apply ? 'updated' : 'would change'}.`);
 	if (!apply) return;
