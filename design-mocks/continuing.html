@@ -1,0 +1,152 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Continuing, more minimal · Longshelf (design mock)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400..700&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Review sheet (2026-12-08): the public library's Continuing section, three more minimal directions.
+   Tokens copied from apps/web/src/lib/styles/tokens.css. Covers are the public library's own (public domain). Not app code. */
+:root{--bg:oklch(0.976 0.003 106);--ink:oklch(0.214 0.002 68);--text:oklch(0.314 0.008 85);--muted:oklch(0.491 0.011 78);--border:oklch(0.894 0.008 91);--control:oklch(0.600 0.011 82);--accent:oklch(0.413 0.106 13);--accent-surface:oklch(0.934 0.012 17);--leather:oklch(0.38 0.11 13);--on-leather:oklch(0.93 0.02 40);--shadow-cover:0 1px 1px #0002,0 6px 10px -6px #0006}
+:root[data-theme=dark]{--bg:oklch(0.227 0.004 85);--ink:oklch(0.938 0.010 82);--text:oklch(0.874 0.013 82);--muted:oklch(0.708 0.016 81);--border:oklch(0.330 0.011 85);--control:oklch(0.564 0.015 82);--accent:oklch(0.759 0.087 11);--accent-surface:oklch(0.294 0.031 9);--leather:oklch(0.36 0.09 13);--shadow-cover:0 1px 2px #0006,0 8px 12px -8px #000c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--text);font:400 1rem/1.5 'Atkinson Hyperlegible Next',system-ui,sans-serif}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:.25rem}
+::selection{background:var(--accent-surface);color:var(--ink)}
+ol{list-style:none}
+
+/* Review chrome (dashed): not product UI */
+.review{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px dashed var(--control);padding:.6rem clamp(1rem,4vw,3.5rem);display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;align-items:center;font-size:.8125rem;color:var(--muted)}
+.review fieldset{border:0;display:flex;gap:.25rem;align-items:center;flex-wrap:wrap}
+.review legend{float:left;margin-right:.4rem}
+.review label{padding:.3rem .6rem;border:1px dashed var(--control);border-radius:.4rem;cursor:pointer}
+.review label:has(:checked){background:var(--accent-surface);color:var(--ink);border-style:solid;font-weight:650}
+.review input{position:absolute;opacity:0}
+.review label:has(:focus-visible){outline:3px solid var(--accent);outline-offset:1px}
+.notes{max-width:80rem;margin:0 auto;padding:1rem clamp(1rem,4vw,3.5rem) 0;color:var(--muted);font-size:.9375rem}
+.notes p{max-width:46rem}.notes p+p{margin-top:.4rem}.notes b{color:var(--ink);font-weight:650}
+.stage.phone{max-width:24.375rem;margin:1rem auto;border:1px dashed var(--control);border-radius:1rem;overflow:hidden}
+.stage.phone .wrap{padding:0 1rem}
+
+/* Page context, as live */
+.wrap{max-width:80rem;margin:0 auto;padding:0 clamp(1rem,4vw,3.5rem) 3rem;container-type:inline-size}
+.intro{padding:2.5rem 0 0}
+.intro h1{font:600 clamp(2rem,5cqi,3.25rem)/1.1 Literata,serif;color:var(--ink);letter-spacing:-.015em;max-width:18ch;text-wrap:balance}
+.intro p{margin-top:.6rem;max-width:60ch}
+.intro p a{color:var(--accent);font-weight:650}
+.tabs{display:flex;gap:2rem;border-bottom:1px solid var(--border);margin-top:2.5rem;font-weight:650;color:var(--muted)}
+.tabs span{padding:.6rem 0}.tabs span:first-child{color:var(--ink);box-shadow:inset 0 -2px var(--accent)}
+.stacks{display:grid;grid-template-columns:repeat(auto-fill,minmax(9rem,1fr));gap:2rem;margin-top:1.5rem}
+.stacks div{aspect-ratio:4/3;background:var(--border);border-radius:.125rem;opacity:.6}
+
+/* Shared: the section */
+.cont{margin-top:2.5rem}
+.cont h2{font:600 1.375rem/1.2 Literata,serif;color:var(--ink)}
+.cover{display:block;aspect-ratio:2/3;border-radius:.125rem;box-shadow:var(--shadow-cover);background:var(--leather) center/cover no-repeat;overflow:hidden;position:relative}
+.cover.bind::after{content:attr(data-i);position:absolute;inset:0;display:grid;place-items:center;font:600 1.1em Literata,serif;color:var(--on-leather)}
+.where{margin-top:.75rem;font-size:.875rem;color:var(--muted)}
+.where button{background:none;border:0;padding:0;font-weight:650;color:var(--text);text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px;cursor:pointer;min-height:2.75rem}
+.bar{display:block;height:2px;background:var(--border);position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--accent)}
+.pc{font-variant-numeric:tabular-nums}
+
+/* A: quiet list */
+.a ol{display:grid;grid-template-columns:minmax(0,1fr);column-gap:3rem;row-gap:.25rem;margin-top:.75rem}
+@container (min-width:48rem){.a ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.a li{display:grid;grid-template-columns:2rem minmax(0,1fr);column-gap:.9rem;align-items:center;padding:.5rem 0;position:relative}
+.a .cover{grid-row:1/span 2;font-size:.8rem}
+.a .t{font:600 1.0625rem/1.3 Literata,serif;color:var(--ink);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.a .t::after{content:'';position:absolute;inset:0}
+.a li:hover .t{text-decoration:underline}
+.a .m{display:flex;align-items:center;gap:.75rem;font-size:.875rem;color:var(--muted);min-width:0}
+.a .m .au{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}
+.a .m .bar{flex:0 0 4rem;margin-left:auto}
+
+/* B: a shelf of covers */
+.b ol{display:flex;gap:1.25rem;margin-top:1rem;overflow-x:auto;padding:0 0 .25rem;scrollbar-width:thin}
+.b li{flex:0 0 6rem;position:relative}
+.b .cover{font-size:1.6rem}
+.b .bar{margin-top:.6rem}
+.b .t{display:block;margin-top:.45rem;font:600 .875rem/1.3 Literata,serif;color:var(--ink);text-decoration:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.b .t::after{content:'';position:absolute;inset:0}
+.b li:hover .t{text-decoration:underline}
+
+/* C: one line */
+.c .one{display:grid;grid-template-columns:2rem minmax(0,1fr) auto;column-gap:.9rem;align-items:center;margin-top:.75rem;padding:.5rem 0;position:relative}
+.c .cover{font-size:.8rem}
+.c .t{display:block;font:600 1.0625rem/1.3 Literata,serif;color:var(--ink);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c .t::after{content:'';position:absolute;inset:0}
+.c .one:hover .t{text-decoration:underline}
+.c .au{display:block;font-size:.875rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c .pc{font-size:.875rem;color:var(--accent);font-weight:650}
+.c .rest{display:none;margin-top:.25rem}
+.c.open .rest{display:block}
+.c .rest li{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0 .4rem 2.9rem;font-size:.9375rem}
+.c .rest a{color:var(--ink);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c .rest a:hover{text-decoration:underline}
+.c .rest .pc{font-weight:400;color:var(--muted)}
+</style></head><body>
+<form class="review" aria-label="Review controls">
+ <fieldset><legend>Option</legend>
+  <label><input type="radio" name="opt" value="a" checked>A quiet list</label>
+  <label><input type="radio" name="opt" value="b">B covers</label>
+  <label><input type="radio" name="opt" value="c">C one line</label>
+  <label><input type="radio" name="opt" value="now">Today</label></fieldset>
+ <fieldset><legend>Width</legend>
+  <label><input type="radio" name="w" value="phone" checked>Phone</label>
+  <label><input type="radio" name="w" value="wide">Wide</label></fieldset>
+ <fieldset><legend>Theme</legend>
+  <label><input type="radio" name="th" value="light" checked>Light</label>
+  <label><input type="radio" name="th" value="dark">Dark</label></fieldset>
+</form>
+<div class="notes" id="notes"></div>
+<div class="stage phone" id="stage"><div class="wrap">
+ <div class="intro"><h1>Writers of African descent, in the public domain</h1>
+  <p>441 books by 122 writers, free to read here with no account. <a href="#">About the collection</a></p></div>
+ <section class="cont" id="cont" aria-labelledby="cont-h"></section>
+ <div class="tabs" aria-hidden="true"><span>Collections</span><span>Books</span><span>Writers</span><span>Genres</span></div>
+ <div class="stacks" aria-hidden="true"><div></div><div></div><div></div><div></div></div>
+</div></div>
+<script>
+const C = 'https://diaspora.longshelf.org/api/covers/';
+const BOOKS = [
+	{ t: 'The Education of the Negro Prior to 1861 A History of the Education of the Colored People of the United States', a: 'Carter G. Woodson', p: 3, i: 'E' },
+	{ t: 'Iola Leroy', a: 'Frances Ellen Watkins Harper', p: 6, c: C + '77efb2ccec56f0b5df72a11178a8d4aa63fd6baa738aa1f94a8adbb26cce996d' },
+	{ t: 'Southern Horrors: Lynch Law in All Its Phases', a: 'Ida B. Wells', p: 11, c: C + '16760fad9955e0c73ae5d15653a12a981242ee0d18478ed5bf5bf827f4eae7b9' },
+	{ t: 'The Souls of Black Folk', a: 'W. E. B. Du Bois', p: 22, c: C + 'fa512a1772af354bdd06625d6918e4aea7efc666c0b1d1e4990095287130de8c' }
+];
+const NOTES = {
+	a: '<p><b>A, quiet list.</b> The same rows, cut back: no rules between them, the title on one line at body size, the author and a short progress line sharing the second line. Three show, as today. "On this device" moves under the list, with the "more" link.</p>',
+	b: '<p><b>B, a shelf of covers.</b> Small covers in one line, each with its progress under it and the title in at most two lines. No author, no rules, no "more": the line scrolls sideways when there are more books than fit.</p>',
+	c: '<p><b>C, one line.</b> Only the book you read last: cover, title, author and its percentage on one line. The others fold behind "3 more" as plain title and percentage lines.</p>',
+	now: '<p><b>Today,</b> for comparison: rows with a full-size title, the author, a progress bar and a rule under each row, with "On this device" beside the heading.</p>'
+};
+const S = { opt: 'a', w: 'phone', th: 'light', open: false };
+const cover = (b) => b.c ? `<span class="cover" style="background-image:url(${b.c})"></span>` : `<span class="cover bind" data-i="${b.i}"></span>`;
+const bar = (p) => `<span class="bar" aria-hidden="true"><i style="width:${p}%"></i></span>`;
+const label = (b) => `${b.t}, ${b.a}, ${b.p}%`;
+const where = (more) => `<p class="where">Kept on this device.${more ? ` <button type="button" id="more" aria-expanded="${S.open}">${S.open ? 'Fewer' : more}</button>` : ''}</p>`;
+function render() {
+	document.documentElement.dataset.theme = S.th;
+	document.getElementById('stage').className = 'stage ' + S.w;
+	document.getElementById('notes').innerHTML = NOTES[S.opt];
+	const el = document.getElementById('cont');
+	el.className = 'cont ' + S.opt + (S.open ? ' open' : '');
+	const h = '<h2 id="cont-h">Continuing</h2>';
+	if (S.opt === 'a') {
+		const shown = S.open ? BOOKS : BOOKS.slice(0, 3);
+		el.innerHTML = h + `<ol>${shown.map((b) => `<li>${cover(b)}<a class="t" href="#" aria-label="${label(b)}">${b.t}</a><span class="m"><span class="au">${b.a}</span>${bar(b.p)}</span></li>`).join('')}</ol>` + where(`${BOOKS.length - 3} more`);
+	} else if (S.opt === 'b') {
+		el.innerHTML = h + `<ol>${BOOKS.map((b) => `<li>${cover(b)}${bar(b.p)}<a class="t" href="#" aria-label="${label(b)}">${b.t}</a></li>`).join('')}</ol>` + where('');
+	} else if (S.opt === 'c') {
+		const [f, ...rest] = BOOKS;
+		el.innerHTML = h + `<div class="one">${cover(f)}<span style="min-width:0"><a class="t" href="#" aria-label="${label(f)}">${f.t}</a><span class="au">${f.a}</span></span><span class="pc">${f.p}%</span></div>`
+			+ `<ol class="rest">${rest.map((b) => `<li><a href="#" aria-label="${label(b)}">${b.t}</a><span class="pc">${b.p}%</span></li>`).join('')}</ol>` + where(`${rest.length} more`);
+	} else {
+		el.innerHTML = `<img src="continuing-today-${S.w === 'phone' ? 'phone' : 'wide'}.png" alt="The Continuing section as it is today" style="width:100%;display:block;margin-top:1rem">`;
+	}
+	document.getElementById('more')?.addEventListener('click', () => { S.open = !S.open; render(); });
+}
+document.querySelector('.review').addEventListener('change', (e) => { S[e.target.name] = e.target.value; S.open = false; render(); });
+render();
+</script></body></html>
