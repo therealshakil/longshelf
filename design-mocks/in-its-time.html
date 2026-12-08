@@ -72,6 +72,7 @@ svg.i{width:1.25rem;height:1.25rem;fill:none;stroke:currentColor;stroke-width:2;
 .voice figcaption a{color:var(--ink);font-weight:650}
 .voice figcaption .rel{display:block;color:var(--muted)}
 .voice figcaption .work{color:var(--muted)}
+.voice figcaption .kind{color:var(--text);font-weight:600}
 .voice cite{font-style:normal}
 .note{font-size:.875rem;color:var(--muted);margin:-.25rem 0 1.25rem;max-width:36rem}
 .note a{color:var(--muted)}
@@ -128,7 +129,7 @@ details.rest[open]>summary{margin-bottom:1.5rem}
 </section>
 
 <section class="part" aria-labelledby="pb"><h2 id="pb">B. Open, after About (chosen 7 Dec)</h2>
-<p class="why">The middle. <b>A section of its own</b>, same weight as About. The first passage shows in full; any more wait behind one line that says how many. Page height stays near the same at any count.</p>
+<p class="why">The middle. <b>A section of its own</b>, same weight as About. The first passage shows in full; any more wait behind one line that says how many. Page height stays near the same at any count. <b>New, 8 Dec:</b> each credit's second line now opens with the passage's kind (Preface, Literary history, and in time Review, Essay, Notice, Sponsor's introduction).</p>
 <div class="frame" data-opt="b"></div>
 <p class="council"><b>Council:</b> First-principles and the Executor leaned here, and it's where the room converged: date order, the credit outside the quotation, and how each writer stood to the book said in words.</p>
 </section>
@@ -145,20 +146,20 @@ const BOOKS = {
  cedars: { title: 'The House Behind the Cedars', author: 'Charles W. Chesnutt', first: 1900, edition: 'Project Gutenberg', licence: 'Public domain in the US',
   about: ['The House Behind the Cedars is the first published novel by American author Charles W. Chesnutt. It was published in 1900 by Houghton, Mifflin and Company. The story occurs in North Carolina and South Carolina a few years following the American Civil War. Rena Walden, a young woman of mixed white and Black ancestry, leaves home to join her brother, who has migrated to a new city, where he lives as a white man. Following her brother’s lead, Rena begins to live as a white woman. The secret of her identity leads to conflict when she falls in love with a white aristocrat who learns the truth of her heredity. The ensuing drama emphasizes themes of interracial relations and depicted the intricacies of racial identity in the American South.'],
   from: 'Adapted from Wikipedia, CC BY-SA 4.0',
-  voices: [{ who: 'Benjamin Brawley', link: true, year: 1921, work: 'The Negro in Literature and Art in the United States', join: true,
+  voices: [{ who: 'Benjamin Brawley', kind: 'Literary history', link: true, year: 1921, work: 'The Negro in Literature and Art in the United States', join: true,
    text: ['Of the novels, “The House Behind the Cedars” is commonly given first place. In the story of the heroine, Rena Walden, are treated some of the most subtle and searching questions raised by the color-line. The novel, especially in its last pages, moves with an intensity that is an unmistakable sign of power. It is Mr. Chesnutt’s most sustained treatment of the subject for which he has become best known, that is, the delicate and tragic situation of those who live on the border-line of the races; and it is the best work of fiction yet written by a member of the race in America.'] }] },
  woodson: { title: 'The Education of the Negro Prior to 1861', author: 'Carter G. Woodson', first: 1915, edition: 'Project Gutenberg', licence: 'Public domain in the US', about: null,
   voices: [
-   { who: 'Carter G. Woodson', own: true, year: 1915,
+   { who: 'Carter G. Woodson', own: true, kind: 'Preface', year: 1915,
     text: ['About two years ago the author decided to set forth in a small volume the leading facts of the development of Negro education, thinking that he would have to deal largely with the movement since the Civil War. In looking over documents for material to furnish a background for recent achievements in this field, he discovered that he would write a much more interesting book should he confine himself to the ante-bellum period. In fact, the accounts of the successful strivings of Negroes for enlightenment under most adverse circumstances read like beautiful romances of a people in an heroic age.'] },
-   { who: 'Benjamin Brawley', link: true, year: 1921, work: 'The Negro in Literature and Art in the United States',
+   { who: 'Benjamin Brawley', kind: 'Literary history', link: true, year: 1921, work: 'The Negro in Literature and Art in the United States',
     text: ['He has also written “The Education of the Negro Prior to 1861,” a work in the most scientific spirit of modern historical study, to which a companion volume for the later period is expected.'] }] },
  thompson: { title: 'Biography of a Slave, Being the Experiences of Rev. Charles Thompson', short: 'Biography of a Slave', author: 'Charles Thompson', first: 1875, edition: 'Project Gutenberg', licence: 'Public domain in the US', about: null,
-  voices: [{ who: 'Charles Thompson', own: true, year: 1874,
+  voices: [{ who: 'Charles Thompson', own: true, kind: 'Preface', year: 1874,
    text: ['In publishing this book I hope to do good not only to my own race, but to all who may read it. I am not a book-maker, and make no pretensions to literary attainments; and I have made no efforts to create for myself a place in the literary, book-making ranks. I claim for my book truthfulness and honesty of purpose, and upon that basis it must succeed or fail. The Biography of a Slave is called for by a very large number of my immediate acquaintances, and, I am assured, will meet with such reception as to justify the expense I have incurred in having it printed and bound. To the members of the United Brethren Church, white as well as colored, I look for help in the sale and circulation of my work, yet I am satisfied I will receive commendable patronage from members of all Christian churches everywhere.',
     'I am indebted to William H. Rhodes, Esq., attorney at law, of Newman, Douglas County, Illinois, for his valuable assistance in the preparation of my manuscript for the printer. He has re-written the whole of it for me, and has otherwise assisted me in the matter of placing the book before the public.'] }] },
  horton: { title: 'The Hope of Liberty', author: 'George Moses Horton', first: 1829, edition: 'Documenting the American South', credit: 'The University Library at the University of North Carolina at Chapel Hill', licence: 'CC BY 4.0', about: null,
-  voices: [{ who: 'Benjamin Brawley', link: true, year: 1921, work: 'The Negro in Literature and Art in the United States',
+  voices: [{ who: 'Benjamin Brawley', kind: 'Literary history', link: true, year: 1921, work: 'The Negro in Literature and Art in the United States',
    text: ['Some of Horton’s friends became interested in him and desired to help him publish a volume of his poems, so that from the sale of these he might purchase his freedom and go to the new colony of Liberia. Horton’s master, however, demanded for him an exorbitant price, and when “The Hope of Liberty” appeared in 1829 it had nothing of the sale that was hoped for. Several reprintings of his poems were made, however, and one of these was bound with the 1838 edition of Phillis Wheatley’s poems.'] }] }
 };
 
@@ -166,11 +167,13 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const icon = (id, cls = 'i') => `<svg class="${cls}" aria-hidden="true"><use href="#${id}"/></svg>`;
 
 // How the writer stood to the book, in words: the credit line's second half.
+// Led by the passage's kind (FR-045a, owner 2026-12-08), set in the record, never guessed.
 function relation(v, b) {
- if (v.own) return v.year < b.first ? 'In the book’s preface, signed ' + v.year : 'In the book’s preface, ' + v.year;
+ const kind = `<span class="kind">${esc(v.kind)}</span>`;
+ if (v.own) return `${kind}, ${v.year < b.first ? 'signed ' : ''}${v.year}`;
  const gap = v.year - b.first;
  const when = gap <= 0 ? 'the year the book appeared' : gap === 1 ? 'a year after the book appeared' : `${gap} years after the book appeared`;
- return `Writing in ${v.year}, ${when}${gap >= 30 ? ', looking back' : ''}`;
+ return `${kind}, written in ${v.year}, ${when}${gap >= 30 ? ', looking back' : ''}`;
 }
 function figure(v, b, cls = '') {
  const who = v.link ? `<a href="#">${esc(v.who)}</a>` : esc(v.who);
