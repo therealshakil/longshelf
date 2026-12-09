@@ -84,7 +84,6 @@ Africa's one book is Sol Plaatje's.
 >
 > No account, no cookies.
 > Your place in a book stays in this browser and isn't sent anywhere.
-> Cloudflare, which hosts the site, keeps its usual request logs.
 
 ## Decided
 
