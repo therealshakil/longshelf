@@ -2,6 +2,7 @@
 	import '../app.css';
 	import { page } from '$app/state';
 	import AppHeader from '#lib/components/AppHeader.svelte';
+	import SiteFooter from '#lib/components/SiteFooter.svelte';
 	import { IS_PUBLIC, SYNCS_PLACES } from '#lib/library/index.ts';
 	import { libraryInfo } from '#lib/library/info.ts';
 	import { flush, flushNow, onSendResult } from '#lib/reader/outbox.ts';
@@ -74,6 +75,7 @@
 	<div class="mx-auto max-w-[90rem] px-[clamp(1rem,4vw,3.5rem)]">
 		<AppHeader {current} {sync} {info} query={page.url.searchParams.get('q') ?? ''} />
 		{@render children()}
+		<SiteFooter {info} />
 	</div>
 {:else}
 	{@render children()}

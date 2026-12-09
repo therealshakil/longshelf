@@ -1083,3 +1083,11 @@ Small finding: a book's accessible name can carry a decimal percent ("3.8%"); th
 - **Front page:** the count line and the Collection column note removed.
 - **Deployed** the public library (app 9dcf89f3, lookups 8072b66a, no migrations) and re-uploaded its catalogue: 441 updated, no files. The private library isn't deployed yet; until then and its next upload, its book pages still say English.
 - **About page:** research and a rewrite draft in `docs/showcase/about-draft.md`, waiting on the owner.
+
+## 2026-12-09: About page and site footer built (owner locked the mock)
+
+- **About:** the approved copy and layout from `design-mocks/about.html`. The figures (books, writers, languages) are counted from the catalogue; the years stay as written. Only the seven writers and the two relatives link out.
+- **Writer links by name:** the page finds each writer's page by their Calibre name when it loads, not by Calibre's author number, so merging or re-adding an author can't point a link at the wrong writer. A name that isn't found shows as plain text. After renaming one of those seven writers in Calibre, update `NAMED_WRITERS` in `routes/about/+page.ts`.
+- **Footer:** `SiteFooter.svelte`, on every framed page of both libraries, not in the reader. Public: the Longshelf credit with a way to run one, Library · About · Privacy · Source code, and a public-domain line. Private: the credit, Storage and Source code (there's no settings index page, so the mock's Settings link was left out).
+- **Checked:** a local public build with the live catalogue copied in, at 1280 light and 390 dark: real figures, every writer link resolves, axe finds nothing, no sideways scroll. Unit tests, typecheck, lint and 61 e2e tests pass. The live public database was briefly unavailable while it was exported for this check (`wrangler d1 export`).
+- **Not deployed yet.**
