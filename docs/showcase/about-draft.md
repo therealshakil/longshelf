@@ -1,6 +1,6 @@
 # About page: rewrite draft
 
-**Status:** draft for the owner's review, 2026-12-09.
+**Status:** approved by the owner, 2026-12-09.
 The live page (`apps/web/src/routes/about/+page.svelte`) is unchanged until the wording is approved.
 
 ## Why
@@ -56,7 +56,7 @@ Africa's one book is Sol Plaatje's.
 >
 > Africa has one book so far: Sol Plaatje's *Native Life in South Africa*, from 1916.
 > Few books by African writers from before 1931 have free editions yet.
-> I'm still looking.
+> More will be added as they're found.
 >
 > **Why it's free**
 >
@@ -73,12 +73,12 @@ Africa's one book is Sol Plaatje's.
 >
 > - [Standard Ebooks](https://standardebooks.org): volunteers who proofread and typeset public-domain books with care, then give their work away.
 > - [Project Gutenberg](https://www.gutenberg.org): the oldest of them, since 1971, with volunteer editions in dozens of languages.
-> - [Documenting the American South](https://docsouth.unc.edu): texts from the University of North Carolina at Chapel Hill, under CC BY 4.0. I made the ebooks from their texts.
+> - [Documenting the American South](https://docsouth.unc.edu): texts from the University of North Carolina at Chapel Hill, under CC BY 4.0. The ebooks here were made from those texts.
 >
 > **If a book shouldn't be here**
 >
-> If you hold the rights to a book here, or think one shouldn't be here, write to me with its title and why.
-> I'll look into it and write back.
+> If you hold the rights to a book here, or think one shouldn't be here, write in with its title and why.
+> You’ll get a reply.
 >
 > **Your privacy**
 >
@@ -86,10 +86,10 @@ Africa's one book is Sol Plaatje's.
 > Your place in a book stays in this browser and isn't sent anywhere.
 > Cloudflare, which hosts the site, keeps its usual request logs.
 >
-> *I built this on [Longshelf](https://github.com/therealshakil/longshelf), an open-source reader for Calibre libraries.*
+> *This library runs on [Longshelf](https://github.com/therealshakil/longshelf), an open-source reader for Calibre libraries.*
 
-## Open question
+## Decided
 
-Who's speaking?
-The draft uses "I", unnamed, because one person runs the library and that's the plainest fix for nobody speaking.
-"We" or no speaker at all would also work, but would bring back some of the institutional tone.
+- **No speaker** (owner, 2026-12-09): the copy avoids "I" and "we". The specific details carry the voice.
+- **Links** (owner, 2026-12-09): only the writers and the two relatives the copy mentions link out. Everything else is plain text; the footer carries the site links.
+- **Layout:** one column, the library's figures first in place of the opening sentence. Mock: `design-mocks/about.html`.
