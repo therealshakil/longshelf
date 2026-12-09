@@ -1067,3 +1067,11 @@ A cover counts as generated only when the EPUB names it "<ebook number>-cover.pn
 calibredb can set a cover but not remove one, so `apps/web/scripts/showcase-covers.ts` removes them through Calibre's own library API (calibre-debug); the owner agreed to that reading of principle 2.
 Rerun it after adding Gutenberg books. Copies of the removed covers: `~/.local/share/longshelf/showcase-research/covers-removed/`; database backup beside it.
 In its time's finish review (T078) also landed: names bold whether linked or not, initials kept with names, hanging opening quotes, a focus ring fitted to the summary.
+
+## 2026-12-09: Public front page checked live (spec 011 T011)
+
+Checked on `diaspora.longshelf.org` rather than a seeded local build, since the public library went live with the shelf on 8 Dec (T017).
+The line, "441 books by 122 writers", the About link and Collections first all show as built.
+After two books were opened in a fresh browser, Continue reading showed both, with covers, a thin progress line and "Kept on this device."
+At 390 and 1280, light and dark: axe finds nothing on the shelf, nothing scrolls sideways, and the page logged no errors.
+Small finding: a book's accessible name can carry a decimal percent ("3.8%"); the e2e pattern `\d+%$` still matches it.

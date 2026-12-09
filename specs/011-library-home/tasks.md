@@ -22,7 +22,7 @@ The plan is small enough to live here: one route moves, a few components change,
 - [X] T008 Writers tab: portraits or initials, grouped by surname, ShelfRail.
 - [X] T009 Header: no Home, "Search"; SyncStatus icon, tooltip, 7-day rule, on both libraries.
 - [X] T010 Quieter statuses and group headings.
-- [ ] T011 Public front page: line, count, About link, Continuing. Built; still to view on a seeded public build before the public deploy.
+- [X] T011 Public front page: line, count, About link, Continuing. Checked live on the public library, 2026-12-09 (JOURNAL).
 - [X] T012 Remove CurrentBook, LedgerRow, WritersRow, LetterRail and their catalogue pages.
 - [X] T013 e2e (57 pass, 2026-12-05): replace `home.spec.ts`, update `library.spec.ts` and any test that opens `/library` or the old tabs; axe at 390 and 1440 in both themes.
 - [X] T014 Docs: DR-0016, DR-0002 and DR-0003 notes, DESIGN.md (the Book Leads Rule), surface briefs, PLAN.md index, JOURNAL.
