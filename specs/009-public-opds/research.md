@@ -101,7 +101,7 @@ a day.
 
 **Decision.** A Vitest suite renders every page type from a small test catalogue, parses it with
 `@xmldom/xmldom` (already in the workspace, `packages/sync-cli`; added to `apps/web` dev
-dependencies only) and checks the OPDS 1.2 rules the clients depend on: namespaces, feed `id`,
+dependencies only, approved by the owner 2026-12-09) and checks the OPDS 1.2 rules the clients depend on: namespaces, feed `id`,
 `title`, `updated`, link relations and types, and each entry's acquisition links (SC-003). A full
 schema check against the OPDS RELAX NG schema ([opds-spec][os1]) runs on demand
 (`pnpm --filter web test:opds`), with `xmllint --relaxng`, never in build, push or deploy (owner:

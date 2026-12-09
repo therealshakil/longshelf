@@ -21,7 +21,7 @@ through an "OPDS feed" link in the public footer (R7).
 
 **Primary Dependencies**: existing stack; MiniSearch (already used, DR-0008). `@xmldom/xmldom`
 (already in the workspace) added to `apps/web` as a dev dependency for the feed tests only (R6);
-asked of the owner with this plan. `xmllint` (libxml2) for the on-demand schema check, not
+approved by the owner 2026-12-09. `xmllint` (libxml2) for the on-demand schema check, not
 installed by the project.
 
 **Storage**: D1 `book`, `book_file` and `catalog`, read only; the Workers Cache API for answers. No
@@ -63,7 +63,7 @@ libraries by settings.
 | XI. Honest by construction | Pass | Every entry names its source and licence; no tracking, no cookies. |
 
 Longshelf principles: few moving parts (no new service or table); Calibre stays the source of truth
-(read-only); device-agnostic (any OPDS app); one dev-only dependency, asked; TypeScript and plain SQL.
+(read-only); device-agnostic (any OPDS app); one dev-only dependency, approved by the owner 2026-12-09; TypeScript and plain SQL.
 
 Re-check after Phase 1: no violations. Risks to watch:
 - **CPU per page** (R1, R3): measured on the deployed public library before the rest is built. If
