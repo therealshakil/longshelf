@@ -42,6 +42,8 @@ Africa's one book is Sol Plaatje's.
 >
 > **What's here**
 >
+> A collection of works by authors from the African diaspora that are freely available in the public domain.
+>
 > Some of the writers you'd expect: Phillis Wheatley, Frederick Douglass, W. E. B. Du Bois.
 > Some you might not.
 > Alexander Pushkin's great-grandfather was taken from Africa as a boy and raised at the Russian court.
