@@ -1096,3 +1096,10 @@ Small finding: a book's accessible name can carry a decimal percent ("3.8%"); th
 
 Collection and genre shelves no longer say "Longshelf never changes it"; the AI-suggested genre note stays on the private library. The footer's public-domain line is gone.
 Deployed both libraries: public app fc34f7f4 (lookups 1fd1952f), private app bf8ac6c3 (lookups a77ced83); no migrations. Checked live on the Historical fiction shelf.
+
+## 2026-12-09: Spec 012 built on `012-search-autocomplete`, rich search autocomplete
+
+- **Design and lock:** interactive mock `design-mocks/search-autocomplete.html` approved and spec locked by the owner (2026-12-09): wide Raised Paper popover on desktop, full-screen search sheet on phones, Writers (portrait or initials plate, dates, book count) then Books (2:3 cover or blind-tooled leather initial, title, author, year, non-English language, reading progress, offline status, tag-only note), quiet below two characters.
+- **Built** in worktree `.claude/worktrees/search-autocomplete` (`012-search-autocomplete`): `lib/search/suggest.ts` (reusing MiniSearch and `createBookSearch`), `SearchCombobox.svelte` wired into `AppHeader.svelte`, and `/design/search-combobox`. Single `<input type="search" role="combobox">` promoted to a fixed sheet on phones so mobile keyboard focus never drops.
+- **Learning:** SvelteKit's `afterNavigate` also fires on initial hydration (`type: 'enter'`). Ignoring `'enter'` and picking up pre-hydration input in `onMount` keeps early keystrokes intact on slow loads.
+- **Checks:** unit tests (134 + 75 + 469), typecheck (0 errors), ESLint + Prettier on all changed files, Playwright e2e + axe in light and dark at 390 and 1280 px (`search-autocomplete`, `search`, `offline-mode`, `catalogue`), and live visual review of desktop, phone and catalogue captures.

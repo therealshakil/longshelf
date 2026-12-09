@@ -64,8 +64,8 @@ test('download, the Downloaded tab, and offline marking', async ({ page, context
 	).toBeVisible();
 
 	// Search runs on the device: the rest need a connection, and still open their page.
-	await page.getByRole('searchbox').first().fill('the');
-	await page.getByRole('searchbox').first().press('Enter');
+	await page.getByRole('combobox', { name: 'Search' }).first().fill('the');
+	await page.getByRole('combobox', { name: 'Search' }).first().press('Enter');
 	const results = page.getByRole('list', { name: 'Search results' });
 	await expect(results.getByText('Needs a connection').first()).toBeVisible();
 	await results.getByRole('link').filter({ hasText: 'Needs a connection' }).first().click();

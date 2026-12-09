@@ -6,12 +6,12 @@ const results = (page: import('@playwright/test').Page) =>
 
 test('the header search finds books, shows why, and opens one', async ({ page }) => {
 	await page.goto('/');
-	const box = page.getByRole('searchbox', { name: 'Search' });
+	const box = page.getByRole('combobox', { name: 'Search' });
 	await box.fill('war');
 	await box.press('Enter');
 	await expect(page).toHaveURL(/\/search\?q=war$/);
 	await expect(page.getByRole('heading', { name: 'Results for “war”', level: 1 })).toBeVisible();
-	await expect(page.getByRole('searchbox')).toHaveValue('war');
+	await expect(page.getByRole('combobox', { name: 'Search' })).toHaveValue('war');
 	const row = results(page).getByRole('link', { name: /War and Peace/ });
 	await expect(row).toContainText('Title matches');
 	await row.click();
