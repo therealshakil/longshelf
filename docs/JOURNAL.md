@@ -1091,3 +1091,8 @@ Small finding: a book's accessible name can carry a decimal percent ("3.8%"); th
 - **Footer:** `SiteFooter.svelte`, on every framed page of both libraries, not in the reader. Public: the Longshelf credit with a way to run one, Library · About · Privacy · Source code, and a public-domain line. Private: the credit, Storage and Source code (there's no settings index page, so the mock's Settings link was left out).
 - **Checked:** a local public build with the live catalogue copied in, at 1280 light and 390 dark: real figures, every writer link resolves, axe finds nothing, no sideways scroll. Unit tests, typecheck, lint and 61 e2e tests pass. The live public database was briefly unavailable while it was exported for this check (`wrangler d1 export`).
 - **Deployed** both libraries: public app 8acd483f (lookups 35797587), private app cb43c5f7 (lookups e481c4d8); no migrations, no re-upload. Checked live at 1280 light and 390 dark: figures right, links resolve, axe clean.
+
+## 2026-12-09: Shelf notes and footer fine print removed (owner)
+
+Collection and genre shelves no longer say "Longshelf never changes it"; the AI-suggested genre note stays on the private library. The footer's public-domain line is gone.
+Deployed both libraries: public app fc34f7f4 (lookups 1fd1952f), private app bf8ac6c3 (lookups a77ced83); no migrations. Checked live on the Historical fiction shelf.
