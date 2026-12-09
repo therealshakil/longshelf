@@ -1,0 +1,121 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Book page progress, quieter · Longshelf (design mock)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400..700&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Review sheet (2026-12-09): the book page's in-progress block, three quieter directions.
+   Tokens copied from apps/web/src/lib/styles/tokens.css. Cover is Standard Ebooks' (public domain). Not app code. */
+:root{--bg:oklch(0.976 0.003 106);--ink:oklch(0.214 0.002 68);--text:oklch(0.314 0.008 85);--muted:oklch(0.491 0.011 78);--border:oklch(0.894 0.008 91);--control:oklch(0.600 0.011 82);--accent:oklch(0.413 0.106 13);--accent-surface:oklch(0.934 0.012 17);--shadow-cover:0 1px 1px #0002,0 10px 18px -10px #0007}
+:root[data-theme=dark]{--bg:oklch(0.227 0.004 85);--ink:oklch(0.938 0.010 82);--text:oklch(0.874 0.013 82);--muted:oklch(0.708 0.016 81);--border:oklch(0.330 0.011 85);--control:oklch(0.564 0.015 82);--accent:oklch(0.759 0.087 11);--accent-surface:oklch(0.294 0.031 9);--shadow-cover:0 1px 2px #0006,0 10px 16px -10px #000c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--text);font:400 1rem/1.5 'Atkinson Hyperlegible Next',system-ui,sans-serif}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:.25rem}
+
+/* Review chrome (dashed): not product UI */
+.review{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px dashed var(--control);padding:.6rem clamp(1rem,4vw,3.5rem);display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;align-items:center;font-size:.8125rem;color:var(--muted)}
+.review fieldset{border:0;display:flex;gap:.25rem;align-items:center;flex-wrap:wrap}
+.review legend{float:left;margin-right:.4rem}
+.review label{padding:.3rem .6rem;border:1px dashed var(--control);border-radius:.4rem;cursor:pointer}
+.review label:has(:checked){background:var(--accent-surface);color:var(--ink);border-style:solid;font-weight:650}
+.review input{position:absolute;opacity:0}
+.review label:has(:focus-visible){outline:3px solid var(--accent);outline-offset:1px}
+.notes{max-width:80rem;margin:0 auto;padding:1rem clamp(1rem,4vw,3.5rem) 0;color:var(--muted);font-size:.9375rem}
+.notes p{max-width:46rem}.notes b{color:var(--ink);font-weight:650}
+.stage.phone{max-width:24.375rem;margin:1rem auto;border:1px dashed var(--control);border-radius:1rem;overflow:hidden}
+.stage.phone .wrap{padding:0 1rem 2rem}
+
+/* Page, as live */
+.wrap{max-width:80rem;margin:0 auto;padding:2rem clamp(1rem,4vw,3.5rem) 3rem}
+.top{display:grid;grid-template-columns:20rem minmax(0,1fr);gap:4rem;align-items:start}
+.stage.phone .top{grid-template-columns:1fr;gap:1.5rem}
+.cover{aspect-ratio:2/3;border-radius:.125rem;box-shadow:var(--shadow-cover);background:url(https://diaspora.longshelf.org/api/covers/fa512a1772af354bdd06625d6918e4aea7efc666c0b1d1e4990095287130de8c) center/cover}
+.stage.phone .cover{width:11rem}
+h1{font:600 clamp(2rem,4.5vw,3.5rem)/1.1 Literata,serif;color:var(--ink);letter-spacing:-.015em}
+.stage.phone h1{font-size:2.25rem}
+.by{margin-top:.5rem;font:400 1.375rem/1.3 Literata,serif}
+.pub{margin-top:.4rem;font-size:.9375rem;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1rem}
+.go{display:inline-flex;align-items:center;gap:.6rem;min-height:2.75rem;padding:.65rem 1.4rem;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:650;text-decoration:none}
+.go:hover{background:var(--accent)}
+.stage.phone .go{flex:1 1 100%;justify-content:center}
+.icon{display:inline-grid;place-items:center;width:2.75rem;height:2.75rem;border-radius:999px;color:var(--text)}
+.edition{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.75rem 2rem;margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border);font-size:.9375rem}
+.edition dt{color:var(--muted)}
+.bar{display:block;height:2px;background:var(--border);position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--accent)}
+
+/* Today */
+.now .meta{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.9375rem 2rem;align-items:baseline;border-top:1px solid var(--border);padding-top:1.5rem;margin:1.5rem 0;padding-bottom:1.5rem;border-bottom:1px solid var(--border)}
+.now dt{color:var(--muted);font-size:.9375rem}
+.now .pct b{color:var(--accent);font-size:1.375rem;margin-right:.5rem}
+.now .bar{height:3px;margin-top:.5rem;max-width:20rem}
+.stage.phone .now .meta{grid-template-columns:1fr;gap:.2rem}
+
+/* A: one line */
+.a .place{margin-top:1.75rem;font-size:.9375rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.a .place b{color:var(--ink);font-weight:650}
+.a .bar{max-width:20rem;margin:.6rem 0 1.5rem}
+
+/* B: in the button */
+.b .actions{margin-top:1.75rem}
+.b .go{position:relative;overflow:hidden}
+.b .go .pc{font-weight:400;opacity:.75;font-variant-numeric:tabular-nums}
+.b .where{margin-top:.6rem;font-size:.9375rem;color:var(--muted)}
+
+/* C: a sentence */
+.c .place{margin:1.75rem 0 1.25rem;max-width:34rem;font-size:1rem;color:var(--text);font-variant-numeric:tabular-nums}
+.c .place i{font-style:normal;color:var(--ink);font-weight:650}
+.kobo{color:var(--muted)}
+</style></head><body>
+<form class="review" aria-label="Review controls">
+ <fieldset><legend>Option</legend>
+  <label><input type="radio" name="opt" value="a" checked>A one line</label>
+  <label><input type="radio" name="opt" value="b">B in the button</label>
+  <label><input type="radio" name="opt" value="c">C a sentence</label>
+  <label><input type="radio" name="opt" value="now">Today</label></fieldset>
+ <fieldset><legend>Library</legend>
+  <label><input type="radio" name="lib" value="public" checked>Public</label>
+  <label><input type="radio" name="lib" value="own">Yours, Kobo elsewhere</label></fieldset>
+ <fieldset><legend>Width</legend>
+  <label><input type="radio" name="w" value="phone" checked>Phone</label>
+  <label><input type="radio" name="w" value="wide">Wide</label></fieldset>
+ <fieldset><legend>Theme</legend>
+  <label><input type="radio" name="th" value="light" checked>Light</label>
+  <label><input type="radio" name="th" value="dark">Dark</label></fieldset>
+</form>
+<div class="notes" id="notes"></div>
+<div class="stage phone" id="stage"><div class="wrap"><div class="top">
+ <div class="cover" role="img" aria-label="Cover of The Souls of Black Folk"></div>
+ <div class="main" id="main"></div>
+</div></div></div>
+<script>
+const NOTES = {
+	a: '<p><b>A, one line.</b> No labels and no rules: the chapter, a whole-number percentage and when, on one quiet line, with a thin line under it. Your Kobo, when it differs, joins the end of the line.</p>',
+	b: '<p><b>B, in the button.</b> The percentage moves into the button, "Continue reading · 10%", and the chapter sits under it as one muted line. No bar at all.</p>',
+	c: '<p><b>C, a sentence.</b> One plain sentence above the button: where you are and when. No bar, no labels.</p>',
+	now: '<p><b>Today,</b> for comparison: Progress and Last read as a labelled list between two rules, with a large percentage to one decimal place.</p>'
+};
+const S = { opt: 'a', lib: 'public', w: 'phone', th: 'light' };
+const P = 10, CH = 'II: Of the Dawn of Freedom', WHEN = 'today', KOBO = 'Kobo is at 14%';
+const head = `<h1>The Souls of Black Folk</h1><p class="by">by <a href="#">W. E. B. Du Bois</a></p><p class="pub">First published 1903 · English · EPUB, KEPUB</p>`;
+const btns = (label) => `<div class="actions"><a class="go" href="#">${label} →</a><span class="icon" aria-hidden="true">⤓</span><span class="icon" aria-hidden="true">···</span></div>`;
+const edition = `<dl class="edition"><dt>Edition</dt><dd><a href="#">Standard Ebooks ↗</a></dd><dt>Licence</dt><dd>Public domain in the US.</dd></dl>`;
+const bar = `<span class="bar" aria-hidden="true"><i style="width:${P}%"></i></span>`;
+function render() {
+	document.documentElement.dataset.theme = S.th;
+	document.getElementById('stage').className = 'stage ' + S.w;
+	document.getElementById('notes').innerHTML = NOTES[S.opt];
+	const own = S.lib === 'own';
+	const m = document.getElementById('main');
+	m.className = 'main ' + S.opt;
+	let body;
+	if (S.opt === 'a') body = `<p class="place"><b>${P}%</b> · ${CH} · ${WHEN}${own ? ` · <span class="kobo">${KOBO}</span>` : ''}</p>${bar}${btns('Continue reading')}`;
+	else if (S.opt === 'b') body = `<div class="actions"><a class="go" href="#">Continue reading <span class="pc">· ${P}%</span> →</a><span class="icon" aria-hidden="true">⤓</span><span class="icon" aria-hidden="true">···</span></div><p class="where">${CH}${own ? ` · ${KOBO}` : ''}</p>`;
+	else if (S.opt === 'c') body = `<p class="place">You’re <i>${P}%</i> in, at ${CH}, last read ${WHEN}.${own ? ` <span class="kobo">${KOBO}.</span>` : ''}</p>${btns('Continue reading')}`;
+	else body = `<dl class="meta"><dt>Progress</dt><dd class="pct"><b>10.4%</b>${CH}${bar.replace('class="bar"', 'class="bar" style="max-width:20rem"')}</dd>${own ? `<dt>Elsewhere</dt><dd>${KOBO}</dd>` : ''}<dt>Last read</dt><dd>Today, 11:46, on this device</dd></dl>${btns('Continue reading')}`;
+	m.innerHTML = head + body + (S.lib === 'public' ? edition : '');
+}
+document.querySelector('.review').addEventListener('change', (e) => { S[e.target.name] = e.target.value; render(); });
+render();
+</script></body></html>
