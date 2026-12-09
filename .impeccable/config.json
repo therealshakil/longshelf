@@ -11,6 +11,15 @@
         ],
         "createdAt": "2026-11-28T16:28:14.462Z",
         "reason": "Claude triage 2026-11-28: dashed review frames and the cover stand-in have visible inset at 390px and 1280px in the captures; review chrome, not app UI"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "design-mocks/continuing.html"
+        ],
+        "createdAt": "2026-12-08T17:24:53.197Z",
+        "reason": "Claude: the flagged element is the mock's dashed phone frame (review chrome, not product UI); its content is inset 1rem"
       }
     ]
   }
