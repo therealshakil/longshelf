@@ -51,13 +51,11 @@
 		</nav>
 	</div>
 	<BookGrid books={s.books} statuses={data.statuses} />
-	<p class="note">
-		{s.kind === 'collection'
-			? 'A collection from Calibre’s Collection column. Longshelf never changes it.'
-			: s.suggested === undefined
-				? 'A genre from Calibre’s Genres column. Longshelf never changes it.'
-				: 'Genres are suggested by AI and stay in Longshelf until you promote them to Calibre.'}
-	</p>
+	{#if s.kind === 'genre' && s.suggested !== undefined}
+		<p class="note">
+			Genres are suggested by AI and stay in Longshelf until you promote them to Calibre.
+		</p>
+	{/if}
 </main>
 
 <style>

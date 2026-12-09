@@ -8,7 +8,7 @@ export const meta: CatalogueMeta = {
 	kind: 'component',
 	order: 475,
 	rationale:
-		'One sentence that credits Longshelf and says how to run one, then one row of plain links. A public library adds a line on the public domain; the private one shows the credit, Storage and the source code. Not shown in the reader.',
+		'One sentence that credits Longshelf and says how to run one, then one row of plain links. The private one shows the credit, Storage and the source code. Not shown in the reader.',
 	sources: [S.approvedMocks, S.wcag22],
 	checks: checks({
 		I: ['pass', 'Nothing moves; it sits at the end of the page.'],

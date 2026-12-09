@@ -29,10 +29,6 @@
 			<a href="{resolve('/about')}#privacy">Privacy</a>
 			<a href={REPO} rel="noopener">Source code</a>
 		</nav>
-		<p class="fine">
-			Every book here is in the public domain in the US. Descriptions and portraits credit their
-			sources on each page.
-		</p>
 	{:else}
 		<p class="credit">
 			<a href={REPO} rel="noopener">Longshelf</a>, an open-source reader for
@@ -89,11 +85,6 @@
 		color: var(--r-ink);
 		text-decoration: underline;
 		text-underline-offset: 0.2em;
-	}
-	.fine {
-		grid-column: 1 / -1;
-		font-size: 0.875rem;
-		color: var(--r-text-muted);
 	}
 	@media (max-width: 40rem) {
 		.foot {
