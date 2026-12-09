@@ -4,7 +4,7 @@
 
 **Created**: 2026-11-29
 
-**Status**: Draft. Reviewed 2026-12-09 against what has shipped since; still public libraries only, with no sign-in (owner, 2026-12-09)
+**Status**: Locked (owner, 2026-12-09), after a review against what shipped since 2026-11-29: public libraries only, no sign-in, and the feed found through a footer link
 
 **Input**: User description: "Spec 009 (drafted as 008, renumbered when author details merged as
 007), public OPDS catalogue. Builds on spec 008 (public showcase, diaspora.longshelf.org, DR-0015).
@@ -17,7 +17,7 @@ spec must not open any route on the private library. OPDS 1.2 Atom first, with s
 author, genre and collection, newest, covers, download links per format, pagination. Cached hard so
 reading-app traffic stays inside the free allowance. Read-only. Not now: OPDS 2.0, OAuth, URL tokens,
 kosync, private feed. Source credit must appear in each entry where required. A way for visitors to
-find the feed address from the library's About page."
+find the feed address from the library's About page." Revised 2026-12-09 (owner): a footer link instead.
 
 ## Where we start
 
@@ -83,19 +83,21 @@ genre or collection, and by searching for its title.
 
 ### User Story 3 - A visitor finds the feed address (Priority: P2)
 
-A visitor on the library's website wants to read in their own app. The About page gives the feed
-address, a button to copy it, and a short note on which apps can use it.
+A visitor on the library's website wants to read in their own app. The footer, on every page,
+has an "OPDS feed" link beside About and Privacy. Its address is the feed's, so the visitor can copy
+it into their reading app (owner, 2026-12-09: a footer link, not a block on the About page).
 
 **Why this priority**: Without it, only people who already know OPDS find the feed. It is small,
 and the feed works without it.
 
-**Independent Test**: From the library's home page, reach the About page, copy the feed address,
-and paste it into a reading app.
+**Independent Test**: From any page of the library, copy the footer's feed link and paste it into a
+reading app.
 
 **Acceptance Scenarios**:
 
-1. **Given** the About page, **When** the visitor looks for reading-app access, **Then** they find
-   the feed address, a copy button and the names of a few apps that work with it.
+1. **Given** any page of a public library, **When** the visitor looks at the footer, **Then** they
+   find an "OPDS feed" link whose address is the feed's.
+2. **Given** the private library, **When** anyone looks at its footer, **Then** there is no feed link.
 
 ---
 
@@ -176,9 +178,9 @@ its own name, description and books, and neither shows the other's.
   MUST be updated to include the feed before it goes public.
 - **FR-014**: When an allowance runs out, the feed MUST stop answering with a short, plain message
   rather than run up a bill (spec 008 FR-017).
-- **FR-015**: The About page of each public library MUST show the feed address with a copy button and
-  a short note naming apps that work with it. The new block is shown as a mock for the owner's
-  approval before it's built, within the About page and footer locked on 2026-12-09 (`design-mocks/about.html`).
+- **FR-015**: The footer of each public library (`SiteFooter.svelte`) MUST carry an "OPDS feed" link
+  in its row of links, whose address is the feed's. The private library's footer MUST NOT. A preview
+  of the footer with the link is shown to the owner before it's built.
 - **FR-016**: An automated test MUST check the feed against the OPDS 1.2 rules, open a book and
   download a file through it, and confirm the private library has no feed.
 
