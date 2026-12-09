@@ -1,6 +1,6 @@
 <!--
 	The top of a book page (approved mock design-mocks/book.html): large cover; title, author link
-	and publication line; where you are on each device; then the actions. Continue reading is the
+	and publication line; where you are, as one thin line (a grey tick for the other device); then the actions. Continue reading is the
 	one primary action. Beside it, a quiet round Download (spec 006, DownloadButton), whose own menu
 	removes a download; the More menu holds rarer actions.
 	On a public library, an Edition table follows: where the book came from, its licence and any
@@ -14,12 +14,7 @@
 	import Cover from '#lib/components/Cover.svelte';
 	import Ellipsis from '@lucide/svelte/icons/ellipsis';
 	import { READABLE_FORMATS, sourceInfo, type BookWithPositions } from '@longshelf/shared/library';
-	import {
-		deviceName,
-		lastReadLabel,
-		publicationLine,
-		splitPositions
-	} from '#lib/library/format.ts';
+	import { deviceName, publicationLine, splitPositions } from '#lib/library/format.ts';
 
 	let {
 		item,
@@ -38,6 +33,15 @@
 	const book = $derived(item.book);
 	const pos = $derived(splitPositions(item.positions));
 	const author = $derived(book.authors[0]);
+	/** One line for where you are (design-mocks/book-progress.html, option D): the number and
+	 * chapter live in the reader. The other device is a grey tick when 2 or more points apart. */
+	const place = $derived.by(() => {
+		if (!pos.here) return null;
+		const p = Math.round(pos.here.percent);
+		const tick = pos.other && Math.abs(pos.other.percent - p) >= 2 ? pos.other : null;
+		const name = `${p}% read${tick ? `; ${deviceName(tick)} at ${Math.round(tick.percent)}%` : ''}`;
+		return { p, tick, name };
+	});
 	/** Spec 003 US2 scenario 4: no EPUB or KEPUB means no Read action, and a plain reason. */
 	const readable = $derived(book.formats.some((f) => READABLE_FORMATS.includes(f)));
 	let menuOpen = $state(false);
@@ -56,20 +60,11 @@
 				>{:else}Unknown author{/if}{#if book.subtitle}&nbsp;· <span>{book.subtitle}</span>{/if}
 		</p>
 		<p class="pub">{publicationLine(book)}</p>
-		{#if pos.here}
-			<dl class="meta">
-				<dt>Progress</dt>
-				<dd class="pct">
-					<b>{pos.here.percent}%</b>{pos.here.chapterLabel}
-					<span class="bar" aria-hidden="true"><i style:width="{pos.here.percent}%"></i></span>
-				</dd>
-				{#if pos.other}
-					<dt>Elsewhere</dt>
-					<dd>{deviceName(pos.other)} is at {pos.other.percent}%</dd>
-				{/if}
-				<dt>Last read</dt>
-				<dd>{lastReadLabel(pos.here.readAt)}, on this device</dd>
-			</dl>
+		{#if place}
+			<div class="bar" role="img" aria-label={place.name}>
+				<i style:width="{place.p}%"></i>{#if place.tick}<u style:left="{place.tick.percent}%"
+					></u>{/if}
+			</div>
 		{/if}
 		<div class="actions">
 			{#if readable}
@@ -173,16 +168,6 @@
 		color: var(--r-text-muted);
 		margin: 0.5rem 0 1.5rem;
 	}
-	.meta {
-		display: grid;
-		grid-template-columns: max-content minmax(0, 1fr);
-		gap: 0.9375rem 2rem;
-		align-items: baseline;
-		border-top: 1px solid var(--r-border);
-		padding-top: 1.5rem;
-		margin: 0 0 1.75rem;
-		font-size: var(--r-text-sm);
-	}
 	dt {
 		color: var(--r-text-muted);
 		font-size: var(--r-text-xs);
@@ -191,22 +176,24 @@
 		margin: 0;
 		font-variant-numeric: tabular-nums;
 	}
-	.pct b {
-		color: var(--r-accent);
-		font-size: var(--r-text-lg);
-		margin-right: 0.5rem;
-	}
 	.bar {
-		display: block;
-		height: 0.1875rem;
-		background: var(--r-border);
-		margin-top: 0.5rem;
+		position: relative;
+		height: 0.125rem;
 		max-width: 20rem;
+		margin: 0 0 1.75rem;
+		background: var(--r-border);
 	}
 	.bar i {
 		display: block;
 		height: 100%;
 		background: var(--r-accent);
+	}
+	.bar u {
+		position: absolute;
+		top: -0.25rem;
+		width: 1px;
+		height: 0.625rem;
+		background: var(--r-control);
 	}
 	.actions {
 		display: flex;
@@ -321,10 +308,6 @@
 		}
 		.title {
 			font-size: 1.875rem;
-		}
-		.meta {
-			grid-template-columns: minmax(0, 1fr);
-			gap: 0.2rem;
 		}
 		dd {
 			margin-bottom: 0.5rem;

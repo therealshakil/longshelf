@@ -1,16 +1,5 @@
 import { VOICE_KINDS, type ReadingPosition, type Voice } from '@longshelf/shared/library';
 
-/** Plain-words relative time for "Last read": "Yesterday, 22:40", "12 days ago". */
-export function lastReadLabel(iso: string, now = new Date()): string {
-	const d = new Date(iso);
-	const days = Math.floor((startOfDay(now) - startOfDay(d)) / 86_400_000);
-	const time = d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
-	if (days <= 0) return `Today, ${time}`;
-	if (days === 1) return `Yesterday, ${time}`;
-	if (days < 7) return d.toLocaleDateString('en-GB', { weekday: 'long' }) + `, ${time}`;
-	return `${days} days ago`;
-}
-
 /** Whole days since a position was last read on this device. */
 export function daysAway(iso: string, now = new Date()): number {
 	return Math.floor((startOfDay(now) - startOfDay(new Date(iso))) / 86_400_000);
