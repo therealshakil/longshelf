@@ -85,11 +85,9 @@ Africa's one book is Sol Plaatje's.
 > No account, no cookies.
 > Your place in a book stays in this browser and isn't sent anywhere.
 > Cloudflare, which hosts the site, keeps its usual request logs.
->
-> *This library runs on [Longshelf](https://github.com/therealshakil/longshelf), an open-source reader for Calibre libraries.*
 
 ## Decided
 
 - **No speaker** (owner, 2026-12-09): the copy avoids "I" and "we". The specific details carry the voice.
-- **Links** (owner, 2026-12-09): only the writers, the two relatives the copy mentions, and Longshelf and Calibre in the closing line link out. Everything else is plain text; the footer carries the site links.
+- **Links** (owner, 2026-12-09): only the writers and the two relatives the copy mentions link out. Everything else is plain text; the footer carries the site links and the Longshelf credit, so the page body has no closing Longshelf line.
 - **Layout:** one column, the library's figures first in place of the opening sentence. Mock: `design-mocks/about.html`.
