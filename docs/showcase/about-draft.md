@@ -91,5 +91,5 @@ Africa's one book is Sol Plaatje's.
 ## Decided
 
 - **No speaker** (owner, 2026-12-09): the copy avoids "I" and "we". The specific details carry the voice.
-- **Links** (owner, 2026-12-09): only the writers and the two relatives the copy mentions link out. Everything else is plain text; the footer carries the site links.
+- **Links** (owner, 2026-12-09): only the writers, the two relatives the copy mentions, and Longshelf and Calibre in the closing line link out. Everything else is plain text; the footer carries the site links.
 - **Layout:** one column, the library's figures first in place of the opening sentence. Mock: `design-mocks/about.html`.
