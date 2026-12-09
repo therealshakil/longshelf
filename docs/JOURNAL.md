@@ -1075,3 +1075,11 @@ The line, "441 books by 122 writers", the About link and Collections first all s
 After two books were opened in a fresh browser, Continue reading showed both, with covers, a thin progress line and "Kept on this device."
 At 390 and 1280, light and dark: axe finds nothing on the shelf, nothing scrolls sideways, and the page logged no errors.
 Small finding: a book's accessible name can carry a decimal percent ("3.8%"); the e2e pattern `\d+%$` still matches it.
+
+## 2026-12-09: Owner's review of the public library, live
+
+- **Language:** book pages said English for every book; the word was fixed in `publicationLine`. The uploader now reads Calibre's first language (`Book.language`) and the page names it; with none, it says nothing. Monte-Criston kreivi now reads Finnish.
+- **Book page:** "Description from Calibre" removed; a short closing credit ("Adapted from Wikipedia, CC BY-SA 4.0.", 87 books) is set as the fine print. Calibre genres open their shelf. On phones, Download and More sit beside the read button.
+- **Front page:** the count line and the Collection column note removed.
+- **Deployed** the public library (app 9dcf89f3, lookups 8072b66a, no migrations) and re-uploaded its catalogue: 441 updated, no files. The private library isn't deployed yet; until then and its next upload, its book pages still say English.
+- **About page:** research and a rewrite draft in `docs/showcase/about-draft.md`, waiting on the owner.
