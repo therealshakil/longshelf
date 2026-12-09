@@ -67,12 +67,30 @@ h1{font:600 clamp(2rem,4.5vw,3.5rem)/1.1 Literata,serif;color:var(--ink);letter-
 .c .place{margin:1.75rem 0 1.25rem;max-width:34rem;font-size:1rem;color:var(--text);font-variant-numeric:tabular-nums}
 .c .place i{font-style:normal;color:var(--ink);font-weight:650}
 .kobo{color:var(--muted)}
+.tick{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--control)}
+/* D: bar only */
+.d .bar{max-width:20rem;margin:1.75rem 0 1.5rem}
+/* E: bar and number */
+.e .row{display:flex;align-items:center;gap:.75rem;max-width:20rem;margin:1.75rem 0 1.5rem;font-size:.875rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.e .row .bar{flex:1}
+/* F: under the button */
+.f .actions{margin-top:1.75rem}
+.f .goWrap{display:inline-flex;flex-direction:column;gap:.5rem}
+.stage.phone .f .goWrap{flex:1 1 100%}
+.f .goWrap .bar{margin:0 1.4rem}
+/* G: on the cover */
+.coverWrap{position:relative}
+.coverWrap .bar{position:absolute;left:0;right:0;bottom:-.6rem}.coverWrap .bar[hidden]{display:none}
+.stage.phone .coverWrap{width:11rem}
+.g .actions{margin-top:1.75rem}
 </style></head><body>
 <form class="review" aria-label="Review controls">
  <fieldset><legend>Option</legend>
-  <label><input type="radio" name="opt" value="a" checked>A one line</label>
-  <label><input type="radio" name="opt" value="b">B in the button</label>
-  <label><input type="radio" name="opt" value="c">C a sentence</label>
+  <label><input type="radio" name="opt" value="d" checked>D bar only</label>
+  <label><input type="radio" name="opt" value="e">E bar and number</label>
+  <label><input type="radio" name="opt" value="f">F under the button</label>
+  <label><input type="radio" name="opt" value="g">G on the cover</label>
+  <label><input type="radio" name="opt" value="a">A one line</label>
   <label><input type="radio" name="opt" value="now">Today</label></fieldset>
  <fieldset><legend>Library</legend>
   <label><input type="radio" name="lib" value="public" checked>Public</label>
@@ -86,22 +104,27 @@ h1{font:600 clamp(2rem,4.5vw,3.5rem)/1.1 Literata,serif;color:var(--ink);letter-
 </form>
 <div class="notes" id="notes"></div>
 <div class="stage phone" id="stage"><div class="wrap"><div class="top">
- <div class="cover" role="img" aria-label="Cover of The Souls of Black Folk"></div>
+ <div class="coverWrap"><div class="cover" role="img" aria-label="Cover of The Souls of Black Folk"></div><span class="bar" id="cbar" aria-hidden="true" hidden></span></div>
  <div class="main" id="main"></div>
 </div></div></div>
 <script>
 const NOTES = {
+	d: '<p><b>D, bar only.</b> One thin line where the progress block was, and nothing else. The number and chapter live in the reader; screen readers hear "10% read". Your Kobo, when it differs, is a small grey tick on the line, as on the Library page.</p>',
+	e: '<p><b>E, bar and number.</b> The same line with a quiet whole-number percentage at its end. No chapter, no date.</p>',
+	f: '<p><b>F, under the button.</b> No line of its own: the bar sits just under Continue reading, as wide as the button, so progress and the way back in read as one thing.</p>',
+	g: '<p><b>G, on the cover.</b> The line runs along the foot of the cover, like a ribbon marker, and the text column is title, author and actions only.</p>',
 	a: '<p><b>A, one line.</b> No labels and no rules: the chapter, a whole-number percentage and when, on one quiet line, with a thin line under it. Your Kobo, when it differs, joins the end of the line.</p>',
 	b: '<p><b>B, in the button.</b> The percentage moves into the button, "Continue reading · 10%", and the chapter sits under it as one muted line. No bar at all.</p>',
 	c: '<p><b>C, a sentence.</b> One plain sentence above the button: where you are and when. No bar, no labels.</p>',
 	now: '<p><b>Today,</b> for comparison: Progress and Last read as a labelled list between two rules, with a large percentage to one decimal place.</p>'
 };
-const S = { opt: 'a', lib: 'public', w: 'phone', th: 'light' };
+const S = { opt: 'd', lib: 'public', w: 'phone', th: 'light' };
 const P = 10, CH = 'II: Of the Dawn of Freedom', WHEN = 'today', KOBO = 'Kobo is at 14%';
 const head = `<h1>The Souls of Black Folk</h1><p class="by">by <a href="#">W. E. B. Du Bois</a></p><p class="pub">First published 1903 · English · EPUB, KEPUB</p>`;
 const btns = (label) => `<div class="actions"><a class="go" href="#">${label} →</a><span class="icon" aria-hidden="true">⤓</span><span class="icon" aria-hidden="true">···</span></div>`;
 const edition = `<dl class="edition"><dt>Edition</dt><dd><a href="#">Standard Ebooks ↗</a></dd><dt>Licence</dt><dd>Public domain in the US.</dd></dl>`;
 const bar = `<span class="bar" aria-hidden="true"><i style="width:${P}%"></i></span>`;
+const tbar = (own) => `<span class="bar" role="img" aria-label="${P}% read${own ? '; Kobo at 14%' : ''}"><i style="width:${P}%"></i>${own ? '<b class="tick" style="left:14%"></b>' : ''}</span>`;
 function render() {
 	document.documentElement.dataset.theme = S.th;
 	document.getElementById('stage').className = 'stage ' + S.w;
@@ -110,7 +133,14 @@ function render() {
 	const m = document.getElementById('main');
 	m.className = 'main ' + S.opt;
 	let body;
-	if (S.opt === 'a') body = `<p class="place"><b>${P}%</b> · ${CH} · ${WHEN}${own ? ` · <span class="kobo">${KOBO}</span>` : ''}</p>${bar}${btns('Continue reading')}`;
+	const cb = document.getElementById('cbar');
+	cb.hidden = S.opt !== 'g';
+	if (S.opt === 'g') cb.outerHTML = tbar(own).replace('class="bar"', 'class="bar" id="cbar"');
+	if (S.opt === 'd') body = tbar(own) + btns('Continue reading');
+	else if (S.opt === 'e') body = `<div class="row">${tbar(own)}<span>${P}%</span></div>${btns('Continue reading')}`;
+	else if (S.opt === 'f') body = `<div class="actions"><span class="goWrap"><a class="go" href="#">Continue reading →</a>${tbar(own)}</span><span class="icon" aria-hidden="true">⤓</span><span class="icon" aria-hidden="true">···</span></div>`;
+	else if (S.opt === 'g') body = btns('Continue reading');
+	else if (S.opt === 'a') body = `<p class="place"><b>${P}%</b> · ${CH} · ${WHEN}${own ? ` · <span class="kobo">${KOBO}</span>` : ''}</p>${bar}${btns('Continue reading')}`;
 	else if (S.opt === 'b') body = `<div class="actions"><a class="go" href="#">Continue reading <span class="pc">· ${P}%</span> →</a><span class="icon" aria-hidden="true">⤓</span><span class="icon" aria-hidden="true">···</span></div><p class="where">${CH}${own ? ` · ${KOBO}` : ''}</p>`;
 	else if (S.opt === 'c') body = `<p class="place">You’re <i>${P}%</i> in, at ${CH}, last read ${WHEN}.${own ? ` <span class="kobo">${KOBO}.</span>` : ''}</p>${btns('Continue reading')}`;
 	else body = `<dl class="meta"><dt>Progress</dt><dd class="pct"><b>10.4%</b>${CH}${bar.replace('class="bar"', 'class="bar" style="max-width:20rem"')}</dd>${own ? `<dt>Elsewhere</dt><dd>${KOBO}</dd>` : ''}<dt>Last read</dt><dd>Today, 11:46, on this device</dd></dl>${btns('Continue reading')}`;
