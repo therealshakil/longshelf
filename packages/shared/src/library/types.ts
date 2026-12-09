@@ -73,6 +73,8 @@ export const BookSchema = z.object({
 	formats: z.array(z.string()),
 	addedAt: z.iso.date(),
 	pubYear: z.string().optional(),
+	/** The book's first language in Calibre, as Calibre keeps it (ISO 639-2, e.g. "fin"). */
+	language: z.string().optional(),
 	publisher: z.string().optional(),
 	/** Calibre's title sort, e.g. "Tale of Two Cities, A". */
 	sort: z.string().optional(),

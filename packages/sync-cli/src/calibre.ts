@@ -152,6 +152,12 @@ export function readCalibreSnapshot(
 			all(`SELECT l.book, s.name FROM books_series_link l JOIN series s ON s.id = l.series`),
 			(r) => String(r.name)
 		);
+		// Highest item_order first, so the book's first language is the one kept.
+		const languages = single(
+			all(`SELECT l.book, g.lang_code FROM books_languages_link l
+				JOIN languages g ON g.id = l.lang_code ORDER BY l.book, l.item_order DESC`),
+			(r) => String(r.lang_code)
+		);
 		const isbns = new Map<number, string>();
 		for (const r of all(`SELECT book, val FROM identifiers WHERE type = 'isbn' ORDER BY id`)) {
 			const isbn = isbn13(String(r.val ?? ''));
@@ -274,6 +280,7 @@ export function readCalibreSnapshot(
 				addedAt: String(r.timestamp).slice(0, 10),
 				pubYear: yearOf(r.pubdate === null ? null : String(r.pubdate)),
 				firstYear: firstYears.has(id) ? String(firstYears.get(id)) : undefined,
+				language: languages.get(id),
 				publisher: publishers.get(id),
 				sort: r.sort && r.sort !== r.title ? String(r.sort) : undefined,
 				rating: ratingOf(ratings.get(id)),

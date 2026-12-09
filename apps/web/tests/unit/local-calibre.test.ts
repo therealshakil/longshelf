@@ -39,6 +39,8 @@ beforeAll(() => {
 		CREATE TABLE series (id INTEGER PRIMARY KEY, name TEXT);
 		CREATE TABLE books_series_link (id INTEGER PRIMARY KEY, book INTEGER, series INTEGER);
 		CREATE TABLE custom_columns (id INTEGER PRIMARY KEY, label TEXT, datatype TEXT, is_multiple INTEGER);
+		CREATE TABLE languages (id INTEGER PRIMARY KEY, lang_code TEXT);
+		CREATE TABLE books_languages_link (id INTEGER PRIMARY KEY, book INTEGER, lang_code INTEGER, item_order INTEGER);
 		CREATE TABLE custom_column_1 (id INTEGER PRIMARY KEY, value TEXT);
 		CREATE TABLE books_custom_column_1_link (id INTEGER PRIMARY KEY, book INTEGER, value INTEGER);
 		INSERT INTO books VALUES

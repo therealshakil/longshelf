@@ -241,6 +241,7 @@ export function createSampleLibrary(opts: SampleOptions = {}): LibrarySource {
 		// Spread "date added" back from today: newest first in the source order.
 		addedAt: isoDate(new Date(now.getTime() - (Math.floor(i / 2) + 1) * DAY)),
 		pubYear: PUB_YEARS[b.slug],
+		language: 'eng',
 		publisher: 'Standard Ebooks'
 	}));
 	const byId = new Map(books.map((b) => [b.id, b]));

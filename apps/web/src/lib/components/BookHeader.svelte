@@ -312,8 +312,13 @@
 		dd {
 			margin-bottom: 0.5rem;
 		}
+		/* One row on phones: the button takes the room, Download and More sit beside it. */
+		.actions {
+			flex-wrap: nowrap;
+			gap: 0.5rem;
+		}
 		.go {
-			flex: 1 1 100%;
+			flex: 1 1 auto;
 			justify-content: center;
 		}
 	}

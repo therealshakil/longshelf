@@ -34,6 +34,12 @@ describe('readCalibreSnapshot', () => {
 		expect(news.rating).toBeUndefined();
 	});
 
+	it('keeps the book’s first language, and none when Calibre has none', () => {
+		const { snapshot } = readCalibreSnapshot(root);
+		expect(snapshot.books[0].language).toBe('eng');
+		expect(snapshot.news[0].language).toBeUndefined();
+	});
+
 	it('lists every format with its path', () => {
 		const { files } = readCalibreSnapshot(root);
 		expect(files.byFormat.get(BOOK)).toEqual([

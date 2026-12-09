@@ -48,11 +48,13 @@ export function coverInitial(title: string): string {
 /**
  * The book page's publication line (spec 007 T027, approved 2026-11-28):
  * "First published 1813 · This edition 2003 · English · EPUB" when the work is older than the
- * edition, otherwise "Published 2003 · English · EPUB".
+ * edition, otherwise "Published 2003 · English · EPUB". The language is Calibre's; with none,
+ * the line leaves it out rather than guess.
  */
 export function publicationLine(book: {
 	pubYear?: string;
 	firstYear?: string;
+	language?: string;
 	formats: string[];
 	source?: unknown;
 }) {
@@ -62,7 +64,20 @@ export function publicationLine(book: {
 		book.firstYear && book.firstYear !== book.pubYear
 			? [`First published ${book.firstYear}`, book.pubYear && `This edition ${book.pubYear}`]
 			: [book.pubYear && `${book.firstYear ? 'Published' : edition} ${book.pubYear}`];
-	return [...years, 'English', book.formats.join(', ')].filter(Boolean).join(' · ');
+	return [...years, languageName(book.language), book.formats.join(', ')]
+		.filter(Boolean)
+		.join(' · ');
+}
+
+/** "fin" → "Finnish"; Calibre's "und" (undetermined) or an unknown code → nothing. */
+export function languageName(code?: string): string | undefined {
+	if (!code || code === 'und') return undefined;
+	try {
+		const name = new Intl.DisplayNames(['en'], { type: 'language' }).of(code);
+		return name && name !== code ? name : undefined;
+	} catch {
+		return undefined;
+	}
 }
 
 /** "just now", "10 minutes ago", "3 hours ago", "2 days ago" (spec 007 Settings). */

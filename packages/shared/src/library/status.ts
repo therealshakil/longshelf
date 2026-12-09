@@ -36,3 +36,12 @@ export function titleSortKey(title: string): string {
 export function bookSortKey(book: { title: string; sort?: string }): string {
 	return book.sort ? book.sort.toLocaleLowerCase('en') : titleSortKey(book.title);
 }
+
+/** A shelf's id in its URL, from its name: "Rights & reform" → "rights-reform". */
+export const shelfSlug = (name: string) =>
+	name
+		.toLowerCase()
+		.normalize('NFD')
+		.replace(/[̀-ͯ]/g, '')
+		.replace(/[^a-z0-9]+/g, '-')
+		.replace(/(^-|-$)/g, '');

@@ -31,6 +31,10 @@ export function makeLibrary(root: string) {
 		CREATE TABLE ratings (id INTEGER PRIMARY KEY, rating INTEGER);
 		CREATE TABLE books_ratings_link (id INTEGER PRIMARY KEY, book INTEGER, rating INTEGER);
 		CREATE TABLE custom_columns (id INTEGER PRIMARY KEY, label TEXT, datatype TEXT, is_multiple INTEGER);
+		CREATE TABLE languages (id INTEGER PRIMARY KEY, lang_code TEXT);
+		CREATE TABLE books_languages_link (id INTEGER PRIMARY KEY, book INTEGER, lang_code INTEGER, item_order INTEGER);
+		INSERT INTO languages VALUES (1, 'eng'), (2, 'fra');
+		INSERT INTO books_languages_link (book, lang_code, item_order) VALUES (1, 1, 0), (1, 2, 1);
 		CREATE TABLE identifiers (id INTEGER PRIMARY KEY, book INTEGER, type TEXT, val TEXT);
 		INSERT INTO identifiers (book, type, val) VALUES (1, 'isbn', '0-14-143960-2'), (1, 'goodreads', '1953'),
 			(1, 'gutenberg', '98');

@@ -3,25 +3,25 @@ import { agoLabel, curlyQuotes, publicationLine, restingNote, voiceRelation } fr
 
 describe('publicationLine (spec 007 T027)', () => {
 	it('shows both years when the work is older than the edition', () => {
-		expect(publicationLine({ firstYear: '1813', pubYear: '2003', formats: ['EPUB'] })).toBe(
-			'First published 1813 · This edition 2003 · English · EPUB'
-		);
+		expect(
+			publicationLine({ firstYear: '1813', pubYear: '2003', language: 'eng', formats: ['EPUB'] })
+		).toBe('First published 1813 · This edition 2003 · English · EPUB');
 	});
 
 	it('shows one year when they match or the first year is unknown', () => {
-		expect(publicationLine({ firstYear: '1818', pubYear: '1818', formats: ['EPUB'] })).toBe(
-			'Published 1818 · English · EPUB'
-		);
-		expect(publicationLine({ pubYear: '2003', formats: ['EPUB', 'PDF'] })).toBe(
+		expect(
+			publicationLine({ firstYear: '1818', pubYear: '1818', language: 'eng', formats: ['EPUB'] })
+		).toBe('Published 1818 · English · EPUB');
+		expect(publicationLine({ pubYear: '2003', language: 'eng', formats: ['EPUB', 'PDF'] })).toBe(
 			'Published 2003 · English · EPUB, PDF'
 		);
 	});
 
 	it('shows the first year alone when Calibre has no date', () => {
-		expect(publicationLine({ firstYear: '1813', formats: ['EPUB'] })).toBe(
+		expect(publicationLine({ firstYear: '1813', language: 'eng', formats: ['EPUB'] })).toBe(
 			'First published 1813 · English · EPUB'
 		);
-		expect(publicationLine({ formats: ['EPUB'] })).toBe('English · EPUB');
+		expect(publicationLine({ language: 'eng', formats: ['EPUB'] })).toBe('English · EPUB');
 	});
 });
 
@@ -48,14 +48,26 @@ describe('Settings wording (spec 007 T030)', () => {
 describe('spec 008 amendment 5: years on public books', () => {
 	const src = { kind: 'gutenberg', id: '11089' };
 	it('calls a public edition’s date its edition, not its publication (FR-054)', () => {
-		expect(publicationLine({ pubYear: '2004', formats: ['EPUB'], source: src })).toBe(
-			'This edition 2004 · English · EPUB'
-		);
 		expect(
-			publicationLine({ firstYear: '1915', pubYear: '2004', formats: ['EPUB'], source: src })
+			publicationLine({ pubYear: '2004', language: 'eng', formats: ['EPUB'], source: src })
+		).toBe('This edition 2004 · English · EPUB');
+		expect(
+			publicationLine({
+				firstYear: '1915',
+				pubYear: '2004',
+				language: 'eng',
+				formats: ['EPUB'],
+				source: src
+			})
 		).toBe('First published 1915 · This edition 2004 · English · EPUB');
 		expect(
-			publicationLine({ firstYear: '1829', pubYear: '1829', formats: ['EPUB'], source: src })
+			publicationLine({
+				firstYear: '1829',
+				pubYear: '1829',
+				language: 'eng',
+				formats: ['EPUB'],
+				source: src
+			})
 		).toBe('Published 1829 · English · EPUB');
 	});
 });
@@ -101,5 +113,20 @@ describe('curlyQuotes (spec 008 amendment 5, display only)', () => {
 		expect(curlyQuotes('“Iola,” is in Mrs. Harper’s vein')).toBe(
 			'“Iola,” is in Mrs. Harper’s vein'
 		);
+	});
+});
+
+describe('publicationLine: the language is Calibre’s', () => {
+	it('names the book’s own language', () => {
+		expect(
+			publicationLine({ pubYear: '2014', language: 'fin', formats: ['EPUB'], source: {} })
+		).toBe('This edition 2014 · Finnish · EPUB');
+		expect(publicationLine({ language: 'fra', formats: ['EPUB'] })).toBe('French · EPUB');
+	});
+
+	it('leaves the language out rather than guess', () => {
+		expect(publicationLine({ pubYear: '2003', formats: ['EPUB'] })).toBe('Published 2003 · EPUB');
+		expect(publicationLine({ language: 'und', formats: ['EPUB'] })).toBe('EPUB');
+		expect(publicationLine({ language: 'zzz', formats: ['EPUB'] })).toBe('EPUB');
 	});
 });

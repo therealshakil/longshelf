@@ -1,6 +1,6 @@
 <!--
 	The Library is home (spec 011; design-mocks/library-home.html). The owner's library opens on
-	Reading, then the tabs; a public library on its line and count, Continue reading (a shelf of covers) once a visitor has
+	Reading, then the tabs; a public library on its line, Continue reading (a shelf of covers) once a visitor has
 	started a book, then the tabs with Collections first. A tab with nothing in it isn't shown.
 	Books is the one list of every book (US2, US3); Read next sits folded at its top (US4).
 	Notes about where data comes from sit quietly at the bottom of their tab.
@@ -33,7 +33,6 @@
 	let { data }: PageProps = $props();
 
 	const info = IS_PUBLIC ? libraryInfo() : null;
-	const count = (n: number) => n.toLocaleString('en');
 
 	// Owner: Books first. Public: Collections first (spec 011 FR-004). Empty tabs aren't shown.
 	const order: TabId[] = IS_PUBLIC
@@ -110,10 +109,6 @@
 	{#if info}
 		<div class="intro">
 			<h1>{info.tagline || info.name}</h1>
-			<p>
-				{count(data.all.length)} books by {count(data.authors.length)} writers, free to read here with
-				no account. <a href={resolve('/about')}>About the collection</a>
-			</p>
 		</div>
 		<ContinueShelf items={data.reading} />
 	{:else}
@@ -163,7 +158,6 @@
 						</li>
 					{/if}
 				</ul>
-				<p class="note">From Calibre’s Collection column. Longshelf never changes them.</p>
 			{:else if id === 'news'}
 				{#each data.periodicals as p (p.publication)}
 					<section class="pub" aria-labelledby="pub-{p.issues[0]?.id}">
@@ -219,14 +213,6 @@
 		font-weight: var(--r-weight-title);
 		color: var(--r-ink);
 		text-wrap: balance;
-	}
-	.intro p {
-		margin-top: 0.75rem;
-		max-width: 40rem;
-	}
-	.intro a {
-		color: var(--r-accent);
-		font-weight: var(--r-weight-strong);
 	}
 	.colls {
 		display: grid;

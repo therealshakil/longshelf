@@ -28,7 +28,17 @@
 	const item = $derived(data.book);
 	const author = $derived(item.book.authors[0]);
 	const voices = $derived(item.book.voices ?? []);
-	const paras = $derived((item.book.description ?? '').split(/\n\s*\n/).filter(Boolean));
+	const allParas = $derived((item.book.description ?? '').split(/\n\s*\n/).filter(Boolean));
+	/** A short closing credit ("Adapted from Wikipedia, CC BY-SA 4.0.") is set as the fine print. */
+	const credit = $derived.by(() => {
+		const last = allParas.at(-1)?.trim() ?? '';
+		return allParas.length > 1 &&
+			last.length < 120 &&
+			/^(adapted from|from|courtesy of)\s/i.test(last)
+			? last
+			: null;
+	});
+	const paras = $derived(credit ? allParas.slice(0, -1) : allParas);
 </script>
 
 <svelte:head>
@@ -55,7 +65,7 @@
 						<div class="desc">
 							{#each paras as p, i (i)}<p>{p}</p>{/each}
 						</div>
-						<p class="src">Description from Calibre</p>
+						{#if credit}<p class="src">{credit}</p>{/if}
 					{:else}
 						<p class="text-text-muted">There’s no description for this book in Calibre.</p>
 					{/if}

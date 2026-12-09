@@ -2,7 +2,7 @@ import type { DetailsDocument } from '../details.ts';
 import { linkOwnedWorks } from './bibliography.ts';
 import type { LibrarySource } from './source.ts';
 import { ALSO_READING_MAX } from './source.ts';
-import { bookSortKey } from './status.ts';
+import { bookSortKey, shelfSlug } from './status.ts';
 import type {
 	Author,
 	AuthorRef,
@@ -32,13 +32,7 @@ export interface SnapshotOptions {
 }
 
 const DAY = 86_400_000;
-const slug = (name: string) =>
-	name
-		.toLowerCase()
-		.normalize('NFD')
-		.replace(/[̀-ͯ]/g, '')
-		.replace(/[^a-z0-9]+/g, '-')
-		.replace(/(^-|-$)/g, '');
+const slug = shelfSlug;
 
 const byTitle = (a: Book, b: Book) => bookSortKey(a).localeCompare(bookSortKey(b));
 const byAuthor = (a: Book, b: Book) =>
