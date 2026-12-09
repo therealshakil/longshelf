@@ -4,7 +4,7 @@
 
 **Created**: 2026-11-29
 
-**Status**: Draft
+**Status**: Draft. Reviewed 2026-12-09 against what has shipped since; still public libraries only, with no sign-in (owner, 2026-12-09)
 
 **Input**: User description: "Spec 009 (drafted as 008, renumbered when author details merged as
 007), public OPDS catalogue. Builds on spec 008 (public showcase, diaspora.longshelf.org, DR-0015).
@@ -21,7 +21,7 @@ find the feed address from the library's About page."
 
 ## Where we start
 
-Spec 008 delivers a public library, `diaspora.longshelf.org`, that anyone can browse and read in a
+Spec 008 delivered a public library, `diaspora.longshelf.org` (live since 2026-12-08), that anyone can browse and read in a
 browser. Spec 003 holds each library's catalogue: books, authors, covers and files.
 
 What is missing: reading apps can't see any of it. People who read in KOReader on an e-reader, or
@@ -62,7 +62,7 @@ download its EPUB and open it.
 A reader explores the library from their app as they would on the site: by author, by genre, by
 collection, or by searching for a name or title.
 
-**Why this priority**: A library of 451 books can't be read as one long list on an e-reader. It
+**Why this priority**: A library of 441 books can't be read as one long list on an e-reader. It
 shares P1 because without it, story 1 only works for the newest books.
 
 **Independent Test**: In a reading app, find one book three ways: through its author, through its
@@ -153,7 +153,7 @@ its own name, description and books, and neither shows the other's.
 
 **Each book**
 - **FR-007**: Each book entry MUST give its title, author or authors (author first, per spec 008),
-  language, first-published year where known, summary, cover and thumbnail where there is one, and
+  language (from Calibre, as the site shows it), first year where known (spec 008 FR-052 to FR-054, with its edition year beside it), summary, cover and thumbnail where there is one, and
   its genres.
 - **FR-008**: Each book entry MUST link to every stored format (EPUB, KEPUB and others), each with its
   type and size, and the files MUST be the same ones the site serves.
@@ -178,7 +178,7 @@ its own name, description and books, and neither shows the other's.
   rather than run up a bill (spec 008 FR-017).
 - **FR-015**: The About page of each public library MUST show the feed address with a copy button and
   a short note naming apps that work with it. The new block is shown as a mock for the owner's
-  approval before it's built.
+  approval before it's built, within the About page and footer locked on 2026-12-09 (`design-mocks/about.html`).
 - **FR-016**: An automated test MUST check the feed against the OPDS 1.2 rules, open a book and
   download a file through it, and confirm the private library has no feed.
 
