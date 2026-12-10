@@ -46,14 +46,14 @@ Paths are from the repo root. All feed code is in `apps/web`; "feed rules" means
 - [X] T016 [P] [US2] Unit tests `apps/web/tests/unit/opds-browse.test.ts` and `opds-search.test.ts`: authors in sort order with counts leading to their books; genres and collections are Calibre's only; unknown id or slug is 404; search returns exactly the ids the site's search returns for "douglass", "bronte" (finds Brontë), a typo of four letters or more, and a word with no match (empty feed); every page type passes `parseFeed`. Done 2026-12-10, in `opds-pages.test.ts` and `opds-search.test.ts`.
 - [X] T017 [US2] Extend `apps/web/tests/e2e/opds.spec.ts`: reach the same book through its author, its genre, and a search. Revised 2026-12-10: covered by `test:opds` (author, genres, search) on a real public library.
 
-## Phase 5: User Story 3 — a visitor finds the feed address (P2)
+## Phase 5: User Story 3 — a visitor finds the feed (P2)
 
-**Goal**: an "OPDS feed" link in the public footer (FR-015).
-**Independent test**: copy the footer link on any page and paste it into a reading app.
+**Goal**: an "OPDS feed" footer link to a short page about the feed (FR-015, amendment 1).
+**Independent test**: follow the footer link, copy the address the page shows, paste it into a reading app.
 
-- [ ] T018 [US3] Preview for the owner before building (memory: preview design before building): add the link to the footer in `design-mocks/about.html` and show it; wait for the owner's OK.
-- [ ] T019 [US3] Add "OPDS feed" to the public row in `apps/web/src/lib/components/SiteFooter.svelte`, after Privacy, `href="/opds"`; not on the private footer. Add the autodiscovery link (`rel="alternate"`, `type="application/atom+xml;profile=opds-catalog;kind=navigation"`, `href="/opds"`) in `apps/web/src/routes/+layout.svelte`'s `<svelte:head>` when `IS_PUBLIC` (R7). Update `apps/web/src/routes/design/site-footer/` rationale.
-- [ ] T020 [US3] e2e in `apps/web/tests/e2e/opds.spec.ts`: on a public build the footer link's href resolves to a feed; the private build's footer has no feed link; axe still passes on the footer at 390 and 1440 in both themes.
+- [ ] T018 [US3] Design session (impeccable) and a mock in `design-mocks/opds.html` with the footer link; wait for the owner's OK.
+- [ ] T019 [US3] Build the page at `apps/web/src/routes/opds-feed/` (404 unless `IS_PUBLIC`), the footer link in `apps/web/src/lib/components/SiteFooter.svelte` (public row only), and the autodiscovery link in `apps/web/src/routes/+layout.svelte` when `IS_PUBLIC` (R7). Update `apps/web/src/routes/design/site-footer/`.
+- [ ] T020 [US3] Tests: the address on the page is the feed's (unit or e2e); the everyday (private) build's footer has no feed link and the page is 404; axe on the page.
 
 ## Phase 6: User Story 4 — a second public library (P3)
 
@@ -92,10 +92,7 @@ MVP first: T001 → Phase 2 → US1, checked by downloading through the feed. Th
 search), then the footer link (US3) after the owner's preview, then US4's guard, then the private
 404s, cost check, deploy and the hand check.
 
-## Next: a page about the feed (owner, 2026-12-10; amendment to draft)
+## Amendment 1 (owner, 2026-12-10)
 
-A visitor who clicks a raw feed link in a browser sees XML or a download. The owner asked for a page
-instead: a brief explanation, the feed address to copy, and how to add it in KOReader. Research,
-a debate, and an impeccable design session, after the feed itself is built. The footer link then
-points at this page. To draft as spec amendment 1 for the owner to lock; it replaces T018–T020's
-direct link.
+The footer link opens a page about the feed, not the raw feed. Owner: no setup steps, a blurb and
+a link out to KOReader. Council and research in research R8. T018–T020 above are rewritten for it.

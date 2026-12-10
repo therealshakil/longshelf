@@ -4,7 +4,7 @@
 
 **Created**: 2026-11-29
 
-**Status**: Locked (owner, 2026-12-09), after a review against what shipped since 2026-11-29: public libraries only, no sign-in, and the feed found through a footer link
+**Status**: Locked (owner, 2026-12-09), after a review against what shipped since 2026-11-29: public libraries only, no sign-in, and the feed found through a footer link. Amendment 1 (owner, 2026-12-10): the footer link opens a short page about the feed, with no setup steps
 
 **Input**: User description: "Spec 009 (drafted as 008, renumbered when author details merged as
 007), public OPDS catalogue. Builds on spec 008 (public showcase, diaspora.longshelf.org, DR-0015).
@@ -81,23 +81,27 @@ genre or collection, and by searching for its title.
 
 ---
 
-### User Story 3 - A visitor finds the feed address (Priority: P2)
+### User Story 3 - A visitor finds the feed (Priority: P2)
 
 A visitor on the library's website wants to read in their own app. The footer, on every page,
-has an "OPDS feed" link beside About and Privacy. Its address is the feed's, so the visitor can copy
-it into their reading app (owner, 2026-12-09: a footer link, not a block on the About page).
+has an "OPDS feed" link beside About and Privacy. It opens a short page about the feed: what it
+lets you do (the whole library in KOReader, or any app that reads OPDS feeds, without visiting the
+site), the feed address to copy, and a link out to KOReader. No setup steps (amendment 1, owner,
+2026-12-10: a blurb and an external link; a raw feed link shows XML or a download in a browser).
 
 **Why this priority**: Without it, only people who already know OPDS find the feed. It is small,
 and the feed works without it.
 
-**Independent Test**: From any page of the library, copy the footer's feed link and paste it into a
-reading app.
+**Independent Test**: From any page of the library, follow the footer's feed link, copy the
+address the page shows, and paste it into a reading app.
 
 **Acceptance Scenarios**:
 
-1. **Given** any page of a public library, **When** the visitor looks at the footer, **Then** they
-   find an "OPDS feed" link whose address is the feed's.
-2. **Given** the private library, **When** anyone looks at its footer, **Then** there is no feed link.
+1. **Given** any page of a public library, **When** the visitor follows the footer's "OPDS feed"
+   link, **Then** a page explains the feed in a few lines, shows its address, and links to KOReader.
+2. **Given** that page, **When** the visitor copies the address, **Then** it is the feed's address.
+3. **Given** the private library, **When** anyone looks at its footer, **Then** there is no feed
+   link, and the page answers "not found".
 
 ---
 
@@ -179,8 +183,10 @@ its own name, description and books, and neither shows the other's.
 - **FR-014**: When an allowance runs out, the feed MUST stop answering with a short, plain message
   rather than run up a bill (spec 008 FR-017).
 - **FR-015**: The footer of each public library (`SiteFooter.svelte`) MUST carry an "OPDS feed" link
-  in its row of links, whose address is the feed's. The private library's footer MUST NOT. A preview
-  of the footer with the link is shown to the owner before it's built.
+  in its row of links, opening a page about the feed (amendment 1): a short blurb on what the feed
+  lets you do, the feed's full address as selectable text, and a link out to KOReader. No setup
+  steps or screenshots. The private library has neither the link nor the page. A mock of the page
+  and footer is shown to the owner before it's built.
 - **FR-016**: An automated test MUST check the feed against the OPDS 1.2 rules, open a book and
   download a file through it, and confirm the private library has no feed.
 
