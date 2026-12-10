@@ -150,6 +150,8 @@ route, since removed (deployed without it as efcd2932).
   site's search in the Worker (the first search in a new isolate goes over 10 ms; Cloudflare didn't
   stop any of these, as in spec 003's spike, but that isn't guaranteed) or use a plain D1 search
   without typo tolerance (breaks FR-006).
+- **Owner ruling (2026-12-10):** keep the site's search in the Worker, the index kept per isolate,
+  answers cached; an occasional first search over 10 ms is accepted.
 
 ## Spike log: spec 003 T003 (deployed Worker, 2026-11-24)
 

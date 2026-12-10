@@ -73,6 +73,12 @@ browser." Ruling: accepted with a fallback ladder, decided by the first task's m
 3. A `LIKE` search in D1 over titles and authors. This would break FR-006 (no typo tolerance), so it
    needs the owner's ruling before it's used.
 
+**Measured and ruled (2026-12-10).** On the public library (`docs/PLAN.md`, spike log spec 009
+T001): building the index costs 14–32 ms once per isolate, then each search 2–5 ms; loading a
+serialized index costs 7–20 ms, so rung 2 is dropped. **Owner ruling:** rung 1, the site's search in
+the Worker, accepting that the first search in a new isolate runs over 10 ms. Answers are cached by
+query and catalogue SHA, so repeat searches cost nothing.
+
 ## R4. The private library serves no feed
 
 **Decision.** Each `/opds` route returns 404 unless the build is public (`IS_PUBLIC`), the same
