@@ -73,6 +73,12 @@ v1 is layers 0 and 1. Column names are configuration, so the core contains no Ko
   author details (Open Library, Wikidata, Wikipedia) and first-published years, and publishes one
   details document to R2, which the app serves at `/api/details` (spec 007, DR-0014). It exists
   because the SvelteKit adapter can't take a scheduled handler.
+- A public library also serves an OPDS 1.2 feed for reading apps (spec 009): `/opds` and, below
+  it, `new`, `authors`, `authors/{id}`, `genres`, `genres/{slug}`, `collections`,
+  `collections/{slug}`, `search?q=` and `opensearch.xml`. Unlike the website, these render in the
+  Worker: each page reads only its rows from D1 and is cached per catalogue and build. Downloads and
+  covers use the existing `/api/files` and `/api/covers`. `/opds-feed` is the page about it for
+  people in a browser. On the private library every feed path is behind Access and answers 404.
 
 ## Client (PWA)
 - Svelte 5, Tailwind v4, shadcn-svelte (Bits UI), Lucide.

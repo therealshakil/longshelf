@@ -194,6 +194,26 @@ account's free daily limits with the private library (spec 008 research R1).
    The first checks that reads are open and every write is refused; the second that the private
    library is still closed.
 
+6. **The OPDS feed (spec 009)** comes with the deploy: `/opds` for reading apps, and `/opds-feed`, the
+   page the footer links to. Nothing to set up. Check it after each deploy:
+
+   ```sh
+   pnpm --filter web test:opds https://diaspora.longshelf.org
+   ```
+
+   It follows Newest, Authors and a search, downloads one EPUB and compares its size with the feed's,
+   and checks every page against the OPDS 1.2 schema when `jing` is installed
+   (`! pkexec apt install jing`).
+
+   **Cost.** Feed traffic shares the account's 100,000 Worker requests a day with both libraries.
+   Each feed page reads only its own rows and is cached until the next upload (or deploy), so a
+   reading app paging through the library costs one request a page, and repeats cost less. Covers
+   and book files are the same immutable routes the website uses. Measured on the live library
+   (2026-12-10, spec 009 T001): a page of 25 books takes 1–5 ms of the 10 ms CPU limit, the authors
+   list under 1 ms. The first search after Cloudflare starts a fresh Worker builds the search index
+   in 14–32 ms; later searches take 2–5 ms. The owner accepted that occasional overrun (spec 009
+   research R3); if Cloudflare ever stopped one, that search would fail once and work on a retry.
+
 **Which library a mirror belongs to.** Every mirror remembers the Calibre library it was first filled
 from and refuses uploads from any other (exit 5, naming both). Your private library records its own
 on its next upload. To move a mirror to a different library on purpose, clear the record, then upload:
