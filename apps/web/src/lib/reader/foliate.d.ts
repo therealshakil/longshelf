@@ -28,7 +28,7 @@ export interface FoliateRenderer extends HTMLElement {
 export interface FoliateView extends HTMLElement {
 	book: {
 		toc?: TocItem[];
-		metadata?: { title?: string };
+		metadata?: { title?: string; language?: string | string[] };
 		sections: { linear?: string; createDocument(): Promise<Document> }[];
 		resolveHref?(href: string): { index: number; anchor(doc: Document): Element | number } | null;
 	};

@@ -23,6 +23,32 @@ async function openBook(page: Page, path = MIDDLEMARCH) {
 		.toBe(true);
 }
 
+/** The book's section frame with the most text. */
+async function bookFrame(page: Page) {
+	let best = page.mainFrame();
+	let most = 0;
+	for (const f of page.frames()) {
+		if (f === page.mainFrame()) continue;
+		const n = await f.evaluate(() => document.body?.innerText.length ?? 0).catch(() => 0);
+		if (n > most) [best, most] = [f, n];
+	}
+	return best;
+}
+
+/** A computed style of the book's body. */
+const bodyStyle = async (page: Page, prop: string) =>
+	(await bookFrame(page)).evaluate(
+		(p) => getComputedStyle(document.body).getPropertyValue(p),
+		prop
+	);
+
+async function openText(page: Page) {
+	await page.getByRole('button', { name: 'Text settings' }).click();
+	const sheet = page.getByRole('dialog', { name: 'Text' });
+	await expect(sheet).toBeVisible();
+	return sheet;
+}
+
 async function tapMiddle(page: Page) {
 	const vp = page.viewportSize()!;
 	await page.mouse.click(vp.width / 2, vp.height / 2);
@@ -58,6 +84,7 @@ test.describe('Reader', () => {
 	test('text settings apply at once and persist for every book', async ({ page }) => {
 		await openBook(page);
 		await page.getByRole('button', { name: 'Text settings' }).click();
+		await page.getByText('More settings').click();
 		await page.getByText('Loose', { exact: true }).click();
 		await page.getByText('Night', { exact: true }).click();
 		await expect(page.locator('html')).toHaveAttribute('data-theme', 'night');
@@ -154,4 +181,150 @@ test.describe('Reader', () => {
 					.analyze();
 				expect(results.violations.map((v) => `${v.id} (${v.nodes.length})`)).toEqual([]);
 			});
+});
+
+// Spec 010 US1: change text on a phone while seeing the page.
+test.describe('Text sheet', () => {
+	test('on a phone it rises from the bottom and leaves the page in view, undimmed', async ({
+		page
+	}) => {
+		await page.setViewportSize({ width: 360, height: 780 });
+		await openBook(page);
+		const sheet = await openText(page);
+		const box = (await sheet.boundingBox())!;
+		expect(box.y + box.height).toBeCloseTo(780, 0);
+		expect(box.x).toBe(0);
+		expect(box.width).toBe(360);
+		expect(box.y).toBeGreaterThanOrEqual(780 / 3); // SC-002
+		const overlay = page.locator('[data-slot="sheet-overlay"]');
+		if (await overlay.count())
+			expect(await overlay.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(
+				'rgba(0, 0, 0, 0)'
+			);
+	});
+
+	test('on a wide screen it opens from the right', async ({ page }) => {
+		await page.setViewportSize({ width: 1280, height: 800 });
+		await openBook(page);
+		const box = (await (await openText(page)).boundingBox())!;
+		expect(box.x + box.width).toBeCloseTo(1280, 0);
+		expect(box.y).toBe(0);
+		expect(box.height).toBeCloseTo(800, 0);
+	});
+
+	test('the first view holds size, font, theme and page in order', async ({ page }) => {
+		await openBook(page);
+		const sheet = await openText(page);
+		await expect(sheet.getByRole('button', { name: 'Smaller text' })).toBeVisible();
+		await expect(sheet.getByRole('status')).toHaveText('20 px');
+		await expect(sheet.getByRole('button', { name: 'Larger text' })).toBeVisible();
+		const fonts = sheet.getByRole('radiogroup', { name: 'Font' }).getByRole('radio');
+		const names = ['Literata', 'Source Serif', 'Garamond', 'Gentium', 'Atkinson', 'OpenDyslexic'];
+		await expect(fonts).toHaveCount(names.length);
+		for (const [i, name] of names.entries()) await expect(fonts.nth(i)).toHaveAccessibleName(name);
+		const theme = sheet.getByRole('radiogroup', { name: 'Theme' });
+		for (const name of ['Match system', 'Paper', 'Night'])
+			await expect(theme.getByRole('radio', { name })).toBeVisible();
+		const pageMode = sheet.getByRole('radiogroup', { name: 'Page' }).getByRole('radio');
+		await expect(pageMode).toHaveCount(2);
+		await expect(pageMode.first()).toHaveAccessibleName('Turn pages');
+		await expect(pageMode.first()).toBeChecked();
+	});
+
+	for (const width of [320, 360, 640])
+		test(`every option row stays on one line at ${width} px`, async ({ page }) => {
+			await page.setViewportSize({ width, height: 800 });
+			await openBook(page);
+			const sheet = await openText(page);
+			const problems = await sheet.evaluate((root) => {
+				const out: string[] = [];
+				const panel = root.getBoundingClientRect();
+				for (const g of root.querySelectorAll('[role="radiogroup"]')) {
+					const r = g.getBoundingClientRect();
+					if (r.right > panel.right + 0.5 || r.left < panel.left - 0.5)
+						out.push(`${g.getAttribute('aria-label') ?? g.id} overflows`);
+					const tops = new Set(
+						[...g.querySelectorAll('label')].map((l) => Math.round(l.getBoundingClientRect().top))
+					);
+					if (g.classList.contains('seg') && tops.size > 1) out.push(`${g.id} wraps`);
+					for (const l of g.querySelectorAll('label span'))
+						if (l.scrollWidth > l.clientWidth + 1) out.push(`"${l.textContent}" is cut off`);
+				}
+				return out;
+			});
+			expect(problems).toEqual([]);
+			expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+				width
+			);
+		});
+
+	test('size steps change the page at once and stop at the ends', async ({ page }) => {
+		await openBook(page);
+		const sheet = await openText(page);
+		await sheet.getByRole('button', { name: 'Larger text' }).click();
+		await expect(sheet.getByRole('status')).toHaveText('22 px');
+		await expect.poll(() => bodyStyle(page, 'font-size')).toBe('22px');
+		await expect(sheet).toBeVisible(); // FR-006: it stays open
+		await page.evaluate(() =>
+			localStorage.setItem('longshelf.reader.v1', JSON.stringify({ size: 32 }))
+		);
+		await page.reload();
+		await openBook(page);
+		const top = await openText(page);
+		await expect(top.getByRole('button', { name: 'Larger text' })).toBeDisabled();
+		await page.evaluate(() =>
+			localStorage.setItem('longshelf.reader.v1', JSON.stringify({ size: 14 }))
+		);
+		await page.reload();
+		await openBook(page);
+		const bottom = await openText(page);
+		await expect(bottom.getByRole('button', { name: 'Smaller text' })).toBeDisabled();
+	});
+
+	test('font, theme and page apply while the sheet stays open', async ({ page }) => {
+		await openBook(page);
+		const sheet = await openText(page);
+		await sheet.getByText('Garamond', { exact: true }).click();
+		await expect(sheet.getByRole('radio', { name: 'Garamond' })).toBeChecked();
+		await expect.poll(() => bodyStyle(page, 'font-family')).toMatch(/^"EB Garamond"/);
+		await sheet.getByText('Night', { exact: true }).click();
+		await expect(page.locator('html')).toHaveAttribute('data-theme', 'night');
+		await sheet.getByText('Scroll', { exact: true }).click();
+		await expect(sheet.getByRole('radio', { name: 'Scroll' })).toBeChecked();
+		await expect(sheet).toBeVisible();
+		const saved = await page.evaluate(() =>
+			JSON.parse(localStorage.getItem('longshelf.reader.v1')!)
+		);
+		expect(saved).toMatchObject({ font: 'garamond', theme: 'night', page: 'scroll' });
+	});
+
+	test('it closes by Escape, the close button and a tap on the page, and focus returns to Aa', async ({
+		page
+	}) => {
+		await page.setViewportSize({ width: 360, height: 780 });
+		await openBook(page);
+		const aa = page.getByRole('button', { name: 'Text settings' });
+		let sheet = await openText(page);
+		await page.keyboard.press('Escape');
+		await expect(sheet).toBeHidden();
+		await expect(aa).toBeFocused();
+		sheet = await openText(page);
+		await sheet.getByRole('button', { name: 'Close' }).click();
+		await expect(sheet).toBeHidden();
+		await expect(aa).toBeFocused();
+		sheet = await openText(page);
+		await page.mouse.click(180, 150);
+		await expect(sheet).toBeHidden();
+	});
+
+	test('it stays open when the window crosses the phone width', async ({ page }) => {
+		await page.setViewportSize({ width: 1280, height: 800 });
+		await openBook(page);
+		const sheet = await openText(page);
+		await page.setViewportSize({ width: 360, height: 780 });
+		await expect(sheet).toBeVisible();
+		const box = (await sheet.boundingBox())!;
+		expect(box.y + box.height).toBeCloseTo(780, 0);
+		expect(box.width).toBe(360);
+	});
 });
