@@ -172,3 +172,19 @@ whether the steps can stay accurate as apps change.
 [kv]: https://wiki.kavitareader.com/guides/3rdparty/koreader/
 [bl]: https://booklore-app.github.io/booklore-docs/docs/integration/opds
 [pg]: https://www.gutenberg.org/ebooks/offline_catalogs
+
+**Council (2026-12-10; three advisors on three models, one anonymous cross-review round).**
+- **Where:** its own page, linked from the footer in place of a raw feed link. Unanimous, high
+  after cross-review. Serving HTML at `/opds` to browsers risks a cached HTML answer reaching an
+  app (edge caches and `Vary` unverified), and apps' `Accept` headers vary.
+- **Apps:** KOReader steps only, plus one line that any app reading OPDS feeds works. The
+  Contrarian moved here from KOReader plus Thorium, citing R8 (menu paths already differ by
+  KOReader version; other apps' steps unverified).
+- **Address:** plain text in `<code>` with `user-select: all` (one tap selects it), no script.
+  The Contrarian moved here from a degrading copy button.
+- **Staying accurate:** no screenshots, a "checked" date with the KOReader version, a link to
+  KOReader's own guide, and a test that the address on the page is the feed's.
+- **First line** (ND lens): "A feed is a list of free books that a reading app can browse and
+  download for you."
+- **Verify before building:** the KOReader menu path on the current release (checked by hand at
+  T027); KOReader's user guide URL.
