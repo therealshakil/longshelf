@@ -94,8 +94,8 @@ for (const [width, height] of WIDTHS)
 			await context.setOffline(true);
 			await expect(page.getByText('Needs a connection').first()).toBeVisible();
 			found.push(...(await violations(page, '/?tab=books (offline)')));
-			await page.getByRole('searchbox').first().fill('war');
-			await page.getByRole('searchbox').first().press('Enter');
+			await page.getByRole('combobox', { name: 'Search' }).first().fill('war');
+			await page.getByRole('combobox', { name: 'Search' }).first().press('Enter');
 			await expect(page.getByRole('list', { name: 'Search results' })).toBeVisible();
 			found.push(...(await violations(page, '/search?q=war (offline)')));
 			await context.setOffline(false);

@@ -1111,3 +1111,11 @@ Deployed both libraries: public app fc34f7f4 (lookups 1fd1952f), private app bf8
 - **Deployed** both libraries: public a686837d, private e451f7ff; no migrations.
 - **Live checks:** `test:opds` on diaspora.longshelf.org passes, with a real EPUB download matching its listed size and every page valid against the OPDS 1.2 schema (jing). The upstream schema's address rule had an escaping slip that failed any address containing n, r or t; fixed in `apps/web/tests/opds/opds-1.2.rnc`. The private library's access probe passes with the feed paths (one earlier run timed out on the network).
 - **Left:** the cost check and docs (T023, T025), and the owner's hand check in KOReader (T027).
+
+## 2026-12-09: Spec 012 built on `012-search-autocomplete`, rich search autocomplete
+
+- **Design and lock:** interactive mock `design-mocks/search-autocomplete.html` approved and spec locked by the owner (2026-12-09): wide Raised Paper popover on desktop, full-screen search sheet on phones, Writers (portrait or initials plate, dates, book count) then Books (2:3 cover or blind-tooled leather initial, title, author, year, non-English language, reading progress, offline status, tag-only note), quiet below two characters.
+- **Built** in worktree `.claude/worktrees/search-autocomplete` (`012-search-autocomplete`): `lib/search/suggest.ts` (reusing MiniSearch and `createBookSearch`), `SearchCombobox.svelte` wired into `AppHeader.svelte`, and `/design/search-combobox`. Single `<input type="search" role="combobox">` promoted to a fixed sheet on phones so mobile keyboard focus never drops.
+- **Learning:** SvelteKit's `afterNavigate` also fires on initial hydration (`type: 'enter'`). Ignoring `'enter'` and picking up pre-hydration input in `onMount` keeps early keystrokes intact on slow loads.
+- **Checks:** unit tests (134 + 75 + 469), typecheck (0 errors), ESLint + Prettier on all changed files, Playwright e2e + axe in light and dark at 390 and 1280 px (`search-autocomplete`, `search`, `offline-mode`, `catalogue`), and live visual review of desktop, phone and catalogue captures.
+- **Deployed (2026-12-10):** merged to `main` and deployed both libraries: private app `9c650336` (lookups `270ff1ae`), public app `33519681` (lookups `2824cdaa`); no migrations, no re-upload. Both private and public access probes pass.

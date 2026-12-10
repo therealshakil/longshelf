@@ -21,7 +21,7 @@ const LABELS: [Field, string][] = [
 ];
 
 /** Lower case without accents, so "bronte" finds "Brontë". */
-const plain = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+export const plain = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 
 function reasonFor(fields: Set<string>): string {
 	const names = LABELS.filter(([field]) => fields.has(field)).map(([, label]) => label);

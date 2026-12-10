@@ -22,8 +22,9 @@ apps/web/static/sample-covers/
 # Recap evaluation output
 .eval/
 
-# Local Claude Code settings
+# Local Claude Code settings and worktrees
 .claude/settings.local.json
+.claude/worktrees/
 
 # Wrangler local secrets
 .dev.vars*

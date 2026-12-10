@@ -6,9 +6,9 @@
 -->
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import Search from '@lucide/svelte/icons/search';
 	import type { SyncState } from '@longshelf/shared/library';
 	import type { LibraryInfo } from '#lib/library/info.ts';
+	import SearchCombobox from './SearchCombobox.svelte';
 	import SyncStatus from './SyncStatus.svelte';
 
 	let {
@@ -49,21 +49,7 @@
 			>
 		</nav>
 	{/if}
-	<form class="search" role="search" action={resolve('/search')}>
-		<label
-			class="flex h-11 w-full items-center gap-2.5 rounded-pill border border-control bg-raised px-4"
-		>
-			<Search class="size-5 shrink-0 text-text-muted" aria-hidden="true" />
-			<span class="sr-only">Search</span>
-			<input
-				class="min-w-0 flex-1 bg-transparent text-base text-text outline-none placeholder:text-text-muted"
-				type="search"
-				name="q"
-				value={query}
-				placeholder="Search"
-			/>
-		</label>
-	</form>
+	<SearchCombobox {query} />
 	<SyncStatus {sync} />
 </header>
 
@@ -102,22 +88,6 @@
 	.nav-link[aria-current='page'] {
 		color: var(--r-ink);
 		border-color: var(--r-accent);
-	}
-	.search {
-		flex: 0 1 20rem;
-		max-width: 20rem;
-		margin-left: auto;
-	}
-	.search label:focus-within {
-		outline: var(--r-focus-width) solid var(--r-focus);
-		outline-offset: var(--r-focus-offset);
-	}
-	@media (max-width: 40rem) {
-		.search {
-			order: 3;
-			flex-basis: 100%;
-			max-width: none;
-		}
 	}
 	/* The narrowest phones show the logo alone; the link's aria-label keeps the name. */
 	@media (max-width: 22rem) {
