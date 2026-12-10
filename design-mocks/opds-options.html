@@ -103,6 +103,10 @@ a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
 .ways .addr{margin-top:1rem}
 @media (max-width:40rem){.ways>li{grid-template-columns:1fr}}
 :root:has(#w-phone:checked) .ways>li{grid-template-columns:1fr}
+/* Council (2026-12-10): the box fits its address; the sentence above names it. */
+.addr dd{display:inline-flex;width:fit-content;max-width:100%;padding:.25rem .25rem .25rem .9rem!important;gap:.25rem!important;margin-top:0}
+.addr code,.opt-a .addr code{font-size:1rem!important;font-weight:600}
+.addr{margin-top:1rem}
 </style></head>
 <body>
 <form class="review" aria-label="Mock controls (not product UI)">
@@ -114,6 +118,7 @@ a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
   <p class="opt opt-a"><b>A · Feed first.</b> The link says "OPDS feed", so whoever clicks it likely wants the address: it comes straight after one line. Single books close the page. No subheadings. (Contrarian.)</p>
   <p class="opt opt-b"><b>B · Two ways, headed.</b> For newcomers: one book first, since it needs no new app, then the whole library with the address. Two subheadings. (ND and editor lenses.)</p>
   <p class="opt opt-c"><b>C · Two ways, as a list.</b> Same order as B, set like the sources list on About: each way named on the left, its few lines on the right. Reads as one page, not stacked sections.</p>
+  <p>Address (council): the box now fits the address instead of the column; the label is gone, as the sentence above names it; the copy icon keeps its 44px target.</p>
   <p>All three: OPDS is named once, where it's used; the Kindle facts are corrected (KOReader needs a jailbroken Kindle; a Kindle takes EPUB through Send to Kindle, so no Calibre conversion).</p>
 </div>
 
@@ -127,7 +132,7 @@ a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
 <main class="doc opt opt-a">
   <h1>The OPDS feed</h1>
   <p class="lead">Add this address to a reading app, and you can browse, search and download the whole library from your e-reader or phone.</p>
-  <dl class="addr"><dt>Feed address</dt><dd><code>https://diaspora.longshelf.org/opds</code><button type="button" class="copy" aria-label="Copy the feed address"><svg class="i-copy" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg class="i-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button><span class="sr" role="status"></span></dd></dl>
+  <dl class="addr"><dt class="sr">Feed address</dt><dd><code>https://diaspora.longshelf.org/opds</code><button type="button" class="copy" aria-label="Copy the feed address"><svg class="i-copy" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg class="i-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button><span class="sr" role="status"></span></dd></dl>
   <p style="margin-top:1.75rem"><a href="https://koreader.rocks/">KOReader</a> is a good one to start with. It’s free, and runs on Kobo, PocketBook and Android, and on a Kindle once it’s jailbroken. Its <a href="https://koreader.rocks/user_guide/">user guide</a> shows where catalogs go. Most other apps with an OPDS or catalog option will take the address too.</p>
   <hr>
   <p>Only want one book? Each book’s page has a download button for its EPUB file. Copy it to your e-reader by cable, or let <a href="https://calibre-ebook.com/">Calibre</a> move it for you. A Kindle takes EPUB through Amazon’s Send to Kindle.</p>
@@ -140,7 +145,7 @@ a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
   <p>Each book’s page has a download button for its EPUB file. Copy it to your e-reader by cable, or let <a href="https://calibre-ebook.com/">Calibre</a> move it for you. A Kindle takes EPUB through Amazon’s Send to Kindle.</p>
   <h2>The whole library</h2>
   <p>If your reading app can open an OPDS catalog, give it this address. You can then browse, search and download from the library on the device itself.</p>
-  <dl class="addr"><dt>Feed address</dt><dd><code>https://diaspora.longshelf.org/opds</code><button type="button" class="copy" aria-label="Copy the feed address"><svg class="i-copy" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg class="i-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button><span class="sr" role="status"></span></dd></dl>
+  <dl class="addr"><dt class="sr">Feed address</dt><dd><code>https://diaspora.longshelf.org/opds</code><button type="button" class="copy" aria-label="Copy the feed address"><svg class="i-copy" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg class="i-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button><span class="sr" role="status"></span></dd></dl>
   <p style="margin-top:1.25rem"><a href="https://koreader.rocks/">KOReader</a> is a good one to start with. It’s free, and runs on Kobo, PocketBook and Android, and on a Kindle once it’s jailbroken. Its <a href="https://koreader.rocks/user_guide/">user guide</a> shows where catalogs go. Most other apps with an OPDS or catalog option will take the address too.</p>
 </main>
 
@@ -149,7 +154,7 @@ a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
   <p class="lead">Every book here is free to keep, so take them wherever you read.</p>
   <ul class="ways">
     <li><h2>One book</h2><div><p>Each book’s page has a download button for its EPUB file. Copy it to your e-reader by cable, or let <a href="https://calibre-ebook.com/">Calibre</a> move it for you. A Kindle takes EPUB through Amazon’s Send to Kindle.</p></div></li>
-    <li><h2>The whole library</h2><div><p>If your reading app can open an OPDS catalog, give it this address, and you can browse, search and download from the device itself.</p><dl class="addr"><dt>Feed address</dt><dd><code>https://diaspora.longshelf.org/opds</code><button type="button" class="copy" aria-label="Copy the feed address"><svg class="i-copy" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg class="i-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button><span class="sr" role="status"></span></dd></dl><p style="margin-top:1rem"><a href="https://koreader.rocks/">KOReader</a> is a good one to start with. It’s free, and runs on Kobo, PocketBook and Android, and on a Kindle once it’s jailbroken. Its <a href="https://koreader.rocks/user_guide/">user guide</a> shows where catalogs go. Most other apps with an OPDS or catalog option will take the address too.</p></div></li>
+    <li><h2>The whole library</h2><div><p>If your reading app can open an OPDS catalog, give it this address, and you can browse, search and download from the device itself.</p><dl class="addr"><dt class="sr">Feed address</dt><dd><code>https://diaspora.longshelf.org/opds</code><button type="button" class="copy" aria-label="Copy the feed address"><svg class="i-copy" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg class="i-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button><span class="sr" role="status"></span></dd></dl><p style="margin-top:1rem"><a href="https://koreader.rocks/">KOReader</a> is a good one to start with. It’s free, and runs on Kobo, PocketBook and Android, and on a Kindle once it’s jailbroken. Its <a href="https://koreader.rocks/user_guide/">user guide</a> shows where catalogs go. Most other apps with an OPDS or catalog option will take the address too.</p></div></li>
   </ul>
 </main>
 
