@@ -1125,3 +1125,11 @@ Deployed both libraries: public app fc34f7f4 (lookups 1fd1952f), private app bf8
 - The earlier deploys went out from `009-public-opds`, which didn't yet have spec 012, so for a while the live sites lacked the search autocomplete. Main (with spec 012) was merged into the branch (one journal conflict, both entries kept; typecheck, all unit tests and 21 feed, search and catalogue e2e tests pass), main fast-forwarded, and both libraries redeployed from main: public 9654b081, private 3a42258d.
 - Checked live: `test:opds` passes; the feed page copies its address and axe is clean; the header autocomplete offers 8 suggestions for "dougl".
 - Owner, 2026-12-10: production deploys track main. Deploy only from main, never from a feature branch.
+
+## 2026-12-10: The reader runs on Readest's foliate-js fork (DR-0017)
+
+- **Why:** upstream foliate-js has been quiet since 1 May; Readest's fork carries 345 commits since, mostly fixes to paginated reading, footnotes and awkward EPUBs. Owner: "complete the foliate work to prod".
+- **Change:** `.gitmodules` now points at `readest/foliate-js`, pinned to `f4d5338` (2026-12-09). Two imports only Readest's build resolves (`@pdfjs/pdf.min.mjs`, `construct-style-sheets-polyfill`) are aliased to an empty module, since Longshelf opens no PDFs and every supported browser has `adoptedStyleSheets`. Same MIT licence.
+- **Checked:** typecheck, all unit tests, the full everyday e2e suite (71 passed, 1 skipped as before), the reader's accessibility checks (10 passed), and Middlemarch at 390 and 1280px in Scroll and Turn pages with pages turned and no errors.
+- **Deployed from main:** public app b44a7d4c (lookups 20a02000), private app d19c7d32 (lookups 1128352d); no migrations. Checked live: Monte-Criston kreivi on diaspora.longshelf.org at 390 and 1280px in Turn pages, pages turn, no errors beyond the public library's usual 404 on progress sync.
+- **To go back:** DR-0017 has the steps.

@@ -17,7 +17,7 @@ record spike findings there. Per-feature tasks live in `specs/NNN-name/tasks.md`
 - Cloudflare Worker (SvelteKit + `@sveltejs/adapter-cloudflare`), D1, R2, Cloudflare Access for auth
 - Svelte 5, Tailwind v4, shadcn-svelte (Bits UI), Lucide icons
 - Dexie (IndexedDB), OPFS for downloaded books, SvelteKit native service worker
-- foliate-js as a pinned git submodule in `vendor/`, wrapped by one `Reader.svelte` adapter
+- foliate-js (Readest's fork, DR-0017) as a pinned git submodule in `vendor/`, wrapped by one `Reader.svelte` adapter
 - `longshelf` CLI: Node 24, built-in `node:sqlite`; Linux and macOS
 - Zod for the API contract (`packages/shared`), Vitest (+ `@cloudflare/vitest-pool-workers`), Playwright
 

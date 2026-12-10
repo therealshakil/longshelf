@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vitest/config';
 import adapter from '@sveltejs/adapter-cloudflare';
@@ -19,8 +20,17 @@ const requestedMode = process.env.LONGSHELF_LIBRARY;
 const libraryMode =
 	requestedMode === 'mirror' || requestedMode === 'public' ? requestedMode : 'sample';
 
+// Two imports in Readest's foliate-js fork that only its own build resolves; neither path runs here.
+const foliateUnused = fileURLToPath(new URL('./src/lib/reader/foliate-unused.js', import.meta.url));
+
 export default defineConfig({
 	define: { __LIBRARY_MODE__: JSON.stringify(libraryMode) },
+	resolve: {
+		alias: {
+			'@pdfjs/pdf.min.mjs': foliateUnused,
+			'construct-style-sheets-polyfill': foliateUnused
+		}
+	},
 	plugins: [
 		localCalibre(),
 		tailwindcss(),
