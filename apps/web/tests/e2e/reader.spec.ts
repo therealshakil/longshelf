@@ -523,3 +523,36 @@ test.describe('More settings', () => {
 		expect(overflow).toBe(false);
 	});
 });
+
+// Spec 010 SC-006, FR-023: the sheet passes axe in every theme, at phone and laptop widths.
+test.describe('Text sheet accessibility', () => {
+	for (const theme of ['paper', 'dark', 'night'] as const)
+		for (const width of [360, 1280])
+			test(`no violations in ${theme} at ${width} px, first view and More`, async ({ page }) => {
+				await page.setViewportSize({ width, height: 800 });
+				// Dark is the system theme in a dark-mode browser; Paper and Night are chosen.
+				if (theme === 'dark') await page.emulateMedia({ colorScheme: 'dark' });
+				else
+					await page.addInitScript(
+						(t) =>
+							localStorage.setItem(
+								'longshelf.reader.v1',
+								JSON.stringify({ theme: t, weight: 'bold' })
+							),
+						theme
+					);
+				await openBook(page);
+				const sheet = await openText(page);
+				const scan = async () =>
+					(
+						await new AxeBuilder({ page })
+							.include('[data-slot="sheet-content"]')
+							.withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+							.analyze()
+					).violations.map((v) => `${v.id} (${v.nodes.length})`);
+				expect(await scan()).toEqual([]);
+				await sheet.getByText('More settings').click();
+				await sheet.getByRole('switch', { name: /^Justify/ }).click();
+				expect(await scan()).toEqual([]);
+			});
+});
