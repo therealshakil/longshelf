@@ -1104,3 +1104,10 @@ Deployed both libraries: public app fc34f7f4 (lookups 1fd1952f), private app bf8
 - **Found while building:** cached responses have locked headers, which broke the server hook (fixed by answering a copy); an edition year was passing as `dc:issued` (now only a known first year, spec 008 FR-054); cached answers could outlive a deploy (the key now carries the build version).
 - **Tests:** 22 feed unit tests on a local D1 (rules, paging, credits, search parity with the site, a second library's settings), gate tests, an e2e check that a non-public build serves no feed, the access probe's new paths, and `pnpm --filter web test:opds <url>` for a real public library (schema check with `jing` when installed).
 - **Next:** a page about the feed, which the owner asked for (research, debate, design session), then deploy and the hand check in KOReader.
+
+## 2026-12-10: The public feed is live (spec 009)
+
+- **Page about the feed:** owner asked for one in place of a raw footer link (amendment 1). Two councils and a read of Standard Ebooks' and Project Gutenberg's help pages; owner chose option B ("Read on your e-reader": one book at a time, then the whole library with the address and KOReader), with the address box fitted to its text. At `/opds-feed`, public only.
+- **Deployed** both libraries: public a686837d, private e451f7ff; no migrations.
+- **Live checks:** `test:opds` on diaspora.longshelf.org passes, with a real EPUB download matching its listed size and every page valid against the OPDS 1.2 schema (jing). The upstream schema's address rule had an escaping slip that failed any address containing n, r or t; fixed in `apps/web/tests/opds/opds-1.2.rnc`. The private library's access probe passes with the feed paths (one earlier run timed out on the network).
+- **Left:** the cost check and docs (T023, T025), and the owner's hand check in KOReader (T027).
