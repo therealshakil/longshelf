@@ -28,9 +28,9 @@ foliate-js move to Readest's fork, which shipped on its own (DR-0017, 2026-12-10
 
 **Purpose**: the font files every later phase needs. One-off, outside the project's dependencies.
 
-- [ ] T001 Download the four new fonts from upstream (research R2): Source Serif 4 (adobe-fonts/source-serif, variable roman and italic), EB Garamond (google/fonts `ofl/ebgaramond`, variable roman and italic), Gentium Book Plus (google/fonts `ofl/gentiumbookplus`, regular, italic, bold, bold italic), OpenDyslexic (antijingoist/opendyslexic, regular, italic, bold, bold italic). Check each licence against the repo's own OFL file. Compress any TTF/OTF to woff2 with fontTools in a throwaway venv in the scratchpad (never a project dependency, FR-025). Put the woff2 files and each `OFL-<Family>.txt` in `static/reading-fonts/` (FR-019).
-- [ ] T002 Make the six two-glyph previews (research R3): `pyftsubset <font> --text=Aa --flavor=woff2` for Literata, Source Serif 4, EB Garamond, Gentium Book Plus, Atkinson Hyperlegible Next and OpenDyslexic, into `static/fonts/preview/` (about 1–3 KB each, about 15 KB in all).
-- [ ] T003 Write `static/reading-fonts/README.md`: each font's upstream URL and version or commit, its licence, the exact fontTools commands used in T001 and T002, and the rule that a changed file gets a new file name (data model, Caches).
+- [X] T001 Download the four new fonts from upstream (research R2): Source Serif 4 (adobe-fonts/source-serif, variable roman and italic), EB Garamond (google/fonts `ofl/ebgaramond`, variable roman and italic), Gentium Book Plus (google/fonts `ofl/gentiumbookplus`, regular, italic, bold, bold italic), OpenDyslexic (antijingoist/opendyslexic, regular, italic, bold, bold italic). Check each licence against the repo's own OFL file. Compress any TTF/OTF to woff2 with fontTools in a throwaway venv in the scratchpad (never a project dependency, FR-025). Put the woff2 files and each `OFL-<Family>.txt` in `static/reading-fonts/` (FR-019).
+- [X] T002 Make the six two-glyph previews (research R3): `pyftsubset <font> --text=Aa --flavor=woff2` for Literata, Source Serif 4, EB Garamond, Gentium Book Plus, Atkinson Hyperlegible Next and OpenDyslexic, into `static/fonts/preview/` (about 1–3 KB each, about 15 KB in all).
+- [X] T003 Write `static/reading-fonts/README.md`: each font's upstream URL and version or commit, its licence, the exact fontTools commands used in T001 and T002, and the rule that a changed file gets a new file name (data model, Caches).
 
 ---
 
