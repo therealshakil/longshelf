@@ -131,6 +131,26 @@ To check:
       MD5 is computed, so the Worker can match a device book to a Calibre book; the position string format.
 - [ ] Outcome: a DR on whether OPDS and/or kosync enter specs 003 and 005.
 
+## Spike log: spec 009 T001 (deployed public Worker, 2026-12-10)
+
+Measured on `diaspora.longshelf.org` (441 books) with `wrangler tail` CPU times, through a throwaway
+route, since removed (deployed without it as efcd2932).
+
+| Work | CPU per request |
+|---|---|
+| A 25-book page from D1 rows, rendered as XML | 1–5 ms warm; 22 ms on the first request after a deploy |
+| Authors list over every book (`json_each` in D1), 25 a page | 0–1 ms |
+| Search: slim D1 query, index built, one search | 14–32 ms |
+| Search reusing the index this isolate built | 2–5 ms |
+| Search loading a serialized index (stands in for one the CLI uploads) | 7–20 ms |
+
+- Pages and lists: the plan holds (research R1), no pre-rendering needed.
+- Search: building the index costs 14–32 ms once per isolate; afterwards 2–5 ms. A prebuilt
+  index isn't much cheaper to load, so research R3's rung 2 is dropped. Owner ruling needed: keep the
+  site's search in the Worker (the first search in a new isolate goes over 10 ms; Cloudflare didn't
+  stop any of these, as in spec 003's spike, but that isn't guaranteed) or use a plain D1 search
+  without typo tolerance (breaks FR-006).
+
 ## Spike log: spec 003 T003 (deployed Worker, 2026-11-24)
 
 Measured on `longshelf.<account>.workers.dev` with `wrangler tail` CPU times. The catalogue was a
