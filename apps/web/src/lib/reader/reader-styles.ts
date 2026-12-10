@@ -1,4 +1,5 @@
-import { LEADING, MEASURE, SIZES, type ReaderSettings } from './settings.ts';
+import { fontById, fontFaces } from './fonts.ts';
+import { LEADING, MEASURE, type ReaderSettings } from './settings.ts';
 
 /** Token values read from the page, passed into the book's own document (an iframe). */
 export interface BookColours {
@@ -29,24 +30,40 @@ export function readColours(el: Element = document.documentElement): BookColours
 	};
 }
 
+const WEIGHT: Record<ReaderSettings['weight'], number> = { regular: 400, medium: 500, bold: 650 };
+const LETTERS: Record<ReaderSettings['letters'], [string, string]> = {
+	normal: ['0', '0'],
+	wider: ['0.04em', '0.12em'],
+	widest: ['0.08em', '0.24em']
+};
+
 /**
- * Book typography, injected into each section (approved reader mock, research R8):
- * Literata at reading size, ragged right, no hyphenation (FR-009), old-style figures,
- * first-line indents with no gaps between paragraphs, quiet chapter openings.
+ * Book typography, injected into each section (approved reader mock, spec 002 research R8;
+ * spec 010 contracts/text-sheet.md). The chosen font, then Literata, then a generic; headings stay
+ * in Literata. Ragged right with no hyphens unless Justify is on (spec 010 FR-002). Old-style
+ * figures, first-line indents with no gaps between paragraphs, quiet chapter openings. Only the
+ * chosen font's files are named, so no other font downloads (FR-020).
  */
 export function bookCss(s: ReaderSettings, c: BookColours, origin: string): string {
-	const family =
-		s.font === 'atkinson'
-			? "'Atkinson Hyperlegible Next', sans-serif"
-			: "'Literata', Georgia, serif";
+	const font = fontById(s.font);
+	const stack = `'${font.family}', 'Literata', ${font.generic}`;
+	const faces =
+		font.id === 'literata'
+			? fontFaces(font, origin)
+			: `${fontFaces(fontById('literata'), origin)}\n${fontFaces(font, origin)}`;
+	const forced = (decl: string) => (s.ownFonts ? '' : `\n\t${decl}`);
+	const [letter, word] = LETTERS[s.letters];
+	const align = s.justify
+		? 'text-align: justify !important; hyphens: auto !important; -webkit-hyphens: auto !important;'
+		: 'text-align: start !important;';
 	return `
-@font-face { font-family: 'Literata'; src: url('${origin}/fonts/Literata-var.woff2') format('woff2'); font-weight: 200 900; font-style: normal; }
-@font-face { font-family: 'Literata'; src: url('${origin}/fonts/Literata-Italic-var.woff2') format('woff2'); font-weight: 200 900; font-style: italic; }
-@font-face { font-family: 'Atkinson Hyperlegible Next'; src: url('${origin}/fonts/AtkinsonHyperlegibleNext-var.woff2') format('woff2'); font-weight: 200 800; }
-html { color-scheme: ${c.scheme}; background: transparent !important; color: ${c.text} !important; }
-body {
-	font-family: ${family} !important;
-	font-size: ${SIZES[s.size]}rem !important;
+${faces}
+html { color-scheme: ${c.scheme}; font-family: ${stack}; background: transparent !important; color: ${c.text} !important; }
+body {${forced(`font-family: ${stack} !important;`)}
+	font-size: ${s.size / 16}rem !important;
+	font-weight: ${WEIGHT[s.weight]};
+	letter-spacing: ${letter};
+	word-spacing: ${word};
 	line-height: ${LEADING[s.spacing]} !important;
 	max-width: ${MEASURE[s.margins]}em !important;
 	margin-inline: auto !important;
@@ -58,11 +75,11 @@ body {
 	font-variant-numeric: oldstyle-nums;
 	text-wrap: pretty;
 }
-p { margin: 0 !important; text-indent: 1.4em; text-align: start !important; }
+p { margin: 0 !important; text-indent: 1.4em; ${align} }
 h1 + p, h2 + p, h3 + p, h4 + p, blockquote + p, hr + p, p:first-child { text-indent: 0; }
-h1, h2, h3, h4 { font-family: 'Literata', Georgia, serif; color: ${c.ink} !important; font-weight: 500; line-height: 1.15; text-align: center; margin: 1.5em 0 1em; text-indent: 0; }
-blockquote { font-size: 0.85em; font-style: italic; color: ${c.muted} !important; margin: 1em auto 2em; width: fit-content; }
-p.poem { font-size: 0.85em; font-style: italic; color: ${c.muted} !important; width: fit-content; margin: 1em auto 2em !important; text-indent: 0; }
+h1, h2, h3, h4 {${forced("font-family: 'Literata', Georgia, serif !important;")} color: ${c.ink} !important; font-weight: 500; line-height: 1.15; text-align: center; margin: 1.5em 0 1em; text-indent: 0; hyphens: manual; }
+blockquote { font-size: 0.85em; font-style: italic; color: ${c.muted} !important; margin: 1em auto 2em; width: fit-content; text-align: start; }
+p.poem { font-size: 0.85em; font-style: italic; color: ${c.muted} !important; width: fit-content; margin: 1em auto 2em !important; text-indent: 0; text-align: start !important; hyphens: manual !important; -webkit-hyphens: manual !important; }
 .poem + p { text-indent: 0; }
 a { color: ${c.accent} !important; }
 img { max-width: 100%; height: auto; }

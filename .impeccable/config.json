@@ -29,6 +29,30 @@
         ],
         "createdAt": "2026-12-08T17:24:53.197Z",
         "reason": "Claude: the flagged element is the mock's dashed phone frame (review chrome, not product UI); its content is inset 1rem"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "eb garamond",
+        "createdAt": "2026-12-10T16:57:07.902Z",
+        "reason": "spec 010 FR-009, owner locked 2026-12-01: reading fonts for book text only"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "opendyslexic",
+        "createdAt": "2026-12-10T16:57:08.526Z",
+        "reason": "spec 010 FR-009, owner locked 2026-12-01: reading fonts for book text only"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "gentium book plus",
+        "createdAt": "2026-12-10T16:57:09.014Z",
+        "reason": "spec 010 FR-009, owner locked 2026-12-01: reading fonts for book text only"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "source serif 4",
+        "createdAt": "2026-12-10T16:57:09.442Z",
+        "reason": "spec 010 FR-009, owner locked 2026-12-01: reading fonts for book text only"
       }
     ]
   }
