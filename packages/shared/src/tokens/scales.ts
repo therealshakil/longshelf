@@ -287,6 +287,42 @@ export const focus: Token[] = [
 	},
 ];
 
+/**
+ * The reader's theme swatches (spec 010): Paper and Night drawn as they are, whatever theme is on,
+ * so each tile previews its own theme. The same values as those themes' bg and ink, in every theme.
+ */
+const fixed = (v: string) => ({ light: v, dark: v, night: v });
+export const swatch: Token[] = [
+	{
+		name: "swatch-paper",
+		group: "color",
+		value: fixed("oklch(0.976 0.003 106)"),
+		rationale: "Paper's page colour, fixed, for the Paper theme tile.",
+		sources: [S.approvedMocks],
+	},
+	{
+		name: "swatch-paper-ink",
+		group: "color",
+		value: fixed("oklch(0.214 0.002 68)"),
+		rationale: "Paper's ink, fixed, for the \"Aa\" on the Paper theme tile.",
+		sources: [S.approvedMocks],
+	},
+	{
+		name: "swatch-night",
+		group: "color",
+		value: fixed("oklch(0.165 0.003 68)"),
+		rationale: "Night's page colour, fixed, for the Night theme tile.",
+		sources: [S.approvedMocks],
+	},
+	{
+		name: "swatch-night-ink",
+		group: "color",
+		value: fixed("oklch(0.869 0.015 81)"),
+		rationale: "Night's ink, fixed, for the \"Aa\" on the Night theme tile.",
+		sources: [S.approvedMocks],
+	},
+];
+
 export const size: Token[] = [
 	{
 		name: "target",

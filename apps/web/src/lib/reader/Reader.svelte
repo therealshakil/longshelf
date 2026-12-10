@@ -76,12 +76,16 @@
 	}
 
 	$effect(() => {
-		// Re-apply whenever settings or theme change.
+		// Re-apply whenever settings or theme change, so the page updates while the sheet is open.
 		void settings.size;
 		void settings.font;
 		void settings.spacing;
 		void settings.margins;
 		void settings.page;
+		void settings.weight;
+		void settings.letters;
+		void settings.justify;
+		void settings.ownFonts;
 		void themeKey;
 		requestAnimationFrame(applyStyles);
 	});
@@ -125,6 +129,16 @@
 
 				view.addEventListener('load', ((e: CustomEvent<{ doc: Document }>) => {
 					const doc = e.detail.doc;
+					// Hyphenation (Justify) and language-aware fonts need a language; a section with
+					// none takes the book's (spec 010 research R7).
+					const lang = view?.book.metadata?.language;
+					const bookLang = Array.isArray(lang) ? lang[0] : lang;
+					if (
+						bookLang &&
+						!doc.documentElement.lang &&
+						!doc.documentElement.getAttribute('xml:lang')
+					)
+						doc.documentElement.lang = bookLang;
 					doc.addEventListener('keydown', (ev: KeyboardEvent) => onKey?.(ev));
 					doc.addEventListener('click', (ev: MouseEvent) => {
 						if ((ev.target as Element | null)?.closest('a')) return;

@@ -1,5 +1,5 @@
 import { color } from './color.ts';
-import { depth, focus, motion, radius, size, space, type } from './scales.ts';
+import { depth, focus, motion, radius, size, space, swatch, type } from './scales.ts';
 import type { Token, TokenGroup } from './types.ts';
 
 export * from './types.ts';
@@ -16,6 +16,7 @@ export const tokens: Token[] = [
 	...motion,
 	...focus,
 	...size,
+	...swatch,
 	...depth
 ];
 

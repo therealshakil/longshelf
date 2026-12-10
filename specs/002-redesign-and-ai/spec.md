@@ -245,6 +245,7 @@ Home row, newest issue first, with new issues marked.
 - **FR-004**: The reader MUST provide: tap-to-hide bars; a text panel (size, font, line spacing,
   margins, scroll or turn pages, theme: match system, Paper or Night); contents; bookmarks;
   progress with the other device's position; and the Kobo-further-on notice in the top bar.
+  Text panel contents amended by [spec 010](../010-reader-settings/spec.md) FR-001 (2026-12-01).
 - **FR-005**: Read status MUST be shown on every book tile and follow one rule everywhere:
   nothing when unread, "N% read" when in progress, "Finished" when finished.
 - **FR-006**: The sync status MUST sit in the header on every page outside the reader. No
@@ -260,7 +261,8 @@ Home row, newest issue first, with new issues marked.
   Click-target rows MUST expose one link per book.
 - **FR-009**: Movement MUST happen only in response to the owner, and MUST stop under reduced
   motion. Reading text MUST NOT be hyphenated, and body text contrast MUST stay in the calm
-  band (about 9–13:1).
+  band (about 9–13:1). Amended by [spec 010](../010-reader-settings/spec.md) FR-002
+  (2026-12-01): hyphens only while the owner has Justify on.
 
 **AI features**
 

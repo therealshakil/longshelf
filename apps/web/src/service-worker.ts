@@ -13,6 +13,9 @@
  * - Pages are network-first, falling back to the cached start page offline.
  * - Book files the owner downloaded (spec 004, DR-0013) are answered from `books-v1`, which the
  *   page fills; files that weren't downloaded go to the network and are never cached here.
+ * - Reading fonts (spec 010, research R1) stay out of the shell, so none downloads until a reader
+ *   picks it; the first fetch fills `fonts-v1`, cache-first, so a picked font works offline. The
+ *   cache isn't versioned with the app: a changed font gets a new file name.
  * - AI and uploads are never cached.
  * A new version waits until every Longshelf tab is closed, so nothing open is interrupted
  * (FR-021); it takes over on the next open.
@@ -29,6 +32,8 @@ const BOOKS = 'books-v1';
 /** Spec 007. Settings deletes this cache when the owner turns author details off. */
 export const DETAILS = 'details-v1';
 const PORTRAITS = 'portraits-v1';
+/** Spec 010; must match FONTS_CACHE in `lib/reader/fonts.ts`, which the Text sheet checks. */
+const FONTS = 'fonts-v1';
 /** Tells the page a catalogue came from the cache, and why. */
 export const SOURCE_HEADER = 'x-longshelf-source';
 
@@ -36,9 +41,12 @@ export const SOURCE_HEADER = 'x-longshelf-source';
 // as "/_app/immutable/…": normalise, or nothing matches and the app can't start offline.
 const abs = (p: string) => `/${p.replace(/^\/+/, '')}`;
 // Sample books and covers are demo data: too large to precache and not part of the shell.
+// Reading fonts download only when chosen (spec 010 FR-020).
 const SHELL_FILES = [
 	...immutable.map((f) => abs(f.path)),
-	...assets.map((f) => abs(f.path)).filter((p) => !p.startsWith('/sample/'))
+	...assets
+		.map((f) => abs(f.path))
+		.filter((p) => !p.startsWith('/sample/') && !p.startsWith('/reading-fonts/'))
 ];
 
 self.addEventListener('install', (event) => {
@@ -190,6 +198,8 @@ self.addEventListener('fetch', (event) => {
 	if (path.startsWith('/api/covers/') || path.startsWith('/sample/covers/'))
 		event.respondWith(cacheFirst(request, COVERS));
 	else if (path.startsWith('/api/portraits/')) event.respondWith(cacheFirst(request, PORTRAITS));
+	else if (path.startsWith('/reading-fonts/') && path.endsWith('.woff2'))
+		event.respondWith(cacheFirst(request, FONTS));
 	else if (path === '/api/details') event.respondWith(details(request, keep));
 	else if (path === '/api/catalog' || path === '/api/progress')
 		event.respondWith(lastCopy(request, path, keep));

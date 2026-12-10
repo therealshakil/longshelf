@@ -1,0 +1,147 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Text settings · Reading · Longshelf (design mock)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,300..700;1,7..72,400..600&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400..600&family=EB+Garamond:wght@400..600&family=Gentium+Book+Plus&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+/* Spec 004 follow-up, reader text settings (design review, 2026-12-01). Mock only.
+   Phone: a bottom sheet with the page still showing above it. Wide: the same content in the right-hand sheet. */
+@font-face{font-family:OpenDyslexic;src:url(https://cdn.jsdelivr.net/npm/@fontsource/opendyslexic@5/files/opendyslexic-latin-400-normal.woff2) format('woff2')}
+.ts{position:fixed;inset:0;z-index:50}
+.ts-scrim{position:absolute;inset:0;background:transparent}
+.ts-panel{position:absolute;top:0;right:0;bottom:0;width:min(26rem,100%);background:var(--bg) var(--grain);box-shadow:-24px 0 48px -24px #0006;display:flex;flex-direction:column}
+.ts-head{display:flex;justify-content:space-between;align-items:center;padding:1.25rem 1.5rem .5rem}
+.ts-head h2{font:600 1.75rem/1.1 Literata,serif;color:var(--ink)}
+.ts-grab{display:none}
+.ts-body{overflow-y:auto;padding:0 1.5rem 1.5rem;display:flex;flex-direction:column;overscroll-behavior:contain}
+.ts-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0;border-bottom:1px solid var(--rule)}
+.ts-col{flex-direction:column;align-items:stretch;gap:.6rem}
+.ts-l{font-size:.8125rem;font-weight:700;color:var(--text)}
+.ts-hint{display:block;font-size:.8125rem;font-weight:400;color:var(--muted);margin-top:.1rem}
+/* size stepper */
+.ts-step{display:flex;align-items:center;gap:.25rem;font-variant-numeric:tabular-nums}
+.ts-step button{all:unset;cursor:pointer;width:2.75rem;height:2.75rem;display:grid;place-items:center;border-radius:50%;color:var(--ink)}
+.ts-step button:hover{background:color-mix(in oklab,var(--bg),var(--ink) 6%)}
+.ts-step svg{width:1.25rem;height:1.25rem;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round}
+.ts-step output{min-width:3.5rem;text-align:center;font:600 1rem 'Atkinson Hyperlegible Next';color:var(--ink)}
+.ts-step output small{font-weight:400;color:var(--muted);font-size:.8125rem}
+/* font and theme tiles */
+.ts-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+.ts-tile{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.15rem;padding:.55rem .25rem .5rem;border:1px solid var(--rule);border-radius:.75rem;background:var(--field);color:var(--ink);text-align:center}
+.ts-tile b{font-size:1.5rem;font-weight:400;line-height:1.2}
+.ts-tile span{font-size:.75rem;color:var(--muted);line-height:1.2}
+.ts-tile:hover{border-color:var(--control)}
+.ts-tile[aria-checked=true]{border:2px solid var(--accent);padding:calc(.55rem - 1px) calc(.25rem - 1px) calc(.5rem - 1px);background:var(--accent-soft)}
+.ts-tile[aria-checked=true] span{color:var(--accent);font-weight:650}
+.ts-tile:focus-visible,.ts-step button:focus-visible,.ts-seg button:focus-visible,.ts-more summary:focus-visible,.ts-sw:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.ts-swatch{width:2.25rem;height:1.6rem;border-radius:.3rem;border:1px solid var(--control);display:grid;place-items:center;font:600 .8125rem Literata,serif}
+.sw-paper{background:#F7F7F5;color:#1A1918}.sw-night{background:#0F0E0D;color:#D9D3C9}
+.sw-sys{background:linear-gradient(90deg,#F7F7F5 50%,#0F0E0D 50%);color:transparent}
+/* one-row segmented: equal widths, never wraps */
+.ts-seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border:1px solid var(--control);border-radius:1.375rem;padding:.2rem;min-width:13.5rem}
+.ts-seg button{all:unset;cursor:pointer;text-align:center;padding:0 .5rem;height:2.25rem;line-height:2.25rem;border-radius:1.2rem;font-size:.875rem;color:var(--muted);white-space:nowrap}
+.ts-seg button:hover{color:var(--ink)}
+.ts-seg [aria-checked=true]{background:var(--btn);color:var(--on-accent);font-weight:700}
+/* switches */
+.ts-sw{all:unset;cursor:pointer;flex:none;width:2.75rem;height:1.6rem;border-radius:1rem;border:1px solid var(--control);position:relative;background:var(--field)}
+.ts-sw::after{content:"";position:absolute;top:.2rem;left:.2rem;width:1.1rem;height:1.1rem;border-radius:50%;background:var(--control)}
+.ts-sw[aria-checked=true]{background:var(--btn);border-color:var(--btn)}
+.ts-sw[aria-checked=true]::after{left:auto;right:.2rem;background:var(--on-accent)}
+/* more */
+.ts-more{border-bottom:1px solid var(--rule)}
+.ts-more summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:2.75rem;padding:.4rem 0;font-weight:700;color:var(--ink)}
+.ts-more summary::-webkit-details-marker{display:none}
+.ts-more summary svg{width:1.25rem;height:1.25rem;fill:none;stroke:currentColor;stroke-width:1.75;transition:transform .2s}
+.ts-more[open] summary svg{transform:rotate(180deg)}
+.ts-more .ts-row:last-of-type{border-bottom:0}
+.ts-reset{align-self:flex-start;margin:.75rem 0 0;font-weight:600;color:var(--muted);text-decoration:underline;text-underline-offset:.2em}
+.ts-foot{font-size:.8125rem;color:var(--muted);padding-top:1rem}
+.f-lit{font-family:Literata,serif}.f-src{font-family:'Source Serif 4',serif}.f-gar{font-family:'EB Garamond',serif}.f-gen{font-family:'Gentium Book Plus',serif}.f-atk{font-family:'Atkinson Hyperlegible Next',sans-serif}.f-dys{font-family:OpenDyslexic,sans-serif}
+.ts-tile b.f-dys{font-size:1.2rem}
+@media (max-width:40rem){
+  .ts-panel{top:auto;left:0;width:auto;max-height:min(62svh,34rem);border-radius:1rem 1rem 0 0;box-shadow:0 -18px 40px -18px #0007;border-top:1px solid var(--rule);padding-bottom:env(safe-area-inset-bottom)}
+  .ts:has(.ts-more[open]) .ts-panel{max-height:88svh}
+  .ts-grab{display:block;width:2.25rem;height:.25rem;border-radius:.125rem;background:var(--control);margin:.5rem auto 0;opacity:.6}
+  .ts-head{padding:.4rem 1rem .1rem}.ts-head h2{font-size:1.375rem}
+  .ts-body{padding:0 1rem 1rem}
+  .ts-row{padding:.55rem 0}
+  .ts-tiles{gap:.4rem}
+  .ts-tile{gap:0;padding:.3rem .25rem .35rem}.ts-tile[aria-checked=true]{padding:calc(.3rem - 1px) calc(.25rem - 1px) calc(.35rem - 1px)}
+  .ts-tile b{font-size:1.25rem}.ts-tile span{font-size:.75rem}
+  .ts-tile b.f-dys{font-size:1rem}
+  .ts-themes{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ts-themes .ts-tile{flex-direction:row;justify-content:center;gap:.5rem;padding:.4rem}
+  .ts-themes .ts-tile[aria-checked=true]{padding:calc(.4rem - 1px)}
+  .ts-themes .ts-tile span{font-size:.8125rem}
+  .ts-seg{min-width:0;flex:1;max-width:15rem}
+}
+@media (prefers-reduced-motion:reduce){.ts-more summary svg{transition:none}}
+</style>
+<script>{const h=location.hash.slice(1).split('-');for(const t of ['dark','light','night'])if(h.includes(t))document.documentElement.dataset.theme=t}</script>
+</head>
+</head><body class="reader"><span id="immersive" hidden></span>
+<header class="r-top"><a class="r-btn" href="book.html" aria-label="Back to book"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+<div class="r-title"><b>Middlemarch</b><span>Book IV · Chapter 40</span></div>
+<div class="r-sync" role="status"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-14.3 4.9M4 12a8 8 0 0 1 14.3-4.9"/><path d="M18.5 3v4.2h-4.2M5.5 21v-4.2h4.2"/></svg><span><b>Kobo is further on</b> <span class="r-sync-d">· Chapter 41, 41%</span></span><a class="r-sync-go" href="#">Go there</a><a class="r-sync-x" href="#">Stay</a></div><nav class="r-tools" aria-label="Reader"><a class="r-btn" href="#contents" aria-label="Contents"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></a><a class="r-btn" href="#settings" aria-label="Text settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18 8 6l5 12M4.6 14h6.8M14 18l3.5-8 3.5 8M15 15.5h5"/></svg></a><button class="r-btn" aria-label="Bookmark this page" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"/></svg></button></nav></header>
+
+
+<main class="page"><article class="chapter" lang="en">
+<p class="ch-label">Book IV · Three Love Problems</p>
+<h1 class="ch-num">Chapter XL</h1>
+<blockquote class="epigraph"><span class="">Wise in his daily work was he:</span><span class="i1">To fruits of diligence,</span><span class="">And not to faiths or polity,</span><span class="i1">He plied his utmost sense.</span><span class="">These perfect in their little parts,</span><span class="i1">Whose work is all their prize⁠—</span><span class="">Without them how could laws, or arts,</span><span class="i1">Or towered cities rise?</span></blockquote>
+<p>In watching effects, if only of an electric battery, it is often necessary to change our place and examine a particular mixture or group at some distance from the point where the movement we are interested in was set up. The group I am moving towards is at Caleb Garth’s breakfast-table in the large parlor where the maps and desk were: father, mother, and five of the children. Mary was just now at home waiting for a situation, while Christy, the boy next to her, was getting cheap learning and cheap fare in Scotland, having to his father’s disappointment taken to books instead of that sacred calling “business.”</p><p>The letters had come⁠—nine costly letters, for which the postman had been paid three and twopence, and Mr. Garth was forgetting his tea and toast while he read his letters and laid them open one above the other, sometimes swaying his head slowly, sometimes screwing up his mouth in inward debate, but not forgetting to cut off a large red seal unbroken, which Letty snatched up like an eager terrier.</p><p>The talk among the rest went on unrestrainedly, for nothing disturbed Caleb’s absorption except shaking the table when he was writing.</p><p>Two letters of the nine had been for Mary. After reading them, she had passed them to her mother, and sat playing with her teaspoon absently, till with a sudden recollection she returned to her sewing, which she had kept on her lap during breakfast.</p><p>“Oh, don’t sew, Mary!” said Ben, pulling her arm down. “Make me a peacock with this breadcrumb.” He had been kneading a small mass for the purpose.</p><p>“No, no, Mischief!” said Mary, good-humoredly, while she pricked his hand lightly with her needle. “Try and mould it yourself: you have seen me do it often enough. I must get this sewing done. It is for Rosamond Vincy: she is to be married next week, and she can’t be married without this handkerchief.” Mary ended merrily, amused with the last notion.</p><p>“Why can’t she, Mary?” said Letty, seriously interested in this mystery, and pushing her head so close to her sister that Mary now turned the threatening needle towards Letty’s nose.</p><p>“Because this is one of a dozen, and without it there would only be eleven,” said Mary, with a grave air of explanation, so that Letty sank back with a sense of knowledge.</p><p>“Have you made up your mind, my dear?” said Mrs. Garth, laying the letters down.</p><p>“I shall go to the school at York,” said Mary. “I am less unfit to teach in a school than in a family. I like to teach classes best. And, you see, I must teach: there is nothing else to be done.”</p><p>“Teaching seems to me the most delightful work in the world,” said Mrs. Garth, with a touch of rebuke in her tone. “I could understand your objection to it if you had not knowledge enough, Mary, or if you disliked children.”</p><p>“I suppose we never quite understand why another dislikes what we like, mother,” said Mary, rather curtly. “I am not fond of a schoolroom: I like the outside world better. It is a very inconvenient fault of mine.”</p>
+</article></main>
+
+<footer class="r-bottom"><div class="r-track" role="img" aria-label="38% through the book; Kobo at 41%"><i style="width:38%"></i><s style="left:41%" title="Kobo 41%"></s></div>
+<div class="r-foot"><span><b>38%</b></span><span>9 min left in chapter</span><a href="#recap" class="r-recap">Story so far</a></div></footer>
+
+<div class="ts" role="dialog" aria-modal="true" aria-labelledby="ts-h"><a class="ts-scrim" href="#" aria-label="Close"></a>
+<section class="ts-panel">
+<div class="ts-grab" aria-hidden="true"></div>
+<header class="ts-head"><h2 id="ts-h">Text</h2><a class="sheet-x" href="#" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></a></header>
+<div class="ts-body">
+
+<div class="ts-row"><span class="ts-l" id="l-size">Size</span>
+<div class="ts-step" role="group" aria-labelledby="l-size"><button aria-label="Smaller text"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><output aria-live="polite">18 <small>px</small></output><button aria-label="Larger text"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button></div></div>
+
+<div class="ts-row ts-col"><span class="ts-l" id="l-font">Font</span>
+<div class="ts-tiles" role="radiogroup" aria-labelledby="l-font">
+<button class="ts-tile" role="radio" aria-checked="true"><b class="f-lit">Aa</b><span>Literata</span></button>
+<button class="ts-tile" role="radio" aria-checked="false"><b class="f-src">Aa</b><span>Source Serif</span></button>
+<button class="ts-tile" role="radio" aria-checked="false"><b class="f-gar">Aa</b><span>Garamond</span></button>
+<button class="ts-tile" role="radio" aria-checked="false"><b class="f-gen">Aa</b><span>Gentium</span></button>
+<button class="ts-tile" role="radio" aria-checked="false"><b class="f-atk">Aa</b><span>Atkinson</span></button>
+<button class="ts-tile" role="radio" aria-checked="false"><b class="f-dys">Aa</b><span>OpenDyslexic</span></button>
+</div></div>
+
+<div class="ts-row ts-col"><span class="ts-l" id="l-theme">Theme</span>
+<div class="ts-tiles ts-themes" role="radiogroup" aria-labelledby="l-theme">
+<button class="ts-tile" role="radio" aria-checked="true" aria-label="Match system"><i class="ts-swatch sw-sys" aria-hidden="true">Aa</i><span>System</span></button>
+<button class="ts-tile" role="radio" aria-checked="false"><i class="ts-swatch sw-paper" aria-hidden="true">Aa</i><span>Paper</span></button>
+<button class="ts-tile" role="radio" aria-checked="false"><i class="ts-swatch sw-night" aria-hidden="true">Aa</i><span>Night</span></button>
+</div></div>
+
+<div class="ts-row"><span class="ts-l" id="l-page">Page</span>
+<div class="ts-seg" role="radiogroup" aria-labelledby="l-page"><button role="radio" aria-checked="true">Turn pages</button><button role="radio" aria-checked="false">Scroll</button></div></div>
+
+<details class="ts-more" id="more-d"><summary>More settings<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+<div class="ts-row"><span class="ts-l" id="l-sp">Line spacing</span>
+<div class="ts-seg" role="radiogroup" aria-labelledby="l-sp"><button role="radio" aria-checked="false">Tight</button><button role="radio" aria-checked="true">Normal</button><button role="radio" aria-checked="false">Loose</button></div></div>
+<div class="ts-row"><span class="ts-l" id="l-mg">Margins</span>
+<div class="ts-seg" role="radiogroup" aria-labelledby="l-mg"><button role="radio" aria-checked="false">Narrow</button><button role="radio" aria-checked="true">Medium</button><button role="radio" aria-checked="false">Wide</button></div></div>
+<div class="ts-row"><span class="ts-l" id="l-wt">Weight</span>
+<div class="ts-seg" role="radiogroup" aria-labelledby="l-wt"><button role="radio" aria-checked="true">Regular</button><button role="radio" aria-checked="false">Medium</button><button role="radio" aria-checked="false">Bold</button></div></div>
+<div class="ts-row"><span class="ts-l" id="l-ls">Letter spacing</span>
+<div class="ts-seg" role="radiogroup" aria-labelledby="l-ls"><button role="radio" aria-checked="true">Normal</button><button role="radio" aria-checked="false">Wider</button><button role="radio" aria-checked="false">Widest</button></div></div>
+<div class="ts-row"><span class="ts-l" id="l-j">Justify<span class="ts-hint">Even right edge, with hyphens</span></span><button class="ts-sw" role="switch" aria-checked="false" aria-labelledby="l-j"></button></div>
+<div class="ts-row"><span class="ts-l" id="l-own">Book's own fonts<span class="ts-hint">As the edition was designed</span></span><button class="ts-sw" role="switch" aria-checked="false" aria-labelledby="l-own"></button></div>
+</details>
+
+<a class="ts-reset" href="#">Back to the defaults</a>
+<p class="ts-foot">Settings apply to every book on this device.</p>
+</div></section></div>
+
+<script>if(location.hash.includes('more'))document.getElementById('more-d').open=true;
+for(const g of document.querySelectorAll('[role=radiogroup]'))g.addEventListener('click',e=>{const b=e.target.closest('[role=radio]');if(!b)return;g.querySelectorAll('[role=radio]').forEach(x=>x.setAttribute('aria-checked',x===b));});
+for(const s of document.querySelectorAll('[role=switch]'))s.addEventListener('click',()=>s.setAttribute('aria-checked',s.getAttribute('aria-checked')!=='true'));</script>
+</body></html>

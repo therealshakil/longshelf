@@ -8,7 +8,7 @@ export const meta: CatalogueMeta = {
 	kind: 'component',
 	order: 300,
 	rationale:
-		'A few options side by side, with the chosen one filled. It is a real radio group, so arrow keys move between options and screen readers announce the choice.',
+		'A few options side by side, with the chosen one filled and its label beside it. The options share one row at equal widths and never wrap, down to a 320px screen. It is a real radio group, so arrow keys move between options and screen readers announce the choice.',
 	sources: [S.approvedMocks, S.wcag22],
 	checks: checks({
 		I: ['pass', 'No motion; the fill changes instantly.'],

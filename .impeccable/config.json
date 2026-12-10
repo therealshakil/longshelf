@@ -13,6 +13,15 @@
         "reason": "Claude triage 2026-11-28: dashed review frames and the cover stand-in have visible inset at 390px and 1280px in the captures; review chrome, not app UI"
       },
       {
+        "rule": "kicker-above-heading",
+        "value": "*",
+        "files": [
+          "design-mocks/reader-settings.html"
+        ],
+        "createdAt": "2026-12-01T11:25:15.638Z",
+        "reason": "Book content, not UI: the chapter opening's small-caps book label is part of the approved reader direction contract (surface brief, owner 2026-11-18), copied from design-mocks/reader.html"
+      },
+      {
         "rule": "cramped-padding",
         "value": "*",
         "files": [
@@ -20,6 +29,30 @@
         ],
         "createdAt": "2026-12-08T17:24:53.197Z",
         "reason": "Claude: the flagged element is the mock's dashed phone frame (review chrome, not product UI); its content is inset 1rem"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "eb garamond",
+        "createdAt": "2026-12-10T16:57:07.902Z",
+        "reason": "spec 010 FR-009, owner locked 2026-12-01: reading fonts for book text only"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "opendyslexic",
+        "createdAt": "2026-12-10T16:57:08.526Z",
+        "reason": "spec 010 FR-009, owner locked 2026-12-01: reading fonts for book text only"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "gentium book plus",
+        "createdAt": "2026-12-10T16:57:09.014Z",
+        "reason": "spec 010 FR-009, owner locked 2026-12-01: reading fonts for book text only"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "source serif 4",
+        "createdAt": "2026-12-10T16:57:09.442Z",
+        "reason": "spec 010 FR-009, owner locked 2026-12-01: reading fonts for book text only"
       }
     ]
   }

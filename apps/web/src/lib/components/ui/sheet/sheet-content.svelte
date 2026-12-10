@@ -17,6 +17,7 @@
 		class: className,
 		side = 'right',
 		showCloseButton = true,
+		clearOverlay = false,
 		portalProps,
 		children,
 		...restProps
@@ -24,12 +25,14 @@
 		portalProps?: WithoutChildrenOrChild<ComponentProps<typeof SheetPortal>>;
 		side?: Side;
 		showCloseButton?: boolean;
+		/** Keep what's behind the sheet undimmed (the reader's Text sheet, spec 010 FR-003). */
+		clearOverlay?: boolean;
 		children: Snippet;
 	} = $props();
 </script>
 
 <SheetPortal {...portalProps}>
-	<SheetOverlay />
+	<SheetOverlay class={clearOverlay ? 'bg-transparent' : undefined} />
 	<SheetPrimitive.Content
 		bind:ref
 		data-slot="sheet-content"
