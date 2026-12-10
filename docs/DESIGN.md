@@ -92,7 +92,7 @@ v1 is layers 0 and 1. Column names are configuration, so the core contains no Ko
   Background Sync; iOS lacks it). Latest `read_at` wins per book and device.
 - Offline books (DR-0013): "Download" stores the file in a Cache Storage cache keyed by its
   content-addressed URL, served by the service worker, and calls `navigator.storage.persist()`.
-- Reader: foliate-js (parses EPUB/KEPUB/PDF in the browser from a Blob), pinned submodule, one wrapper
+- Reader: foliate-js from Readest's fork (DR-0017; parses EPUB/KEPUB/PDF in the browser from a Blob), pinned submodule, one wrapper
   component. Fallback if it stalls: Readium ts-toolkit. Not epub.js.
 
 ## Data model (D1)
