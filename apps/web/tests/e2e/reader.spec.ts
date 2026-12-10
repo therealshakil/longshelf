@@ -398,3 +398,128 @@ test.describe('Reading fonts', () => {
 		await context.setOffline(false);
 	});
 });
+
+// Spec 010 US3: fine-tune under More.
+test.describe('More settings', () => {
+	async function openMore(page: Page) {
+		const sheet = await openText(page);
+		const summary = sheet.getByText('More settings');
+		await expect(sheet.locator('details')).not.toHaveAttribute('open'); // FR-012
+		await summary.click();
+		return sheet;
+	}
+
+	test('it holds the fine settings in order and grows the phone sheet', async ({ page }) => {
+		await page.setViewportSize({ width: 360, height: 780 });
+		await openBook(page);
+		const sheet = await openText(page);
+		const before = (await sheet.boundingBox())!.height;
+		await sheet.getByText('More settings').click();
+		for (const name of ['Line spacing', 'Margins', 'Weight', 'Letter spacing'])
+			await expect(sheet.getByRole('radiogroup', { name })).toBeVisible();
+		await expect(sheet.getByRole('switch', { name: /^Justify/ })).toHaveAttribute(
+			'aria-checked',
+			'false'
+		);
+		await expect(sheet.getByRole('switch', { name: /^Book's own fonts/ })).toHaveAttribute(
+			'aria-checked',
+			'false'
+		);
+		await expect.poll(async () => (await sheet.boundingBox())!.height).toBeGreaterThan(before);
+	});
+
+	test('weight and letter spacing reach the page', async ({ page }) => {
+		await openBook(page);
+		const sheet = await openMore(page);
+		await sheet.getByText('Bold', { exact: true }).click();
+		await expect.poll(() => bodyStyle(page, 'font-weight')).toBe('650');
+		await sheet.getByText('Widest', { exact: true }).click();
+		await expect.poll(() => bodyStyle(page, 'letter-spacing')).toBe('1.6px'); // 0.08em at 20px
+		await expect.poll(() => bodyStyle(page, 'word-spacing')).toBe('4.8px'); // 0.24em
+	});
+
+	test('Justify gives an even edge with hyphens; off, ragged with none', async ({ page }) => {
+		await openBook(page);
+		const para = async () =>
+			(await bookFrame(page)).evaluate(() => {
+				const p = [...document.querySelectorAll('p:not(.poem)')].find(
+					(x) => x.textContent!.length > 200
+				)!;
+				const cs = getComputedStyle(p);
+				return [cs.textAlign, cs.hyphens, document.documentElement.lang];
+			});
+		const [align, hyphens, lang] = await para();
+		expect(align).toBe('start');
+		expect(hyphens).toBe('manual');
+		expect(lang).not.toBe(''); // set from the book's language when a section has none
+		const sheet = await openMore(page);
+		await sheet.getByRole('switch', { name: /^Justify/ }).click();
+		await expect.poll(async () => (await para()).slice(0, 2)).toEqual(['justify', 'auto']);
+	});
+
+	test('Book’s own fonts lets the edition’s fonts through and says so', async ({ page }) => {
+		await openBook(page);
+		const sheet = await openMore(page);
+		await sheet.getByText('Garamond', { exact: true }).click();
+		// An edition's own font on body (an inline style stands in for it): forced over while off.
+		const editionFont = () =>
+			bookFrame(page).then((f) =>
+				f.evaluate(() => {
+					document.body.style.fontFamily = 'serif';
+					return getComputedStyle(document.body).fontFamily;
+				})
+			);
+		await expect.poll(editionFont).toMatch(/^"EB Garamond"/);
+		await sheet.getByRole('switch', { name: /^Book's own fonts/ }).click();
+		await expect(sheet.getByText(/book's own fonts are in use/)).toBeVisible();
+		await expect.poll(editionFont).toBe('serif');
+	});
+
+	test('Back to the defaults puts every setting back at once', async ({ page }) => {
+		await openBook(page);
+		const sheet = await openMore(page);
+		await sheet.getByRole('button', { name: 'Larger text' }).click();
+		await sheet.getByText('Gentium', { exact: true }).click();
+		await sheet.getByText('Scroll', { exact: true }).click();
+		await sheet.getByText('Loose', { exact: true }).click();
+		await sheet.getByText('Bold', { exact: true }).click();
+		await sheet.getByText('Wider', { exact: true }).click();
+		await sheet.getByRole('switch', { name: /^Justify/ }).click();
+		await sheet.getByRole('button', { name: 'Back to the defaults' }).click();
+		await expect(sheet.getByRole('status')).toHaveText('20 px');
+		await expect(sheet.getByRole('radio', { name: 'Literata' })).toBeChecked();
+		await expect(sheet.getByRole('radio', { name: 'Turn pages' })).toBeChecked();
+		await expect(sheet.getByRole('switch', { name: /^Justify/ })).toHaveAttribute(
+			'aria-checked',
+			'false'
+		);
+		await expect
+			.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('longshelf.reader.v1')!)))
+			.toEqual({
+				size: 20,
+				font: 'literata',
+				spacing: 'normal',
+				margins: 'medium',
+				page: 'pages',
+				theme: 'system',
+				weight: 'regular',
+				letters: 'normal',
+				justify: false,
+				ownFonts: false
+			});
+	});
+
+	test('the largest size with wide margins fits a 320 px screen', async ({ page }) => {
+		await page.setViewportSize({ width: 320, height: 700 });
+		await page.addInitScript(() =>
+			localStorage.setItem('longshelf.reader.v1', JSON.stringify({ size: 32, margins: 'wide' }))
+		);
+		await openBook(page);
+		expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+			320
+		);
+		const sheet = await openMore(page);
+		const overflow = await sheet.evaluate((root) => root.scrollWidth > root.clientWidth + 1);
+		expect(overflow).toBe(false);
+	});
+});
