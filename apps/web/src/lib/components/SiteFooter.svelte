@@ -3,7 +3,8 @@
 	Longshelf with a way in, then one row of plain links. Research (NN/g on footers; Standard Ebooks,
 	Project Gutenberg, The Public Domain Review, LibriVox) found library footers work best short:
 	no link columns, no social icons, the credit as a sentence rather than a "Powered by" badge.
-	A public library says it's a Longshelf library and how to run one; the private one credits only.
+	A public library says it's a Longshelf library and how to run one, and links the page about its
+	OPDS feed (spec 009 amendment 1); the private one credits only.
 	Not shown in the reader or the design catalogue (the layout leaves it out there).
 -->
 <script lang="ts">
@@ -27,6 +28,7 @@
 			<a href={resolve('/')}>Library</a>
 			<a href={resolve('/about')}>About</a>
 			<a href="{resolve('/about')}#privacy">Privacy</a>
+			<a href={resolve('/opds-feed')}>OPDS feed</a>
 			<a href={REPO} rel="noopener">Source code</a>
 		</nav>
 	{:else}

@@ -51,9 +51,9 @@ Paths are from the repo root. All feed code is in `apps/web`; "feed rules" means
 **Goal**: an "OPDS feed" footer link to a short page about the feed (FR-015, amendment 1).
 **Independent test**: follow the footer link, copy the address the page shows, paste it into a reading app.
 
-- [ ] T018 [US3] Design session (impeccable) and a mock in `design-mocks/opds.html` with the footer link; wait for the owner's OK.
-- [ ] T019 [US3] Build the page at `apps/web/src/routes/opds-feed/` (404 unless `IS_PUBLIC`), the footer link in `apps/web/src/lib/components/SiteFooter.svelte` (public row only), and the autodiscovery link in `apps/web/src/routes/+layout.svelte` when `IS_PUBLIC` (R7). Update `apps/web/src/routes/design/site-footer/`.
-- [ ] T020 [US3] Tests: the address on the page is the feed's (unit or e2e); the everyday (private) build's footer has no feed link and the page is 404; axe on the page.
+- [X] T018 [US3] Design session (impeccable) and a mock in `design-mocks/opds.html` with the footer link; wait for the owner's OK. Done 2026-12-10: options in `design-mocks/opds-options.html`; owner chose B, with the address box fitted to its text (council).
+- [X] T019 [US3] Build the page at `apps/web/src/routes/opds-feed/` (404 unless `IS_PUBLIC`), the footer link in `apps/web/src/lib/components/SiteFooter.svelte` (public row only), and the autodiscovery link in `apps/web/src/routes/+layout.svelte` when `IS_PUBLIC` (R7). Update `apps/web/src/routes/design/site-footer/`. Done 2026-12-10 at `/opds-feed`.
+- [X] T020 [US3] Tests: the address on the page is the feed's (unit or e2e); the everyday (private) build's footer has no feed link and the page is 404; axe on the page. Done 2026-12-10: e2e on the everyday build (no page, link or discovery tag); on a local public build the footer link opens the page, the copy button copies the address shown, that address serves the feed, axe is clean at 1280 light and 390 dark.
 
 ## Phase 6: User Story 4 — a second public library (P3)
 

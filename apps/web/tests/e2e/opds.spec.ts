@@ -23,3 +23,15 @@ test('a library that isn’t public serves no feed', async ({ request }) => {
 		expect(await res.text(), path).not.toContain('<feed');
 	}
 });
+
+// Amendment 1: the page about the feed and the footer link to it are public-only too.
+test('a library that isn’t public has no feed page or footer link', async ({ page }) => {
+	await page.goto('/opds-feed');
+	await expect(page.getByRole('heading', { name: 'Read on your e-reader' })).toHaveCount(0);
+	await page.goto('/library');
+	await expect(page.getByRole('contentinfo')).toBeVisible();
+	await expect(page.getByRole('contentinfo').getByRole('link', { name: 'OPDS feed' })).toHaveCount(
+		0
+	);
+	await expect(page.locator('link[rel="alternate"][href="/opds"]')).toHaveCount(0);
+});

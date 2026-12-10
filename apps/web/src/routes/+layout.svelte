@@ -71,6 +71,18 @@
 	const info = IS_PUBLIC ? libraryInfo() : null;
 </script>
 
+<svelte:head>
+	{#if IS_PUBLIC}
+		<!-- Lets reading apps and browser add-ons find the feed from any page (spec 009 R7). -->
+		<link
+			rel="alternate"
+			type="application/atom+xml;profile=opds-catalog;kind=navigation"
+			href="/opds"
+			title="{info?.name ?? 'Longshelf'} (OPDS feed)"
+		/>
+	{/if}
+</svelte:head>
+
 {#if framed}
 	<div class="mx-auto max-w-[90rem] px-[clamp(1rem,4vw,3.5rem)]">
 		<AppHeader {current} {sync} {info} query={page.url.searchParams.get('q') ?? ''} />
