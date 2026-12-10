@@ -137,3 +137,38 @@ is shown to the owner before it's built.
 [r3]: https://www.rfc-editor.org/rfc/rfc3986#section-5
 [os]: https://github.com/dewitt/opensearch/blob/master/opensearch-1-1-draft-6.md
 [os1]: https://github.com/opds-community/specs
+
+## R8. A page about the feed (owner, 2026-12-10; for amendment 1)
+
+The owner asked for a page in place of a raw footer link: a brief explanation, the feed address,
+and how to add it in KOReader. A browser opening the feed itself shows XML or downloads a file.
+
+**How others do it (read 2026-12-10).**
+- **Standard Ebooks** has two pages. Its feeds page explains in one line: "OPDS feeds can be added to
+  ereading apps on phones and tablets to search, browse, and download from our ebook catalog,
+  directly in your ereader", and links Wikipedia for the term ([feeds][sef]). Its how-to page is
+  16 collapsed sections, one per app, about 1,000 words, terse imperative steps with bold UI labels,
+  and a line asking readers to report missing or stale instructions ([how-to][seh]). The address is
+  plain or `<kbd>` text: no copy button, not a link. Its feed needs a members' login.
+- **The Anarchist Library**: one page, about 170 words, the address as a code-styled link shown
+  twice, three tested apps in order of preference, one screenshot-led procedure (FBReader) said to
+  be "pretty much the same for all applications". It never says what OPDS is ([help][tal]).
+- **KOReader's steps**, as Standard Ebooks gives them: the magnifying glass icon, "OPDS catalog", the
+  top-left menu, "Add catalog", the address in the URL field, "Save" ([how-to][seh]). Kavita's wiki
+  gives the same path ([kv]); Booklore's says File manager → Cloud storage ([bl]): menu places vary
+  by KOReader version.
+- **Gaps in all of them:** none says in plain words what a feed is for someone new to it, and none
+  says what happens if you open the address in a browser.
+- **Watch:** Project Gutenberg says its XML (OPDS 1) feeds are expected to retire in 2027 in favour
+  of OPDS 2 ([pg]). Not a change for this spec (KOReader still reads OPDS 1); noted for later.
+
+**Open questions for the debate:** where the page lives (its own address, or the feed's address
+answering browsers with the page); how many apps to name beyond KOReader; a copy button or not;
+whether the steps can stay accurate as apps change.
+
+[sef]: https://standardebooks.org/feeds
+[seh]: https://standardebooks.org/help/how-to-add-an-opds-feed-to-your-ereader
+[tal]: https://theanarchistlibrary.org/help/opds
+[kv]: https://wiki.kavitareader.com/guides/3rdparty/koreader/
+[bl]: https://booklore-app.github.io/booklore-docs/docs/integration/opds
+[pg]: https://www.gutenberg.org/ebooks/offline_catalogs
