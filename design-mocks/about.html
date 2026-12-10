@@ -1,0 +1,140 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About page and footer · Longshelf (design mock)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400..700&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Review sheet (2026-12-09): the public library's About page, one column with the library's
+   numbers set first (owner's steer), and the new site footer for both libraries.
+   Copy approved in docs/showcase/about-draft.md. Every link is live and was checked on 2026-12-09.
+   Tokens copied from apps/web/src/lib/styles/tokens.css. Not app code. */
+:root{--bg:oklch(0.976 0.003 106);--ink:oklch(0.214 0.002 68);--text:oklch(0.314 0.008 85);--muted:oklch(0.491 0.011 78);--border:oklch(0.894 0.008 91);--control:oklch(0.600 0.011 82);--accent:oklch(0.413 0.106 13);--accent-surface:oklch(0.934 0.012 17)}
+:root:has(#t-dark:checked){--bg:oklch(0.227 0.004 85);--ink:oklch(0.938 0.010 82);--text:oklch(0.874 0.013 82);--muted:oklch(0.708 0.016 81);--border:oklch(0.330 0.011 85);--control:oklch(0.564 0.015 82);--accent:oklch(0.759 0.087 11);--accent-surface:oklch(0.294 0.031 9)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--text);font:400 1rem/1.5 'Atkinson Hyperlegible Next',system-ui,sans-serif}
+::selection{background:var(--accent-surface);color:var(--ink)}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:.25rem}
+
+/* Review chrome (dashed): not product UI */
+.review{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px dashed var(--control);padding:.6rem clamp(1rem,4vw,3.5rem);display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;align-items:center;font-size:.8125rem;color:var(--muted)}
+.review fieldset{border:0;display:flex;gap:.25rem;align-items:center;flex-wrap:wrap}
+.review legend{float:left;margin-right:.4rem}
+.review label{padding:.3rem .6rem;border:1px dashed var(--control);border-radius:.4rem;cursor:pointer}
+.review label:has(:checked){background:var(--accent-surface);color:var(--ink);border-style:solid;font-weight:650}
+.review input{position:absolute;opacity:0}
+.review label:has(:focus-visible){outline:3px solid var(--accent);outline-offset:1px}
+.notes{max-width:80rem;margin:0 auto;padding:1rem clamp(1rem,4vw,3.5rem) 0;color:var(--muted);font-size:.9375rem}
+.notes p{max-width:46rem}.notes p+p{margin-top:.4rem}.notes b{color:var(--ink);font-weight:650}
+.cap{max-width:80rem;margin:2.5rem auto 0;padding:0 clamp(1rem,4vw,3.5rem);font-size:.8125rem;color:var(--muted);border-top:1px dashed var(--control);padding-top:.6rem}
+.stage{max-width:80rem;margin:0 auto}
+:root:has(#w-phone:checked) .stage{max-width:24.375rem;margin:1rem auto;border:1px dashed var(--control);border-radius:1rem;overflow:hidden}
+
+/* Header, as live */
+.hdr{display:flex;align-items:center;gap:2.5rem;padding:1.25rem clamp(1rem,4vw,3.5rem)}
+.brand{display:flex;align-items:center;gap:.6rem;font:600 1.5rem/1 Literata,serif;color:var(--ink);text-decoration:none}
+.brand svg{width:1.75rem;height:1.75rem}.brand .shelf{fill:var(--ink)}.brand .book{fill:var(--accent)}
+.hdr nav{display:flex;gap:1.5rem;font-weight:650}
+.hdr nav a{color:var(--muted);text-decoration:none;padding-bottom:.3rem}
+.hdr nav a[aria-current]{color:var(--ink);border-bottom:2px solid var(--accent)}
+.search{margin-left:auto;width:20rem;height:2.75rem;border:1px solid var(--control);border-radius:999px;display:flex;align-items:center;gap:.6rem;padding:0 1rem;color:var(--muted)}
+:root:has(#w-phone:checked) .hdr{flex-wrap:wrap;gap:1rem 1.5rem}
+:root:has(#w-phone:checked) .search{order:3;width:100%;margin:0}
+
+/* About: one column, the numbers first */
+.doc{max-width:52rem;padding:1.5rem clamp(1rem,4vw,3.5rem) 4rem;box-sizing:content-box}
+.doc>p,.doc>h2,.doc>ul{max-width:40rem}
+.doc h1{font:600 clamp(2rem,4.5vw,3rem)/1.08 Literata,serif;color:var(--ink);letter-spacing:-.01em;text-wrap:balance}
+/* The library in four figures: one typeset line, figures bold, words beside them. Not tiles. */
+.figs{display:flex;flex-wrap:wrap;gap:.25rem 2rem;width:max-content;max-width:100%;margin:1.25rem 0 0;padding:1rem 0;border-block:1px solid var(--border);font:400 1.25rem/1.3 Literata,serif;color:var(--muted)}
+.figs div{display:flex;align-items:baseline;gap:.45rem}
+.figs dd{font-weight:700;font-size:1.75rem;color:var(--ink);font-variant-numeric:lining-nums tabular-nums;order:-1}
+.figs dt{order:0}
+:root:has(#w-phone:checked) .figs{gap:.5rem 1.5rem}
+:root:has(#w-phone:checked) .figs dd{font-size:1.5rem}
+.doc h2{font:600 1.375rem/1.25 Literata,serif;color:var(--ink);margin:2.75rem 0 .75rem}
+.doc p{font-size:1.0625rem;line-height:1.65;text-wrap:pretty}
+.doc p+p{margin-top:.9rem}
+.doc a{color:var(--ink);font-weight:650;text-decoration-color:var(--accent)}
+.doc a:hover{color:var(--accent)}
+.doc i{font-style:italic}
+.srcs{list-style:none;margin:1rem 0 0;border-top:1px solid var(--border)}
+.srcs li{display:grid;grid-template-columns:minmax(0,13rem) 1fr;gap:.25rem 1.5rem;padding:1rem 0;border-bottom:1px solid var(--border)}
+.srcs b a{font:600 1.0625rem/1.35 Literata,serif;text-decoration:none}
+.srcs span{line-height:1.55}
+:root:has(#w-phone:checked) .srcs li{grid-template-columns:1fr}
+
+/* Footer: one credit sentence, one row of links (research: NN/g footers; library sites) */
+.foot{border-top:1px solid var(--border);padding:2rem clamp(1rem,4vw,3.5rem) 2.5rem;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem 3rem;align-items:baseline}
+.foot .credit{max-width:38rem;font:400 1.0625rem/1.5 Literata,serif;color:var(--text)}
+.foot .credit a{color:var(--ink);font-weight:600;text-decoration-color:var(--accent)}
+.foot nav{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;font-size:.9375rem}
+.foot nav a{color:var(--muted);text-decoration:none;min-height:2.75rem;display:inline-flex;align-items:center}
+.foot nav a:hover{color:var(--ink);text-decoration:underline}
+.foot .fine{grid-column:1/-1;font-size:.875rem;color:var(--muted)}
+:root:has(#w-phone:checked) .foot{grid-template-columns:1fr;gap:.75rem}
+:root:has(#w-phone:checked) .foot nav{gap:0 1.25rem}
+</style></head>
+<body>
+<form class="review" aria-label="Mock controls (not product UI)">
+  <fieldset><legend>Theme</legend><label><input type="radio" name="t" id="t-light" checked>Light</label><label><input type="radio" name="t" id="t-dark">Dark</label></fieldset>
+  <fieldset><legend>Width</legend><label><input type="radio" name="w" id="w-wide" checked>Desktop</label><label><input type="radio" name="w" id="w-phone">Phone (390)</label></fieldset>
+</form>
+<div class="notes">
+  <p><b>About page:</b> one column; the library's four figures set first in place of the opening sentence (your steer). Only the writers and the two relatives they mention link out.</p>
+  <p><b>Footer:</b> a credit sentence naming Longshelf with a way in, then one row of plain links. The research found library footers work best short, with no social icons or link columns, and with the credit written as a sentence rather than a "Powered by" badge. Not shown in the reader.</p>
+</div>
+
+<div class="stage">
+<header class="hdr">
+  <a class="brand" href="https://diaspora.longshelf.org/"><svg viewBox="0 0 256 256" aria-hidden="true"><path class="shelf" d="M16 16H64V192H240V240H16Z"/><path class="book" d="M117.27 176.00L186.82 157.37L149.55 18.27L80.00 36.91Z"/></svg>Longshelf Diaspora</a>
+  <nav aria-label="Main"><a href="https://diaspora.longshelf.org/">Library</a><a href="https://diaspora.longshelf.org/about" aria-current="page">About</a></nav>
+  <span class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>Search</span>
+</header>
+
+<main class="doc">
+  <h1>About Longshelf Diaspora</h1>
+  <dl class="figs" aria-label="The library in figures">
+    <div><dt>books</dt><dd>441</dd></div>
+    <div><dt>writers</dt><dd>122</dd></div>
+    <div><dt>languages</dt><dd>9</dd></div>
+    <div><dt>first published</dt><dd>1760s–1930s</dd></div>
+  </dl>
+
+  <h2>What’s here</h2>
+  <p>A collection of works by authors from the African diaspora that are freely available in the public domain.</p>
+  <p>Some of the writers you’d expect: <a href="https://diaspora.longshelf.org/library/authors/40">Phillis Wheatley</a>, <a href="https://diaspora.longshelf.org/library/authors/23">Frederick Douglass</a>, <a href="https://diaspora.longshelf.org/library/authors/45">W. E. B. Du Bois</a>. Some you might not. <a href="https://diaspora.longshelf.org/library/authors/8">Alexander Pushkin</a>’s <a href="https://en.wikipedia.org/wiki/Abram_Petrovich_Gannibal">great-grandfather</a> was taken from Africa as a boy and raised at the Russian court. <a href="https://diaspora.longshelf.org/library/authors/9">Alexandre Dumas</a>’s <a href="https://en.wikipedia.org/wiki/Marie-Cessette_Dumas">grandmother</a> was enslaved in Saint-Domingue. Their books are here too, along with <a href="https://diaspora.longshelf.org/library/authors/12">Machado de Assis</a> and others from Europe and Latin America.</p>
+  <p>Most books are in English, but not all. There are 33 in Finnish, all Dumas and Pushkin, because Finnish volunteers at Project Gutenberg made so many of them.</p>
+  <p>Each book is by the person whose name is on it. Books that someone only edited or translated aren’t included.</p>
+  <p>Africa has one book so far: <a href="https://diaspora.longshelf.org/library/authors/1">Sol Plaatje</a>’s <i>Native Life in South Africa</i>, from 1916. Few books by African writers from before 1931 have free editions yet. More will be added as they’re found.</p>
+
+  <h2>Why it’s free</h2>
+  <p>Everything here is out of copyright in the United States. Mostly that means it came out in 1930 or earlier. Each January, another year’s books are added.</p>
+  <p>Other countries can be stricter, often 70 years after the writer died. If you’re outside the US, check your own rules before you reprint or share a book.</p>
+
+  <h2>Where the books come from</h2>
+  <p>Each book’s page names its edition. There are three sources:</p>
+  <ul class="srcs">
+    <li><b>Standard Ebooks</b><span>Volunteers who proofread and typeset public-domain books with care, then give their work away.</span></li>
+    <li><b>Project Gutenberg</b><span>The oldest of them, since 1971, with volunteer editions in dozens of languages.</span></li>
+    <li><b>Documenting the American South</b><span>Texts from the University of North Carolina at Chapel Hill, under CC BY 4.0. The ebooks here were made from those texts.</span></li>
+  </ul>
+
+  <h2 id="privacy">Your privacy</h2>
+  <p>No account, no cookies. Your place in a book stays in this browser and isn’t sent anywhere.</p>
+</main>
+
+<footer class="foot">
+  <p class="credit">Longshelf Diaspora runs on <a href="https://github.com/therealshakil/longshelf">Longshelf</a>, an open-source reader for <a href="https://calibre-ebook.com/">Calibre</a> libraries. You can <a href="https://github.com/therealshakil/longshelf/blob/main/docs/DEPLOY.md">run one for your own books</a>.</p>
+  <nav aria-label="Footer"><a href="https://diaspora.longshelf.org/">Library</a><a href="https://diaspora.longshelf.org/about">About</a><a href="https://diaspora.longshelf.org/about#privacy">Privacy</a><a href="https://github.com/therealshakil/longshelf">Source code</a></nav>
+  <p class="fine">Every book here is in the public domain in the US. Descriptions and portraits credit their sources on each page.</p>
+</footer>
+</div>
+
+<p class="cap">Your private library’s footer (library.longshelf.app): the same rule and type, with the credit only.</p>
+<div class="stage">
+<footer class="foot">
+  <p class="credit"><a href="https://github.com/therealshakil/longshelf">Longshelf</a>, an open-source reader for Calibre libraries.</p>
+  <nav aria-label="Footer"><a href="#">Settings</a><a href="#">Storage</a><a href="https://github.com/therealshakil/longshelf">Source code</a></nav>
+</footer>
+</div>
+</body></html>

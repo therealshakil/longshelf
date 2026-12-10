@@ -4,7 +4,7 @@
 
 **Created**: 2026-11-28
 
-**Status**: Locked (owner, 2026-11-29, after the amendment for a separate showcase Calibre library). Amendment 2 (author pages, below) locked by the owner 2026-11-30; mock approved the same day
+**Status**: Locked (owner, 2026-11-29, after the amendment for a separate showcase Calibre library). Amendment 2 (author pages, below) locked by the owner 2026-11-30; mock approved the same day. Amendment 3 (reviewed writer facts) locked by the owner 2026-12-01. Amendment 4 (one writer page for both libraries) locked by the owner 2026-12-03. Amendment 5 (In its time) locked by the owner 2026-12-08, with the kind label mock approved the same day; FR-052 to FR-054 (first years) added by the owner the same day
 
 **Input**: User description: "Spec 007, public showcase library. A second, public deployment of
 Longshelf on its own subdomain that anyone can browse and read without signing in. It holds
@@ -117,7 +117,184 @@ a book that is here, see a work that is not here yet, and follow a related write
   (to be settled in the plan).
 - The mock (T002) gains the author page and the writers row before approval.
 - Open question for the plan: whether the private library's author pages also get the longer bio
-  and the new sections. Not part of this amendment unless the owner says so.
+  and the new sections. Answered by amendment 4: one page for both, each part shown when found.
+
+## Amendment 3 (locked 2026-12-01): reviewed writer facts
+
+Why: a side agent noted, and the content reviewer's first run on Hurston's page confirmed, that
+Wikidata's facts reach the pages unreviewed and some are wrong or misleading: edition dates
+giving false "Still in copyright" reasons (Spunk, 1925, shown as 1985), loose movement tags
+filling the related slots (Anna J. Cooper as Harlem Renaissance) while close ties drop out
+(Langston Hughes), a patron shown as an influence, a letter listed as a work. Owner, 2026-12-01:
+show fewer by rule, and keep a hide list for what still slips through ("Both"). Pins added the same day, for key ties.
+
+### Functional requirements (amendment 3)
+
+- **FR-034** (narrows FR-030; revised the same day, owner: "age isn't the important factor, it
+  is not a list of contemporaries"): Related writers are direct ties first, from Wikidata's own
+  links: wrote a work together, teacher or student, influence either way; in the library or
+  beyond it. A shared movement only fills the library places left, from writers in this library,
+  most books here first. Movement peers outside the library are not shown. Up to 6 in the library
+  and 6 beyond it. (First drafted as "born within 20 years, nearest in age first", which still
+  left Langston Hughes, Hurston's co-author, off her page.)
+- **FR-035** (narrows FR-029): A work whose year is after the writer's death shows no reason,
+  since that year is almost always a reprint, a collection or a posthumous first edition, and the
+  US rule for those can't be read from the year alone. Letters are not listed as works.
+- **FR-036** (owner, 2026-12-01: "we should handle these yearly updates on the 1 jan"; built the same day): The document is rebuilt on the first run of each new year (UTC), so "Free in the US by <year>"
+  never outlives its year.
+- **FR-037**: A review list in the repo (`docs/showcase/writer-review.csv`: author, action,
+  field, value, reason, checked) can hide an entry (a related writer, a place, a work, or the
+  description in the life line) or pin a related writer to the front. Only checked rows apply,
+  as with the writers list. It removes or reorders what the lookups found, and never adds or
+  rewrites (FR-027 holds). A changed list rebuilds the pages on the next run after deploy.
+- **FR-038**: The content reviewer (`.claude/agents/content-reviewer.md`) reviews the pages after
+  each fill and before release, and proposes review-list rows; the owner checks them. Corrections
+  can also go to Wikidata itself, showing on the next refresh.
+
+### Success criteria (amendment 3)
+
+- **SC-011**: After the first fill, the reviewer's report on a sample of 20 writer pages, with
+  the review list applied, has no `wrong` findings left (ASSUMPTION: 20 is enough to catch the
+  repeating kinds).
+
+## Amendment 4 (locked 2026-12-03): one writer page for both libraries
+
+Owner, 2026-12-03: "I don't want the public and private libraries to use different
+templates/markup. design for rich data, it will just be the public that get most of that
+additional data rendered. The code should be the same though." Same words in both (owner, the
+same day). This answers the open question under amendment 2 and reverses its "leaves the private
+library's author pages as they are".
+
+### Functional requirements (amendment 4)
+
+- **FR-039**: Both libraries MUST render writer pages and the front-page writers row from the same
+  markup and the same words, with no check of which library it is. Each part (portrait, dates and
+  description, bio and its source, books here, not here yet, life and places, related writers,
+  read more) shows when its data exists and is left out, not shown empty, when it doesn't. The
+  public library shows more only because its lookups find more.
+- **FR-040**: The words are the public library's: "Writers", "Books here", "Not here yet". A private
+  library adds "N finished" to the life line when it has any.
+- **FR-041** (keeps DR-0005's notable works, owner 2026-12-03: "we should put it back"): One
+  "Notable works" list, by year, replaces amendment 2's "Not here yet" section in both libraries.
+  A work in the library links to its book and shows its status (Reading, Finished), or "Here"
+  when it has none, as on the public library. A work not in it is muted and shows "Not here yet",
+  with its title linked out per FR-042.
+- Access rules stay per library and are not markup: a public library never asks to sign in, and
+  has no AI settings page.
+
+- **FR-042** (owner, 2026-12-03, after a calm council: "link to the book on wikipedia" instead of
+  "free in the US by"): A work not in the library links to its English Wikipedia article, marked as
+  leaving the site, and shows no reason. A work with no article is a plain muted row. The article
+  comes from the work's Wikidata item in the query the lookups already run. FR-029's reasons, and
+  FR-036's yearly rebuild that kept them current, are withdrawn. Open Library work pages are not
+  linked: they carry affiliate buy links, and these are the in-copyright works (FR-010).
+- **FR-043** (owner, the same day: "link to open library too", "put pg back"): Read more holds,
+  where Wikidata has them: Wikipedia, Project Gutenberg (more free books by the writer), Open
+  Library (the writer's author page, P648), Library of Congress, SNAC and VIAF (P214). Wikidata is
+  credited on the bio's source line, not repeated here. Goodreads is not linked
+  (Amazon-owned, no open data; council 2026-12-03).
+
+### Success criteria (amendment 4)
+
+- **SC-012**: No Svelte component or page reads `IS_PUBLIC` (a grep).
+- **SC-013**: A private-library author with only spec 007's short data renders on the shared page
+  with no empty sections, checked in the design catalogue beside Hurston's rich page.
+
+### What this changes elsewhere
+
+- Spec 002 US3 and `design-mocks/author.html`: the private author page takes the writer page
+  layout from `design-mocks/showcase.html` part 2. A preview is approved before code (part 2b).
+- DR-0005 holds: notable works from Wikidata, shown on every author page that has them.
+- FR-029's "Not here yet" section becomes rows in the notable works list, and its reasons go (FR-042).
+- Both libraries' lookups (spec 007 and the public run) store the work's article and the new ids.
+- Council record: research R12. To check during build: Open Library
+  author pages carry no buy links (only work pages were checked); how many works have an article.
+- The writers row shows on the private front page when its writers have portraits.
+
+## Amendment 5 (locked 2026-12-08): In its time
+
+From the description-sources research and council (`docs/showcase/description-sources.md`,
+2026-12-07). The owner's choices, all 2026-12-07: option B of `design-mocks/in-its-time.html`;
+no limit of one quotation; no period-language line above the passages; a credit may carry one
+short sourced line, such as Keckley's "Edited by James Redpath". The owner approved passages for
+29 books on the review page (`~/.local/share/longshelf/showcase-research/voices/choices.json`).
+
+A book page can show dated, credited passages from the book's own time or about it: the
+author's own preface, Black contemporaries' reviews and essays, period notices. They are quoted,
+never paraphrased, and Claude writes none of the text.
+
+### Functional requirements (amendment 5)
+
+- **FR-044**: A book with passages MUST show an "In its time" section after About this book: a
+  heading, the first passage open, and the rest behind one line that counts them and lists their
+  years ("2 more passages 1921, 1925"; "One more passage" for one). A book with no description
+  shows In its time in About's place, with no "no description" line. A book with no passages
+  shows no section.
+- **FR-045**: Each passage is a figure: the quotation as a blockquote, then the writer, the work
+  (as a citation, linked to its public-domain source), and how the writer stood to the book, built
+  from the years as in the mock: "In the book's preface, signed 1874" when the preface predates
+  first publication, "In the book's preface, 1915" otherwise, and for others "Writing in 1921,
+  92 years after the book appeared", adding ", looking back" at 30 years or more. The writer's
+  name links to their writer page when the library has one.
+- **FR-045a** (owner, 2026-12-08: "show kind"): Each passage shows its kind, as a short label from
+  a fixed list: Preface (the author's own), Sponsor's introduction, Review, Essay, Literary
+  history, Notice. The kind is set in the record when the passage is chosen, never guessed from
+  the text. Where the label sits is settled in the mock before the build: an update to option B
+  of `design-mocks/in-its-time.html`, reviewed live.
+- **FR-046**: A credit MAY carry one short line from a named source where the authorship needs it
+  (Keckley: "Edited by James Redpath"). It is shown as written, never generated.
+- **FR-047**: A sponsor's preface (a white sponsor vouching for the author, such as Child for
+  Jacobs) is used only when its credit says what it is, and never before the author's own words.
+- **FR-048**: Passages are kept verbatim from the source text. Sentences picked from one passage
+  that are not adjacent in the source are joined with " … ". Only the fixes listed in the record
+  (such as a stray space before punctuation) are made, and each is listed.
+- **FR-049**: Passages live in each library's Calibre, in a long-text custom column `voices`
+  holding JSON, written through `calibredb set_custom` from the approved record, dry run first,
+  like genres and collections. The uploader reads it into the catalogue, checked by a Zod schema
+  in `packages/shared`; a book whose JSON fails the check shows no section, and the uploader
+  names the book.
+- **FR-050**: Both libraries render the section from the same markup (FR-039). The private
+  library shows it only if its own Calibre has the column.
+- **FR-051**: The About page MAY carry one statement for the whole site, that the books and the
+  quoted voices are of their time and in their language. The owner writes it; until then the
+  About page shows nothing in its place.
+
+- **FR-052** (owner, 2026-12-08, after the live check found 351 of 441 public books showing a
+  Gutenberg release year such as "Published 2004"): Each book's first-published year lives in a
+  Calibre integer column `first_published`, written through `calibredb`, dry run first. The
+  uploader reads it as the book's first year, so the book page reads "First published 1915 · This
+  edition 2004", and In its time works out its gaps from it (FR-045).
+- **FR-053**: Every first year names its source: the book's own title page or imprint first,
+  then a matched Wikipedia article or Standard Ebooks' own data. No year is guessed. A book with
+  no sourced year stays blank.
+- **FR-054**: A book with an edition year but no first year shows "This edition 2004", not
+  "Published 2004", when it has a public source edition (Standard Ebooks, Gutenberg, DocSouth).
+
+- **FR-055** (owner, 2026-12-08): A passage in another language is quoted as written, in its own
+  language, marked with its language tag so browsers offer to translate it and screen readers
+  pronounce it. Longshelf never translates it. Sources are Black contemporaries only, for now.
+
+### Success criteria (amendment 5)
+
+- **SC-014**: All 29 approved books show In its time on the public library, with every passage
+  and credit as approved.
+- **SC-015**: A check over the record finds every passage sentence, after its listed fixes, in
+  the source text it cites.
+- **SC-016**: The book page with In its time passes the a11y matrix in light and dark, and its
+  "more passages" line is a disclosure reachable and operable by keyboard.
+- **SC-017**: No public book page says "Published" with a year after its writer's death.
+
+### Not in this amendment
+
+- More books. Finding and approving passages for the other titles is curation, done the same
+  way, and needs no new code.
+- DPLA, DocSouth summaries and the other About sources: they fill About this book, not this
+  section.
+
+### Settled (owner, 2026-12-08)
+
+- The column is called `voices`.
+- Each passage shows its kind (FR-045a).
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -396,6 +573,6 @@ showcase.
 - Syncing a visitor's place between their devices.
 - OCR or EPUB-making for page scans.
 - Collections beyond the first (the design should allow more, but none is built here).
-- Changes to the private mirror, other than what both share. (Amendment 2 leaves the private library's author pages as they are.)
+- Changes to the private mirror, other than what both share. (Amendment 4 gives both libraries one writer page.)
 - An OPDS catalogue, so reading apps can browse the public libraries. The owner wants it; it is
   considered again once this spec is done (owner, 2026-11-28).

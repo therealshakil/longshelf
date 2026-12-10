@@ -293,7 +293,7 @@
 					You’re offline, so it can’t open now. It will open next time you’re connected, or download
 					it then to read it anywhere.
 				</p>
-				<a class="go" href={resolve('/library')}>Back to the library</a>
+				<a class="go" href={resolve('/')}>Back to the library</a>
 			</div>
 		{:else if !data.fileUrl || error}
 			<div class="mx-auto max-w-[36rem] px-4 pt-24">

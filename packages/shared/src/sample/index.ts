@@ -7,6 +7,7 @@
  */
 import raw from './books.json' with { type: 'json' };
 import publicAuthors from './authors.json' with { type: 'json' };
+import { stackSample } from '../library/snapshot.ts';
 import { linkOwnedWorks } from '../library/bibliography.ts';
 import type { LibrarySource } from '../library/source.ts';
 import { ALSO_READING_MAX } from '../library/source.ts';
@@ -240,6 +241,7 @@ export function createSampleLibrary(opts: SampleOptions = {}): LibrarySource {
 		// Spread "date added" back from today: newest first in the source order.
 		addedAt: isoDate(new Date(now.getTime() - (Math.floor(i / 2) + 1) * DAY)),
 		pubYear: PUB_YEARS[b.slug],
+		language: 'eng',
 		publisher: 'Standard Ebooks'
 	}));
 	const byId = new Map(books.map((b) => [b.id, b]));
@@ -348,7 +350,7 @@ export function createSampleLibrary(opts: SampleOptions = {}): LibrarySource {
 		id: authorId(name),
 		name,
 		count: list.length,
-		sample: list.slice(0, 3)
+		sample: stackSample(list)
 	});
 
 	return {

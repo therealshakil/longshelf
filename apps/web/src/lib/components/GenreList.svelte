@@ -8,8 +8,10 @@
 
 	let { genres }: { genres: ShelfSummary[] } = $props();
 
+	// A library's own genres (no AI) carry no suggested count, so there's nothing to add.
 	const note = (g: ShelfSummary) => {
-		const s = g.suggested ?? 0;
+		if (g.suggested === undefined) return '';
+		const s = g.suggested;
 		if (s === 0) return 'In Calibre';
 		if (s >= g.count) return 'All suggested';
 		return `${g.count - s} in Calibre · ${s} suggested`;
@@ -22,7 +24,7 @@
 			<a href={resolve('/library/shelf/[kind]/[id]', { kind: 'genre', id: g.id })}>
 				<b>{g.name}</b>
 				<span class="n">{g.count} {g.count === 1 ? 'book' : 'books'}</span>
-				<span class="st">{note(g)}</span>
+				{#if note(g)}<span class="st">{note(g)}</span>{/if}
 			</a>
 		</li>
 	{/each}

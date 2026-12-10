@@ -21,17 +21,7 @@ record spike findings there. Per-feature tasks live in `specs/NNN-name/tasks.md`
 - `longshelf` CLI: Node 24, built-in `node:sqlite`; Linux and macOS
 - Zod for the API contract (`packages/shared`), Vitest (+ `@cloudflare/vitest-pool-workers`), Playwright
 
-## Layout
-```
-apps/web/            SvelteKit app + API, wrangler.jsonc, migrations/
-packages/sync-cli/   longshelf
-packages/shared/     types + Zod schemas
-vendor/foliate-js/   submodule
-docs/                DESIGN.md, PLAN.md, JOURNAL.md, decisions/ (DR-NNNN)
-specs/               Spec Kit features (NNN-name/: spec, plan, tasks)
-.specify/            Spec Kit scaffold; memory/constitution.md = AI-Team constitution (copied)
-```
-
+## Workflow
 Work goes through Spec Kit: `/speckit-specify` → `/speckit-plan` → `/speckit-tasks` → `/speckit-implement`.
 The Longshelf principles above are project-specific and sit alongside the constitution.
 

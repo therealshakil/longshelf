@@ -159,6 +159,48 @@ for paid accounts ([budget alerts][ba]).
 **Why.** It keeps the owner's ruling (one account) while giving warning before the private library
 is affected.
 
+**Checked 2026-12-04 (T001a, owner in the dashboard).** The Notifications page is now
+Settings → Alerts. Its "product usage alert" offers only R2 Storage and R2 Class A and B
+operations; there is no Workers usage alert on the Free plan. The account already has a default
+budget alert and two Access service-token alerts.
+
+**Then (same day): a Monitor replaces decision 2.** Observability → Monitors (beta) is on the Free
+plan. The owner set a threshold monitor: dataset HTTP Requests (account-wide, no filter, so it
+over-counts rather than under-counts), Count rows, ≥ 42 a minute averaged over 1 hour (60,000 a
+day spread evenly), run every 15 minutes, repeat at most every 24 hours, email to the owner. It
+warns on pace, not on the day's running total. The usage-watch Worker is not built; T001 (c) and
+(d) are no longer needed for alerts. Workers Logs was not used: none of the Workers has logs on,
+and turning them on would store visitors' requests.
+
+## R12. Where writer pages link out (amendment 4, calm council 2026-12-03)
+
+**Question.** The owner asked about Goodreads, or better and more open platforms, for Read more
+(reviews and readers, plus scholarship and archives). They also asked for a link to each work
+not in the library instead of "Free in the US by". Five advisors on four models checked the
+sources, then cross-reviewed each other anonymously.
+
+**Findings.**
+- **Goodreads:** has had no public API since December 2020 ([Infodocket][gr]). Wikidata holds
+  author ids (P2963) and work ids (P8383). One logged-out author page showed no buy buttons, only an
+  "An Amazon Company" footer. It is the only place with many reader reviews for these writers. That
+  was unverified, because fetches returned the wrong pages.
+- **Open Library work pages:** these show Borrow, plus Amazon (`tag=internetarchi-20`) and
+  Bookshop.org buy links under an affiliate notice ([example][olw]). Reviews ask for a login. The
+  works not here are the in-copyright ones, so linking there gets round FR-010 by one step. The
+  writer's author page was not checked.
+- **Wikipedia:** no store, ads or login prompt. A work's English article comes from the work's
+  Wikidata sitelink, in the query the lookups already run ([P648 for Open Library][p648]).
+- **StoryGraph and BookWyrm:** no Wikidata property found. **LibraryThing:** P7400, unchecked.
+- **Scholarship:** Library of Congress (P244) and SNAC (P3430) are already stored. VIAF is P214.
+
+**Decision (owner).** Works link to their Wikipedia article, and to nothing when there is none
+(FR-042). Read more holds Wikipedia, Project Gutenberg, Open Library (the author page), Library of
+Congress, SNAC and VIAF (FR-043). Goodreads is not linked. Gutenberg was left off the council's list
+by oversight; a side agent caught it, and the owner put it back.
+
+**Blind spot, named by the chair.** No open, store-free place has real reader reviews for these
+writers yet. Open Library's author page comes closest.
+
 ## Challenger
 
 **Strongest case against the ruling (one account):** one viral link to a book could exhaust the
@@ -178,6 +220,9 @@ risk and how to move the public library to its own account if it ever happens.
 [seb]: https://standardebooks.org/bulk-downloads
 [wun]: https://blog.cloudflare.com/introducing-workers-usage-notifications/
 [ba]: https://developers.cloudflare.com/billing/manage/budget-alerts/
+[gr]: https://www.infodocket.com/2020/12/13/report-goodreads-plans-to-retire-api-access-disables-existing-api-keys/
+[olw]: https://openlibrary.org/works/OL45804W
+[p648]: https://www.wikidata.org/wiki/Property:P648
 
 - Cloudflare, [Workers limits][wl] and [rate limiting binding][rl].
 - Cloudflare, [R2 pricing][r2], [D1 limits][d1], [Images pricing][im].

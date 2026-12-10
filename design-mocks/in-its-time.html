@@ -1,0 +1,242 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>In its time · book page options (design mock)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400..700&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>if(location.hash==='#dark'||location.hash==='#light')document.documentElement.dataset.theme=location.hash.slice(1)</script>
+<style>
+/* Review sheet, 2026-12-07: "In its time" on public book pages. Tokens copied from apps/web/src/lib/styles/tokens.css (as showcase.html). Not app code. */
+:root{--bg:oklch(0.976 0.003 106);--surface:oklch(0.940 0.004 91);--ink:oklch(0.214 0.002 68);--text:oklch(0.314 0.008 85);--muted:oklch(0.491 0.011 78);--border:oklch(0.894 0.008 91);--control:oklch(0.600 0.011 82);--accent:oklch(0.413 0.106 13);--accent-surface:oklch(0.934 0.012 17);--btn:oklch(0.214 0.002 68);--on-btn:oklch(0.976 0.003 106);--shadow-cover:0 1px 2px #0002,0 18px 30px -14px #0007;--shadow-tile:0 1px 1px #0001,0 8px 14px -10px #0006}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:oklch(0.227 0.004 85);--surface:oklch(0.281 0.006 92);--ink:oklch(0.938 0.010 82);--text:oklch(0.874 0.013 82);--muted:oklch(0.708 0.016 81);--border:oklch(0.330 0.011 85);--control:oklch(0.564 0.015 82);--accent:oklch(0.759 0.087 11);--accent-surface:oklch(0.294 0.031 9);--btn:oklch(0.938 0.010 82);--on-btn:oklch(0.227 0.004 85);--shadow-cover:0 1px 2px #0006,0 18px 30px -14px #000c;--shadow-tile:0 1px 1px #0004,0 8px 14px -10px #000a}}
+:root[data-theme=dark]{--bg:oklch(0.227 0.004 85);--surface:oklch(0.281 0.006 92);--ink:oklch(0.938 0.010 82);--text:oklch(0.874 0.013 82);--muted:oklch(0.708 0.016 81);--border:oklch(0.330 0.011 85);--control:oklch(0.564 0.015 82);--accent:oklch(0.759 0.087 11);--accent-surface:oklch(0.294 0.031 9);--btn:oklch(0.938 0.010 82);--on-btn:oklch(0.227 0.004 85);--shadow-cover:0 1px 2px #0006,0 18px 30px -14px #000c;--shadow-tile:0 1px 1px #0004,0 8px 14px -10px #000a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--text);font:400 1rem/1.5 'Atkinson Hyperlegible Next',system-ui,sans-serif;-webkit-text-size-adjust:100%}
+::selection{background:var(--accent-surface);color:var(--ink)}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:.25rem}
+svg.i{width:1.25rem;height:1.25rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:80rem;margin:0 auto;padding:0 clamp(1rem,4vw,3.5rem) 6rem}
+
+/* Review chrome (dashed): not product UI */
+.sheet-top{padding:2rem 0 .5rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem;align-items:baseline}
+.sheet-top h1{font:600 clamp(1.75rem,3vw,2.25rem)/1.15 Literata,serif;color:var(--ink)}
+.sheet-intro,.why{color:var(--muted);font-size:.9375rem;max-width:46rem}
+.sheet-intro{margin-top:.5rem}
+.why{margin-bottom:1.25rem}.why b{color:var(--ink);font-weight:650}
+.themes{font-size:.875rem;color:var(--muted)}.themes a{margin-left:.5rem}
+.controls{position:sticky;top:0;z-index:3;background:var(--bg);display:flex;flex-wrap:wrap;gap:.75rem 2rem;align-items:center;padding:.9rem 0;margin-top:1.25rem;border-bottom:1px dashed var(--control)}
+.seg{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.seg>span{font-size:.8125rem;color:var(--muted);margin-right:.25rem}
+.seg button{font:inherit;font-size:.875rem;border:1px solid var(--control);background:transparent;color:var(--ink);border-radius:999rem;padding:.3rem .85rem;cursor:pointer;min-height:2.25rem}
+.seg button[aria-pressed=true]{background:var(--btn);color:var(--on-btn);border-color:var(--btn)}
+.part{padding:2.5rem 0 1rem}
+.part+.part{border-top:1px dashed var(--control);margin-top:2rem}
+.part>h2{font:600 1.375rem/1.2 Literata,serif;color:var(--ink);margin-bottom:.35rem}
+.frame{border:1px dashed var(--control);border-radius:.75rem;padding:clamp(1rem,3vw,2rem);margin:0 auto;transition:max-width .2s}
+.phone .frame{max-width:24.375rem;padding:1rem}
+.council{margin-top:.75rem;font-size:.875rem;color:var(--muted);max-width:46rem}
+.council b{color:var(--ink);font-weight:650}
+
+/* Book page, from showcase.html part 3 */
+.crumb{font-size:.875rem;color:var(--muted);margin-bottom:.75rem}.crumb a{color:var(--muted)}
+.bk-top{display:grid;grid-template-columns:minmax(0,13rem) minmax(0,42rem);gap:2rem 3rem;align-items:start}
+.bind{container-type:inline-size;position:relative;display:flex;flex-direction:column;justify-content:center;width:100%;aspect-ratio:2/3;border-radius:.125rem;background:var(--surface);box-shadow:var(--shadow-cover);padding:14% 12%;overflow:hidden;color:var(--ink)}
+.bind::before{content:"";position:absolute;inset:5.5cqi;border:1px solid color-mix(in oklch,var(--ink) 16%,transparent);border-radius:1px}
+.bind .bt{font:600 clamp(.7rem,11cqi,2rem)/1.12 Literata,serif;text-wrap:balance;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.bind .br{display:block;width:22cqi;height:1px;background:color-mix(in oklch,var(--ink) 35%,transparent);margin:8cqi 0 7cqi}
+.bind .ba{font:500 clamp(.6rem,8.5cqi,1.15rem)/1.25 'Atkinson Hyperlegible Next',sans-serif;color:var(--muted)}
+.bk-t{font:600 clamp(1.75rem,4vw,2.75rem)/1.08 Literata,serif;color:var(--ink);text-wrap:balance}
+.bk-by{font:400 1.25rem/1.3 Literata,serif;color:var(--muted);margin-top:.6rem}.bk-by a{color:var(--ink)}
+.bk-pub{font-size:.875rem;color:var(--muted);margin-top:.6rem}
+.acts{display:flex;align-items:center;gap:.5rem;margin-top:1.5rem;flex-wrap:wrap}
+.go{display:inline-flex;align-items:center;gap:.6rem;min-height:2.75rem;padding:0 1.4rem;border-radius:999rem;background:var(--btn);color:var(--on-btn);font-weight:650;text-decoration:none}
+.src{margin-top:1.75rem;padding-top:1.25rem;border-top:1px solid var(--border)}
+.tbl{display:grid;grid-template-columns:5.5rem 1fr;gap:.6rem 1.5rem;font-size:.9375rem;align-items:baseline}
+.tbl dt{color:var(--muted);font-size:.875rem}.tbl dd{color:var(--ink)}
+.tbl dd a{color:var(--ink);font-weight:650}
+.cols{display:grid;grid-template-columns:minmax(0,40rem) minmax(0,18rem);justify-content:space-between;gap:1rem 4rem;margin-top:.5rem}
+.sec-h{font:600 1.25rem/1.2 Literata,serif;color:var(--ink);margin:2.5rem 0 1rem;padding-bottom:.4rem;border-bottom:1px solid var(--border)}
+.desc p{font:400 1.0625rem/1.65 Literata,serif;color:var(--text);text-wrap:pretty}
+.desc p+p{margin-top:.8rem}
+.from{font-size:.8125rem;color:var(--muted);margin-top:.75rem}
+.none{color:var(--muted)}
+.details{display:grid;grid-template-columns:max-content 1fr;gap:.5rem 1.5rem;font-size:.875rem}
+.details dt{color:var(--muted);font-size:.8125rem}
+.more-like{margin-top:2.5rem;color:var(--muted);font-size:.875rem;border-top:1px solid var(--border);padding-top:1rem}
+
+/* In its time: the proposal. One figure per passage: the quotation, then who, when, and how they stood to the book. */
+.voices{display:flex;flex-direction:column;gap:2rem}
+.voice blockquote p{font:400 1.0625rem/1.65 Literata,serif;color:var(--ink);text-wrap:pretty}
+.voice blockquote p+p{margin-top:.8rem}
+.voice blockquote{padding-left:1.25rem;border-left:1px solid var(--control)}
+.voice figcaption{margin-top:.6rem;padding-left:1.25rem;font-size:.875rem;color:var(--text);line-height:1.45}
+.voice figcaption a{color:var(--ink);font-weight:650}
+.voice figcaption .rel{display:block;color:var(--muted)}
+.voice figcaption .work{color:var(--muted)}
+.voice figcaption .kind{color:var(--text);font-weight:600}
+.voice cite{font-style:normal}
+.note{font-size:.875rem;color:var(--muted);margin:-.25rem 0 1.25rem;max-width:36rem}
+.note a{color:var(--muted)}
+details.fold>summary,details.rest>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.6rem;min-height:2.75rem}
+details>summary::-webkit-details-marker{display:none}
+details>summary .chev{width:1rem;height:1rem;color:var(--muted);transition:transform .15s}
+details[open]>summary .chev{transform:rotate(90deg)}
+@media (prefers-reduced-motion:reduce){details>summary .chev{transition:none}}
+details.fold{border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-top:2.5rem}
+details.fold>summary{padding:.6rem 0}
+details.fold>summary b{font:600 1.25rem/1.2 Literata,serif;color:var(--ink)}
+details.fold>summary span{color:var(--muted);font-size:.9375rem}
+details.fold[open]{padding-bottom:1.5rem}
+details.fold .voices{margin-top:1rem}
+details.rest>summary{font-weight:650;color:var(--ink);font-size:.9375rem}
+details.rest>summary span{color:var(--muted);font-weight:400}
+details.rest[open]>summary{margin-bottom:1.5rem}
+/* Option C: the first voice leads, set larger, under the Edition table */
+.lead{margin-top:2rem}
+.lead blockquote{border:0;padding:0}
+.lead blockquote p{font:400 clamp(1.1875rem,2.2vw,1.375rem)/1.55 Literata,serif;color:var(--ink)}
+.lead figcaption{padding-left:0}
+.lead .clip blockquote{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.lead .clip blockquote p+p{margin-top:0}
+.lead .readon button{all:unset;cursor:pointer;color:var(--accent);font-weight:650;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px;min-height:2.75rem;display:inline-flex;align-items:center}
+.lead .readon button:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:.25rem}
+.lead .readon{margin-top:.5rem;font-size:.875rem}
+.lead .readon a{color:var(--accent);font-weight:650}
+
+.phone .bk-top{grid-template-columns:1fr}.phone .bk-top>.cvw{max-width:8.5rem}
+.phone .cols{grid-template-columns:1fr;gap:0}
+.phone .go{flex:1 1 100%;justify-content:center}
+@media (max-width:48rem){.bk-top{grid-template-columns:1fr}.bk-top>.cvw{max-width:8.5rem}.cols{grid-template-columns:1fr;gap:0}.go{flex:1 1 100%;justify-content:center}}
+</style>
+</head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="arr" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+ <symbol id="chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+ <symbol id="out" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+</svg>
+<div class="wrap">
+<div class="sheet-top"><h1>In its time</h1><span class="themes">Theme <a href="#light" onclick="document.documentElement.dataset.theme='light'">light</a><a href="#dark" onclick="document.documentElement.dataset.theme='dark'">dark</a></span></div>
+<p class="sheet-intro">Three ways to show the chosen period passages on a public book page, from quiet to prominent. Every passage and credit here is real, from the 29 books you approved. Switch the book to see a short passage, two voices, a long preface, and a book with no description. The dashed boxes and grey notes are for review only, not part of the site.</p>
+
+<div class="controls">
+ <div class="seg" role="group" aria-label="Book"><span>Book</span><button data-book="cedars" aria-pressed="true">Chesnutt: one voice</button><button data-book="woodson" aria-pressed="false">Woodson: two voices</button><button data-book="thompson" aria-pressed="false">Thompson: a long preface</button><button data-book="horton" aria-pressed="false">Horton: looking back</button></div>
+ <div class="seg" role="group" aria-label="Width"><span>Width</span><button data-w="wide" aria-pressed="true">Laptop</button><button data-w="phone" aria-pressed="false">Phone</button></div>
+</div>
+
+<section class="part" aria-labelledby="pa"><h2 id="pa">A. Folded under About</h2>
+<p class="why">Quietest. <b>One closed section</b> after About, labelled with what's inside: how many passages, and from when. The visitor opens it by choice, knowing how much and how old. Each passage is a figure, the credit outside the quotation.</p>
+<div class="frame" data-opt="a"></div>
+<p class="council"><b>Council:</b> the Subtractor and the visitor lens leaned here. The Contrarian moved here from a separate page. Against it: a closed section hides the voice a museum would lead with.</p>
+</section>
+
+<section class="part" aria-labelledby="pb"><h2 id="pb">B. Open, after About (chosen 7 Dec)</h2>
+<p class="why">The middle. <b>A section of its own</b>, same weight as About. The first passage shows in full; any more wait behind one line that says how many. Page height stays near the same at any count. <b>New, 8 Dec:</b> each credit's second line now opens with the passage's kind (Preface, Literary history, and in time Review, Essay, Notice, Sponsor's introduction).</p>
+<div class="frame" data-opt="b"></div>
+<p class="council"><b>Council:</b> First-principles and the Executor leaned here, and it's where the room converged: date order, the credit outside the quotation, and how each writer stood to the book said in words.</p>
+</section>
+
+<section class="part" aria-labelledby="pc"><h2 id="pc">C. A voice leads</h2>
+<p class="why">Most prominent. <b>The first passage sits under the Edition table</b>, set a little larger, before About. Long ones are cut to six lines with a way on to the rest. Where a book has no description, as most of these do, the voices are what a visitor meets first.</p>
+<div class="frame" data-opt="c"></div>
+<p class="council"><b>Council:</b> nobody leaned here; it's shown because you asked to see the full range. The risk named: period language met cold, ahead of the Read button's context.</p>
+</section>
+</div>
+
+<script>
+const BOOKS = {
+ cedars: { title: 'The House Behind the Cedars', author: 'Charles W. Chesnutt', first: 1900, edition: 'Project Gutenberg', licence: 'Public domain in the US',
+  about: ['The House Behind the Cedars is the first published novel by American author Charles W. Chesnutt. It was published in 1900 by Houghton, Mifflin and Company. The story occurs in North Carolina and South Carolina a few years following the American Civil War. Rena Walden, a young woman of mixed white and Black ancestry, leaves home to join her brother, who has migrated to a new city, where he lives as a white man. Following her brother’s lead, Rena begins to live as a white woman. The secret of her identity leads to conflict when she falls in love with a white aristocrat who learns the truth of her heredity. The ensuing drama emphasizes themes of interracial relations and depicted the intricacies of racial identity in the American South.'],
+  from: 'Adapted from Wikipedia, CC BY-SA 4.0',
+  voices: [{ who: 'Benjamin Brawley', kind: 'Literary history', link: true, year: 1921, work: 'The Negro in Literature and Art in the United States', join: true,
+   text: ['Of the novels, “The House Behind the Cedars” is commonly given first place. In the story of the heroine, Rena Walden, are treated some of the most subtle and searching questions raised by the color-line. The novel, especially in its last pages, moves with an intensity that is an unmistakable sign of power. It is Mr. Chesnutt’s most sustained treatment of the subject for which he has become best known, that is, the delicate and tragic situation of those who live on the border-line of the races; and it is the best work of fiction yet written by a member of the race in America.'] }] },
+ woodson: { title: 'The Education of the Negro Prior to 1861', author: 'Carter G. Woodson', first: 1915, edition: 'Project Gutenberg', licence: 'Public domain in the US', about: null,
+  voices: [
+   { who: 'Carter G. Woodson', own: true, kind: 'Preface', year: 1915,
+    text: ['About two years ago the author decided to set forth in a small volume the leading facts of the development of Negro education, thinking that he would have to deal largely with the movement since the Civil War. In looking over documents for material to furnish a background for recent achievements in this field, he discovered that he would write a much more interesting book should he confine himself to the ante-bellum period. In fact, the accounts of the successful strivings of Negroes for enlightenment under most adverse circumstances read like beautiful romances of a people in an heroic age.'] },
+   { who: 'Benjamin Brawley', kind: 'Literary history', link: true, year: 1921, work: 'The Negro in Literature and Art in the United States',
+    text: ['He has also written “The Education of the Negro Prior to 1861,” a work in the most scientific spirit of modern historical study, to which a companion volume for the later period is expected.'] }] },
+ thompson: { title: 'Biography of a Slave, Being the Experiences of Rev. Charles Thompson', short: 'Biography of a Slave', author: 'Charles Thompson', first: 1875, edition: 'Project Gutenberg', licence: 'Public domain in the US', about: null,
+  voices: [{ who: 'Charles Thompson', own: true, kind: 'Preface', year: 1874,
+   text: ['In publishing this book I hope to do good not only to my own race, but to all who may read it. I am not a book-maker, and make no pretensions to literary attainments; and I have made no efforts to create for myself a place in the literary, book-making ranks. I claim for my book truthfulness and honesty of purpose, and upon that basis it must succeed or fail. The Biography of a Slave is called for by a very large number of my immediate acquaintances, and, I am assured, will meet with such reception as to justify the expense I have incurred in having it printed and bound. To the members of the United Brethren Church, white as well as colored, I look for help in the sale and circulation of my work, yet I am satisfied I will receive commendable patronage from members of all Christian churches everywhere.',
+    'I am indebted to William H. Rhodes, Esq., attorney at law, of Newman, Douglas County, Illinois, for his valuable assistance in the preparation of my manuscript for the printer. He has re-written the whole of it for me, and has otherwise assisted me in the matter of placing the book before the public.'] }] },
+ horton: { title: 'The Hope of Liberty', author: 'George Moses Horton', first: 1829, edition: 'Documenting the American South', credit: 'The University Library at the University of North Carolina at Chapel Hill', licence: 'CC BY 4.0', about: null,
+  voices: [{ who: 'Benjamin Brawley', kind: 'Literary history', link: true, year: 1921, work: 'The Negro in Literature and Art in the United States',
+   text: ['Some of Horton’s friends became interested in him and desired to help him publish a volume of his poems, so that from the sale of these he might purchase his freedom and go to the new colony of Liberia. Horton’s master, however, demanded for him an exorbitant price, and when “The Hope of Liberty” appeared in 1829 it had nothing of the sale that was hoped for. Several reprintings of his poems were made, however, and one of these was bound with the 1838 edition of Phillis Wheatley’s poems.'] }] }
+};
+
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const icon = (id, cls = 'i') => `<svg class="${cls}" aria-hidden="true"><use href="#${id}"/></svg>`;
+
+// How the writer stood to the book, in words: the credit line's second half.
+// Led by the passage's kind (FR-045a, owner 2026-12-08), set in the record, never guessed.
+function relation(v, b) {
+ const kind = `<span class="kind">${esc(v.kind)}</span>`;
+ if (v.own) return `${kind}, ${v.year < b.first ? 'signed ' : ''}${v.year}`;
+ const gap = v.year - b.first;
+ const when = gap <= 0 ? 'the year the book appeared' : gap === 1 ? 'a year after the book appeared' : `${gap} years after the book appeared`;
+ return `${kind}, written in ${v.year}, ${when}${gap >= 30 ? ', looking back' : ''}`;
+}
+function figure(v, b, cls = '') {
+ const who = v.link ? `<a href="#">${esc(v.who)}</a>` : esc(v.who);
+ const work = v.work ? ` <span class="work">in <cite>${esc(v.work)}</cite></span>` : '';
+ return `<figure class="voice ${cls}"><blockquote>${v.text.map((p) => `<p>${esc(p)}</p>`).join('')}</blockquote>
+  <figcaption>${who}${work}<span class="rel">${relation(v, b)}</span></figcaption></figure>`;
+}
+const span = (b) => { const ys = b.voices.map((v) => v.year); const lo = Math.min(...ys), hi = Math.max(...ys); return lo === hi ? `${lo}` : `${lo} to ${hi}`; };
+const count = (n) => n === 1 ? 'One passage' : `${n} passages`;
+
+function head(b) {
+ return `<p class="crumb"><a href="#">Library</a> / <a href="#">${esc(b.author)}</a></p>
+ <div class="bk-top"><div class="cvw"><span class="bind"><span class="bt">${esc(b.short || b.title)}</span><span class="br"></span><span class="ba">${esc(b.author)}</span></span></div>
+ <div><h3 class="bk-t">${esc(b.title)}</h3><p class="bk-by">by <a href="#">${esc(b.author)}</a></p><p class="bk-pub">First published ${b.first} · English · EPUB</p>
+ <div class="acts"><a class="go" href="#">Read ${icon('arr')}</a></div>
+ <div class="src"><dl class="tbl" aria-label="Edition"><dt>Edition</dt><dd><a href="#">${esc(b.edition)}</a></dd>${b.credit ? `<dt>Credit</dt><dd>${esc(b.credit)}</dd>` : ''}<dt>Licence</dt><dd>${esc(b.licence)}</dd></dl></div>
+ %LEAD%</div></div>`;
+}
+function about(b) {
+ if (!b.about && b.voices.length) return '';
+ return `<h2 class="sec-h">About this book</h2>` + (b.about ? `<div class="desc">${b.about.map((p) => `<p>${esc(p)}</p>`).join('')}</div><p class="from">${esc(b.from)}</p>` : `<p class="none">There’s no description for this book yet.</p>`);
+}
+const side = `<aside><h2 class="sec-h">Details</h2><dl class="details"><dt>Language</dt><dd>English</dd><dt>Files</dt><dd>EPUB</dd></dl></aside>`;
+const tail = `<p class="more-like">More like this, unchanged</p>`;
+
+function optA(b) {
+ const body = `<details class="fold"><summary>${icon('chev', 'i chev')}<b>In its time</b><span>${count(b.voices.length)}, ${span(b)}</span></summary><div class="voices">${b.voices.map((v) => figure(v, b)).join('')}</div></details>`;
+ return head(b).replace('%LEAD%', '') + `<div class="cols"><div>${about(b)}${body}</div>${side}</div>${tail}`;
+}
+function optB(b) {
+ const [first, ...rest] = b.voices;
+ const more = rest.length ? `<details class="rest"><summary>${icon('chev', 'i chev')}${rest.length === 1 ? 'One more passage' : `${rest.length} more passages`} <span>${rest.map((v) => v.year).join(', ')}</span></summary><div class="voices">${rest.map((v) => figure(v, b)).join('')}</div></details>` : '';
+ const body = `<h2 class="sec-h">In its time</h2><div class="voices">${figure(first, b)}${more}</div>`;
+ return head(b).replace('%LEAD%', '') + `<div class="cols"><div>${about(b)}${body}</div>${side}</div>${tail}`;
+}
+function optC(b) {
+ const [first, ...rest] = b.voices;
+ const long = first.text.join(' ').split(' ').length > 90;
+ const lead = `<div class="lead">${figure(first, b, long ? 'clip' : '').replace('</blockquote>', '</blockquote>' + (long ? `<p class="readon"><button aria-expanded="false" data-open>Read the whole passage</button></p>` : ''))}</div>`;
+ const restSec = rest.length ? `<h2 class="sec-h">In its time</h2><div class="voices">${rest.map((v) => figure(v, b)).join('')}</div>` : '';
+ return head(b).replace('%LEAD%', lead) + `<div class="cols"><div>${b.about ? about(b) : ''}${restSec}</div>${side}</div>${tail}`;
+}
+
+// ?book=woodson&w=phone opens a given case directly (for review links)
+const q = new URLSearchParams(location.search);
+let book = BOOKS[q.get('book')] ? q.get('book') : 'cedars';
+const press = (sel) => { const t = document.querySelector(sel); t?.parentElement.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === t))); };
+press(`[data-book=${book}]`);
+if (q.get('w') === 'phone') { document.body.classList.add('phone'); press('[data-w=phone]'); }
+function render() {
+ const b = BOOKS[book];
+ document.querySelector('[data-opt=a]').innerHTML = optA(b);
+ document.querySelector('[data-opt=b]').innerHTML = optB(b);
+ document.querySelector('[data-opt=c]').innerHTML = optC(b);
+}
+document.addEventListener('click', (e) => {
+ const o = e.target.closest('[data-open]');
+ if (o) { o.closest('figure').classList.remove('clip'); o.parentElement.remove(); return; }
+ const t = e.target.closest('.seg button'); if (!t) return;
+ t.parentElement.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === t)));
+ if (t.dataset.book) { book = t.dataset.book; render(); }
+ if (t.dataset.w) document.body.classList.toggle('phone', t.dataset.w === 'phone');
+});
+render();
+</script>
+</body></html>

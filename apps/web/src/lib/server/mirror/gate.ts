@@ -8,11 +8,25 @@ export const ROBOTS = 'noindex, nofollow';
 
 export type Decision = 'allow' | 'refuse' | 'not-found';
 
-/** Reads anyone may make on a public library. Everything else under /api/ is closed there. */
-const PUBLIC_READS = ['/api/catalog', '/api/covers/', '/api/files/'];
+/**
+ * Reads anyone may make on a public library. Everything else under /api/ is closed there.
+ * Pages outside /api/, the OPDS feed under /opds among them (spec 009), are open to reads.
+ * The details document and portraits feed the writer pages (spec 008 amendment 2, FR-033).
+ */
+const PUBLIC_READS = [
+	'/api/catalog',
+	'/api/covers/',
+	'/api/files/',
+	'/api/details',
+	'/api/portraits/'
+];
 
-/** Personal features a public library doesn't have (spec 008 FR-008, FR-009): answered 404. */
-const PUBLIC_ABSENT = ['/api/progress', '/api/ai/', '/api/details', '/api/portraits/'];
+/**
+ * Personal features a public library doesn't have (spec 008 FR-008, FR-009): answered 404.
+ * `/api/details/` covers the lookups' status and switch, which belong to Settings; the document
+ * itself, `/api/details`, is a public read above. Checked first, so this list wins.
+ */
+const PUBLIC_ABSENT = ['/api/progress', '/api/ai/', '/api/details/'];
 
 const under = (path: string, prefix: string) =>
 	prefix.endsWith('/')

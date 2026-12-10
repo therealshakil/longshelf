@@ -14,9 +14,11 @@ exists, its `tasks.md` is the source of truth and the list here is not updated.
 | 005 | Device progress (Phase 3) | 004, spike | not started |
 | 006 | [Offline mode](../specs/006-offline-mode/spec.md): quieter Download, Downloaded tab, offline marking, cover stand-in | 004 | Design approved 2026-11-28 (`design-mocks/offline-mode.html`). Spec locked 2026-11-28; built 2026-11-28 on `006-offline-mode`. Finish review 2026-11-29: ship; DESIGN.md recorded. Owner checked it on the phone preview and approved; merged to main 2026-11-29 (PR #3). Deployed 2026-11-29 (version 09b717e6) |
 | 007 | [Richer library data from Open Library](../specs/007-open-library/spec.md) | 003 | Locked 2026-11-27, amended 2026-11-28 (title and author fallback, SC-001 50%). DR-0014 accepted. Built 2026-11-29 on `006-open-library` (PR #4), 35 of 36 [tasks](../specs/007-open-library/tasks.md); renumbered from 006 after offline mode took that number. Deployed 2026-11-29; first fill done 2026-11-30: 54% of authors with details (JOURNAL). Left: the owner's hand check (SC-002) and SC-004 on the next new book (T036) |
-| 008 | [Public showcase library](../specs/008-public-showcase/spec.md): `diaspora.longshelf.org` (DR-0011, DR-0015) | 003, 004 | Locked 2026-11-29 (first drafted as 007). First release chosen: 451 books (`docs/showcase/first-release.md`). [Planned](../specs/008-public-showcase/plan.md) 2026-11-29: same account with alerts (owner), fill in TypeScript. [Tasks](../specs/008-public-showcase/tasks.md): 22 of 40 built 2026-11-29 (public mode, gate, caching, targets, library check, fill; DocSouth filled into a scratch library). Merged to main 2026-11-30 unfinished; the private library gets only the library check and CLI targets. Resources made and mock approved 2026-11-30. Amendment 2 (public writer pages) locked 2026-11-30, planned 2026-12-01 as Phase 8 (T041–T056): 24 of 56 done. Next: T001 free-plan checks, T041 the reviewed writers list |
-| 009 | [Public OPDS catalogue](../specs/009-public-opds/spec.md), for any number of public libraries | 008 | Draft 2026-11-29. The private feed is parked (OPDS spike below) |
+| 008 | [Public showcase library](../specs/008-public-showcase/spec.md): `diaspora.longshelf.org` (DR-0011, DR-0015) | 003, 004 | Locked 2026-11-29 (first drafted as 007). First release chosen: 451 books (`docs/showcase/first-release.md`). [Planned](../specs/008-public-showcase/plan.md) 2026-11-29: same account with alerts (owner), fill in TypeScript. [Tasks](../specs/008-public-showcase/tasks.md): 22 of 40 built 2026-11-29 (public mode, gate, caching, targets, library check, fill; DocSouth filled into a scratch library). Merged to main 2026-11-30 unfinished; the private library gets only the library check and CLI targets. Resources made and mock approved 2026-11-30. Amendment 2 (public writer pages) locked 2026-11-30, planned and mostly built 2026-12-01 as Phase 8 (T041–T053 done): 37 of 56. Writer pages wait on the public library's first deploy (T029 upload, then T054–T056). Next: T001 free-plan checks, T013–T014. Amendment 5 (In its time, first years) locked, built and live on the public library 2026-12-08: 29 books with passages, 186 with first years. Left: T078 finish review, T079 site statement (owner) |
+| 009 | [Public OPDS catalogue](../specs/009-public-opds/spec.md), for any number of public libraries | 008 | Draft 2026-11-29. Locked 2026-12-09 (owner), with a footer link to the feed in place of an About block. [Planned](../specs/009-public-opds/plan.md) 2026-12-09 on `009-public-opds`: feed routes in the Worker, cached per catalogue; CPU measured first. [Tasks](../specs/009-public-opds/tasks.md): 26 of 27. Amendment 1 (owner, 2026-12-10): the footer link opens a page about the feed, `/opds-feed`. Live on diaspora.longshelf.org 2026-12-10, merged to main; left: the owner's hand check in KOReader (T027). The private feed is parked (OPDS spike below) |
 | 010 | [Reader text settings](../specs/010-reader-settings/spec.md): phone bottom sheet, six fonts, More settings. Amends 002 FR-004 and FR-009 | 002, 004 | Locked 2026-12-01. Mock approved by the owner 2026-12-01 (`design-mocks/reader-settings.html`). [Planned](../specs/010-reader-settings/plan.md) 2026-12-01: fonts kept only once chosen (`fonts-v1`), two-glyph previews, no new dependency. Turn pages made the default the same day |
+| 011 | [The Library is home](../specs/011-library-home/spec.md) (DR-0016) | 002, 006 | Approved in the live review 2026-12-05 (`design-mocks/library-home.html`). Built 2026-12-05 on `011-library-home`, 13 of 14 [tasks](../specs/011-library-home/tasks.md). Not merged or deployed |
+| 012 | [Rich search autocomplete](../specs/012-search-autocomplete/spec.md) (DR-0008) | 002, 006, 008 | Mock approved (`design-mocks/search-autocomplete.html`) and spec locked 2026-12-09; built, merged and deployed 2026-12-10 |
 
 ## Spike (manual, on the desktop with the Kobo; record findings here)
 - [ ] Install Kobo Utilities, configure columns, confirm store and restore round-trip a position.
@@ -30,7 +32,7 @@ exists, its `tasks.md` is the source of truth and the list here is not updated.
       Libra's clock right when it's rarely on wifi? Spec 004 FR-009 opens at the most recently read
       place; if Kobo times can't be trusted, Kobo places become offer-only (calm council, 2026-11-27).
 
-## Spike: OPDS (parked 2026-11-24: future nice-to-have, to be specced another time)
+## Spike: OPDS (public feed shipped in spec 009, 2026-12-10; the private feed stays parked)
 Nothing below has been tested. Pick it up from the first unchecked item.
 
 Owner, 2026-11-28: OPDS would be great for the public libraries (spec 008, the showcase). Consider it
@@ -131,6 +133,28 @@ To check:
       MD5 is computed, so the Worker can match a device book to a Calibre book; the position string format.
 - [ ] Outcome: a DR on whether OPDS and/or kosync enter specs 003 and 005.
 
+## Spike log: spec 009 T001 (deployed public Worker, 2026-12-10)
+
+Measured on `diaspora.longshelf.org` (441 books) with `wrangler tail` CPU times, through a throwaway
+route, since removed (deployed without it as efcd2932).
+
+| Work | CPU per request |
+|---|---|
+| A 25-book page from D1 rows, rendered as XML | 1–5 ms warm; 22 ms on the first request after a deploy |
+| Authors list over every book (`json_each` in D1), 25 a page | 0–1 ms |
+| Search: slim D1 query, index built, one search | 14–32 ms |
+| Search reusing the index this isolate built | 2–5 ms |
+| Search loading a serialized index (stands in for one the CLI uploads) | 7–20 ms |
+
+- Pages and lists: the plan holds (research R1), no pre-rendering needed.
+- Search: building the index costs 14–32 ms once per isolate; afterwards 2–5 ms. A prebuilt
+  index isn't much cheaper to load, so research R3's rung 2 is dropped. Owner ruling needed: keep the
+  site's search in the Worker (the first search in a new isolate goes over 10 ms; Cloudflare didn't
+  stop any of these, as in spec 003's spike, but that isn't guaranteed) or use a plain D1 search
+  without typo tolerance (breaks FR-006).
+- **Owner ruling (2026-12-10):** keep the site's search in the Worker, the index kept per isolate,
+  answers cached; an occasional first search over 10 ms is accepted.
+
 ## Spike log: spec 003 T003 (deployed Worker, 2026-11-24)
 
 Measured on `longshelf.<account>.workers.dev` with `wrangler tail` CPU times. The catalogue was a
@@ -230,6 +254,12 @@ Matches were read by Claude against the item descriptions, not by the owner. Fir
   With the reviewed list, coverage should land above 90%.
 - **Result:** FR-026's reviewed list is needed; matching by name alone gives about 1 wrong person in 12.
   SC-008 raised from 70% to 90% (owner, 2026-12-01).
+- **Correction (2026-12-01, building the list):** 4 of the 105 were also the wrong person (David Walker,
+  John Jea, Louis Hughes, Peter Randolph), so name search alone was right for 101 and wrong for 14,
+  about 1 in 9. The John Jea "other-language article" above was the wrong man's. The reviewed list
+  (`docs/showcase/writers.csv`) has 121 of 123 matched: Claude approved 113 from Wikidata's description
+  and dates against the books, and the owner approved the other 8. Charles Thompson and John Thompson
+  have no Wikidata item.
 
 ## Starting scope per spec
 

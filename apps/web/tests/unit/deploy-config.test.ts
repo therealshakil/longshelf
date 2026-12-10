@@ -29,6 +29,17 @@ describe('deployment configs (spec 008 R4, R6)', () => {
 		expect(pub.ai).toBeUndefined();
 	});
 
+	it("binds the public library's lookups Worker to its own database and storage only (A2-1)", () => {
+		const lookups = config('wrangler.lookups-showcase.jsonc');
+		const priv7 = config('wrangler.lookups.jsonc');
+		expect(lookups.d1_databases.map((d) => d.database_name)).toEqual([
+			pub.d1_databases[0].database_name
+		]);
+		expect(lookups.r2_buckets.map((b) => b.bucket_name)).toEqual([pub.r2_buckets[0].bucket_name]);
+		expect(lookups.d1_databases[0].database_name).not.toBe(priv7.d1_databases[0].database_name);
+		expect(lookups.routes).toBeUndefined();
+	});
+
 	it('keeps the two apart: own address, database and storage', () => {
 		expect(pub.routes[0].pattern).toBe('diaspora.longshelf.org');
 		expect(pub.routes[0].pattern).not.toBe(priv.routes[0].pattern);

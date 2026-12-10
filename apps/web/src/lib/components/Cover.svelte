@@ -1,7 +1,7 @@
 <!--
 	A book's cover, or a calm stand-in when there isn't one (spec 006 US4, approved mock
-	design-mocks/offline-mode.html section 5). The stand-in is a plain binding in the page's own
-	greys: title, a short rule, the author. It also shows when the cover can't load, which is how a
+	design-mocks/offline-mode.html section 5). The stand-in is a blind-tooled leather binding in the
+	logo red (design-mocks/cover-leather.html, option A): title, a short rule, the author. It also shows when the cover can't load, which is how a
 	never-seen cover behaves offline. At small sizes only the title's first letter shows.
 	Fills its container's width at 2:3, so swapping image and binding never moves the layout.
 	`away` fades the cover offline for a book that isn't on this device; text is the caller's job.
@@ -44,12 +44,12 @@
 	const author = $derived(book.authors[0]?.name);
 	/**
 	 * The title's size, in % of the cover's width: 11.5 at most, smaller when its longest word
-	 * wouldn't fit across the binding (76% of the width; a Literata semibold letter is about
+	 * wouldn't fit across the binding (73% of the width; a Literata semibold letter is about
 	 * 0.68 em), so words are never split.
 	 */
 	const fit = $derived.by(() => {
 		const longest = Math.max(1, ...book.title.split(/\s+/).map((w) => w.length));
-		return Math.min(11.5, 76 / (longest * 0.68)).toFixed(2);
+		return Math.min(11.5, 73 / (longest * 0.68)).toFixed(2);
 	});
 </script>
 
@@ -100,24 +100,31 @@
 		opacity: var(--r-cover-away);
 		filter: grayscale(1);
 	}
-	/* The stand-in is real text, so it steps back without losing contrast: paler paper, no lift,
-	   words in the muted grey (which meets 4.5:1 on it). */
-	.away .bind {
-		background: color-mix(in oklab, var(--r-surface), var(--r-bg) 60%);
-		box-shadow: none;
-	}
-	.away .bt,
-	.away .ba,
-	.away .bi {
-		color: var(--r-text-muted);
-	}
-	.away .br {
-		background: var(--r-border);
-	}
+	/* Blind-tooled leather in the logo red (approved 2026-12-03, design-mocks/cover-leather.html
+	   option A): a soft light from the top left, the hinge groove near the spine, darkened edges,
+	   and grain in light themes only. Frame and rule are pressed in, not printed. */
 	.bind {
 		position: relative;
 		overflow: hidden;
-		color: var(--r-ink);
+		color: var(--r-on-leather);
+		background: var(--r-leather-light), var(--r-leather);
+		box-shadow: var(--r-shadow-tile), var(--r-leather-edge);
+	}
+	.large .bind {
+		box-shadow: var(--r-shadow-cover), var(--r-leather-edge);
+	}
+	.bind::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		mix-blend-mode: multiply;
+		background-image: var(--r-leather-grain);
+	}
+	/* Offline the binding steps back: grey leather, no lift. Its words keep their contrast. */
+	.away .bind {
+		filter: grayscale(1) brightness(1.08);
+		box-shadow: var(--r-leather-edge);
 	}
 	/* Padding in percent: container units on the container itself would refer to an outer one. */
 	.frame {
@@ -126,14 +133,15 @@
 		display: flex;
 		flex-direction: column;
 		justify-content: center;
-		padding: 14% 12%;
+		padding: 14% 12% 14% 15%;
 	}
 	.frame::before {
 		content: '';
 		position: absolute;
-		inset: 5.5cqi;
-		border: 1px solid color-mix(in oklab, var(--r-ink) 16%, transparent);
+		inset: 5.5cqi 5.5cqi 5.5cqi 9.5cqi;
+		border: 1px solid var(--r-leather-press);
 		border-radius: 1px;
+		box-shadow: var(--r-leather-press-lift);
 	}
 	.bt {
 		font-family: var(--r-font-reading);
@@ -151,14 +159,15 @@
 		display: block;
 		width: 22cqi;
 		height: 1px;
-		background: color-mix(in oklab, var(--r-ink) 35%, transparent);
+		background: var(--r-leather-press);
+		box-shadow: var(--r-leather-press-lift);
 		margin: 8cqi 0 7cqi;
 	}
 	.ba {
 		font-size: clamp(0.6rem, 8.5cqi, 1.15rem);
 		font-weight: 500;
 		line-height: 1.25;
-		color: var(--r-text-muted);
+		color: var(--r-on-leather-soft);
 	}
 	.bi {
 		display: none;

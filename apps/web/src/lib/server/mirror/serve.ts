@@ -66,7 +66,8 @@ export async function serveCover(
 	});
 }
 
-const TYPES: Record<string, string> = {
+/** Media type by file extension; also the OPDS feed's acquisition link types (spec 009). */
+export const FILE_TYPES: Record<string, string> = {
 	epub: 'application/epub+zip',
 	kepub: 'application/epub+zip',
 	pdf: 'application/pdf',
@@ -125,7 +126,7 @@ export async function serveFile(
 	if (!head) return notFound();
 	const ext = download?.split('.').pop()?.toLowerCase() ?? '';
 	const headers: Record<string, string> = {
-		'content-type': TYPES[ext] ?? 'application/octet-stream',
+		'content-type': FILE_TYPES[ext] ?? 'application/octet-stream',
 		'cache-control': immutable(visibility),
 		'accept-ranges': 'bytes',
 		etag: `"${sha256}"`

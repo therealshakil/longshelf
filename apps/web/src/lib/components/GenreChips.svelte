@@ -1,9 +1,11 @@
 <!--
-	A book's genres (spec 002 US6). Calibre's are solid. Suggestions are outlined, with Promote and
+	A book's genres (spec 002 US6). Calibre's are solid, and each opens its genre shelf. Suggestions are outlined, with Promote and
 	Remove, and stay in Longshelf until promoted. Promoting only queues the change for the next sync.
 -->
 <script lang="ts">
 	import { tick } from 'svelte';
+	import { resolve } from '$app/paths';
+	import { shelfSlug } from '@longshelf/shared/library';
 	import X from '@lucide/svelte/icons/x';
 	import type { GenreAction, GenreState } from '@longshelf/shared/ai';
 	import { changeBookGenre, type BookGenre } from '#lib/ai/genres.ts';
@@ -80,7 +82,17 @@
 	<ul class="chips" bind:this={list}>
 		{#each genres as genre (genre.name)}
 			<li class="chip" class:suggested={genre.state !== 'in_calibre'}>
-				<span>{genre.name}</span>
+				{#if genre.state === 'in_calibre'}
+					<a
+						class="go"
+						href={resolve('/library/shelf/[kind]/[id]', {
+							kind: 'genre',
+							id: shelfSlug(genre.name)
+						})}>{genre.name}</a
+					>
+				{:else}
+					<span>{genre.name}</span>
+				{/if}
 				{#if genre.state !== 'in_calibre'}
 					<span class="acts">
 						{#if genre.state === 'suggested'}
@@ -145,6 +157,25 @@
 		font-size: var(--r-text-sm);
 		color: var(--r-ink);
 		background: color-mix(in oklab, var(--r-bg), var(--r-ink) 7%);
+	}
+	/* A Calibre genre opens its shelf; the whole chip is the target. */
+	.chip:has(.go) {
+		padding: 0;
+	}
+	.go {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2rem;
+		padding: 0.25rem 0.8rem;
+		border-radius: inherit;
+		color: inherit;
+		text-decoration: none;
+	}
+	.go:hover {
+		background: color-mix(in oklab, var(--r-bg), var(--r-ink) 12%);
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.2em;
 	}
 	.suggested {
 		padding-right: 0.3rem;

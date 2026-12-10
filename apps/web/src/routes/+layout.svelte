@@ -2,7 +2,9 @@
 	import '../app.css';
 	import { page } from '$app/state';
 	import AppHeader from '#lib/components/AppHeader.svelte';
-	import { SYNCS_PLACES } from '#lib/library/index.ts';
+	import SiteFooter from '#lib/components/SiteFooter.svelte';
+	import { IS_PUBLIC, SYNCS_PLACES } from '#lib/library/index.ts';
+	import { libraryInfo } from '#lib/library/info.ts';
 	import { flush, flushNow, onSendResult } from '#lib/reader/outbox.ts';
 	import { setOffline } from '#lib/offline/connection.svelte.ts';
 	import type { LayoutProps } from './$types';
@@ -59,18 +61,33 @@
 	// The reader and the design catalogue have their own frames.
 	const framed = $derived(!path.startsWith('/read/') && !path.startsWith('/design'));
 	const current = $derived(
-		path === '/'
-			? 'home'
-			: path.startsWith('/library') || path.startsWith('/book')
-				? 'library'
+		path === '/' || path.startsWith('/library') || path.startsWith('/book')
+			? 'library'
+			: path === '/about'
+				? 'about'
 				: null
 	);
+	// A public library's name, line and takedown address (spec 008 FR-013).
+	const info = IS_PUBLIC ? libraryInfo() : null;
 </script>
+
+<svelte:head>
+	{#if IS_PUBLIC}
+		<!-- Lets reading apps and browser add-ons find the feed from any page (spec 009 R7). -->
+		<link
+			rel="alternate"
+			type="application/atom+xml;profile=opds-catalog;kind=navigation"
+			href="/opds"
+			title="{info?.name ?? 'Longshelf'} (OPDS feed)"
+		/>
+	{/if}
+</svelte:head>
 
 {#if framed}
 	<div class="mx-auto max-w-[90rem] px-[clamp(1rem,4vw,3.5rem)]">
-		<AppHeader {current} {sync} query={page.url.searchParams.get('q') ?? ''} />
+		<AppHeader {current} {sync} {info} query={page.url.searchParams.get('q') ?? ''} />
 		{@render children()}
+		<SiteFooter {info} />
 	</div>
 {:else}
 	{@render children()}

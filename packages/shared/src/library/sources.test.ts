@@ -17,8 +17,9 @@ describe("sourceInfo (spec 008 FR-012)", () => {
 	it("gives DocSouth books the UNC CC BY credit, and the others none", () => {
 		const ds = sourceInfo({ kind: "docsouth", id: "neh/brownbox" });
 		expect(ds?.licence).toBe("CC BY 4.0");
+		expect(ds?.licenceUrl).toBe("https://creativecommons.org/licenses/by/4.0/");
 		expect(ds?.credit).toBe(
-			"the University Library at the University of North Carolina at Chapel Hill",
+			"The University Library at the University of North Carolina at Chapel Hill",
 		);
 		expect(sourceInfo({ kind: "gutenberg", id: "202" })?.credit).toBeUndefined();
 	});

@@ -12,6 +12,7 @@ import type {
 import { ALSO_READING_MAX, READABLE_FORMATS, statusFrom } from '@longshelf/shared/library';
 import type { MirrorCatalog } from '@longshelf/shared/library/catalog';
 import { createSnapshotLibrary } from '@longshelf/shared/library/snapshot';
+import { downloadName, fileHref } from './download-name.ts';
 import type { Place } from '@longshelf/shared/progress';
 import { DetailsDocumentSchema, type DetailsDocument } from '@longshelf/shared/details';
 import { thisDevice } from '#lib/offline/device.ts';
@@ -27,18 +28,13 @@ export function fileUrlFor(catalog: MirrorCatalog, bookId: string): string | nul
 	return null;
 }
 
-/** The saved file's name: "Title - Author.epub"; KEPUB keeps Kobo's ".kepub.epub". */
-export function downloadName(book: Book, format: string): string {
-	const ext = format === 'KEPUB' ? 'kepub.epub' : format.toLowerCase();
-	const author = book.authors[0]?.name;
-	return `${book.title}${author ? ` - ${author}` : ''}.${ext}`;
-}
+export { downloadName };
 
 export function filesFor(catalog: MirrorCatalog, book: Book): BookFile[] {
 	return (catalog.files[book.id] ?? []).map((f) => ({
 		format: f.format,
 		size: f.size,
-		url: `/api/files/${f.sha256}?download=${encodeURIComponent(downloadName(book, f.format))}`
+		url: fileHref(book, f.format, f.sha256)
 	}));
 }
 

@@ -312,6 +312,45 @@ export const depth: Token[] = [
 		sources: [S.approvedMocks],
 	},
 	{
+		name: "leather-grain",
+		group: "depth",
+		value: { light: grain("0", 0.14), dark: "none", night: "none" },
+		rationale:
+			"The grain of the leather binding on a book with no cover (design-mocks/cover-leather.html, option A, owner 2026-12-03). Light only: in dark and night the leather is plain, so the shelf stays quiet.",
+		sources: [S.approvedMocks],
+	},
+	{
+		name: "leather-light",
+		group: "depth",
+		value:
+			"radial-gradient(120% 80% at 25% 15%, oklch(1 0 0 / 0.1), transparent 60%), linear-gradient(90deg, oklch(0 0 0 / 0.28), transparent 4%, transparent 7%, oklch(0 0 0 / 0.18) 7.6%, oklch(1 0 0 / 0.07) 8.4%, transparent 9.5%)",
+		rationale:
+			"Light on the leather binding: a soft sheen from the top left and the hinge groove near the spine (design-mocks/cover-leather.html, option A). Shade and light only, laid over the leather colour, so it holds in every theme.",
+		sources: [S.approvedMocks],
+	},
+	{
+		name: "leather-edge",
+		group: "depth",
+		value: "inset 0 0 0 1px oklch(0 0 0 / 0.18), inset 0 0 6cqi oklch(0 0 0 / 0.25)",
+		rationale: "The leather darkens toward its edges, as a worn binding does.",
+		sources: [S.approvedMocks],
+	},
+	{
+		name: "leather-press",
+		group: "depth",
+		value: "oklch(0 0 0 / 0.38)",
+		rationale:
+			"Blind tooling: the frame and rule are pressed into the leather, a shade darker, never printed in a colour.",
+		sources: [S.approvedMocks],
+	},
+	{
+		name: "leather-press-lift",
+		group: "depth",
+		value: "0 1px 0 oklch(1 0 0 / 0.1), inset 0 1px 0 oklch(1 0 0 / 0.08)",
+		rationale: "The faint catch of light along the lower lip of a pressed line.",
+		sources: [S.approvedMocks],
+	},
+	{
 		name: "shadow-cover",
 		group: "depth",
 		value: {

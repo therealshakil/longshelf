@@ -8,7 +8,7 @@ import { homedir } from 'node:os';
 import { basename, join, resolve } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import type { LibraryIdentity } from '@longshelf/shared/ingest';
-import type { Book } from '@longshelf/shared/library';
+import { VoicesSchema, type Book, type Voice } from '@longshelf/shared/library';
 import type { LibrarySnapshot } from '@longshelf/shared/library/snapshot';
 
 export interface CalibreFiles {
@@ -152,6 +152,12 @@ export function readCalibreSnapshot(
 			all(`SELECT l.book, s.name FROM books_series_link l JOIN series s ON s.id = l.series`),
 			(r) => String(r.name)
 		);
+		// Highest item_order first, so the book's first language is the one kept.
+		const languages = single(
+			all(`SELECT l.book, g.lang_code FROM books_languages_link l
+				JOIN languages g ON g.id = l.lang_code ORDER BY l.book, l.item_order DESC`),
+			(r) => String(r.lang_code)
+		);
 		const isbns = new Map<number, string>();
 		for (const r of all(`SELECT book, val FROM identifiers WHERE type = 'isbn' ORDER BY id`)) {
 			const isbn = isbn13(String(r.val ?? ''));
@@ -189,6 +195,46 @@ export function readCalibreSnapshot(
 							JOIN custom_column_${columnId} c ON c.id = l.value`),
 						(r) => String(r.value)
 					);
+		// Multi-value text columns: each library's own genres (spec 002 R7), and chosen collections
+		// that let a book sit in several sets beside the single Collection column.
+		const multi = (label: string) => {
+			const column = all(`SELECT id FROM custom_columns
+				WHERE label = '${label}' AND datatype = 'text' AND is_multiple = 1`)[0];
+			if (!column) return new Map<number, string[]>();
+			const id = Number(column.id);
+			return group(
+				all(`SELECT l.book, v.value FROM books_custom_column_${id}_link l
+					JOIN custom_column_${id} v ON v.id = l.value ORDER BY l.book, l.id`),
+				(r) => String(r.value)
+			);
+		};
+		const genres = multi('genres');
+		const chosen = multi('collections');
+		// One-value columns kept beside the book: the sourced first year (spec 008 FR-052), and
+		// In its time's passages as JSON in a long-text column (FR-049).
+		const plain = (label: string, datatype: 'int' | 'comments') => {
+			const column = all(`SELECT id FROM custom_columns
+				WHERE label = '${label}' AND datatype = '${datatype}'`)[0];
+			if (!column) return new Map<number, unknown>();
+			return single(
+				all(`SELECT book, value FROM custom_column_${Number(column.id)}`),
+				(r) => r.value
+			);
+		};
+		const firstYears = plain('first_published', 'int');
+		const voiceCells = plain('voices', 'comments');
+		const voicesOf = (id: number, title: string): Voice[] | undefined => {
+			const cell = voiceCells.get(id);
+			if (cell === undefined || cell === null || cell === '') return undefined;
+			try {
+				const parsed = VoicesSchema.safeParse(JSON.parse(String(cell)));
+				if (parsed.success) return parsed.data;
+			} catch {
+				// falls through to the note below
+			}
+			console.warn(`In its time left out for “${title}”: its Voices column isn’t valid.`);
+			return undefined;
+		};
 
 		const files: CalibreFiles = {
 			cover: new Map(),
@@ -226,10 +272,15 @@ export function readCalibreSnapshot(
 				description: description || undefined,
 				series: seriesName ? { name: seriesName, index: Number(r.series_index) } : undefined,
 				collection: collections.get(id),
+				collections: chosen.get(id),
+				genres: genres.get(id),
+				voices: voicesOf(id, String(r.title)),
 				tags: bookTags,
 				formats: bookFormats.map((f) => f.format),
 				addedAt: String(r.timestamp).slice(0, 10),
 				pubYear: yearOf(r.pubdate === null ? null : String(r.pubdate)),
+				firstYear: firstYears.has(id) ? String(firstYears.get(id)) : undefined,
+				language: languages.get(id),
 				publisher: publishers.get(id),
 				sort: r.sort && r.sort !== r.title ? String(r.sort) : undefined,
 				rating: ratingOf(ratings.get(id)),

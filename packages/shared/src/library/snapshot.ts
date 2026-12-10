@@ -2,7 +2,7 @@ import type { DetailsDocument } from '../details.ts';
 import { linkOwnedWorks } from './bibliography.ts';
 import type { LibrarySource } from './source.ts';
 import { ALSO_READING_MAX } from './source.ts';
-import { bookSortKey } from './status.ts';
+import { bookSortKey, shelfSlug } from './status.ts';
 import type {
 	Author,
 	AuthorRef,
@@ -32,13 +32,7 @@ export interface SnapshotOptions {
 }
 
 const DAY = 86_400_000;
-const slug = (name: string) =>
-	name
-		.toLowerCase()
-		.normalize('NFD')
-		.replace(/[̀-ͯ]/g, '')
-		.replace(/[^a-z0-9]+/g, '-')
-		.replace(/(^-|-$)/g, '');
+const slug = shelfSlug;
 
 const byTitle = (a: Book, b: Book) => bookSortKey(a).localeCompare(bookSortKey(b));
 const byAuthor = (a: Book, b: Book) =>
@@ -51,7 +45,10 @@ const unread = (book: Book): BookWithPositions => ({
 });
 
 /** "The Paper [Sat, 14 Nov 2026]" becomes its publication and issue label. */
-export function parseIssueTitle(title: string): { publication: string; label: string } {
+export function parseIssueTitle(title: string): {
+	publication: string;
+	label: string;
+} {
 	const m = /^(.*?)\s*\[([^\]]+)\]\s*$/.exec(title);
 	return m ? { publication: m[1], label: m[2] } : { publication: title, label: title };
 }
@@ -67,7 +64,9 @@ export function createSnapshotLibrary(
 	snapshot: LibrarySnapshot,
 	{ now = new Date(), fileUrl, details }: SnapshotOptions
 ): LibrarySource {
+	// A sourced year from Calibre's First published column wins over the lookups' (spec 008 FR-052).
 	const withFirstYear = (b: Book): Book => {
+		if (b.firstYear) return b;
 		const firstYear = details?.works[b.id]?.firstYear;
 		return firstYear ? { ...b, firstYear } : b;
 	};
@@ -90,24 +89,41 @@ export function createSnapshotLibrary(
 			lifeDates: d.lifeDates,
 			bio: d.bio,
 			portrait: d.portrait,
-			bibliography: linkOwnedWorks(d.bibliography, authorBooks.get(a.id) ?? [])
+			bibliography: linkOwnedWorks(d.bibliography, authorBooks.get(a.id) ?? []),
+			// Spec 008 amendment 2: only the public library's lookups fill these.
+			...(d.places ? { places: d.places } : {}),
+			...(d.related ? { related: d.related } : {}),
+			...(d.links ? { links: d.links } : {})
 		};
 	};
 
-	const collections = new Map<string, { name: string; books: Book[] }>();
-	for (const b of books) {
-		if (!b.collection) continue;
-		const id = slug(b.collection) || b.collection;
-		const entry = collections.get(id) ?? { name: b.collection, books: [] };
+	// Collections and genres both come from the library's own Calibre columns.
+	const shelfMaps: Record<ShelfKind, Map<string, { name: string; books: Book[] }>> = {
+		collection: new Map(),
+		genre: new Map()
+	};
+	/** Collections from the multi-value column: chosen sets, shown before the single-value ones. */
+	const chosen = new Set<string>();
+	const file = (kind: ShelfKind, name: string, b: Book) => {
+		const id = slug(name) || name;
+		const entry = shelfMaps[kind].get(id) ?? { name, books: [] };
 		entry.books.push(b);
-		collections.set(id, entry);
+		shelfMaps[kind].set(id, entry);
+	};
+	for (const b of books) {
+		if (b.collection) file('collection', b.collection, b);
+		for (const c of new Set(b.collections ?? [])) {
+			file('collection', c, b);
+			chosen.add(slug(c) || c);
+		}
+		for (const g of new Set(b.genres ?? [])) file('genre', g, b);
 	}
-	const summary = (id: string, name: string, list: Book[]): ShelfSummary => ({
-		kind: 'collection',
+	const summary = (kind: ShelfKind, id: string, name: string, list: Book[]): ShelfSummary => ({
+		kind,
 		id,
 		name,
 		count: list.length,
-		sample: list.slice(0, 3)
+		sample: stackSample(list)
 	});
 
 	const publications = new Map<string, PeriodicalIssue[]>();
@@ -126,7 +142,11 @@ export function createSnapshotLibrary(
 	}
 	const periodicals = [...publications].map(([publication, list]) => {
 		const frequency = frequencyOf(list);
-		return { publication, frequency, issues: list.map((i) => ({ ...i, frequency })) };
+		return {
+			publication,
+			frequency,
+			issues: list.map((i) => ({ ...i, frequency }))
+		};
 	});
 
 	return {
@@ -150,7 +170,10 @@ export function createSnapshotLibrary(
 		async authors() {
 			return [...authorRefs.values()]
 				.sort((a, b) => a.sort.localeCompare(b.sort))
-				.map((a) => ({ author: toAuthor(a), bookCount: authorBooks.get(a.id)?.length ?? 0 }));
+				.map((a) => ({
+					author: toAuthor(a),
+					bookCount: authorBooks.get(a.id)?.length ?? 0
+				}));
 		},
 		async author(id) {
 			const ref = authorRefs.get(id);
@@ -159,18 +182,19 @@ export function createSnapshotLibrary(
 			return { author: toAuthor(ref), books: list, finishedCount: 0 };
 		},
 		async shelves(kind: ShelfKind) {
-			if (kind === 'genre') return [];
-			return [...collections]
-				.map(([id, c]) => summary(id, c.name, c.books))
-				.sort((a, b) => b.count - a.count);
+			// Chosen sets first, smallest first (the shortest list is the easiest way in), then the
+			// rest largest first.
+			const rank = (s: ShelfSummary) => (chosen.has(s.id) ? s.count : Infinity);
+			return [...shelfMaps[kind]]
+				.map(([id, c]) => summary(kind, id, c.name, c.books))
+				.sort((a, b) => rank(a) - rank(b) || b.count - a.count || a.name.localeCompare(b.name));
 		},
 		async shelf(kind, id, sort) {
-			if (kind === 'genre') return null;
-			const entry = collections.get(id);
+			const entry = shelfMaps[kind].get(id);
 			if (!entry) return null;
 			const order = sort === 'author' ? byAuthor : sort === 'added' ? byAdded : byTitle;
 			const list = [...entry.books].sort(order);
-			return { ...summary(id, entry.name, list), books: list };
+			return { ...summary(kind, id, entry.name, list), books: list };
 		},
 		async allBooks() {
 			return [...books].sort(byTitle);
@@ -189,7 +213,13 @@ export function createSnapshotLibrary(
 			return {
 				...unread(book),
 				details: [
-					{ label: 'Collection', value: book.collection ?? 'None' },
+					{
+						label: 'Collection',
+						value:
+							[...(book.collections ?? []), ...(book.collection ? [book.collection] : [])].join(
+								', '
+							) || 'None'
+					},
 					{ label: 'Added', value: added },
 					{ label: 'Publisher', value: book.publisher ?? 'Unknown' },
 					{ label: 'Tags', value: book.tags.join(', ') || 'None' }
@@ -210,4 +240,12 @@ export function createSnapshotLibrary(
 			return { state: 'up-to-date', lastSync: snapshot.readAt };
 		}
 	};
+}
+
+/**
+ * The three books a shelf's stack shows: those with a cover first, so a stack reads as covers,
+ * then the typeset bindings. The shelf's own order holds within each group.
+ */
+export function stackSample(list: Book[], n = 3): Book[] {
+	return [...list.filter((b) => b.cover), ...list.filter((b) => !b.cover)].slice(0, n);
 }

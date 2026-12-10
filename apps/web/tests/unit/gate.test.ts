@@ -65,6 +65,25 @@ describe('gate, public library (spec 008 contracts/gate-and-ingest.md)', () => {
 		expect(pub('/api/files/0123abc', 'HEAD')).toBe('allow');
 	});
 
+	it('opens the OPDS feed to anyone, for reads only (spec 009 FR-002, FR-003)', () => {
+		for (const path of [
+			'/opds',
+			'/opds/new',
+			'/opds/authors/12',
+			'/opds/search?q=war',
+			'/opds/opensearch.xml'
+		]) {
+			expect(pub(path)).toBe('allow');
+			expect(pub(path, 'HEAD')).toBe('allow');
+			expect(pub(path, 'POST')).toBe('refuse');
+		}
+	});
+
+	it('leaves the private library’s rules for /opds as they are (spec 009 FR-012)', () => {
+		expect(decide('/opds', 'GET', null, false, false)).toBe('refuse');
+		expect(decide('/opds', 'GET', cli, false, false)).toBe('refuse');
+	});
+
 	it('keeps uploads for the CLI token only (FR-005)', () => {
 		expect(pub('/api/ingest/plan', 'POST')).toBe('refuse');
 		expect(pub('/api/ingest/plan', 'POST', owner)).toBe('refuse');
@@ -75,13 +94,19 @@ describe('gate, public library (spec 008 contracts/gate-and-ingest.md)', () => {
 		for (const path of [
 			'/api/progress',
 			'/api/ai/usage',
-			'/api/details',
 			'/api/details/status',
-			'/api/details/enabled',
-			'/api/portraits/abc'
+			'/api/details/enabled'
 		])
 			expect(pub(path)).toBe('not-found');
 		expect(pub('/api/details/enabled', 'PUT', owner)).toBe('not-found');
+	});
+
+	it('opens the details document and portraits for the writer pages (amendment 2, A2-7)', () => {
+		expect(pub('/api/details')).toBe('allow');
+		expect(pub('/api/details', 'HEAD')).toBe('allow');
+		expect(pub('/api/portraits/0123abc')).toBe('allow');
+		expect(pub('/api/details', 'PUT')).toBe('refuse');
+		expect(pub('/api/details/anything-else')).toBe('not-found');
 	});
 
 	it('refuses writes and any other API path (fail closed)', () => {

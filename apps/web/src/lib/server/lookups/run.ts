@@ -18,7 +18,7 @@ import {
 	REFRESH_HIT_MS,
 	REFRESH_MISS_MS
 } from './queue.ts';
-import { byOpenLibraryIds, lifeDates, type WdAuthor } from './wikidata.ts';
+import { byOpenLibraryIds, lifeDates, writerLinks, type WdAuthor } from './wikidata.ts';
 import { fetchPhoto, isFreeLicence, licence, summary } from './wikipedia.ts';
 
 export const RUN_MS = 4 * 60_000;
@@ -314,7 +314,11 @@ async function authorDetails(
 	name: string,
 	wd: WdAuthor
 ): Promise<{ details: AuthorDetails; photo?: string }> {
-	const details: AuthorDetails = { lifeDates: lifeDates(wd), bibliography: wd.works };
+	const details: AuthorDetails = {
+		lifeDates: lifeDates(wd),
+		bibliography: wd.works,
+		links: writerLinks(wd)
+	};
 	const page = wd.article ? await summary(ctx, wd.article) : null;
 	if (!page) return { details };
 	details.bio = { text: page.extract, source: page.page };

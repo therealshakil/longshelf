@@ -14,7 +14,7 @@ export const load: PageLoad = async ({ params, fetch, parent }) => {
 				loadSuggestions(fetch, `/api/ai/more-like/${id}`),
 				loadBookGenres(fetch, params.id)
 			])
-		: [[], []];
+		: [[], (book.book.genres ?? []).map((name) => ({ name, state: 'in_calibre' as const }))];
 	const [files, fileUrl] = await Promise.all([
 		library.files?.(params.id) ?? [],
 		library.bookFileUrl(params.id)
@@ -25,5 +25,9 @@ export const load: PageLoad = async ({ params, fetch, parent }) => {
 	const file = fileUrl
 		? { url: fileUrl, format: listed?.format ?? 'EPUB', size: listed?.size }
 		: null;
-	return { book, moreLike, genres, files, file };
+	// In its time links a quoted writer to their page when the library has one (spec 008 A5-6).
+	const writers: Record<string, string> = book.book.voices?.length
+		? Object.fromEntries((await library.authors()).map(({ author }) => [author.name, author.id]))
+		: {};
+	return { book, moreLike, genres, files, file, writers };
 };

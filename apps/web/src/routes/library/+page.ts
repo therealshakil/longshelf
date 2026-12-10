@@ -1,29 +1,7 @@
-import { library, statusesFor } from '#lib/library/index.ts';
-import { loadGenreShelves } from '#lib/ai/genres.ts';
+import { redirect } from '@sveltejs/kit';
 import type { PageLoad } from './$types';
 
-export const load: PageLoad = async ({ fetch, parent }) => {
-	const { ai } = await parent();
-	const [recent, authors, collections, genres, periodicals, all] = await Promise.all([
-		library.recentlyAdded(),
-		library.authors(),
-		library.shelves('collection'),
-		ai ? loadGenreShelves(fetch) : library.shelves('genre'),
-		library.periodicals(),
-		library.allBooks()
-	]);
-	const statuses = await statusesFor(all);
-	const inCollection = new Set(all.filter((b) => b.collection).map((b) => b.id));
-	return {
-		recent,
-		authors,
-		collections,
-		noCollection: all.length - inCollection.size,
-		genres,
-		ai,
-		periodicals,
-		all,
-		statuses,
-		total: all.length
-	};
+/** The Library moved to `/` (spec 011 FR-001); old links keep their tab. */
+export const load: PageLoad = ({ url }) => {
+	redirect(308, `/${url.search}`);
 };

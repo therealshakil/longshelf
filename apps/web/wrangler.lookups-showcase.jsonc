@@ -1,0 +1,21 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	// Spec 008 amendment 2 (A2-1): the public library's lookups Worker. Runs on a schedule, has no
+	// routes, and is bound only to the public library's D1 and R2, never the private library's.
+	"name": "longshelf-diaspora-lookups",
+	"main": "lookups-showcase-worker.ts",
+	"compatibility_date": "2026-11-14",
+	"workers_dev": false,
+	"preview_urls": false,
+	"triggers": { "crons": ["*/5 * * * *"] },
+	// Sent in every request's User-Agent (spec 007 FR-003).
+	"vars": { "LOOKUPS_CONTACT": "https://github.com/therealshakil/longshelf" },
+	"r2_buckets": [{ "binding": "BUCKET", "bucket_name": "longshelf-diaspora" }],
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "longshelf-diaspora",
+			"database_id": "29a2084d-0c85-484c-8590-ec4eae210432"
+		}
+	]
+}

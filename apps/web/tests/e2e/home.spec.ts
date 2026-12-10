@@ -1,55 +1,57 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-// Spec 002 US1: pick up where I left off.
-test.describe('Home', () => {
-	test('leads with the current book, its progress and one Continue reading action', async ({
+// Spec 011: the Library is home. Reading leads, then the tabs; Books is the one shelf.
+test.describe('Front page', () => {
+	test('Reading shows three books in progress, each row one link to the reader', async ({
 		page
 	}) => {
-		await page.goto('/');
-		const current = page.getByRole('article', { name: 'Middlemarch' });
-		await expect(current).toBeVisible();
-		await expect(current.getByText('47%')).toBeVisible();
-		await expect(current.getByText('Kobo is at 49%')).toBeVisible();
-		await current.getByRole('link', { name: /Continue reading/ }).click();
-		await expect(page).toHaveURL(/\/read\/george-eliot_middlemarch$/);
-	});
-
-	test('each Also reading row is one link that opens its book', async ({ page }) => {
-		await page.goto('/');
-		const rows = page.locator('ol.ledger > li');
+		await page.goto('/', { waitUntil: 'networkidle' }); // "N more" needs the page's script
+		const rows = page.locator('section.reading li');
 		await expect(rows).toHaveCount(3);
 		for (const row of await rows.all()) await expect(row.getByRole('link')).toHaveCount(1);
+		await expect(page.getByRole('link', { name: 'Middlemarch, 47%; Kobo at 49%' })).toBeVisible();
+		await page.getByRole('button', { name: /more$/ }).click();
+		await expect(rows).toHaveCount(4);
 		await rows.filter({ hasText: 'Anna Karenina' }).getByRole('link').click();
 		await expect(page).toHaveURL(/\/read\/leo-tolstoy_anna-karenina/);
 	});
 
-	test('order: current book, Also reading, library link, latest news', async ({ page }) => {
+	test('order: Reading, then the tabs with Books open', async ({ page }) => {
 		await page.goto('/');
-		const order = await page
-			.locator('main')
-			.evaluate((m) =>
-				[...m.querySelectorAll('#current-title, .also-h, .more, #latest-h')].map((e) =>
-					e.textContent?.trim()
-				)
-			);
-		expect(order).toEqual([
-			'Middlemarch',
-			'Also reading',
-			'Browse the library',
-			'Latest news & magazines',
-			'All news & magazines'
-		]);
+		const reading = await page.locator('#reading-h').boundingBox();
+		const tabs = await page.getByRole('tablist').boundingBox();
+		expect(reading!.y).toBeLessThan(tabs!.y);
+		await expect(page.getByRole('tab', { name: 'Books' })).toHaveAttribute('aria-selected', 'true');
+		await expect(page.getByRole('link', { name: 'Home' })).toHaveCount(0);
 	});
 
-	test('on a phone, every book in progress shows without sideways scrolling', async ({ page }) => {
+	test('the shelf order and view are remembered on this device', async ({ page }) => {
+		await page.goto('/', { waitUntil: 'networkidle' });
+		await page.getByText('Title', { exact: true }).click();
+		await page.getByTitle('List').click();
+		await page.reload({ waitUntil: 'networkidle' });
+		await expect(page.getByRole('radio', { name: 'Title' })).toBeChecked();
+		await expect(page.getByRole('radio', { name: 'List' })).toBeChecked();
+	});
+
+	test('deep in the shelf, the corner button returns to the tabs', async ({ page }) => {
+		await page.goto('/', { waitUntil: 'networkidle' });
+		await page.mouse.wheel(0, 4000);
+		const back = page.getByRole('button', { name: 'Back to the top of the books' });
+		await back.click();
+		await expect(page.getByRole('tab', { name: 'Books' })).toBeFocused();
+		expect(
+			await page.getByRole('tablist').evaluate((e) => e.getBoundingClientRect().top)
+		).toBeLessThan(50);
+	});
+
+	test('on a phone, nothing scrolls sideways', async ({ page }) => {
 		await page.setViewportSize({ width: 390, height: 844 });
 		await page.goto('/');
 		expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
 			390
 		);
-		for (const title of ['Middlemarch', 'Anna Karenina', 'Meditations', 'Moby Dick'])
-			await expect(page.getByText(title, { exact: true }).first()).toBeVisible();
 	});
 
 	for (const colorScheme of ['light', 'dark'] as const)

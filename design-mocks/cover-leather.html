@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leather bindings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400..700&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Tokens per panel, so light and dark sit side by side. Leather is the logo red (the accent,
+   oklch(0.413 0.106 13) = #7a2e3a). In dark it stays a deep leather rather than the logo's pink,
+   so a binding doesn't glow on the shelf. */
+.light{--bg:oklch(0.976 0.003 106);--surface:oklch(0.940 0.004 91);--ink:oklch(0.214 0.002 68);--text:oklch(0.314 0.008 85);--muted:oklch(0.491 0.011 78);--border:oklch(0.894 0.008 91);--shadow-tile:0 1px 1px #0001,0 8px 14px -10px #0006;
+  --leather:oklch(0.413 0.106 13);--leather-deep:oklch(0.33 0.09 13);--on-leather:oklch(0.95 0.018 80);--on-leather-soft:oklch(0.86 0.03 30);--gilt:oklch(0.80 0.095 82);--grain:.16}
+.dark{--bg:oklch(0.227 0.004 85);--surface:oklch(0.281 0.006 92);--ink:oklch(0.938 0.010 82);--text:oklch(0.874 0.013 82);--muted:oklch(0.708 0.016 81);--border:oklch(0.330 0.011 85);--shadow-tile:0 1px 1px #0004,0 8px 14px -10px #000a;
+  --leather:oklch(0.37 0.095 13);--leather-deep:oklch(0.29 0.075 13);--on-leather:oklch(0.92 0.02 80);--on-leather-soft:oklch(0.82 0.035 30);--gilt:oklch(0.74 0.085 82);--grain:0}
+*{box-sizing:border-box;margin:0}
+body{background:oklch(0.976 0.003 106);color:oklch(0.314 0.008 85);font:400 1rem/1.5 'Atkinson Hyperlegible Next',sans-serif;padding:2rem 1rem 4rem}
+main{max-width:72rem;margin:0 auto}
+h1{font:600 2rem/1.1 Literata,serif;color:oklch(0.214 0.002 68)}
+.lede{max-width:44rem;margin:.75rem 0 2.5rem;color:oklch(0.491 0.011 78)}
+.lede b{color:oklch(0.214 0.002 68);font-weight:650}
+section.opt{margin-top:3rem}
+.opt h2{font:600 1.375rem/1.2 Literata,serif;color:oklch(0.214 0.002 68)}
+.opt p.why{max-width:44rem;margin:.35rem 0 1rem;color:oklch(0.491 0.011 78)}
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.panel{background:var(--bg);color:var(--text);border-radius:.75rem;padding:1.25rem;border:1px solid var(--border)}
+.row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;align-items:start}
+.row figure{min-width:0}
+.row figcaption{font-size:.75rem;color:var(--muted);margin-top:.4rem}
+.small{display:flex;gap:.75rem;align-items:end;margin-top:1rem}
+.small .c{width:3.25rem}
+.small span.cap{font-size:.75rem;color:var(--muted)}
+.real{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:.125rem;box-shadow:var(--shadow-tile)}
+
+/* The binding: shared shape */
+.c{container-type:inline-size;position:relative;display:block;width:100%;aspect-ratio:2/3;border-radius:.125rem;overflow:hidden;box-shadow:var(--shadow-tile)}
+.frame{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:14% 12%}
+.bt{font:600 clamp(.6rem,var(--fit,11.5cqi),2rem)/1.12 Literata,serif;text-wrap:balance;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.br{display:block;width:22cqi;height:1px;margin:8cqi 0 7cqi}
+.ba{font:500 clamp(.6rem,8.5cqi,1.15rem)/1.25 'Atkinson Hyperlegible Next',sans-serif}
+.bi{display:none;font:600 52cqi/1 Literata,serif;text-align:center}
+@container (max-width:5.5rem){.bt,.br,.ba{display:none}.bi{display:block}}
+
+/* Leather: colour, a soft light from the top left, the hinge groove near the spine, worn edges,
+   and grain (light only: the Night Is Quieter Rule). */
+.leather{background:
+  radial-gradient(120% 80% at 25% 15%,oklch(1 0 0/.10),transparent 60%),
+  linear-gradient(90deg,oklch(0 0 0/.28),transparent 4%,transparent 7%,oklch(0 0 0/.18) 7.6%,oklch(1 0 0/.07) 8.4%,transparent 9.5%),
+  var(--leather);
+  box-shadow:var(--shadow-tile),inset 0 0 0 1px oklch(0 0 0/.18),inset 0 0 6cqi oklch(0 0 0/.25)}
+.leather::after,.grainy::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:var(--grain);mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* A. Blind-tooled: one colour. The frame and rule are pressed in, not printed. */
+.a .frame{padding-left:15%}
+.a .frame::before{content:'';position:absolute;inset:5.5cqi 5.5cqi 5.5cqi 9.5cqi;border:1px solid oklch(0 0 0/.38);box-shadow:0 1px 0 oklch(1 0 0/.10),inset 0 1px 0 oklch(1 0 0/.08);border-radius:1px}
+.a .bt,.a .bi{color:var(--on-leather)}
+.a .br{background:oklch(0 0 0/.38);box-shadow:0 1px 0 oklch(1 0 0/.12)}
+.a .ba{color:var(--on-leather-soft)}
+
+/* B. Gilt: gold lettering and a double gold rule. */
+.b .frame{padding-left:15%}
+.b .frame::before{content:'';position:absolute;inset:5.5cqi 5.5cqi 5.5cqi 9.5cqi;border:1px solid var(--gilt);outline:1px solid var(--gilt);outline-offset:-2.6cqi;opacity:.85;border-radius:1px}
+.b .bt,.b .bi{color:var(--gilt)}
+.b .br{background:var(--gilt);opacity:.8}
+.b .ba{color:var(--gilt);opacity:.85}
+
+/* C. Half leather: paper boards, a leather spine and leather corners. Title stays ink on paper. */
+.c-half{background:var(--surface)}
+.c-half .spine{position:absolute;inset:0 auto 0 0;width:17%}
+.c-half .corner{position:absolute;right:0;width:24%;aspect-ratio:1}
+.c-half .corner.t{top:0;clip-path:polygon(0 0,100% 0,100% 100%)}
+.c-half .corner.b{bottom:0;clip-path:polygon(100% 0,100% 100%,0 100%)}
+.c-half .frame{padding:14% 12% 14% 26%}
+.c-half .bt,.c-half .bi{color:var(--ink)}
+.c-half .br{background:color-mix(in oklch,var(--ink) 35%,transparent)}
+.c-half .ba{color:var(--muted)}
+.c-half .spine::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 78%,oklch(0 0 0/.25) 100%)}
+
+/* D. Leather label: paper boards, the title on a leather label, the author below on the board. */
+.d{background:var(--surface)}
+.d .frame{align-items:stretch;padding:14% 10%}
+.d .label{position:relative;overflow:hidden;padding:9cqi 8cqi;border-radius:1px}
+.d .label .bt{color:var(--on-leather)}
+.d .label::before{content:'';position:absolute;inset:2.5cqi;border:1px solid oklch(0 0 0/.35);box-shadow:0 1px 0 oklch(1 0 0/.10)}
+.d .ba{color:var(--muted);margin-top:6cqi;text-align:center}
+.d .bt{text-align:center}
+.d .bi{color:var(--on-leather)}
+@container (max-width:5.5rem){.d .frame{padding:0}.d .label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:0}.d .label::before{display:none}}
+
+/* Offline: steps back, grey, words still readable (the Cover Steps Back Rule). */
+.away{filter:grayscale(1) brightness(1.08);box-shadow:none}
+
+.note{margin-top:3rem;max-width:44rem;color:oklch(0.491 0.011 78)}
+.note b{color:oklch(0.214 0.002 68);font-weight:650}
+@media (max-width:56rem){.panels{grid-template-columns:1fr}}
+@media (max-width:30rem){.row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<main>
+<h1>Leather bindings</h1>
+<p class="lede">Four ways to bind a book that has no cover in the logo’s red, so it reads like a leather-bound book on the shelf. Each is shown at tile size, small, offline, and beside a real cover, in light and dark. <b>One thing to decide with it:</b> the design system keeps oxblood for your place and the way onward (the One Oxblood Rule). A red binding would be its first use as a material, so the rule gains a line: “and leather bindings, which are books, not interface.”</p>
+
+<template id="books">
+ <figure><span class="X"><span class="frame"><span class="bt">Iola Leroy</span><span class="br"></span><span class="ba">Frances E. W. Harper</span><span class="bi">I</span></span></span><figcaption>Short title</figcaption></figure>
+ <figure><span class="X" style="--fit:8.6cqi"><span class="frame"><span class="bt">The Interesting Narrative of the Life of Olaudah Equiano</span><span class="br"></span><span class="ba">Olaudah Equiano</span><span class="bi">I</span></span></span><figcaption>Long title</figcaption></figure>
+ <figure><span class="X away"><span class="frame"><span class="bt">The Conjure Woman</span><span class="br"></span><span class="ba">Charles W. Chesnutt</span><span class="bi">C</span></span></span><figcaption>Offline, not on this device</figcaption></figure>
+ <figure><img class="real" src="se-covers/jean-toomer_cane.jpg" alt=""><figcaption>A real cover, for scale</figcaption></figure>
+</template>
+
+<section class="opt" id="a"><h2>A. Blind-tooled leather</h2>
+<p class="why">Full leather in one colour. The frame and the short rule are pressed into it, not printed, and the words are in paper white. The calmest of the four, and the only full binding that adds no second colour.</p>
+<div class="panels" data-opt="a"></div></section>
+
+<section class="opt" id="b"><h2>B. Gilt leather</h2>
+<p class="why">Full leather with gold lettering and a double gold rule, as on a library edition. The most like the real thing, but gold is a second accent, which the design system rules out.</p>
+<div class="panels" data-opt="b"></div></section>
+
+<section class="opt" id="c"><h2>C. Half leather</h2>
+<p class="why">Paper boards, as today, with a leather spine and leather corners. The title stays ink on paper, so the text reads as it does now; the red is in the binding only. A shelf of these looks lighter than A or B.</p>
+<div class="panels" data-opt="c"></div></section>
+
+<section class="opt" id="d"><h2>D. Leather title label</h2>
+<p class="why">Paper boards with the title on a pressed leather label and the author below on the board. The least red of the four; it reads as one mark per book. Small, the label fills the cover.</p>
+<div class="panels" data-opt="d"></div></section>
+
+<p class="note"><b>In dark</b>, the leather stays a deep red rather than the logo’s dark-mode pink, and the grain goes (the Night Is Quieter Rule). <b>Offline</b>, every option turns grey and steps back, as covers do now. Titles are from the public library’s own list.</p>
+</main>
+<script>
+// Fill each option's light and dark panels from the one template, so all four show the same books.
+const tpl = document.getElementById('books').innerHTML;
+const shapes = {
+  a: { cls: 'c leather a', extra: '' },
+  b: { cls: 'c leather b', extra: '' },
+  c: { cls: 'c c-half grainy', extra: '<span class="spine leather"></span><span class="corner t leather"></span><span class="corner b leather"></span>' },
+  d: { cls: 'c d grainy', extra: '' }
+};
+for (const host of document.querySelectorAll('.panels')) {
+  const s = shapes[host.dataset.opt];
+  let books = tpl.replaceAll('class="X', `class="${s.cls}`).replaceAll('<span class="frame">', s.extra + '<span class="frame">');
+  if (host.dataset.opt === 'd') books = books.replace(/<span class="bt">(.*?)<\/span><span class="br"><\/span>/g, '<span class="label leather"><span class="bt">$1</span><span class="bi"></span></span>').replace(/<span class="bi">(.)<\/span><\/span><\/span><figcaption>/g, '</span></span><figcaption>');
+  const small = (t) => `<div class="small"><span class="${s.cls}" style="width:3.25rem">${s.extra}<span class="frame">${host.dataset.opt === 'd' ? `<span class="label leather"><span class="bi" style="display:block">${t}</span></span>` : `<span class="bt">x</span><span class="bi">${t}</span>`}</span></span><span class="cap">Small: the first letter</span></div>`;
+  host.innerHTML = ['light', 'dark'].map((m) => `<div class="panel ${m}"><div class="row">${books}</div>${small('I')}</div>`).join('');
+}
+</script>
+</body>
+</html>

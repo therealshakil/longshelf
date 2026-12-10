@@ -24,5 +24,7 @@ export const pairs: Pair[] = [
 	{ fg: 'accent', bg: 'accent-surface', minRatio: 4.5, use: 'accent text on the tint' },
 	{ fg: 'on-accent', bg: 'accent', minRatio: 4.5, use: 'text on an accent fill' },
 	{ fg: 'on-accent', bg: 'action', minRatio: 4.5, use: 'primary button label' },
-	{ fg: 'focus', bg: 'accent-surface', minRatio: 3, use: 'focus ring on the tint' }
+	{ fg: 'focus', bg: 'accent-surface', minRatio: 3, use: 'focus ring on the tint' },
+	{ fg: 'on-leather', bg: 'leather', minRatio: 4.5, use: 'title on a leather binding' },
+	{ fg: 'on-leather-soft', bg: 'leather', minRatio: 4.5, use: 'author on a leather binding' }
 ];

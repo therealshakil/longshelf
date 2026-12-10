@@ -1,53 +1,55 @@
 <!--
-	App header on every page except the reader: the Longshelf logo and wordmark, the Home · Library switch,
-	the search field and the sync status (FR-006). Matches design-mocks/index.html.
+	App header on every page except the reader: the logo and wordmark, which lead to the Library,
+	the search field and the update icon (spec 011 FR-009, FR-010; design-mocks/library-home.html).
+	The owner's library has one page, so no nav. A public library (`info` set, spec 008) shows its
+	own name and Library · About.
 -->
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import Search from '@lucide/svelte/icons/search';
 	import type { SyncState } from '@longshelf/shared/library';
+	import type { LibraryInfo } from '#lib/library/info.ts';
+	import SearchCombobox from './SearchCombobox.svelte';
 	import SyncStatus from './SyncStatus.svelte';
 
 	let {
 		current,
 		sync,
-		query = ''
-	}: { current: 'home' | 'library' | null; sync: SyncState; query?: string } = $props();
+		query = '',
+		info = null
+	}: {
+		current: 'library' | 'about' | null;
+		sync: SyncState;
+		query?: string;
+		/** A public library's name and settings; null on the private one. */
+		info?: LibraryInfo | null;
+	} = $props();
+
+	const name = $derived(info?.name ?? 'Longshelf');
 </script>
 
 <header class="flex flex-wrap items-center gap-x-4 gap-y-4 py-4 sm:gap-x-8">
-	<a class="wordmark no-underline" href={resolve('/')} aria-label="Longshelf, home">
+	<a class="wordmark no-underline" href={resolve('/')} aria-label="{name}, library">
 		<svg class="mark" viewBox="0 0 256 256" aria-hidden="true">
 			<path class="mark-shelf" d="M16 16H64V192H240V240H16Z" />
 			<path class="mark-book" d="M117.27 176.00L186.82 157.37L149.55 18.27L80.00 36.91Z" />
 		</svg>
-		<span class="wordmark-text">Longshelf</span>
+		<span class="wordmark-text">{name}</span>
 	</a>
-	<nav aria-label="Main" class="flex gap-4 sm:gap-6">
-		<a class="nav-link" href={resolve('/')} aria-current={current === 'home' ? 'page' : undefined}
-			>Home</a
-		>
-		<a
-			class="nav-link"
-			href={resolve('/library')}
-			aria-current={current === 'library' ? 'page' : undefined}>Library</a
-		>
-	</nav>
-	<form class="search" role="search" action={resolve('/search')}>
-		<label
-			class="flex h-11 w-full items-center gap-2.5 rounded-pill border border-control bg-raised px-4"
-		>
-			<Search class="size-5 shrink-0 text-text-muted" aria-hidden="true" />
-			<span class="sr-only">Search your library</span>
-			<input
-				class="min-w-0 flex-1 bg-transparent text-base text-text outline-none placeholder:text-text-muted"
-				type="search"
-				name="q"
-				value={query}
-				placeholder="Search your library"
-			/>
-		</label>
-	</form>
+	{#if info}
+		<nav aria-label="Main" class="flex gap-4 sm:gap-6">
+			<a
+				class="nav-link"
+				href={resolve('/')}
+				aria-current={current === 'library' ? 'page' : undefined}>Library</a
+			>
+			<a
+				class="nav-link"
+				href={resolve('/about')}
+				aria-current={current === 'about' ? 'page' : undefined}>About</a
+			>
+		</nav>
+	{/if}
+	<SearchCombobox {query} />
 	<SyncStatus {sync} />
 </header>
 
@@ -86,22 +88,6 @@
 	.nav-link[aria-current='page'] {
 		color: var(--r-ink);
 		border-color: var(--r-accent);
-	}
-	.search {
-		flex: 1 1 22rem;
-		max-width: 34rem;
-		margin-left: auto;
-	}
-	.search label:focus-within {
-		outline: var(--r-focus-width) solid var(--r-focus);
-		outline-offset: var(--r-focus-offset);
-	}
-	@media (max-width: 40rem) {
-		.search {
-			order: 3;
-			flex-basis: 100%;
-			max-width: none;
-		}
 	}
 	/* The narrowest phones show the logo alone; the link's aria-label keeps the name. */
 	@media (max-width: 22rem) {

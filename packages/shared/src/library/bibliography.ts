@@ -1,13 +1,16 @@
 /** Matches an author's public list of works to the books in the library (DR-0005). */
 
-/** A title reduced to what identifies the work, so editions of it compare equal. */
+/**
+ * A title reduced to what identifies the work, so editions of it compare equal. A catalogue's
+ * " / by …" credit is dropped too (HathiTrust titles carry one).
+ */
 export function titleKey(title: string): string {
 	return title
 		.normalize('NFD')
 		.replace(/\p{M}/gu, '')
 		.toLowerCase()
 		.replace(/[([].*?[)\]]/g, ' ')
-		.split(/\s*[:;]\s*|\s+[-–—]\s+|,?\s+or\b,?\s*/)[0]
+		.split(/\s*[:;]\s*|\s+[-–—/]\s+|,?\s+or\b,?\s*/)[0]
 		.replace(/&/g, ' and ')
 		.replace(/[^\p{L}\p{N}\s]/gu, ' ')
 		.replace(/\b(the|a|an|of)\b/g, ' ')

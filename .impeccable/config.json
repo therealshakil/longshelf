@@ -20,6 +20,15 @@
         ],
         "createdAt": "2026-12-01T11:25:15.638Z",
         "reason": "Book content, not UI: the chapter opening's small-caps book label is part of the approved reader direction contract (surface brief, owner 2026-11-18), copied from design-mocks/reader.html"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "design-mocks/continuing.html"
+        ],
+        "createdAt": "2026-12-08T17:24:53.197Z",
+        "reason": "Claude: the flagged element is the mock's dashed phone frame (review chrome, not product UI); its content is inset 1rem"
       }
     ]
   }

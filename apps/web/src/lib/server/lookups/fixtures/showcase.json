@@ -1,0 +1,1387 @@
+{
+	"facts": {
+		"Q220480": {
+			"head": {
+				"vars": ["kind", "v", "vLabel", "when"]
+			},
+			"results": {
+				"bindings": [
+					{
+						"when": {
+							"datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+							"type": "literal",
+							"value": "1960-01-28T00:00:00Z"
+						},
+						"kind": {
+							"type": "literal",
+							"value": "death"
+						}
+					},
+					{
+						"kind": {
+							"type": "literal",
+							"value": "Born"
+						},
+						"v": {
+							"type": "uri",
+							"value": "http://www.wikidata.org/entity/Q68131"
+						},
+						"vLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Notasulga"
+						}
+					},
+					{
+						"kind": {
+							"type": "literal",
+							"value": "Died"
+						},
+						"v": {
+							"type": "uri",
+							"value": "http://www.wikidata.org/entity/Q584340"
+						},
+						"vLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Fort Pierce"
+						}
+					},
+					{
+						"when": {
+							"datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+							"type": "literal",
+							"value": "1891-01-07T00:00:00Z"
+						},
+						"kind": {
+							"type": "literal",
+							"value": "birth"
+						}
+					},
+					{
+						"when": {
+							"datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+							"type": "literal",
+							"value": "1957-01-01T00:00:00Z"
+						},
+						"kind": {
+							"type": "literal",
+							"value": "Lived"
+						},
+						"v": {
+							"type": "uri",
+							"value": "http://www.wikidata.org/entity/Q8074301"
+						},
+						"vLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Zora Neale Hurston House"
+						}
+					},
+					{
+						"kind": {
+							"type": "literal",
+							"value": "loc"
+						},
+						"v": {
+							"type": "literal",
+							"value": "n79086453"
+						},
+						"vLabel": {
+							"type": "literal",
+							"value": "n79086453"
+						}
+					},
+					{
+						"kind": {
+							"type": "literal",
+							"value": "snac"
+						},
+						"v": {
+							"type": "literal",
+							"value": "w63599q1"
+						},
+						"vLabel": {
+							"type": "literal",
+							"value": "w63599q1"
+						}
+					},
+					{
+						"kind": {
+							"type": "literal",
+							"value": "gutenberg"
+						},
+						"v": {
+							"type": "literal",
+							"value": "6368"
+						},
+						"vLabel": {
+							"type": "literal",
+							"value": "6368"
+						}
+					},
+					{
+						"kind": {
+							"type": "literal",
+							"value": "article"
+						},
+						"v": {
+							"type": "uri",
+							"value": "https://en.wikipedia.org/wiki/Zora_Neale_Hurston"
+						},
+						"vLabel": {
+							"type": "literal",
+							"value": "https://en.wikipedia.org/wiki/Zora_Neale_Hurston"
+						}
+					},
+					{
+						"when": {
+							"datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+							"type": "literal",
+							"value": "1955-08-11T00:00:00Z"
+						},
+						"kind": {
+							"type": "literal",
+							"value": "work"
+						},
+						"v": {
+							"type": "uri",
+							"value": "http://www.wikidata.org/entity/Q115463433"
+						},
+						"vLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Letter to the Orlando Sentinel, 1955"
+						}
+					},
+					{
+						"when": {
+							"datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+							"type": "literal",
+							"value": "1985-01-01T00:00:00Z"
+						},
+						"kind": {
+							"type": "literal",
+							"value": "work"
+						},
+						"v": {
+							"type": "uri",
+							"value": "http://www.wikidata.org/entity/Q80229150"
+						},
+						"vLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Spunk"
+						}
+					},
+					{
+						"when": {
+							"datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+							"type": "literal",
+							"value": "2001-01-01T00:00:00Z"
+						},
+						"kind": {
+							"type": "literal",
+							"value": "work"
+						},
+						"v": {
+							"type": "uri",
+							"value": "http://www.wikidata.org/entity/Q52453202"
+						},
+						"vLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "The Gilded Six Bits"
+						}
+					},
+					{
+						"when": {
+							"datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+							"type": "literal",
+							"value": "2018-05-01T00:00:00Z"
+						},
+						"kind": {
+							"type": "literal",
+							"value": "work"
+						},
+						"v": {
+							"type": "uri",
+							"value": "http://www.wikidata.org/entity/Q47443928"
+						},
+						"vLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Barracoon: The Story of the Last \"Black Cargo\""
+						}
+					},
+					{
+						"when": {
+							"datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+							"type": "literal",
+							"value": "1939-01-01T00:00:00Z"
+						},
+						"kind": {
+							"type": "literal",
+							"value": "work"
+						},
+						"v": {
+							"type": "uri",
+							"value": "http://www.wikidata.org/entity/Q24255912"
+						},
+						"vLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Moses, Man of the Mountain"
+						}
+					},
+					{
+						"when": {
+							"datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+							"type": "literal",
+							"value": "1934-01-01T00:00:00Z"
+						},
+						"kind": {
+							"type": "literal",
+							"value": "work"
+						},
+						"v": {
+							"type": "uri",
+							"value": "http://www.wikidata.org/entity/Q24255910"
+						},
+						"vLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Jonah's Gourd Vine"
+						}
+					},
+					{
+						"when": {
+							"datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+							"type": "literal",
+							"value": "1935-01-01T00:00:00Z"
+						},
+						"kind": {
+							"type": "literal",
+							"value": "work"
+						},
+						"v": {
+							"type": "uri",
+							"value": "http://www.wikidata.org/entity/Q24255909"
+						},
+						"vLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Mules and Men"
+						}
+					},
+					{
+						"when": {
+							"datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+							"type": "literal",
+							"value": "1948-01-01T00:00:00Z"
+						},
+						"kind": {
+							"type": "literal",
+							"value": "work"
+						},
+						"v": {
+							"type": "uri",
+							"value": "http://www.wikidata.org/entity/Q24255887"
+						},
+						"vLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Seraph on the Suwanee"
+						}
+					},
+					{
+						"when": {
+							"datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+							"type": "literal",
+							"value": "1931-07-21T00:00:00Z"
+						},
+						"kind": {
+							"type": "literal",
+							"value": "work"
+						},
+						"v": {
+							"type": "uri",
+							"value": "http://www.wikidata.org/entity/Q19039208"
+						},
+						"vLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Poker!"
+						}
+					},
+					{
+						"when": {
+							"datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+							"type": "literal",
+							"value": "1942-01-01T00:00:00Z"
+						},
+						"kind": {
+							"type": "literal",
+							"value": "work"
+						},
+						"v": {
+							"type": "uri",
+							"value": "http://www.wikidata.org/entity/Q5316992"
+						},
+						"vLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Dust Tracks on a Road"
+						}
+					},
+					{
+						"when": {
+							"datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+							"type": "literal",
+							"value": "1937-09-18T00:00:00Z"
+						},
+						"kind": {
+							"type": "literal",
+							"value": "work"
+						},
+						"v": {
+							"type": "uri",
+							"value": "http://www.wikidata.org/entity/Q1476619"
+						},
+						"vLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Their Eyes Were Watching God"
+						}
+					},
+					{
+						"kind": {
+							"type": "literal",
+							"value": "Studied"
+						},
+						"v": {
+							"type": "uri",
+							"value": "http://www.wikidata.org/entity/Q1068752"
+						},
+						"vLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Howard University"
+						}
+					},
+					{
+						"kind": {
+							"type": "literal",
+							"value": "Studied"
+						},
+						"v": {
+							"type": "uri",
+							"value": "http://www.wikidata.org/entity/Q49088"
+						},
+						"vLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Columbia University"
+						}
+					},
+					{
+						"when": {
+							"datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+							"type": "literal",
+							"value": "1928-01-01T00:00:00Z"
+						},
+						"kind": {
+							"type": "literal",
+							"value": "Studied"
+						},
+						"v": {
+							"type": "uri",
+							"value": "http://www.wikidata.org/entity/Q167733"
+						},
+						"vLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Barnard College"
+						}
+					},
+					{
+						"when": {
+							"datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+							"type": "literal",
+							"value": "1937-09-18T00:00:00Z"
+						},
+						"kind": {
+							"type": "literal",
+							"value": "notable"
+						},
+						"v": {
+							"type": "uri",
+							"value": "http://www.wikidata.org/entity/Q1476619"
+						},
+						"vLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Their Eyes Were Watching God"
+						}
+					},
+					{
+						"kind": {
+							"type": "literal",
+							"value": "desc"
+						},
+						"v": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "African American folklorist, novelist, short story writer, and Civic Rights advocate (1891–1960)"
+						},
+						"vLabel": {
+							"type": "literal",
+							"value": "African American folklorist, novelist, short story writer, and Civic Rights advocate (1891–1960)"
+						}
+					}
+				]
+			}
+		},
+		"Q126183287": {
+			"head": {
+				"vars": ["kind", "v", "vLabel", "when"]
+			},
+			"results": {
+				"bindings": [
+					{
+						"when": {
+							"datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+							"type": "literal",
+							"value": "1815-01-01T00:00:00Z"
+						},
+						"kind": {
+							"type": "literal",
+							"value": "birth"
+						}
+					},
+					{
+						"when": {
+							"datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+							"type": "literal",
+							"value": "1898-06-13T00:00:00Z"
+						},
+						"kind": {
+							"type": "literal",
+							"value": "death"
+						}
+					},
+					{
+						"kind": {
+							"type": "literal",
+							"value": "Born"
+						},
+						"v": {
+							"type": "uri",
+							"value": "http://www.wikidata.org/entity/Q1991004"
+						},
+						"vLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Russellville"
+						}
+					},
+					{
+						"kind": {
+							"type": "literal",
+							"value": "desc"
+						},
+						"v": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Clergyman"
+						},
+						"vLabel": {
+							"type": "literal",
+							"value": "Clergyman"
+						}
+					}
+				]
+			}
+		}
+	},
+	"related": {
+		"Q220480": {
+			"head": {
+				"vars": ["other", "otherLabel", "article", "how", "mLabel", "wLabel", "inLib"]
+			},
+			"results": {
+				"bindings": [
+					{
+						"other": {
+							"type": "uri",
+							"value": "http://www.wikidata.org/entity/Q188093"
+						},
+						"article": {
+							"type": "uri",
+							"value": "https://en.wikipedia.org/wiki/Langston_Hughes"
+						},
+						"how": {
+							"type": "literal",
+							"value": "coauthor"
+						},
+						"inLib": {
+							"datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+							"type": "literal",
+							"value": "true"
+						},
+						"otherLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Langston Hughes"
+						},
+						"wLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Mule Bone"
+						}
+					},
+					{
+						"other": {
+							"type": "uri",
+							"value": "http://www.wikidata.org/entity/Q273233"
+						},
+						"article": {
+							"type": "uri",
+							"value": "https://en.wikipedia.org/wiki/Paul_Robeson"
+						},
+						"how": {
+							"type": "literal",
+							"value": "coauthor"
+						},
+						"inLib": {
+							"datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+							"type": "literal",
+							"value": "false"
+						},
+						"otherLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Paul Robeson"
+						},
+						"wLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "The Messenger Reader"
+						}
+					},
+					{
+						"other": {
+							"type": "uri",
+							"value": "http://www.wikidata.org/entity/Q137260299"
+						},
+						"how": {
+							"type": "literal",
+							"value": "influenced"
+						},
+						"inLib": {
+							"datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+							"type": "literal",
+							"value": "false"
+						},
+						"otherLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Kiminou Knox"
+						}
+					},
+					{
+						"other": {
+							"type": "uri",
+							"value": "http://www.wikidata.org/entity/Q19526"
+						},
+						"article": {
+							"type": "uri",
+							"value": "https://en.wikipedia.org/wiki/Maya_Angelou"
+						},
+						"how": {
+							"type": "literal",
+							"value": "influenced"
+						},
+						"inLib": {
+							"datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+							"type": "literal",
+							"value": "false"
+						},
+						"otherLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Maya Angelou"
+						}
+					},
+					{
+						"other": {
+							"type": "uri",
+							"value": "http://www.wikidata.org/entity/Q72334"
+						},
+						"article": {
+							"type": "uri",
+							"value": "https://en.wikipedia.org/wiki/Toni_Morrison"
+						},
+						"how": {
+							"type": "literal",
+							"value": "influenced"
+						},
+						"inLib": {
+							"datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+							"type": "literal",
+							"value": "false"
+						},
+						"otherLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Toni Morrison"
+						}
+					},
+					{
+						"other": {
+							"type": "uri",
+							"value": "http://www.wikidata.org/entity/Q7882122"
+						},
+						"article": {
+							"type": "uri",
+							"value": "https://en.wikipedia.org/wiki/Una_Marson"
+						},
+						"how": {
+							"type": "literal",
+							"value": "influenced"
+						},
+						"inLib": {
+							"datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+							"type": "literal",
+							"value": "false"
+						},
+						"otherLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Una Marson"
+						}
+					},
+					{
+						"other": {
+							"type": "uri",
+							"value": "http://www.wikidata.org/entity/Q275719"
+						},
+						"article": {
+							"type": "uri",
+							"value": "https://en.wikipedia.org/wiki/Fannie_Hurst"
+						},
+						"how": {
+							"type": "literal",
+							"value": "influencedBy"
+						},
+						"inLib": {
+							"datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+							"type": "literal",
+							"value": "false"
+						},
+						"otherLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Fannie Hurst"
+						}
+					},
+					{
+						"other": {
+							"type": "uri",
+							"value": "http://www.wikidata.org/entity/Q76857"
+						},
+						"article": {
+							"type": "uri",
+							"value": "https://en.wikipedia.org/wiki/Franz_Boas"
+						},
+						"how": {
+							"type": "literal",
+							"value": "influencedBy"
+						},
+						"inLib": {
+							"datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+							"type": "literal",
+							"value": "false"
+						},
+						"otherLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Franz Boas"
+						}
+					},
+					{
+						"other": {
+							"type": "uri",
+							"value": "http://www.wikidata.org/entity/Q228822"
+						},
+						"article": {
+							"type": "uri",
+							"value": "https://en.wikipedia.org/wiki/Ruth_Benedict"
+						},
+						"how": {
+							"type": "literal",
+							"value": "influencedBy"
+						},
+						"inLib": {
+							"datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+							"type": "literal",
+							"value": "false"
+						},
+						"otherLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Ruth Benedict"
+						}
+					},
+					{
+						"other": {
+							"type": "uri",
+							"value": "http://www.wikidata.org/entity/Q28828512"
+						},
+						"article": {
+							"type": "uri",
+							"value": "https://en.wikipedia.org/wiki/Addie_Waites_Hunton"
+						},
+						"how": {
+							"type": "literal",
+							"value": "movement"
+						},
+						"inLib": {
+							"datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+							"type": "literal",
+							"value": "true"
+						},
+						"otherLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Addie Waites Hunton"
+						},
+						"mLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Harlem Renaissance"
+						}
+					},
+					{
+						"other": {
+							"type": "uri",
+							"value": "http://www.wikidata.org/entity/Q3611679"
+						},
+						"article": {
+							"type": "uri",
+							"value": "https://en.wikipedia.org/wiki/Alice_Dunbar_Nelson"
+						},
+						"how": {
+							"type": "literal",
+							"value": "movement"
+						},
+						"inLib": {
+							"datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+							"type": "literal",
+							"value": "true"
+						},
+						"otherLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Alice Dunbar Nelson"
+						},
+						"mLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Harlem Renaissance"
+						}
+					},
+					{
+						"other": {
+							"type": "uri",
+							"value": "http://www.wikidata.org/entity/Q2849427"
+						},
+						"article": {
+							"type": "uri",
+							"value": "https://en.wikipedia.org/wiki/Angelina_Weld_Grimk%C3%A9"
+						},
+						"how": {
+							"type": "literal",
+							"value": "movement"
+						},
+						"inLib": {
+							"datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+							"type": "literal",
+							"value": "true"
+						},
+						"otherLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Angelina Weld Grimké"
+						},
+						"mLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Harlem Renaissance"
+						}
+					},
+					{
+						"other": {
+							"type": "uri",
+							"value": "http://www.wikidata.org/entity/Q977118"
+						},
+						"article": {
+							"type": "uri",
+							"value": "https://en.wikipedia.org/wiki/Anna_J._Cooper"
+						},
+						"how": {
+							"type": "literal",
+							"value": "movement"
+						},
+						"inLib": {
+							"datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+							"type": "literal",
+							"value": "true"
+						},
+						"otherLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Anna J. Cooper"
+						},
+						"mLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Harlem Renaissance"
+						}
+					},
+					{
+						"other": {
+							"type": "uri",
+							"value": "http://www.wikidata.org/entity/Q2865928"
+						},
+						"article": {
+							"type": "uri",
+							"value": "https://en.wikipedia.org/wiki/Arturo_Alfonso_Schomburg"
+						},
+						"how": {
+							"type": "literal",
+							"value": "movement"
+						},
+						"inLib": {
+							"datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+							"type": "literal",
+							"value": "true"
+						},
+						"otherLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Arturo Alfonso Schomburg"
+						},
+						"mLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Harlem Renaissance"
+						}
+					},
+					{
+						"other": {
+							"type": "uri",
+							"value": "http://www.wikidata.org/entity/Q1096967"
+						},
+						"article": {
+							"type": "uri",
+							"value": "https://en.wikipedia.org/wiki/Claude_McKay"
+						},
+						"how": {
+							"type": "literal",
+							"value": "movement"
+						},
+						"inLib": {
+							"datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+							"type": "literal",
+							"value": "true"
+						},
+						"otherLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Claude McKay"
+						},
+						"mLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Harlem Renaissance"
+						}
+					},
+					{
+						"other": {
+							"type": "uri",
+							"value": "http://www.wikidata.org/entity/Q1137066"
+						},
+						"article": {
+							"type": "uri",
+							"value": "https://en.wikipedia.org/wiki/Countee_Cullen"
+						},
+						"how": {
+							"type": "literal",
+							"value": "movement"
+						},
+						"inLib": {
+							"datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+							"type": "literal",
+							"value": "true"
+						},
+						"otherLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Countee Cullen"
+						},
+						"mLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Harlem Renaissance"
+						}
+					},
+					{
+						"other": {
+							"type": "uri",
+							"value": "http://www.wikidata.org/entity/Q5386342"
+						},
+						"article": {
+							"type": "uri",
+							"value": "https://en.wikipedia.org/wiki/Eric_D._Walrond"
+						},
+						"how": {
+							"type": "literal",
+							"value": "movement"
+						},
+						"inLib": {
+							"datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+							"type": "literal",
+							"value": "true"
+						},
+						"otherLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Eric D. Walrond"
+						},
+						"mLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Harlem Renaissance"
+						}
+					},
+					{
+						"other": {
+							"type": "uri",
+							"value": "http://www.wikidata.org/entity/Q5547461"
+						},
+						"article": {
+							"type": "uri",
+							"value": "https://en.wikipedia.org/wiki/Georgia_Douglas_Johnson"
+						},
+						"how": {
+							"type": "literal",
+							"value": "movement"
+						},
+						"inLib": {
+							"datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+							"type": "literal",
+							"value": "true"
+						},
+						"otherLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Georgia Douglas Johnson"
+						},
+						"mLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Harlem Renaissance"
+						}
+					},
+					{
+						"other": {
+							"type": "uri",
+							"value": "http://www.wikidata.org/entity/Q5642978"
+						},
+						"article": {
+							"type": "uri",
+							"value": "https://en.wikipedia.org/wiki/Hallie_Quinn_Brown"
+						},
+						"how": {
+							"type": "literal",
+							"value": "movement"
+						},
+						"inLib": {
+							"datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+							"type": "literal",
+							"value": "true"
+						},
+						"otherLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Hallie Quinn Brown"
+						},
+						"mLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Harlem Renaissance"
+						}
+					},
+					{
+						"other": {
+							"type": "uri",
+							"value": "http://www.wikidata.org/entity/Q11682630"
+						},
+						"article": {
+							"type": "uri",
+							"value": "https://en.wikipedia.org/wiki/Hubert_Harrison"
+						},
+						"how": {
+							"type": "literal",
+							"value": "movement"
+						},
+						"inLib": {
+							"datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+							"type": "literal",
+							"value": "true"
+						},
+						"otherLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Hubert Harrison"
+						},
+						"mLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Harlem Renaissance"
+						}
+					},
+					{
+						"other": {
+							"type": "uri",
+							"value": "http://www.wikidata.org/entity/Q289428"
+						},
+						"article": {
+							"type": "uri",
+							"value": "https://en.wikipedia.org/wiki/Ida_B._Wells"
+						},
+						"how": {
+							"type": "literal",
+							"value": "movement"
+						},
+						"inLib": {
+							"datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+							"type": "literal",
+							"value": "true"
+						},
+						"otherLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Ida B. Wells"
+						},
+						"mLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Harlem Renaissance"
+						}
+					},
+					{
+						"other": {
+							"type": "uri",
+							"value": "http://www.wikidata.org/entity/Q478450"
+						},
+						"article": {
+							"type": "uri",
+							"value": "https://en.wikipedia.org/wiki/James_Weldon_Johnson"
+						},
+						"how": {
+							"type": "literal",
+							"value": "movement"
+						},
+						"inLib": {
+							"datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+							"type": "literal",
+							"value": "true"
+						},
+						"otherLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "James Weldon Johnson"
+						},
+						"mLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Harlem Renaissance"
+						}
+					},
+					{
+						"other": {
+							"type": "uri",
+							"value": "http://www.wikidata.org/entity/Q1277467"
+						},
+						"article": {
+							"type": "uri",
+							"value": "https://en.wikipedia.org/wiki/Jean_Toomer"
+						},
+						"how": {
+							"type": "literal",
+							"value": "movement"
+						},
+						"inLib": {
+							"datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+							"type": "literal",
+							"value": "true"
+						},
+						"otherLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Jean Toomer"
+						},
+						"mLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Harlem Renaissance"
+						}
+					},
+					{
+						"other": {
+							"type": "uri",
+							"value": "http://www.wikidata.org/entity/Q465624"
+						},
+						"article": {
+							"type": "uri",
+							"value": "https://en.wikipedia.org/wiki/Jessie_R._Fauset"
+						},
+						"how": {
+							"type": "literal",
+							"value": "movement"
+						},
+						"inLib": {
+							"datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+							"type": "literal",
+							"value": "true"
+						},
+						"otherLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Jessie Redmon Fauset"
+						},
+						"mLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Harlem Renaissance"
+						}
+					},
+					{
+						"other": {
+							"type": "uri",
+							"value": "http://www.wikidata.org/entity/Q6286923"
+						},
+						"article": {
+							"type": "uri",
+							"value": "https://en.wikipedia.org/wiki/Joseph_Seamon_Cotter_Sr."
+						},
+						"how": {
+							"type": "literal",
+							"value": "movement"
+						},
+						"inLib": {
+							"datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+							"type": "literal",
+							"value": "true"
+						},
+						"otherLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Joseph Seamon Cotter, Sr."
+						},
+						"mLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Harlem Renaissance"
+						}
+					},
+					{
+						"other": {
+							"type": "uri",
+							"value": "http://www.wikidata.org/entity/Q188093"
+						},
+						"article": {
+							"type": "uri",
+							"value": "https://en.wikipedia.org/wiki/Langston_Hughes"
+						},
+						"how": {
+							"type": "literal",
+							"value": "movement"
+						},
+						"inLib": {
+							"datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+							"type": "literal",
+							"value": "true"
+						},
+						"otherLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Langston Hughes"
+						},
+						"mLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Harlem Renaissance"
+						}
+					},
+					{
+						"other": {
+							"type": "uri",
+							"value": "http://www.wikidata.org/entity/Q453665"
+						},
+						"article": {
+							"type": "uri",
+							"value": "https://en.wikipedia.org/wiki/Nella_Larsen"
+						},
+						"how": {
+							"type": "literal",
+							"value": "movement"
+						},
+						"inLib": {
+							"datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+							"type": "literal",
+							"value": "true"
+						},
+						"otherLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Nella Larsen"
+						},
+						"mLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Harlem Renaissance"
+						}
+					},
+					{
+						"other": {
+							"type": "uri",
+							"value": "http://www.wikidata.org/entity/Q3446769"
+						},
+						"article": {
+							"type": "uri",
+							"value": "https://en.wikipedia.org/wiki/Rudolph_Fisher"
+						},
+						"how": {
+							"type": "literal",
+							"value": "movement"
+						},
+						"inLib": {
+							"datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+							"type": "literal",
+							"value": "true"
+						},
+						"otherLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Rudolph Fisher"
+						},
+						"mLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Harlem Renaissance"
+						}
+					},
+					{
+						"other": {
+							"type": "uri",
+							"value": "http://www.wikidata.org/entity/Q3498772"
+						},
+						"article": {
+							"type": "uri",
+							"value": "https://en.wikipedia.org/wiki/Sterling_Allen_Brown"
+						},
+						"how": {
+							"type": "literal",
+							"value": "movement"
+						},
+						"inLib": {
+							"datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+							"type": "literal",
+							"value": "true"
+						},
+						"otherLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Sterling Allen Brown"
+						},
+						"mLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Harlem Renaissance"
+						}
+					},
+					{
+						"other": {
+							"type": "uri",
+							"value": "http://www.wikidata.org/entity/Q1354130"
+						},
+						"article": {
+							"type": "uri",
+							"value": "https://en.wikipedia.org/wiki/Wallace_Thurman"
+						},
+						"how": {
+							"type": "literal",
+							"value": "movement"
+						},
+						"inLib": {
+							"datatype": "http://www.w3.org/2001/XMLSchema#boolean",
+							"type": "literal",
+							"value": "true"
+						},
+						"otherLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Wallace Thurman"
+						},
+						"mLabel": {
+							"xml:lang": "en",
+							"type": "literal",
+							"value": "Harlem Renaissance"
+						}
+					}
+				]
+			}
+		},
+		"Q126183287": {
+			"head": {
+				"vars": ["other", "otherLabel", "article", "how", "mLabel", "wLabel", "inLib"]
+			},
+			"results": {
+				"bindings": []
+			}
+		}
+	},
+	"intro": {
+		"Zora Neale Hurston": {
+			"batchcomplete": true,
+			"query": {
+				"pages": [
+					{
+						"pageid": 34452,
+						"ns": 0,
+						"title": "Zora Neale Hurston",
+						"extract": "Zora Neale Hurston (January 7, 1891 – January 28, 1960) was an American writer, anthropologist, folklorist, and documentary filmmaker. She portrayed racial struggles in the early-20th-century American South and published research on Hoodoo and Caribbean Vodou. The most popular of her four novels is Their Eyes Were Watching God, published in 1937. She also wrote more than 50 short stories, plays, an autobiography, ethnographies, and many essays.\nSome of her work, namely Tell My Horse (1937), explored ethnomusicological methods of study long before there were formal boundaries for the discipline, especially not boundaries that included the respectful study of communities of color. Hurston's unique background and exceptional approach to anthropology laid key foundations for the growth of ethnography, literature, and Africana Studies.\nHurston was born in Notasulga, Alabama, and moved with her family to Eatonville, Florida, in 1894. She later used Eatonville as the setting for many of her stories.\nIn her early career, Hurston conducted anthropological and ethnographic research with anthropologist Franz Boas as a scholar at Barnard College and Columbia University. She had an interest in Black American and Caribbean folklore, and how these contributed to the community's identity.\nShe also wrote about contemporary issues in the Black community and became a central figure of the Harlem Renaissance. Her short satires, drawing from the  African-American experience and racial division, were published in anthologies such as The New Negro and Fire!!. After moving back to Florida, Hurston wrote and published her literary anthology on African-American folklore in North Florida, Mules and Men (1935), and her first three novels: Jonah's Gourd Vine (1934); Their Eyes Were Watching God (1937); and Moses, Man of the Mountain (1939). Also published during this time was Tell My Horse: Voodoo and Life in Haiti and Jamaica (1938), documenting her research on rituals in Jamaica and Haiti.\nHurston's works concerned both the African-American experience and her struggles as an African-American woman. Her novels went relatively unrecognized by the literary world for decades. In 1975, fifteen years after Hurston's death, interest in her work was revived after author Alice Walker published an article, \"In Search of Zora Neale Hurston\" (later retitled \"Looking for Zora\"), in Ms. magazine.\nIn 2001, Hurston's manuscript Every Tongue Got to Confess, a collection of folktales gathered in the 1920s, was published after being discovered in the Smithsonian archives. Her nonfiction book Barracoon: The Story of the Last \"Black Cargo\" (2018), about the life of Cudjoe Lewis (Kossola), one of the last survivors of slaves brought illegally to the US in 1860, was also published posthumously.",
+						"original": {
+							"source": "https://upload.wikimedia.org/wikipedia/commons/5/57/Hurston-Zora-Neale-LOC.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+							"width": 408,
+							"height": 588
+						},
+						"contentmodel": "wikitext",
+						"pagelanguage": "en",
+						"pagelanguagehtmlcode": "en",
+						"pagelanguagedir": "ltr",
+						"touched": "2026-11-30T20:17:24Z",
+						"lastrevid": 1385500077,
+						"length": 114652,
+						"fullurl": "https://en.wikipedia.org/wiki/Zora_Neale_Hurston",
+						"editurl": "https://en.wikipedia.org/w/index.php?title=Zora_Neale_Hurston&action=edit",
+						"canonicalurl": "https://en.wikipedia.org/wiki/Zora_Neale_Hurston"
+					}
+				]
+			}
+		}
+	}
+}

@@ -965,3 +965,163 @@
 - **Deployed:** app version 2d8f6efe, lookups fba99b94; migration `0007_mirror_identity.sql` applied. Access probe passes.
 - **Private library identity:** one upload (nothing changed, 674 books checked) recorded `Calibre Library` as the private mirror's library. Uploads from any other Calibre library are now refused.
 - **Next for 008:** T001 free-plan checks, T002 mock, T004 resources (owner).
+
+## 2026-12-04: Spec 008 amendment 4 deployed
+
+- **Done:** T064–T068. Both libraries share one writer page; notable works link to Wikipedia; Read more adds VIAF and Open Library.
+- **Fixed on the way:** the leather binding's light and shade became four depth tokens, so the token-only rule passes again.
+- **Checked:** unit tests, typecheck, lint, library e2e, and the writer-page e2e on a mirror build (5 passed).
+- **Deployed:** app version ddac95b7, lookups 231b0026; no migrations. Access probe passes. Existing writers pick up the new links on their next refresh.
+
+## 2026-12-04: Showcase upload access set up
+
+- **Owner, in the dashboard:** service token `longshelf-showcase-cli`, and an Access app `diaspora` on `diaspora.longshelf.org/api/ingest` with one Service Auth policy for that token. Reading has no Access app in front of it.
+- **Worker secrets:** `ACCESS_TEAM_DOMAIN`, `ACCESS_AUD` and `CLI_CLIENT_ID` on `longshelf-diaspora`. Setting them created the Worker as an empty draft; it has no route until `deploy:showcase`.
+- **CLI:** the `showcase` target has its url, client id and secret; its library comes with T029.
+- **Dashboard links:** the new dashboard is at `/one/access-controls/...`; Cloudflare docs still say `access/apps`, which 404s. `docs/DEPLOY.md` now links the working pages.
+- **Left before launch:** T029 (fill and upload). Email Routing for `takedown@longshelf.org` is paused at the owner's request (2026-12-04); it still needs doing before the public launch.
+
+## 2026-12-04: Public library live (T029)
+
+- **Fill:** 421 of 451 books into `~/Calibre Showcase`, about 1 h 36 min of adding (13:33 to 15:09 UTC) over three runs. The first stopped at book 40 when a slow EPUB timed out mid-download; fixed so that fails only that book (commit 06f35dd, with a test).
+- **Not added, 30:** 13 are on Standard Ebooks' Wanted list, not produced yet (their pages say so; most are on Gutenberg, a list change for the owner). 4 are Gutenberg files too big for the 120 s timeout. About 13 are Standard Ebooks throttling us late in the run; it answers again now, so a later run should get them.
+- **Reporting quirk:** a Standard Ebooks book listed by author only is reported "not added" when the author page can't be fetched, even if it's already in (Banjo, Equiano). The count in Calibre is the truth.
+- **Deployed:** app version 431be851 on `diaspora.longshelf.org`, lookups 4cd37193; migrations applied to `longshelf-diaspora`.
+- **Uploaded:** 421 books (259 MB), 0 problems.
+- **Probes pass:** the public one (reads open, no cookie, writes refused) and the private one (still closed).
+- **Takedown address still paused,** so the About page's contact doesn't receive mail yet. Lookups start on their schedule (T055 watches the first fill).
+
+## 2026-12-04: Showcase fill completed
+
+- **12 books Standard Ebooks hasn't made** (its Wanted list) now come from Gutenberg; ids from Gutenberg's catalogue. The Mule-Bone was listed under both co-authors; one row kept, so the list is 450.
+- **Fill fixes:** 10 minutes a download (four big Gutenberg EPUBs), and two retries on a refused connection (Standard Ebooks refuses bursts for a while).
+- **Result:** 441 books cover 448 list entries; five co-authored books are listed once per author (Walker's Appeal, the American Negro Academy papers, and others). Not available anywhere yet: The Fanatics and Their Eyes Were Watching God, both Wanted on Standard Ebooks.
+- **Uploaded:** 20 more books (86 MB), 0 problems. The public library has 441.
+
+## 2026-12-05: About page, Edition table and public header live (T030-T032)
+
+- **Deployed:** app version 1053c959, lookups d8086d31; no migrations.
+- **Takedown section hidden** at the owner's request until Email Routing forwards the address: `TAKEDOWN_CONTACT` is empty in `wrangler.showcase.jsonc`, with a note on what to set.
+- **Probe fixed:** it listed `/api/details` as absent on a public library, but the gate opens it on purpose for the writer pages (amendment 2, FR-033). It passed last night only because the lookups hadn't built the document yet. The probe now checks it's open, and that `/api/details/status` is absent. Public probe passes.
+- **Gap found:** the mock's public front page (Library first, the collection's line as heading, the writers row) and "Read" on book pages have no task; visitors land on the private app's empty Home. Proposed as T069.
+
+## 2026-12-05: Spec 011 built, the Library is home
+
+- **Design:** live review with impeccable on `design-mocks/library-home.html`; research and a calm council first (`specs/011-library-home/research.md`). The owner chose the scrubber over pages and Show more, bar-only Reading rows, the corner back-to-top, Read next folded into Books without reasons, Collections before Genres, empty tabs hidden, and the update icon only within 7 days. DR-0016.
+- **Built** on `011-library-home`: `/` is the Library, `/library` redirects with its tab. New `ReadingRows`, `BooksShelf`, `BookList`, `ShelfRail`, `BackToTop`, `lib/library/shelf.ts` and `prefs.ts`. Removed `CurrentBook`, `LedgerRow`, `WritersRow`, `LetterRail`.
+- **Checks:** unit 445 + 124 + 69 pass; typecheck and lint clean; e2e for the front page, library, Read next, genres, offline, AI-off and search pass (57, one skipped).
+- **Not yet checked:** the public front page with real data (needs a seeded public build); the full a11y matrix (`pnpm test:a11y`, on demand).
+
+## 2026-12-06: Genres from each library's own Calibre column
+
+- **Why:** the owner wants genres on the public library, chosen for that library: diaspora genres alongside the classic ones. Each library keeps its own list in a multi-value Calibre `genres` column (spec 002 R7); the private library's AI list of 41 is unchanged.
+- **Built:** the uploader reads the column into `Book.genres`; the snapshot builds genre shelves from it, so a library with AI off shows them; book pages show plain chips; the AI and Calibre notes appear only for suggestions. `apps/web/scripts/showcase-columns.ts` applies `docs/showcase/genres.json` and `collections.json` through `calibredb`, dry run first.
+- **Diaspora genres:** 21 across all 441 books, drafted from titles, authors and subject headings, then checked by the content reviewer. It renamed "Protest & uplift" to "Rights & reform" and "Ghost stories" to "Supernatural", added War & service, and fixed placements (Fire in the Flint, Marrow of Tradition, Cane, the Crafts). "Slave narratives" kept as the standard scholarly name. Carver's sweet potato bulletin (LoC TX, home economics) is in Miscellany.
+- **Paul Cuffe:** the 1839 narrative is by the shipowner's son (born about 1795-96), so `writers.csv` now points to Q135511416, not his father Q3544162.
+- **Checks:** unit tests, typecheck and lint pass; e2e genres and AI-off pass (6). Deployed both the private app and the public library.
+- **Collections, after a calm council** (5 advisors, cross-reviewed): visitors need ways in, not more facets. A new multi-value `collections` column holds chosen sets, so a book can sit in several; the single-value Collection column keeps regions (North America 225, Europe 185, Latin America 17, Britain & the Caribbean 13, Africa 1, from `first-release.csv`) as the second layer, so Machado, Pushkin and Africa stay reachable. Chosen sets show first, smallest first: Start here (6), Far travellers, The first novels, In their own words, Beyond America, Most read on Gutenberg, Short reads. "Best sellers" was dropped by all five: nobody sells these books. Gutenberg's 30-day downloads (fetched 2026-12-06: Monte Cristo 54,696, Twenty Years After 38,967, Douglass's Narrative 37,396, Souls of Black Folk 30,300) back an honest "Most read on Gutenberg", one edition per work. No Harlem Renaissance collection, since the genre covers it.
+- **Found: all 47 Standard Ebooks books were unreadable.** Standard Ebooks now answers a download link with a thank-you page carrying a one-time token; the fill step saved that page as the EPUB and KEPUB. Fixed in `fill/sources.ts` (follow the token once, refuse anything that isn't a zip) and the 47 books repaired with `calibredb add_format`.
+- **Descriptions and covers, public domain only:** Calibre's metadata download was ruled out for the public library, since Amazon and Google give modern publisher blurbs and modern edition covers, both still in copyright. The 47 Standard Ebooks books took the description (`dc:description`, links removed) and `cover.jpg` from their own EPUBs, through `calibredb set_metadata`. None had a cover before, so nothing needed choosing. Gutenberg (360) and DocSouth (34) wait on a check of their terms.
+
+## 2026-12-07: Descriptions and covers, any reusable licence
+
+- **Settled:** the owner confirmed the 6 Dec decision. Descriptions and covers for the public library may come from any openly reusable source (CC0, CC BY, CC BY-SA, public domain), with a credit line in the Calibre comments. This replaces "public domain only" in the 6 Dec entry. The books themselves stay public domain only (spec 008).
+- **Still out:** generated or AI-written descriptions, Gutenberg's automatic summaries among them, and modern publisher blurbs and edition covers.
+
+## 2026-12-07: Wikipedia descriptions and Commons covers, finished
+
+- **Resolver kept:** the 6 Dec run lived in a session scratchpad that was cleared after 32 of about 77 descriptions were written. It is now `apps/web/scripts/showcase-wikipedia.ts` (match, details, apply), resumable, with working files in `~/.local/share/longshelf/showcase-research/wikipedia/`. A match counts only when the article's Wikidata item names the book's own author.
+- **Result:** the rerun matched the same 84 of 394 Gutenberg and DocSouth books. 79 now carry an adapted Wikipedia introduction (CC BY-SA 4.0, credited and linked); 5 stay blank (The Weary Blues, Clotelle, The Black Tulip and two with errors). 16 generated covers were replaced with free Commons title pages or first-edition covers.
+- **Checked by eye:** Twenty Years After keeps its cover, since the Commons image is a 1925 scene with no title. Wikipedia's typo "They authors" in The Man Farthest Down is corrected.
+- **Not yet uploaded** to the public library.
+
+## 2026-12-07: Translated editions reach English Wikipedia through Wikidata
+
+- **Two new routes** in `showcase-wikipedia.ts`: a Wikidata search in the book's own language that follows an edition to its work, then the language's own Wikipedia and its link to English. Both keep the title and author checks. No translation (owner, 2026-12-07).
+- **Yield:** 8 more books (the French and Italian Monte-Cristo, the French Three Musketeers), 87 with Wikipedia text in all. Most Finnish and Italian Dumas translations and the Portuguese Machado editions have no Wikidata link to their work; the author check correctly refused Esaú e Jacó, whose item is the biblical pair.
+
+## 2026-12-08: In its time and first years, live on the public library
+
+- **Spec 008 amendment 5** locked by the owner, with the kind label added to the approved mock (option B). FR-052 to FR-054 added the same day after a live check found 351 of 441 public books showing Gutenberg's release year as "Published 2004".
+- **Built:** Calibre columns `voices` (long text, JSON) and `first_published` (integer), read by the uploader; `Voices.svelte` on the book page, same markup in both libraries; "This edition" for a public book's release year; design catalogue page `design/voices`. A sourced Calibre year wins over the lookups'.
+- **In its time:** 29 books, 30 passages (21 author's prefaces, 7 Brawley literary history, 2 essays). `showcase-voices.ts check` finds all 40 passage parts word for word in their sources (SC-015).
+- **Content reviewer's fixes:** Brawley's The Negro in Literature and Art passages come from the 1918 chapters, so they read "written in 1918" with the note "Quoted from the revised edition of 1921". The sentence about Woodson moved from Williams's page to Woodson's, where it names the "He". The Black Man is Essay, not Literary history. Williams's History is 1883, from its title page (preface signed November 1882).
+- **Dunbar-Nelson:** the Dunbar-Nelson passage first kept two Wheatley sentences; later the same day the owner asked for a fix, and it now holds only Brawley's two sentences on her and St. Rocque.
+- **First years:** 186 of 441 books, each with its source in `docs/showcase/first-years.json`: 29 checked by hand, then 157 of 182 proposals kept (Standard Ebooks colophons, title pages and imprints, Wikipedia). 25 left blank: reprints (Grimes 1855, first 1825; Sojourner Truth 1875, first 1850), translations' copyright years, serial copyrights, and Mule Bone (written 1930, published 1991). The other 255 show "This edition".
+- **Shipped:** Calibre backed up first (`showcase-research/metadata-before-voices-2026-12-08.db`), columns written through `calibredb`, public library deployed (version afd1f8de), catalogue uploaded (441 updated, 0 problems). Live check: Woodson's page reads "First published 1915 · This edition 2004" with both passages.
+- **Not done:** the private library's deploy (same code; nothing there uses the new columns yet); T078's finish review; T079, the site statement, waits for the owner's words.
+
+## 2026-12-08: In its time, round two
+
+53 more books on the public library have In its time, all from Black writers of the time (owner).
+New sources: Mossell (1894), Johnson's 1922 preface, Braithwaite in The New Negro (1925), Brawley's Social History, The Rising Son, and introductions by Black contemporaries, labelled as such.
+The content reviewer caught a Roosevelt preface credited to Scott, a Douglass letter on the wrong book and year, and Mossell's credit, all fixed before writing.
+`showcase-voices.ts` now reads every review round; all 102 quoted parts were found in their sources.
+Details: `docs/showcase/description-sources.md`.
+
+## 2026-12-08: Gutenberg's generated covers taken out of the public library
+
+The owner prefers the site's own binding to Project Gutenberg's generated covers (the cyan and magenta pattern), and a calm council agreed, four to one.
+167 books lost theirs; real covers stay (volunteer scans and title pages, Standard Ebooks, the 20 Commons covers).
+A cover counts as generated only when the EPUB names it "<ebook number>-cover.png" as its cover image, for the book's own Gutenberg number; nothing is guessed from the picture.
+calibredb can set a cover but not remove one, so `apps/web/scripts/showcase-covers.ts` removes them through Calibre's own library API (calibre-debug); the owner agreed to that reading of principle 2.
+Rerun it after adding Gutenberg books. Copies of the removed covers: `~/.local/share/longshelf/showcase-research/covers-removed/`; database backup beside it.
+In its time's finish review (T078) also landed: names bold whether linked or not, initials kept with names, hanging opening quotes, a focus ring fitted to the summary.
+
+## 2026-12-09: Public front page checked live (spec 011 T011)
+
+Checked on `diaspora.longshelf.org` rather than a seeded local build, since the public library went live with the shelf on 8 Dec (T017).
+The line, "441 books by 122 writers", the About link and Collections first all show as built.
+After two books were opened in a fresh browser, Continue reading showed both, with covers, a thin progress line and "Kept on this device."
+At 390 and 1280, light and dark: axe finds nothing on the shelf, nothing scrolls sideways, and the page logged no errors.
+Small finding: a book's accessible name can carry a decimal percent ("3.8%"); the e2e pattern `\d+%$` still matches it.
+
+## 2026-12-09: Owner's review of the public library, live
+
+- **Language:** book pages said English for every book; the word was fixed in `publicationLine`. The uploader now reads Calibre's first language (`Book.language`) and the page names it; with none, it says nothing. Monte-Criston kreivi now reads Finnish.
+- **Book page:** "Description from Calibre" removed; a short closing credit ("Adapted from Wikipedia, CC BY-SA 4.0.", 87 books) is set as the fine print. Calibre genres open their shelf. On phones, Download and More sit beside the read button.
+- **Front page:** the count line and the Collection column note removed.
+- **Deployed** the public library (app 9dcf89f3, lookups 8072b66a, no migrations) and re-uploaded its catalogue: 441 updated, no files. The private library isn't deployed yet; until then and its next upload, its book pages still say English.
+- **About page:** research and a rewrite draft in `docs/showcase/about-draft.md`, waiting on the owner.
+
+## 2026-12-09: About page and site footer built (owner locked the mock)
+
+- **About:** the approved copy and layout from `design-mocks/about.html`. The figures (books, writers, languages) are counted from the catalogue; the years stay as written. Only the seven writers and the two relatives link out.
+- **Writer links by name:** the page finds each writer's page by their Calibre name when it loads, not by Calibre's author number, so merging or re-adding an author can't point a link at the wrong writer. A name that isn't found shows as plain text. After renaming one of those seven writers in Calibre, update `NAMED_WRITERS` in `routes/about/+page.ts`.
+- **Footer:** `SiteFooter.svelte`, on every framed page of both libraries, not in the reader. Public: the Longshelf credit with a way to run one, Library · About · Privacy · Source code, and a public-domain line. Private: the credit, Storage and Source code (there's no settings index page, so the mock's Settings link was left out).
+- **Checked:** a local public build with the live catalogue copied in, at 1280 light and 390 dark: real figures, every writer link resolves, axe finds nothing, no sideways scroll. Unit tests, typecheck, lint and 61 e2e tests pass. The live public database was briefly unavailable while it was exported for this check (`wrangler d1 export`).
+- **Deployed** both libraries: public app 8acd483f (lookups 35797587), private app cb43c5f7 (lookups e481c4d8); no migrations, no re-upload. Checked live at 1280 light and 390 dark: figures right, links resolve, axe clean.
+
+## 2026-12-09: Shelf notes and footer fine print removed (owner)
+
+Collection and genre shelves no longer say "Longshelf never changes it"; the AI-suggested genre note stays on the private library. The footer's public-domain line is gone.
+Deployed both libraries: public app fc34f7f4 (lookups 1fd1952f), private app bf8ac6c3 (lookups a77ced83); no migrations. Checked live on the Historical fiction shelf.
+
+## 2026-12-10: Public OPDS feed built (spec 009, on `009-public-opds`)
+
+- **Measured first (T001):** on the live public library, a 25-book page costs 1–5 ms of CPU, the authors list 0–1 ms, search 14–32 ms to build its index then 2–5 ms. Owner ruling: keep the site's search in the Worker. Numbers in `docs/PLAN.md`.
+- **Built:** `/opds` and nine pages below it (`apps/web/src/lib/server/opds/`, `routes/opds/`): Newest, Authors and each writer, Genres, Collections, search, OpenSearch. Each page reads only its rows from D1 and is cached per catalogue and build. Files and covers use the existing routes. The private library answers 404.
+- **Found while building:** cached responses have locked headers, which broke the server hook (fixed by answering a copy); an edition year was passing as `dc:issued` (now only a known first year, spec 008 FR-054); cached answers could outlive a deploy (the key now carries the build version).
+- **Tests:** 22 feed unit tests on a local D1 (rules, paging, credits, search parity with the site, a second library's settings), gate tests, an e2e check that a non-public build serves no feed, the access probe's new paths, and `pnpm --filter web test:opds <url>` for a real public library (schema check with `jing` when installed).
+- **Next:** a page about the feed, which the owner asked for (research, debate, design session), then deploy and the hand check in KOReader.
+
+## 2026-12-10: The public feed is live (spec 009)
+
+- **Page about the feed:** owner asked for one in place of a raw footer link (amendment 1). Two councils and a read of Standard Ebooks' and Project Gutenberg's help pages; owner chose option B ("Read on your e-reader": one book at a time, then the whole library with the address and KOReader), with the address box fitted to its text. At `/opds-feed`, public only.
+- **Deployed** both libraries: public a686837d, private e451f7ff; no migrations.
+- **Live checks:** `test:opds` on diaspora.longshelf.org passes, with a real EPUB download matching its listed size and every page valid against the OPDS 1.2 schema (jing). The upstream schema's address rule had an escaping slip that failed any address containing n, r or t; fixed in `apps/web/tests/opds/opds-1.2.rnc`. The private library's access probe passes with the feed paths (one earlier run timed out on the network).
+- **Left:** the cost check and docs (T023, T025), and the owner's hand check in KOReader (T027).
+
+## 2026-12-09: Spec 012 built on `012-search-autocomplete`, rich search autocomplete
+
+- **Design and lock:** interactive mock `design-mocks/search-autocomplete.html` approved and spec locked by the owner (2026-12-09): wide Raised Paper popover on desktop, full-screen search sheet on phones, Writers (portrait or initials plate, dates, book count) then Books (2:3 cover or blind-tooled leather initial, title, author, year, non-English language, reading progress, offline status, tag-only note), quiet below two characters.
+- **Built** in worktree `.claude/worktrees/search-autocomplete` (`012-search-autocomplete`): `lib/search/suggest.ts` (reusing MiniSearch and `createBookSearch`), `SearchCombobox.svelte` wired into `AppHeader.svelte`, and `/design/search-combobox`. Single `<input type="search" role="combobox">` promoted to a fixed sheet on phones so mobile keyboard focus never drops.
+- **Learning:** SvelteKit's `afterNavigate` also fires on initial hydration (`type: 'enter'`). Ignoring `'enter'` and picking up pre-hydration input in `onMount` keeps early keystrokes intact on slow loads.
+- **Checks:** unit tests (134 + 75 + 469), typecheck (0 errors), ESLint + Prettier on all changed files, Playwright e2e + axe in light and dark at 390 and 1280 px (`search-autocomplete`, `search`, `offline-mode`, `catalogue`), and live visual review of desktop, phone and catalogue captures.
+- **Deployed (2026-12-10):** merged to `main` and deployed both libraries: private app `9c650336` (lookups `270ff1ae`), public app `33519681` (lookups `2824cdaa`); no migrations, no re-upload. Both private and public access probes pass.
+
+## 2026-12-10: Spec 009 merged to main and redeployed from main
+
+- The earlier deploys went out from `009-public-opds`, which didn't yet have spec 012, so for a while the live sites lacked the search autocomplete. Main (with spec 012) was merged into the branch (one journal conflict, both entries kept; typecheck, all unit tests and 21 feed, search and catalogue e2e tests pass), main fast-forwarded, and both libraries redeployed from main: public 9654b081, private 3a42258d.
+- Checked live: `test:opds` passes; the feed page copies its address and axe is clean; the header autocomplete offers 8 suggestions for "dougl".
+- Owner, 2026-12-10: production deploys track main. Deploy only from main, never from a feature branch.

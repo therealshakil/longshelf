@@ -10,12 +10,12 @@ const READER = '/read/george-eliot_middlemarch';
 const ROUTES = [
 	'/',
 	'/library',
-	'/library?tab=authors',
-	'/library?tab=genres',
-	'/library?tab=collections',
-	'/library?tab=news',
-	'/library?tab=all',
-	'/library?tab=downloaded',
+	'/?tab=authors',
+	'/?tab=genres',
+	'/?tab=collections',
+	'/?tab=news',
+	'/?tab=books',
+	'/?tab=downloaded',
 	'/library/authors/jane-austen',
 	'/library/shelf/collection/poetry-drama',
 	'/book/george-eliot_middlemarch',
@@ -87,15 +87,15 @@ for (const [width, height] of WIDTHS)
 			await page.goto('/settings/storage');
 			await expect(page.getByText('Dracula').first()).toBeVisible();
 			found.push(...(await violations(page, '/settings/storage')));
-			await page.goto('/library?tab=downloaded');
+			await page.goto('/?tab=downloaded');
 			await expect(page.getByRole('list', { name: 'Books on this device' })).toBeVisible();
-			found.push(...(await violations(page, '/library?tab=downloaded')));
-			await page.goto('/library?tab=all');
+			found.push(...(await violations(page, '/?tab=downloaded')));
+			await page.goto('/?tab=books');
 			await context.setOffline(true);
 			await expect(page.getByText('Needs a connection').first()).toBeVisible();
-			found.push(...(await violations(page, '/library?tab=all (offline)')));
-			await page.getByRole('searchbox').first().fill('war');
-			await page.getByRole('searchbox').first().press('Enter');
+			found.push(...(await violations(page, '/?tab=books (offline)')));
+			await page.getByRole('combobox', { name: 'Search' }).first().fill('war');
+			await page.getByRole('combobox', { name: 'Search' }).first().press('Enter');
 			await expect(page.getByRole('list', { name: 'Search results' })).toBeVisible();
 			found.push(...(await violations(page, '/search?q=war (offline)')));
 			await context.setOffline(false);

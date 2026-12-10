@@ -26,8 +26,8 @@
 
 <main class="page">
 	<nav class="crumbs" aria-label="Breadcrumb">
-		<a href={resolve('/library')}>Library</a><span aria-hidden="true">/</span><a
-			href="{resolve('/library')}?tab={tabFor}">{s.kind === 'genre' ? 'Genres' : 'Collections'}</a
+		<a href={resolve('/')}>Library</a><span aria-hidden="true">/</span><a
+			href="{resolve('/')}?tab={tabFor}">{s.kind === 'genre' ? 'Genres' : 'Collections'}</a
 		>
 	</nav>
 	<div class="head">
@@ -51,11 +51,11 @@
 		</nav>
 	</div>
 	<BookGrid books={s.books} statuses={data.statuses} />
-	<p class="note">
-		{s.kind === 'genre'
-			? 'Genres are suggested by AI and stay in Longshelf until you promote them to Calibre.'
-			: 'A collection from Calibre’s Collection column. Longshelf never changes it.'}
-	</p>
+	{#if s.kind === 'genre' && s.suggested !== undefined}
+		<p class="note">
+			Genres are suggested by AI and stay in Longshelf until you promote them to Calibre.
+		</p>
+	{/if}
 </main>
 
 <style>

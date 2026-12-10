@@ -137,17 +137,18 @@ test('an author with details shows them, each with its source, and nothing leave
 	await expect(page.getByRole('img', { name: 'Portrait of Bram Stoker' })).toBeVisible();
 	await expect(page.getByRole('link', { name: 'Public domain' })).toBeVisible();
 	await expect(page.getByText('Biography from Wikipedia, CC BY-SA 4.0')).toBeVisible();
-	await expect(page.getByText('Notable works from Wikidata.', { exact: false })).toBeVisible();
+	await expect(page.getByRole('heading', { name: 'Notable works' })).toBeVisible();
 	await expect(page.getByText('The Jewel of Seven Stars')).toBeVisible();
 	expect([...hosts]).toEqual([new URL(page.url()).host]);
 	expect(await axe(page)).toEqual([]);
 });
 
-test('an author without details looks as before, with no empty boxes', async ({ page }) => {
+test('an author without details shows their books and no empty boxes', async ({ page }) => {
 	await page.goto(`/library/authors/${melville}`);
-	await expect(page.getByRole('heading', { name: 'In your library' })).toBeVisible();
+	await expect(page.getByRole('heading', { name: /^Books here/ })).toBeVisible();
 	await expect(page.getByRole('heading', { name: 'Notable works' })).toHaveCount(0);
-	await expect(page.locator('.bio, .life')).toHaveCount(0);
+	await expect(page.getByRole('heading', { name: 'Read more' })).toHaveCount(0);
+	await expect(page.locator('.bio, .life b')).toHaveCount(0);
 	expect(await axe(page)).toEqual([]);
 });
 
@@ -157,7 +158,7 @@ test('a reprint shows both years; a book with one year shows one', async ({ page
 		page.getByText('First published 1897 · This edition 1995 · English · EPUB')
 	).toBeVisible();
 	expect(await axe(page)).toEqual([]);
-	await page.goto('/library?tab=all');
+	await page.goto('/?tab=books');
 	await page.getByRole('link', { name: 'Moby Dick; Or, The Whale', exact: true }).click();
 	await expect(page.getByText('Published 2001 · English · EPUB')).toBeVisible();
 });
@@ -202,6 +203,6 @@ test('Settings shows the service, and turning it off removes the details', async
 	expect((await page.request.get('/api/details')).status()).toBe(404);
 
 	await page.goto(`/library/authors/${stoker}`);
-	await expect(page.getByRole('heading', { name: 'In your library' })).toBeVisible();
+	await expect(page.getByRole('heading', { name: /^Books here/ })).toBeVisible();
 	await expect(page.getByText('1847–1912 · Irish novelist')).toHaveCount(0);
 });

@@ -26,11 +26,11 @@ test.describe('AI switched off', () => {
 		for (const path of [
 			'/',
 			'/library',
-			'/library?tab=authors',
-			'/library?tab=genres',
-			'/library?tab=collections',
-			'/library?tab=news',
-			'/library?tab=all',
+			'/?tab=authors',
+			'/?tab=genres',
+			'/?tab=collections',
+			'/?tab=news',
+			'/?tab=books',
 			'/library/authors/jane-austen',
 			'/library/shelf/collection/gothic',
 			'/book/george-eliot_middlemarch'
@@ -39,12 +39,12 @@ test.describe('AI switched off', () => {
 			expect(res?.status(), path).toBe(200);
 		}
 		await page.goto('/');
-		// AI areas hide (FR-016): no Story so far on Home or in the reader.
+		// AI areas hide (FR-016): no Story so far or Read next on the front page, none in the reader.
 		await expect(page.getByRole('button', { name: /Story so far/ })).toHaveCount(0);
 		await page.goto('/read/herman-melville_moby-dick');
 		await expect(page.getByRole('button', { name: 'Story so far' })).toHaveCount(0);
 		await page.goto('/');
-		await page.getByRole('link', { name: /Continue reading/ }).click();
+		await page.getByRole('link', { name: /^Middlemarch, / }).click();
 		await expect(page).toHaveURL(/\/read\/george-eliot_middlemarch$/);
 	});
 });

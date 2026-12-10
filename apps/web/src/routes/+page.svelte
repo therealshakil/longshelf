@@ -1,176 +1,292 @@
 <!--
-	Home (spec 002 US1, FR-002): the current book, the books you're also reading, then
-	suggestions (US5), a way into the library, and the latest news and magazines.
-	Matches design-mocks/index.html.
+	The Library is home (spec 011; design-mocks/library-home.html). The owner's library opens on
+	Reading, then the tabs; a public library on its line, Continue reading (a shelf of covers) once a visitor has
+	started a book, then the tabs with Collections first. A tab with nothing in it isn't shown.
+	Books is the one list of every book (US2, US3); Read next sits folded at its top (US4).
+	Notes about where data comes from sit quietly at the bottom of their tab.
+	Downloaded (spec 006 US1): this device's books, read in the browser from its own storage.
 -->
 <script lang="ts">
+	import { page } from '$app/state';
+	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
-	import ArrowRight from '@lucide/svelte/icons/arrow-right';
-	import CurrentBook from '#lib/components/CurrentBook.svelte';
-	import LedgerRow from '#lib/components/LedgerRow.svelte';
-	import PeriodicalRow from '#lib/components/PeriodicalRow.svelte';
-	import { RECAPS_ENABLED } from '#lib/ai/features.ts';
+	import LibraryTabs, { ALL_TABS, type TabId } from '#lib/components/LibraryTabs.svelte';
+	import BookGrid from '#lib/components/BookGrid.svelte';
+	import BooksShelf from '#lib/components/BooksShelf.svelte';
+	import ReadingRows from '#lib/components/ReadingRows.svelte';
+	import ContinueShelf from '#lib/components/ContinueShelf.svelte';
 	import ReadNextShelf from '#lib/components/ReadNextShelf.svelte';
-	import StorySoFar from '#lib/components/StorySoFar.svelte';
-	import type { BookWithPositions } from '@longshelf/shared/library';
-	import { recapWithBackfill, type RecapView } from '#lib/ai/recap.ts';
-	import { library } from '#lib/library/index.ts';
-	import { daysAway, splitPositions } from '#lib/library/format.ts';
-	import { flattenToc, openBook, placeOrdinal } from '#lib/reader/chapters.ts';
+	import AuthorList from '#lib/components/AuthorList.svelte';
+	import CollectionStack from '#lib/components/CollectionStack.svelte';
+	import GenreList from '#lib/components/GenreList.svelte';
+	import PeriodicalRow from '#lib/components/PeriodicalRow.svelte';
+	import EmptyState from '#lib/components/EmptyState.svelte';
+	import OfflineNote from '#lib/components/OfflineNote.svelte';
+	import { IS_PUBLIC, library } from '#lib/library/index.ts';
+	import { libraryInfo } from '#lib/library/info.ts';
+	import { loadPrefs, savePrefs, type ShelfPrefs } from '#lib/library/prefs.ts';
+	import { downloads, list } from '#lib/offline/downloads.ts';
+	import { downloadedItems, type DownloadedItem } from '#lib/offline/downloaded.ts';
+	import { fileSize } from '#lib/library/format.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
 
-	// Story so far (US4): opened from the "Away N days" pill on a ledger row.
-	let recapOpen = $state(false);
-	let recap = $state<RecapView>({ state: 'loading' });
-	let recapFor = $state<BookWithPositions | null>(null);
-	const recapPlace = $derived.by(() => {
-		const here = recapFor ? splitPositions(recapFor.positions).here : undefined;
-		return {
-			label: here?.chapterLabel ?? '',
-			percent: here?.percent ?? 0,
-			readAt: here?.readAt,
-			href: here?.href ?? ''
-		};
+	const info = IS_PUBLIC ? libraryInfo() : null;
+
+	// Owner: Books first. Public: Collections first (spec 011 FR-004). Empty tabs aren't shown.
+	const order: TabId[] = IS_PUBLIC
+		? ['collections', 'books', 'authors', 'genres', 'downloaded']
+		: ['books', 'authors', 'collections', 'genres', 'news', 'downloaded'];
+	const tabs = $derived(
+		order
+			.filter(
+				(id) =>
+					(id !== 'collections' || data.collections.length > 0) &&
+					(id !== 'genres' || data.genres.length > 0) &&
+					(id !== 'news' || data.periodicals.length > 0)
+			)
+			.map((id) => ALL_TABS.find((t) => t.id === id)!)
+	);
+	const tab = $derived.by((): TabId => {
+		const t = page.url.searchParams.get('tab');
+		return (
+			tabs.find((x) => x.id === t)?.id ??
+			(tabs.some((x) => x.id === 'books') && t ? 'books' : tabs[0].id)
+		);
 	});
 
-	/** The book's chapters and the owner's place in them, if its file is available. */
-	async function openForRecap(bookId: string) {
-		try {
-			const url = await library.bookFileUrl(bookId);
-			if (!url) return {};
-			const book = await openBook(url);
-			const chapters = flattenToc(book.toc ?? []);
-			const ordinal = placeOrdinal(chapters, recapPlace, (h) => book.resolveHref?.(h)?.index);
-			return { opened: { book, chapters }, ordinal };
-		} catch {
-			return {}; // no file to read: the recap uses the summaries Longshelf already has
-		}
+	function select(id: TabId) {
+		const qs = id === tabs[0].id ? '' : `?tab=${id}`;
+		// eslint-disable-next-line svelte/no-navigation-without-resolve -- resolved path plus a query
+		goto(`${resolve('/')}${qs}`, { replace: true, reset: false });
 	}
 
-	let recapRun: AbortController | null = null;
-	const openRecap = (bookId: string) => runRecap(bookId, false);
-	async function runRecap(bookId: string, all: boolean) {
-		recapFor = data.also.find((b) => b.book.id === bookId) ?? null;
-		if (!recapFor) return;
-		recapRun?.abort();
-		const run = (recapRun = new AbortController());
-		recap = { state: 'loading' };
-		recapOpen = true;
-		const { opened, ordinal } = await openForRecap(bookId);
-		const out = await recapWithBackfill(bookId, { ...recapPlace, ordinal }, opened, {
-			signal: run.signal,
-			all,
-			onProgress: (done, total) => {
-				if (!run.signal.aborted) recap = { state: 'loading', progress: { done, total } };
-			}
-		});
-		if (out && !run.signal.aborted) recap = out;
-	}
-	// Closing the sheet stops any summarising, so nothing is spent unseen.
+	// The shelf's order and view, and whether Read next is open: remembered on this device.
+	let prefs = $state<ShelfPrefs>(loadPrefs());
+	$effect(() => savePrefs($state.snapshot(prefs)));
+
+	// The Downloaded tab: what this device holds, joined to the library (research R2).
+	let mine = $state<{ items: DownloadedItem[]; count: number; totalSize: number } | null>(null);
+	const mineLine = $derived(
+		mine
+			? `${mine.count} ${mine.count === 1 ? 'book' : 'books'} · ${fileSize(mine.totalSize)} on this device. Most recently read first.`
+			: ''
+	);
 	$effect(() => {
-		if (!recapOpen) recapRun?.abort();
+		const books = new Map(data.all.map((b) => [b.id, b]));
+		let live = true;
+		const load = async () => {
+			const entries = await list();
+			const lastRead = new Map(
+				await Promise.all(
+					entries.map(async (e) => {
+						const positions = await library.positions(e.bookId).catch(() => []);
+						const latest = positions.reduce<string | null>(
+							(m, p) => (!m || p.readAt > m ? p.readAt : m),
+							null
+						);
+						return [e.bookId, latest] as const;
+					})
+				)
+			);
+			if (live) mine = downloadedItems(entries, books, lastRead);
+		};
+		void load();
+		downloads.addEventListener('change', load);
+		return () => {
+			live = false;
+			downloads.removeEventListener('change', load);
+		};
 	});
 </script>
 
 <svelte:head>
-	<title>Longshelf</title>
+	<title>{info?.name ?? 'Longshelf'}</title>
 </svelte:head>
 
-<main>
-	<h1 class="sr-only">Home</h1>
+<main class="lib">
+	{#if info}
+		<div class="intro">
+			<h1>{info.tagline || info.name}</h1>
+		</div>
+		<ContinueShelf items={data.reading} />
+	{:else}
+		<h1 class="sr-only">Library</h1>
+		<ReadingRows items={data.reading} heading="Reading" />
+	{/if}
 
-	{#if data.current}
-		<section class="now" aria-labelledby="now-h">
-			<h2 id="now-h" class="sr-only">Now reading</h2>
-			<CurrentBook item={data.current} />
-			{#if data.also.length}
-				<div>
-					<h3 class="also-h">Also reading</h3>
-					<ol class="ledger">
-						{#each data.also as item (item.book.id)}
-							<LedgerRow {item} onStorySoFar={RECAPS_ENABLED && data.ai ? openRecap : undefined} />
-						{/each}
-					</ol>
-				</div>
+	<LibraryTabs {tabs} current={tab} onSelect={select}>
+		{#snippet panel(id)}
+			<OfflineNote />
+			{#if id === 'books'}
+				{#if !info && data.ai}
+					<ReadNextShelf
+						title="Read next"
+						items={data.readNext}
+						url="/api/ai/read-next"
+						bind:open={prefs.readNextOpen}
+					/>
+				{/if}
+				<BooksShelf books={data.all} statuses={data.statuses} bind:prefs />
+			{:else if id === 'authors'}
+				<AuthorList authors={data.authors} />
+			{:else if id === 'genres'}
+				{#if data.genres.length}
+					<GenreList genres={data.genres} />
+				{:else}
+					<EmptyState
+						title={data.ai
+							? 'No genres yet. They appear here once Longshelf has suggested some.'
+							: 'No genres yet. Suggested genres appear here once AI features are switched on.'}
+					/>
+				{/if}
+				{#if data.ai}
+					<p class="note">
+						Genres are suggested by AI and stay in Longshelf until you promote them to Calibre.
+					</p>
+				{/if}
+			{:else if id === 'collections'}
+				<ul class="colls">
+					{#each data.collections as shelf (shelf.id)}
+						<li><CollectionStack {shelf} /></li>
+					{/each}
+					{#if data.noCollection}
+						<li class="none">
+							<b>No collection</b>
+							<span class="text-sm text-text-muted">{data.noCollection} books</span>
+						</li>
+					{/if}
+				</ul>
+			{:else if id === 'news'}
+				{#each data.periodicals as p (p.publication)}
+					<section class="pub" aria-labelledby="pub-{p.issues[0]?.id}">
+						<header class="pub-h">
+							<h2 id="pub-{p.issues[0]?.id}">{p.publication}</h2>
+							<span class="text-sm text-text-muted"
+								>{p.frequency[0].toUpperCase() + p.frequency.slice(1)} · {p.issues.length} issues downloaded</span
+							>
+						</header>
+						<PeriodicalRow issues={p.issues} label="{p.publication} issues" />
+					</section>
+				{/each}
+				<p class="note">
+					Fetched by Calibre’s news downloads. Older issues are removed when Calibre removes them.
+				</p>
+			{:else if id === 'downloaded'}
+				{#if mine && mine.count}
+					<p class="mine">
+						<span>{mineLine}</span>
+						<a href={resolve('/settings/storage')}>Manage storage</a>
+					</p>
+					<BookGrid
+						books={mine.items.map((i) => i.book)}
+						statuses={data.statuses}
+						bytes={Object.fromEntries(mine.items.map((i) => [i.book.id, i.entry.size]))}
+						downloadedTab
+						label="Books on this device"
+					/>
+				{:else if mine}
+					<div class="empty">
+						<p class="lead">Nothing on this device yet.</p>
+						<p>
+							Tap the arrow on a book’s page and it’ll be here, ready to read with no connection.
+						</p>
+					</div>
+				{/if}
 			{/if}
-		</section>
-	{/if}
-
-	<div class="next">
-		<ReadNextShelf title="Read next" items={data.readNext} url="/api/ai/read-next" />
-		<a class="more" href={resolve('/library')}
-			>Browse the library <ArrowRight class="size-4" aria-hidden="true" /></a
-		>
-	</div>
-
-	{#if data.periodicals.length}
-		<section class="latest" aria-labelledby="latest-h">
-			<h2 id="latest-h" class="section-h">Latest news &amp; magazines</h2>
-			<PeriodicalRow issues={data.periodicals} label="Latest issues" />
-			<a class="more" href="{resolve('/library')}?tab=news"
-				>All news &amp; magazines <ArrowRight class="size-4" aria-hidden="true" /></a
-			>
-		</section>
-	{/if}
+		{/snippet}
+	</LibraryTabs>
 </main>
 
-{#if recapFor}
-	<StorySoFar
-		bind:open={recapOpen}
-		title={recapFor.book.title}
-		author={recapFor.book.authors[0]?.name}
-		place={recapPlace}
-		awayDays={recapPlace.readAt ? daysAway(recapPlace.readAt, new Date()) : undefined}
-		{recap}
-		continueHref={resolve('/read/[id]', { id: recapFor.book.id })}
-		onIncludeEarlier={() => recapFor && runRecap(recapFor.book.id, true)}
-	/>
-{/if}
-
 <style>
-	.now {
+	.lib {
+		padding: 1rem 0 4rem;
+	}
+	.intro {
+		max-width: 46rem;
+		padding: 0.25rem 0 1.5rem;
+	}
+	.intro h1 {
+		font-size: var(--r-text-page);
+		line-height: var(--r-leading-display);
+		font-weight: var(--r-weight-title);
+		color: var(--r-ink);
+		text-wrap: balance;
+	}
+	.colls {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr);
-		gap: 2.5rem;
-		padding: 1.75rem 0 2.5rem;
-		border-bottom: 1px solid var(--r-border);
-	}
-	.also-h {
-		font-family: var(--r-font-ui);
-		font-size: var(--r-text-sm);
-		font-weight: var(--r-weight-strong);
-		color: var(--r-text);
-		margin-bottom: 1rem;
-	}
-	.ledger {
+		grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+		gap: 2rem 1.75rem;
 		list-style: none;
 		margin: 0;
 		padding: 0;
 	}
-	.next {
-		padding-bottom: 2.5rem;
+	.colls li {
+		max-inline-size: none;
+	}
+	.none {
+		display: flex;
+		flex-direction: column;
+		justify-content: flex-end;
+		border-top: 1px solid var(--r-border);
+		padding-top: 0.8rem;
+	}
+	.none b {
+		font-family: var(--r-font-reading);
+		font-size: var(--r-text-lg);
+		font-weight: var(--r-weight-title);
+		color: var(--r-ink);
+	}
+	.pub {
+		padding: 1.25rem 0;
 		border-bottom: 1px solid var(--r-border);
 	}
-	.more {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.5rem;
-		margin-top: 2rem;
-		font-weight: var(--r-weight-strong);
-		text-decoration: none;
+	.pub-h {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 1rem;
+		margin-bottom: 0.9rem;
 	}
-	.more:hover {
-		text-decoration: underline;
-	}
-	.latest {
-		padding: 2.25rem 0 3.5rem;
-		min-width: 0;
-	}
-	.section-h {
-		font-size: var(--r-text-heading);
+	.pub-h h2 {
+		font-size: var(--r-text-xl);
 		font-weight: var(--r-weight-title);
-		margin-bottom: 1rem;
+	}
+	.mine {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.25rem 0.75rem;
+		margin-bottom: 1.5rem;
+		font-size: var(--r-text-sm);
+		color: var(--r-text-muted);
+		font-variant-numeric: tabular-nums;
+	}
+	.mine a {
+		color: var(--r-accent);
+		font-weight: var(--r-weight-strong);
+		text-underline-offset: 0.15em;
+	}
+	.empty {
+		max-width: 32rem;
+		padding: 0.5rem 0;
+	}
+	.empty .lead {
+		font-family: var(--r-font-reading);
+		font-size: var(--r-text-lg);
+		line-height: 1.4;
+		color: var(--r-ink);
+		margin-bottom: 0.35rem;
+	}
+	.empty p:not(.lead) {
+		color: var(--r-text-muted);
+	}
+	.note {
+		margin-top: 2rem;
+		padding-top: 1rem;
+		border-top: 1px solid var(--r-border);
+		font-size: var(--r-text-xs);
+		color: var(--r-text-muted);
 	}
 </style>

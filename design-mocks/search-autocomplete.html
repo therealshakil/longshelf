@@ -1,0 +1,1209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Search autocomplete · Longshelf (design mock)</title>
+<style>
+/* Design mock (2026-12-09): rich search autocomplete (Spec 012).
+   - Desktop: wide Raised Paper popover right-aligned beneath the header search pill.
+   - Phone (<=40rem): full-screen search sheet with sticky pill input + Cancel.
+   - Content: Writers (portrait or initials plate, dates, book count) and Books (2:3 cover or
+     blind-tooled leather binding initial, title, author, year, non-English language, reading
+     progress, offline state). Quiet until 2 characters are typed.
+   Tokens match packages/shared/src/tokens (light & dark). Sample data is public domain only. */
+
+@font-face {
+  font-family: 'Literata';
+  src: url('../apps/web/static/fonts/Literata-var.woff2') format('woff2');
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Atkinson Hyperlegible Next';
+  src: url('../apps/web/static/fonts/AtkinsonHyperlegibleNext-var.woff2') format('woff2');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --r-bg: oklch(0.976 0.003 106);
+  --r-surface: oklch(0.940 0.004 91);
+  --r-raised: oklch(0.986 0.002 90);
+  --r-ink: oklch(0.214 0.002 68);
+  --r-text: oklch(0.314 0.008 85);
+  --r-text-muted: oklch(0.491 0.011 78);
+  --r-border: oklch(0.894 0.008 91);
+  --r-control: oklch(0.600 0.011 82);
+  --r-accent: oklch(0.413 0.106 13);
+  --r-accent-surface: oklch(0.934 0.012 17);
+  --r-leather: oklch(0.413 0.106 13);
+  --r-on-leather: oklch(0.950 0.015 80);
+  --r-action: oklch(0.235 0.004 85);
+  --r-on-accent: oklch(0.982 0.003 85);
+  --r-focus: oklch(0.413 0.106 13);
+  --r-shadow-cover: 0 1px 2px #0002, 0 18px 30px -14px #0007;
+  --r-shadow-tile: 0 1px 1px #0001, 0 8px 14px -10px #0006;
+  --r-cover-away: 0.38;
+  --r-leather-light: radial-gradient(120% 80% at 25% 15%, oklch(1 0 0 / 0.1), transparent 60%), linear-gradient(90deg, oklch(0 0 0 / 0.28), transparent 4%, transparent 7%, oklch(0 0 0 / 0.18) 7.6%, oklch(1 0 0 / 0.07) 8.4%, transparent 9.5%);
+  --r-leather-edge: inset 0 0 0 1px oklch(0 0 0 / 0.18), inset 0 0 6cqi oklch(0 0 0 / 0.25);
+  --r-leather-press: oklch(0 0 0 / 0.38);
+  --r-leather-press-lift: 0 1px 0 oklch(1 0 0 / 0.1), inset 0 1px 0 oklch(1 0 0 / 0.08);
+  --r-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  --r-font-ui: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+  --r-font-reading: 'Literata', Georgia, serif;
+  --r-radius-cover: 0.125rem;
+  --r-radius-sm: 0.375rem;
+  --r-radius-md: 0.75rem;
+  --r-radius-pill: 999rem;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --r-bg: oklch(0.227 0.004 85);
+  --r-surface: oklch(0.281 0.006 92);
+  --r-raised: oklch(0.260 0.006 92);
+  --r-ink: oklch(0.938 0.010 82);
+  --r-text: oklch(0.874 0.013 82);
+  --r-text-muted: oklch(0.708 0.016 81);
+  --r-border: oklch(0.330 0.011 85);
+  --r-control: oklch(0.564 0.015 82);
+  --r-accent: oklch(0.759 0.087 11);
+  --r-accent-surface: oklch(0.294 0.031 9);
+  --r-leather: oklch(0.370 0.095 13);
+  --r-on-leather: oklch(0.920 0.015 80);
+  --r-action: oklch(0.938 0.010 82);
+  --r-on-accent: oklch(0.227 0.004 85);
+  --r-focus: oklch(0.759 0.087 11);
+  --r-shadow-cover: 0 1px 2px #0006, 0 18px 30px -14px #000c;
+  --r-shadow-tile: 0 1px 1px #0004, 0 8px 14px -10px #000a;
+  --r-cover-away: 0.32;
+  --r-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background-color: var(--r-bg);
+  background-image: var(--r-grain);
+  color: var(--r-text);
+  font: 400 1rem/1.5 var(--r-font-ui);
+  min-height: 100%;
+  caret-color: var(--r-accent);
+}
+
+::selection { background: var(--r-accent-surface); color: var(--r-ink); }
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+:focus-visible { outline: 3px solid var(--r-focus); outline-offset: 2px; border-radius: 0.25rem; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+[hidden] { display: none !important; }
+
+/* ==========================================================================
+   Review chrome (dashed) — not product UI
+   ========================================================================== */
+.review {
+  position: sticky; top: 0; z-index: 60;
+  background: var(--r-bg);
+  border-bottom: 1px dashed var(--r-control);
+  padding: 0.6rem clamp(1rem, 4vw, 3.5rem);
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; align-items: center;
+  font-size: 0.8125rem; color: var(--r-text-muted);
+}
+.review fieldset { border: 0; display: flex; gap: 0.25rem; align-items: center; flex-wrap: wrap; }
+.review legend { float: left; margin-right: 0.4rem; }
+.review label, .review button {
+  font: inherit; color: inherit; background: transparent;
+  padding: 0.3rem 0.6rem; border: 1px dashed var(--r-control); border-radius: 0.4rem; cursor: pointer;
+}
+.review label:has(:checked), .review button[aria-pressed='true'] {
+  background: var(--r-accent-surface); color: var(--r-ink); border-style: solid; font-weight: 650;
+}
+.review input[type='radio'] { position: absolute; opacity: 0; pointer-events: none; }
+.review label:has(:focus-visible) { outline: 3px solid var(--r-focus); outline-offset: 1px; }
+
+.notes {
+  max-width: 90rem; margin: 0 auto;
+  padding: 0.9rem clamp(1rem, 4vw, 3.5rem) 0.5rem;
+  font-size: 0.875rem; color: var(--r-text-muted);
+  display: flex; flex-wrap: wrap; gap: 0.4rem 2rem; align-items: baseline;
+}
+.notes b { color: var(--r-ink); font-weight: 650; }
+.notes code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8125rem; padding: 0.05rem 0.35rem;
+  background: var(--r-surface); border-radius: 0.25rem; color: var(--r-ink);
+}
+
+/* ==========================================================================
+   Stage wrapper (Desktop full-width or Phone 390x844 frame)
+   ========================================================================== */
+.stage-wrap {
+  max-width: 90rem;
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 4vw, 3.5rem) 4rem;
+}
+
+.stage {
+  position: relative;
+  min-height: 46rem;
+}
+
+body[data-width='phone'] .stage-wrap {
+  padding: 1.25rem 1rem 3rem;
+}
+
+body[data-width='phone'] .stage {
+  width: 24.375rem; /* 390px */
+  height: 52.75rem; /* 844px */
+  min-height: 0;
+  margin: 0 auto;
+  border: 1px dashed var(--r-control);
+  border-radius: 1rem;
+  background-color: var(--r-bg);
+  background-image: var(--r-grain);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==========================================================================
+   App header (matches AppHeader.svelte)
+   ========================================================================== */
+.hdr {
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: 1rem 2rem;
+  padding: 1rem 0;
+}
+body[data-width='phone'] .hdr {
+  padding: 1rem;
+  gap: 0.85rem 1.25rem;
+}
+
+.wordmark {
+  display: inline-flex; align-items: center; gap: 0.4em;
+  font-family: var(--r-font-reading);
+  font-size: 1.5rem; font-weight: 600;
+  color: var(--r-ink); text-decoration: none;
+  letter-spacing: -0.01em; line-height: 1.2;
+}
+.mark { width: 1.1em; height: 1.1em; flex: none; }
+.mark-shelf { fill: var(--r-ink); }
+.mark-book { fill: var(--r-accent); }
+
+.nav { display: flex; gap: 1.5rem; }
+.nav a {
+  color: var(--r-text-muted); font-weight: 650; text-decoration: none;
+  padding-block: 0.4rem; border-bottom: 0.125rem solid transparent;
+}
+.nav a[aria-current='page'] { color: var(--r-ink); border-color: var(--r-accent); }
+
+.sync-pill {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  font-size: 0.8125rem; font-weight: 650; color: var(--r-text-muted);
+}
+
+/* ==========================================================================
+   Search Combobox (Desktop: pill + wide anchored popover)
+   ========================================================================== */
+.search-wrap {
+  position: relative;
+  flex: 0 1 20rem;
+  max-width: 20rem;
+  margin-left: auto;
+}
+body[data-width='phone'] .search-wrap {
+  order: 3;
+  flex: 1 0 100%;
+  max-width: none;
+  margin-left: 0;
+}
+
+.search-field {
+  display: flex; align-items: center; gap: 0.55rem;
+  height: 2.75rem;
+  padding: 0 0.35rem 0 0.95rem;
+  border-radius: var(--r-radius-pill);
+  border: 1px solid var(--r-control);
+  background: var(--r-raised);
+}
+.search-field:focus-within {
+  outline: 3px solid var(--r-focus);
+  outline-offset: 2px;
+}
+.search-icon {
+  width: 1.125rem; height: 1.125rem; flex: none;
+  color: var(--r-text-muted);
+}
+.search-input {
+  flex: 1; min-width: 0;
+  border: 0; background: transparent;
+  font: 400 1rem/1.4 var(--r-font-ui);
+  color: var(--r-text);
+  outline: none;
+}
+.search-input::placeholder { color: var(--r-text-muted); opacity: 1; }
+/* Hide native search clear button so our 44px button is the single control */
+.search-input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+
+.clear-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 2.25rem; height: 2.25rem; flex: none;
+  border: 0; border-radius: var(--r-radius-pill);
+  background: transparent; color: var(--r-text-muted);
+  cursor: pointer;
+}
+.clear-btn:hover { background: var(--r-surface); color: var(--r-ink); }
+.clear-btn[hidden] { display: none; }
+
+/* Desktop wide anchored popover */
+.popover {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  width: min(34rem, calc(100vw - 2rem));
+  max-height: min(44rem, calc(100vh - 6rem));
+  display: flex; flex-direction: column;
+  background: var(--r-raised);
+  border: 1px solid var(--r-border);
+  border-radius: var(--r-radius-md);
+  box-shadow: var(--r-shadow-cover);
+  z-index: 40;
+  overflow: hidden;
+}
+.popover[hidden] { display: none; }
+
+body[data-width='phone'] .popover { display: none !important; }
+
+/* ==========================================================================
+   Phone full-screen search sheet
+   ========================================================================== */
+.phone-sheet {
+  display: none;
+}
+body[data-width='phone'] .phone-sheet:not([hidden]) {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--r-bg);
+  background-image: var(--r-grain);
+}
+
+.sheet-top {
+  display: flex; align-items: center; gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--r-border);
+  background: var(--r-bg);
+  flex: none;
+}
+.sheet-top .search-field { flex: 1; min-width: 0; }
+
+.cancel-btn {
+  flex: none;
+  min-height: 2.75rem;
+  padding: 0 0.5rem;
+  border: 0; background: transparent;
+  font: 650 0.9375rem/1 var(--r-font-ui);
+  color: var(--r-ink);
+  border-radius: var(--r-radius-sm);
+  cursor: pointer;
+}
+.cancel-btn:hover { color: var(--r-accent); }
+
+.sheet-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==========================================================================
+   Shared suggestion panel content (Writers + Books + Offline + Footer + Empty)
+   ========================================================================== */
+.panel-scroll {
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+}
+
+.offline-line {
+  display: flex; align-items: center; gap: 0.45rem;
+  padding: 0.65rem 1.125rem;
+  border-bottom: 1px solid var(--r-border);
+  font-size: 0.8125rem;
+  color: var(--r-text-muted);
+}
+.offline-line b { color: var(--r-ink); font-weight: 650; }
+.offline-line svg { width: 0.95rem; height: 0.95rem; flex: none; }
+
+.group {
+  padding: 0.25rem 0 0.2rem;
+}
+.group + .group {
+  border-top: 1px solid var(--r-border);
+  padding-top: 0.45rem;
+}
+
+.group-label {
+  padding: 0.35rem 1.125rem 0.2rem;
+  font-size: 0.8125rem;
+  font-weight: 650;
+  color: var(--r-text-muted);
+  letter-spacing: 0.01em;
+}
+
+.opt-list {
+  list-style: none;
+}
+
+.opt-link {
+  display: flex; align-items: center; gap: 0.875rem;
+  padding: 0.42rem 1.125rem;
+  min-height: 3.15rem;
+  text-decoration: none;
+  color: var(--r-text);
+  cursor: pointer;
+}
+.opt-link.is-book {
+  padding: 0.45rem 1.125rem;
+  min-height: 4rem;
+}
+.opt-link:hover {
+  background: var(--r-surface);
+}
+.opt-link[aria-selected='true'] {
+  background: var(--r-accent-surface);
+}
+.opt-link:hover .row-title,
+.opt-link[aria-selected='true'] .row-title {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+/* Writer avatar: 4:5 portrait or quiet initials plate (matches AuthorList.svelte) */
+.portrait, .initials {
+  width: 2rem;
+  aspect-ratio: 4 / 5;
+  flex: none;
+  border-radius: var(--r-radius-sm);
+  background: var(--r-surface);
+}
+.portrait {
+  object-fit: cover;
+  object-position: top;
+  display: block;
+}
+.initials {
+  display: grid; place-items: center;
+  font-family: var(--r-font-reading);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--r-text-muted);
+  border: 1px solid var(--r-border);
+}
+
+/* Book cover: 2:3 real image or blind-tooled oxblood leather binding initial (matches Cover.svelte <=5.5rem) */
+.cover-slot {
+  width: 2.25rem; /* 36px x 54px */
+  flex: none;
+  container-type: inline-size;
+}
+.cover-img, .cover-bind {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  border-radius: var(--r-radius-cover);
+  box-shadow: var(--r-shadow-tile);
+}
+.cover-img {
+  object-fit: cover;
+  background: var(--r-surface);
+}
+.cover-bind {
+  position: relative;
+  display: grid; place-items: center;
+  background: var(--r-leather-light), var(--r-leather);
+  box-shadow: var(--r-shadow-tile), var(--r-leather-edge);
+  color: var(--r-on-leather);
+  font-family: var(--r-font-reading);
+  font-weight: 600;
+  font-size: 1.15rem;
+  line-height: 1;
+  overflow: hidden;
+}
+.cover-bind::before {
+  content: '';
+  position: absolute;
+  inset: 3px 3px 3px 5px;
+  border: 1px solid var(--r-leather-press);
+  border-radius: 1px;
+  box-shadow: var(--r-leather-press-lift);
+}
+
+/* Offline away book: cover steps back, text keeps >=4.5:1 */
+.opt-link.away .cover-img {
+  opacity: var(--r-cover-away);
+  filter: grayscale(1);
+  box-shadow: none;
+}
+.opt-link.away .cover-bind {
+  filter: grayscale(1) brightness(1.08);
+  box-shadow: var(--r-leather-edge);
+}
+.opt-link.away .row-title {
+  color: var(--r-text-muted);
+}
+
+.row-body {
+  flex: 1; min-width: 0;
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 0.25rem 1rem;
+}
+
+.row-main {
+  flex: 1; min-width: 0;
+  display: flex; flex-direction: column; gap: 0.1rem;
+}
+
+.row-title {
+  font-family: var(--r-font-reading);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.28;
+  color: var(--r-ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.row-sub {
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--r-text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.row-side {
+  flex: none;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 0.15rem;
+  text-align: right;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+
+.status-progress {
+  color: var(--r-accent);
+  font-weight: 650;
+}
+.status-finished {
+  color: var(--r-text-muted);
+}
+.status-tag {
+  color: var(--r-accent);
+}
+.status-count {
+  color: var(--r-text-muted);
+}
+.status-offline {
+  display: inline-flex; align-items: center; gap: 0.3rem;
+  color: var(--r-text-muted);
+}
+.status-offline.here {
+  color: var(--r-ink);
+}
+.status-offline svg { width: 0.85rem; height: 0.85rem; flex: none; }
+
+/* Phone row layout: compact single metadata line for writers; stack status cleanly for books */
+body[data-width='phone'] .opt-link {
+  padding: 0.55rem 1rem;
+  align-items: center;
+}
+body[data-width='phone'] .opt-link.is-book .row-body {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+}
+body[data-width='phone'] .opt-link.is-writer .row-body {
+  align-items: baseline;
+}
+body[data-width='phone'] .row-title {
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+body[data-width='phone'] .opt-link.is-book .row-side {
+  flex-direction: row; flex-wrap: wrap;
+  align-items: center; gap: 0.25rem 0.75rem;
+  text-align: left;
+}
+body[data-width='phone'] .group-label {
+  padding-inline: 1rem;
+}
+body[data-width='phone'] .offline-line {
+  padding-inline: 1rem;
+}
+
+/* Footer "See all results" row */
+.panel-foot {
+  flex: none;
+  border-top: 1px solid var(--r-border);
+  background: var(--r-raised);
+}
+body[data-width='phone'] .panel-foot {
+  background: transparent;
+}
+.see-all {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+  min-height: 3rem;
+  padding: 0.65rem 1.125rem;
+  text-decoration: none;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  color: var(--r-ink);
+  font-variant-numeric: tabular-nums;
+}
+.see-all:hover { background: var(--r-surface); color: var(--r-accent); }
+.see-all[aria-selected='true'] { background: var(--r-accent-surface); color: var(--r-accent); }
+.see-all svg { width: 1rem; height: 1rem; flex: none; }
+body[data-width='phone'] .see-all { padding-inline: 1rem; min-height: 3.25rem; }
+
+/* Empty (no matches) state */
+.empty-state {
+  padding: 1.5rem 1.25rem;
+}
+.empty-state .empty-lead {
+  font-family: var(--r-font-reading);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--r-ink);
+  margin-bottom: 0.25rem;
+}
+.empty-state p {
+  font-size: 0.875rem;
+  color: var(--r-text-muted);
+  max-width: 34ch;
+}
+
+/* Quiet phone canvas when < 2 chars */
+.quiet-blank {
+  padding: 2rem 1rem;
+  font-size: 0.875rem;
+  color: var(--r-text-muted);
+}
+
+/* ==========================================================================
+   Background Library context (underneath the popover, so elevation is tested)
+   ========================================================================== */
+.bg-page {
+  padding-top: 0.75rem;
+}
+body[data-width='phone'] .bg-page {
+  padding: 0.25rem 1rem 2rem;
+}
+.bg-line {
+  font-family: var(--r-font-reading);
+  font-size: clamp(1.375rem, 2.2vw, 1.875rem);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--r-ink);
+  margin-bottom: 1.25rem;
+}
+.bg-tabs {
+  display: flex; gap: 1.5rem;
+  border-bottom: 1px solid var(--r-border);
+  margin-bottom: 1.5rem;
+  font-size: 0.9375rem; font-weight: 650;
+  color: var(--r-text-muted);
+}
+.bg-tabs span { padding-bottom: 0.65rem; border-bottom: 2px solid transparent; }
+.bg-tabs .active { color: var(--r-ink); border-color: var(--r-accent); }
+
+.bg-shelf {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+body[data-width='phone'] .bg-shelf {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+.bg-tile img {
+  display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: cover;
+  border-radius: var(--r-radius-cover);
+  box-shadow: var(--r-shadow-tile);
+  margin-bottom: 0.5rem;
+}
+.bg-tile b {
+  display: block; font-family: var(--r-font-reading);
+  font-size: 0.9375rem; font-weight: 600; line-height: 1.25; color: var(--r-ink);
+}
+.bg-tile span {
+  display: block; font-size: 0.8125rem; color: var(--r-text-muted); margin-top: 0.15rem;
+}
+</style>
+</head>
+<body data-width="desktop">
+
+<!-- Review chrome (not product UI) -->
+<form class="review" aria-label="Mock controls (not product UI)" onsubmit="return false">
+  <fieldset>
+    <legend>Theme</legend>
+    <label><input type="radio" name="theme" value="light" checked>Light</label>
+    <label><input type="radio" name="theme" value="dark">Dark</label>
+  </fieldset>
+  <fieldset>
+    <legend>Width</legend>
+    <label><input type="radio" name="width" value="desktop" checked>Desktop</label>
+    <label><input type="radio" name="width" value="phone">Phone (390)</label>
+  </fieldset>
+  <fieldset>
+    <legend>Library</legend>
+    <label><input type="radio" name="mode" value="diaspora" checked>Diaspora (online)</label>
+    <label><input type="radio" name="mode" value="private-offline">Private (offline + progress)</label>
+  </fieldset>
+  <fieldset>
+    <legend>State</legend>
+    <button type="button" data-preset="du" aria-pressed="true">Matches (“du”)</button>
+    <button type="button" data-preset="du-kbd" aria-pressed="false">Keyboard active</button>
+    <button type="button" data-preset="harlem" aria-pressed="false">Tag match (“harlem”)</button>
+    <button type="button" data-preset="empty" aria-pressed="false">No matches (“xyz”)</button>
+    <button type="button" data-preset="quiet" aria-pressed="false">Quiet (&lt; 2 chars)</button>
+  </fieldset>
+</form>
+
+<div class="notes">
+  <p><b>Live mock:</b> type in the search box (try <code>du</code>, <code>dou</code>, <code>mc</code>, <code>harlem</code>, <code>xyz</code>) or press <code>↓</code> / <code>↑</code> / <code>Esc</code>.</p>
+  <p><b>Rules checked:</b> Raised Paper overlay, Literata titles &amp; writer names, Atkinson apparatus, tabular figures, Oxblood Wash active row (no side bar), blind-tooled leather initial for coverless books, stepped-back covers offline, zero motion.</p>
+</div>
+
+<div class="stage-wrap">
+  <div class="stage" id="stage">
+
+    <!-- Header -->
+    <header class="hdr" id="hdr">
+      <a class="wordmark" href="#library" onclick="return false">
+        <svg class="mark" viewBox="0 0 256 256" aria-hidden="true">
+          <path class="mark-shelf" d="M16 16H64V192H240V240H16Z"/>
+          <path class="mark-book" d="M117.27 176.00L186.82 157.37L149.55 18.27L80.00 36.91Z"/>
+        </svg>
+        <span id="brand-name">Longshelf Diaspora</span>
+      </a>
+      <nav class="nav" id="public-nav" aria-label="Main">
+        <a href="#library" aria-current="page" onclick="return false">Library</a>
+        <a href="#about" onclick="return false">About</a>
+      </nav>
+
+      <!-- Desktop combobox (and phone trigger pill) -->
+      <div class="search-wrap" id="search-wrap">
+        <div class="search-field" id="desktop-field">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <label class="sr-only" for="desktop-input">Search</label>
+          <input
+            id="desktop-input"
+            class="search-input"
+            type="search"
+            role="combobox"
+            aria-autocomplete="list"
+            aria-expanded="true"
+            aria-controls="desktop-listbox"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Search"
+            value="du"
+          >
+          <button type="button" class="clear-btn" id="desktop-clear" aria-label="Clear search">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Desktop wide anchored popover -->
+        <div class="popover" id="desktop-popover" role="region" aria-label="Search suggestions">
+          <div class="panel-scroll" id="desktop-listbox" role="listbox" aria-label="Suggestions"></div>
+          <div class="panel-foot" id="desktop-foot" hidden></div>
+        </div>
+      </div>
+
+      <span class="sync-pill" id="sync-pill" hidden>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m2 2 20 20"/><path d="M5.782 5.782A7 7 0 0 0 9 19h8.5a4.5 4.5 0 0 0 1.307-.193"/><path d="M21.532 16.5A4.5 4.5 0 0 0 17.5 10h-1.79A7.008 7.008 0 0 0 10 5.07"/>
+        </svg>
+        Offline
+      </span>
+    </header>
+
+    <!-- Background library page (gives the popover real content to sit over) -->
+    <main class="bg-page" aria-hidden="true">
+      <p class="bg-line" id="bg-line">Writers of African descent, in the public domain</p>
+      <div class="bg-tabs">
+        <span class="active">Collections</span>
+        <span>Books</span>
+        <span>Writers</span>
+        <span>Genres</span>
+      </div>
+      <div class="bg-shelf">
+        <div class="bg-tile">
+          <img src="se-covers/w-e-b-du-bois_the-souls-of-black-folk.jpg" alt="">
+          <b>The Souls of Black Folk</b>
+          <span>W. E. B. Du Bois</span>
+        </div>
+        <div class="bg-tile">
+          <img src="se-covers/frederick-douglass_narrative-of-the-life-of-frederick-douglass.jpg" alt="">
+          <b>Narrative of the Life of Frederick Douglass</b>
+          <span>Frederick Douglass</span>
+        </div>
+        <div class="bg-tile">
+          <img src="se-covers/nella-larsen_quicksand.jpg" alt="">
+          <b>Quicksand</b>
+          <span>Nella Larsen</span>
+        </div>
+        <div class="bg-tile">
+          <img src="se-covers/claude-mckay_home-to-harlem.jpg" alt="">
+          <b>Home to Harlem</b>
+          <span>Claude McKay</span>
+        </div>
+        <div class="bg-tile">
+          <img src="se-covers/phillis-wheatley_poems-on-various-subjects-religious-and-moral.jpg" alt="">
+          <b>Poems on Various Subjects</b>
+          <span>Phillis Wheatley</span>
+        </div>
+        <div class="bg-tile">
+          <img src="se-covers/olaudah-equiano_the-interesting-narrative-of-the-life-of-olaudah-equiano.jpg" alt="">
+          <b>The Interesting Narrative</b>
+          <span>Olaudah Equiano</span>
+        </div>
+      </div>
+    </main>
+
+    <!-- Phone full-screen search sheet -->
+    <div class="phone-sheet" id="phone-sheet" role="dialog" aria-modal="true" aria-label="Search">
+      <div class="sheet-top">
+        <div class="search-field">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <label class="sr-only" for="phone-input">Search</label>
+          <input
+            id="phone-input"
+            class="search-input"
+            type="search"
+            role="combobox"
+            aria-autocomplete="list"
+            aria-expanded="true"
+            aria-controls="phone-listbox"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Search"
+            value="du"
+          >
+          <button type="button" class="clear-btn" id="phone-clear" aria-label="Clear search">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+            </svg>
+          </button>
+        </div>
+        <button type="button" class="cancel-btn" id="phone-cancel">Cancel</button>
+      </div>
+      <div class="sheet-body">
+        <div class="panel-scroll" id="phone-listbox" role="listbox" aria-label="Suggestions"></div>
+        <div class="panel-foot" id="phone-foot" hidden></div>
+      </div>
+    </div>
+
+    <div class="sr-only" role="status" aria-live="polite" id="live-status"></div>
+  </div>
+</div>
+
+<script>
+// Public-domain sample writers and books for live mock testing only.
+const WRITERS = [
+  { id: 'w-dubois', name: 'W. E. B. Du Bois', sort: 'Du Bois, W. E. B.', dates: '1868–1963', books: 14, portrait: 'authors/w-e-b-du-bois.jpg' },
+  { id: 'w-dunbar', name: 'Paul Laurence Dunbar', sort: 'Dunbar, Paul Laurence', dates: '1872–1906', books: 19, portrait: 'authors/paul-laurence-dunbar.jpg' },
+  { id: 'w-dumas', name: 'Alexandre Dumas', sort: 'Dumas, Alexandre', dates: '1802–1870', books: 61, portrait: null },
+  { id: 'w-douglass', name: 'Frederick Douglass', sort: 'Douglass, Frederick', dates: '1818–1895', books: 7, portrait: 'authors/frederick-douglass.jpg' },
+  { id: 'w-larsen', name: 'Nella Larsen', sort: 'Larsen, Nella', dates: '1891–1964', books: 2, portrait: 'authors/nella-larsen.jpg' },
+  { id: 'w-mckay', name: 'Claude McKay', sort: 'McKay, Claude', dates: '1889–1948', books: 4, portrait: 'authors/claude-mckay.jpg' },
+  { id: 'w-hurston', name: 'Zora Neale Hurston', sort: 'Hurston, Zora Neale', dates: '1891–1960', books: 3, portrait: 'authors/zora-neale-hurston.jpg' },
+  { id: 'w-hughes', name: 'Langston Hughes', sort: 'Hughes, Langston', dates: '1901–1967', books: 3, portrait: 'authors/langston-hughes.jpg' },
+  { id: 'w-wheatley', name: 'Phillis Wheatley', sort: 'Wheatley, Phillis', dates: '1753–1784', books: 2, portrait: 'authors/phillis-wheatley.jpg' },
+  { id: 'w-chesnutt', name: 'Charles W. Chesnutt', sort: 'Chesnutt, Charles W.', dates: '1858–1932', books: 6, portrait: 'authors/charles-w-chesnutt.jpg' },
+  { id: 'w-seacole', name: 'Mary Seacole', sort: 'Seacole, Mary', dates: '1805–1881', books: 1, portrait: 'authors/mary-seacole.jpg' },
+  { id: 'w-fauset', name: 'Jessie Redmon Fauset', sort: 'Fauset, Jessie Redmon', dates: '1882–1961', books: 2, portrait: 'authors/jessie-redmon-fauset.jpg' },
+  { id: 'w-pushkin', name: 'Alexander Pushkin', sort: 'Pushkin, Alexander', dates: '1799–1837', books: 18, portrait: null }
+];
+
+const BOOKS = [
+  { id: 'b-souls', title: 'The Souls of Black Folk', author: 'W. E. B. Du Bois', year: '1903', lang: null, cover: 'se-covers/w-e-b-du-bois_the-souls-of-black-folk.jpg', tags: ['essays', 'sociology', 'harlem'], progress: 42, onDevice: true },
+  { id: 'b-monte', title: 'The Count of Monte Cristo', author: 'Alexandre Dumas', year: '1844', lang: null, cover: 'se-covers/alexandre-dumas_the-count-of-monte-cristo_chapman-and-hall.jpg', tags: ['adventure', 'historical'], progress: 0, onDevice: false },
+  { id: 'b-darkwater', title: 'Darkwater: Voices from Within the Veil', author: 'W. E. B. Du Bois', year: '1920', lang: null, cover: 'se-covers/w-e-b-du-bois_darkwater.jpg', tags: ['essays', 'harlem'], progress: 100, onDevice: true },
+  { id: 'b-kreivi', title: 'Monte-Criston kreivi', author: 'Alexandre Dumas', year: '1844', lang: 'Finnish', cover: null, tags: ['adventure'], progress: 0, onDevice: false },
+  { id: 'b-fleece', title: 'The Quest of the Silver Fleece', author: 'W. E. B. Du Bois', year: '1911', lang: null, cover: null, tags: ['novel', 'american south'], progress: 18, onDevice: true },
+  { id: 'b-dunbar', title: 'The Sport of the Gods', author: 'Paul Laurence Dunbar', year: '1902', lang: null, cover: null, tags: ['novel', 'harlem', 'migration'], progress: 0, onDevice: false },
+  { id: 'b-douglass', title: 'Narrative of the Life of Frederick Douglass', author: 'Frederick Douglass', year: '1845', lang: null, cover: 'se-covers/frederick-douglass_narrative-of-the-life-of-frederick-douglass.jpg', tags: ['memoir', 'abolition'], progress: 65, onDevice: true },
+  { id: 'b-quicksand', title: 'Quicksand', author: 'Nella Larsen', year: '1928', lang: null, cover: 'se-covers/nella-larsen_quicksand.jpg', tags: ['novel', 'harlem'], progress: 0, onDevice: true },
+  { id: 'b-home', title: 'Home to Harlem', author: 'Claude McKay', year: '1928', lang: null, cover: 'se-covers/claude-mckay_home-to-harlem.jpg', tags: ['novel', 'harlem'], progress: 27, onDevice: true },
+  { id: 'b-banjo', title: 'Banjo', author: 'Claude McKay', year: '1929', lang: null, cover: 'se-covers/claude-mckay_banjo.jpg', tags: ['novel', 'marseille', 'harlem'], progress: 0, onDevice: false },
+  { id: 'b-laughter', title: 'Not Without Laughter', author: 'Langston Hughes', year: '1930', lang: null, cover: 'se-covers/langston-hughes_not-without-laughter.jpg', tags: ['novel', 'harlem'], progress: 0, onDevice: true },
+  { id: 'b-wheatley', title: 'Poems on Various Subjects, Religious and Moral', author: 'Phillis Wheatley', year: '1773', lang: null, cover: 'se-covers/phillis-wheatley_poems-on-various-subjects-religious-and-moral.jpg', tags: ['poetry'], progress: 100, onDevice: true },
+  { id: 'b-conjure', title: 'The Conjure Woman', author: 'Charles W. Chesnutt', year: '1899', lang: null, cover: 'se-covers/charles-w-chesnutt_the-conjure-woman.jpg', tags: ['stories', 'folklore'], progress: 0, onDevice: false },
+  { id: 'b-seacole', title: 'Wonderful Adventures of Mrs. Seacole in Many Lands', author: 'Mary Seacole', year: '1857', lang: null, cover: 'se-covers/mary-seacole_wonderful-adventures-of-mrs-seacole-in-many-lands.jpg', tags: ['memoir', 'travel'], progress: 0, onDevice: true },
+  { id: 'b-onegin', title: 'Eugene Onegin', author: 'Alexander Pushkin', year: '1833', lang: null, cover: 'se-covers/alexander-pushkin_eugene-onegin_henry-spalding.jpg', tags: ['poetry', 'russia'], progress: 0, onDevice: false }
+];
+
+const state = {
+  query: 'du',
+  mode: 'diaspora', // 'diaspora' | 'private-offline'
+  width: 'desktop', // 'desktop' | 'phone'
+  open: true,
+  activeIndex: -1
+};
+
+const plain = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+const initials = (sort) => {
+  const [last, first] = sort.split(',').map((x) => x.trim());
+  return first ? `${first[0]}${last[0]}` : (last[0] || '');
+};
+const coverInitial = (title) => title.replace(/^(the|a|an)\s+/i, '').trim()[0]?.toUpperCase() || '?';
+
+const ICON_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+const ICON_CLOUD_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 2 20 20"/><path d="M5.782 5.782A7 7 0 0 0 9 19h8.5a4.5 4.5 0 0 0 1.307-.193"/><path d="M21.532 16.5A4.5 4.5 0 0 0 17.5 10h-1.79A7.008 7.008 0 0 0 10 5.07"/></svg>';
+const ICON_ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';
+
+function searchData(raw) {
+  const q = plain(raw.trim());
+  if (q.length < 2) return null;
+  const writers = WRITERS.filter((w) => plain(w.name).includes(q) || plain(w.sort).includes(q));
+  const books = BOOKS.map((b) => {
+    const inTitle = plain(b.title).includes(q);
+    const inAuthor = plain(b.author).includes(q);
+    const inTag = b.tags.some((t) => plain(t).includes(q));
+    if (!inTitle && !inAuthor && !inTag) return null;
+    const score = (inTitle ? 4 : 0) + (inAuthor ? 3 : 0) + (inTag ? 1 : 0);
+    return { book: b, score, tagOnly: !inTitle && !inAuthor && inTag };
+  }).filter(Boolean).sort((a, b) => b.score - a.score);
+  return {
+    writers: writers.slice(0, 3),
+    totalWriters: writers.length,
+    books: books.slice(0, 5),
+    totalBooks: books.length
+  };
+}
+
+function escapeHtml(s) {
+  return s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function renderPanel(listboxEl, footEl, inputEl, prefix) {
+  const q = state.query.trim();
+  const isOffline = state.mode === 'private-offline';
+  const showProgress = state.mode === 'private-offline';
+  const res = searchData(q);
+
+  if (!res) {
+    listboxEl.innerHTML = state.width === 'phone'
+      ? ''
+      : '';
+    footEl.hidden = true;
+    inputEl.setAttribute('aria-expanded', 'false');
+    inputEl.removeAttribute('aria-activedescendant');
+    return 0;
+  }
+
+  let optionCount = 0;
+  const parts = [];
+
+  if (isOffline) {
+    parts.push(`<div class="offline-line">${ICON_CLOUD_OFF}<span><b>Offline.</b> Books on this device open now.</span></div>`);
+  }
+
+  if (res.writers.length === 0 && res.books.length === 0) {
+    parts.push(`
+      <div class="empty-state">
+        <p class="empty-lead">No writers or books match “${escapeHtml(q)}”.</p>
+        <p>Try part of a title, a writer’s name, or a tag.</p>
+      </div>
+    `);
+    listboxEl.innerHTML = parts.join('');
+    footEl.hidden = true;
+    inputEl.setAttribute('aria-expanded', 'true');
+    inputEl.removeAttribute('aria-activedescendant');
+    return 0;
+  }
+
+  if (res.writers.length) {
+    const items = res.writers.map((w) => {
+      const idx = optionCount++;
+      const selected = idx === state.activeIndex;
+      const avatar = w.portrait
+        ? `<img class="portrait" src="${w.portrait}" alt="">`
+        : `<span class="initials" aria-hidden="true">${initials(w.sort)}</span>`;
+      const dates = state.mode === 'diaspora' ? w.dates : (w.portrait ? w.dates : '');
+      return `
+        <li role="presentation">
+          <a id="${prefix}-opt-${idx}" class="opt-link is-writer" role="option" aria-selected="${selected}" href="#writer-${w.id}" onclick="return false">
+            ${avatar}
+            <span class="row-body">
+              <span class="row-main">
+                <span class="row-title">${escapeHtml(w.name)}</span>
+                ${dates ? `<span class="row-sub">${escapeHtml(dates)}</span>` : ''}
+              </span>
+              <span class="row-side">
+                <span class="status-count">${w.books} ${w.books === 1 ? 'book' : 'books'}</span>
+              </span>
+            </span>
+          </a>
+        </li>
+      `;
+    }).join('');
+    parts.push(`
+      <div class="group" role="group" aria-labelledby="${prefix}-grp-writers">
+        <div class="group-label" id="${prefix}-grp-writers">Writers</div>
+        <ul class="opt-list">${items}</ul>
+      </div>
+    `);
+  }
+
+  if (res.books.length) {
+    const items = res.books.map(({ book: b, tagOnly }) => {
+      const idx = optionCount++;
+      const selected = idx === state.activeIndex;
+      const away = isOffline && !b.onDevice;
+      const cover = b.cover
+        ? `<img class="cover-img" src="${b.cover}" alt="">`
+        : `<span class="cover-bind" aria-hidden="true">${coverInitial(b.title)}</span>`;
+      const meta = [b.author, b.year, b.lang].filter(Boolean).join(' · ');
+      const side = [];
+      if (tagOnly) {
+        side.push(`<span class="status-tag">Tag matches</span>`);
+      } else if (showProgress && b.progress > 0 && b.progress < 100) {
+        side.push(`<span class="status-progress">${b.progress}% read</span>`);
+      } else if (showProgress && b.progress === 100) {
+        side.push(`<span class="status-finished">Finished</span>`);
+      }
+      if (isOffline) {
+        side.push(b.onDevice
+          ? `<span class="status-offline here">${ICON_CHECK}On this device</span>`
+          : `<span class="status-offline">${ICON_CLOUD_OFF}Needs a connection</span>`);
+      }
+      return `
+        <li role="presentation">
+          <a id="${prefix}-opt-${idx}" class="opt-link is-book${away ? ' away' : ''}" role="option" aria-selected="${selected}" href="#book-${b.id}" onclick="return false">
+            <span class="cover-slot" aria-hidden="true">${cover}</span>
+            <span class="row-body">
+              <span class="row-main">
+                <span class="row-title">${escapeHtml(b.title)}</span>
+                <span class="row-sub">${escapeHtml(meta)}</span>
+              </span>
+              ${side.length ? `<span class="row-side">${side.join('')}</span>` : ''}
+            </span>
+          </a>
+        </li>
+      `;
+    }).join('');
+    parts.push(`
+      <div class="group" role="group" aria-labelledby="${prefix}-grp-books">
+        <div class="group-label" id="${prefix}-grp-books">Books</div>
+        <ul class="opt-list">${items}</ul>
+      </div>
+    `);
+  }
+
+  listboxEl.innerHTML = parts.join('');
+
+  // Footer link is the final selectable option
+  const footIdx = optionCount++;
+  const footSelected = footIdx === state.activeIndex;
+  const totalLabel = res.totalBooks === 1 ? '1 book result' : `all ${res.totalBooks} results`;
+  footEl.hidden = false;
+  footEl.innerHTML = `
+    <a id="${prefix}-opt-${footIdx}" class="see-all" role="option" aria-selected="${footSelected}" href="#search?q=${encodeURIComponent(q)}" onclick="return false">
+      <span>See ${totalLabel} for “${escapeHtml(q)}”</span>
+      ${ICON_ARROW}
+    </a>
+  `;
+
+  inputEl.setAttribute('aria-expanded', 'true');
+  if (state.activeIndex >= 0 && state.activeIndex < optionCount) {
+    inputEl.setAttribute('aria-activedescendant', `${prefix}-opt-${state.activeIndex}`);
+  } else {
+    inputEl.removeAttribute('aria-activedescendant');
+  }
+  return optionCount;
+}
+
+const desktopInput = document.getElementById('desktop-input');
+const desktopClear = document.getElementById('desktop-clear');
+const desktopPopover = document.getElementById('desktop-popover');
+const desktopListbox = document.getElementById('desktop-listbox');
+const desktopFoot = document.getElementById('desktop-foot');
+
+const phoneSheet = document.getElementById('phone-sheet');
+const phoneInput = document.getElementById('phone-input');
+const phoneClear = document.getElementById('phone-clear');
+const phoneCancel = document.getElementById('phone-cancel');
+const phoneListbox = document.getElementById('phone-listbox');
+const phoneFoot = document.getElementById('phone-foot');
+
+const brandName = document.getElementById('brand-name');
+const publicNav = document.getElementById('public-nav');
+const syncPill = document.getElementById('sync-pill');
+const bgLine = document.getElementById('bg-line');
+const liveStatus = document.getElementById('live-status');
+
+let totalOptions = 0;
+
+function render() {
+  document.body.dataset.width = state.width;
+  const isPrivate = state.mode === 'private-offline';
+  brandName.textContent = isPrivate ? 'Longshelf' : 'Longshelf Diaspora';
+  publicNav.hidden = isPrivate;
+  syncPill.hidden = !isPrivate;
+  bgLine.hidden = isPrivate;
+
+  if (desktopInput.value !== state.query) desktopInput.value = state.query;
+  if (phoneInput.value !== state.query) phoneInput.value = state.query;
+
+  const hasText = state.query.length > 0;
+  desktopClear.hidden = !hasText;
+  phoneClear.hidden = !hasText;
+
+  const hasEnough = state.query.trim().length >= 2;
+  if (state.width === 'desktop') {
+    phoneSheet.hidden = true;
+    desktopPopover.hidden = !(state.open && hasEnough);
+    totalOptions = desktopPopover.hidden ? 0 : renderPanel(desktopListbox, desktopFoot, desktopInput, 'd');
+  } else {
+    desktopPopover.hidden = true;
+    phoneSheet.hidden = !state.open;
+    totalOptions = phoneSheet.hidden ? 0 : renderPanel(phoneListbox, phoneFoot, phoneInput, 'p');
+  }
+
+  const res = searchData(state.query);
+  if (!res) {
+    liveStatus.textContent = '';
+  } else if (res.writers.length === 0 && res.books.length === 0) {
+    liveStatus.textContent = `No writers or books match ${state.query.trim()}.`;
+  } else {
+    liveStatus.textContent = `${res.writers.length} writers and ${res.books.length} books suggested.`;
+  }
+}
+
+function handleInput(val) {
+  state.query = val;
+  state.open = true;
+  state.activeIndex = -1;
+  render();
+}
+
+function handleKeydown(e) {
+  if (e.key === 'ArrowDown') {
+    if (!totalOptions) return;
+    e.preventDefault();
+    state.activeIndex = (state.activeIndex + 1) % totalOptions;
+    render();
+  } else if (e.key === 'ArrowUp') {
+    if (!totalOptions) return;
+    e.preventDefault();
+    state.activeIndex = state.activeIndex <= 0 ? totalOptions - 1 : state.activeIndex - 1;
+    render();
+  } else if (e.key === 'Escape') {
+    e.preventDefault();
+    if (state.open) {
+      state.open = false;
+      state.activeIndex = -1;
+    } else {
+      state.query = '';
+    }
+    render();
+  }
+}
+
+desktopInput.addEventListener('input', (e) => handleInput(e.target.value));
+desktopInput.addEventListener('focus', () => {
+  state.open = true;
+  render();
+  if (state.width === 'phone') phoneInput.focus();
+});
+desktopInput.addEventListener('keydown', handleKeydown);
+
+phoneInput.addEventListener('input', (e) => handleInput(e.target.value));
+phoneInput.addEventListener('keydown', handleKeydown);
+
+desktopClear.addEventListener('click', () => { state.query = ''; state.activeIndex = -1; render(); desktopInput.focus(); });
+phoneClear.addEventListener('click', () => { state.query = ''; state.activeIndex = -1; render(); phoneInput.focus(); });
+phoneCancel.addEventListener('click', () => { state.open = false; state.activeIndex = -1; render(); });
+
+// Review chrome controls
+document.querySelectorAll('input[name="theme"]').forEach((el) => {
+  el.addEventListener('change', () => { document.documentElement.dataset.theme = el.value; });
+});
+document.querySelectorAll('input[name="width"]').forEach((el) => {
+  el.addEventListener('change', () => {
+    state.width = el.value;
+    state.open = true;
+    render();
+  });
+});
+document.querySelectorAll('input[name="mode"]').forEach((el) => {
+  el.addEventListener('change', () => {
+    state.mode = el.value;
+    render();
+  });
+});
+
+const presetButtons = document.querySelectorAll('[data-preset]');
+presetButtons.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    presetButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    const p = btn.dataset.preset;
+    state.open = true;
+    if (p === 'du') { state.query = 'du'; state.activeIndex = -1; }
+    else if (p === 'du-kbd') { state.query = 'du'; state.activeIndex = 3; }
+    else if (p === 'harlem') { state.query = 'harlem'; state.activeIndex = -1; }
+    else if (p === 'empty') { state.query = 'xyz'; state.activeIndex = -1; }
+    else if (p === 'quiet') { state.query = 'd'; state.activeIndex = -1; }
+    render();
+  });
+});
+
+// URL hash helpers for screenshot inspection (#dark, #phone, #private, #kbd, #empty)
+function applyHash() {
+  const h = new Set(location.hash.replace(/^#/, '').split(',').filter(Boolean));
+  if (h.has('dark')) {
+    document.documentElement.dataset.theme = 'dark';
+    document.querySelector('input[name="theme"][value="dark"]').checked = true;
+  }
+  if (h.has('phone')) {
+    state.width = 'phone';
+    document.querySelector('input[name="width"][value="phone"]').checked = true;
+  }
+  if (h.has('private')) {
+    state.mode = 'private-offline';
+    document.querySelector('input[name="mode"][value="private-offline"]').checked = true;
+  }
+  if (h.has('kbd')) state.activeIndex = 3;
+  if (h.has('empty')) state.query = 'xyz';
+  if (h.has('quiet')) state.query = 'd';
+}
+applyHash();
+render();
+</script>
+</body>
+</html>

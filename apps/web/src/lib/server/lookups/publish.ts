@@ -8,6 +8,7 @@
  * read in a fixed order, so the same data always gives the same bytes and the same hash.
  */
 import type { AuthorDetails, DetailsDocument } from '@longshelf/shared/details';
+import type { StoredWriter } from './showcase-run.ts';
 
 export const detailsKey = (sha: string) => `details/${sha}`;
 export const portraitKey = (sha: string) => `portrait/${sha}`;
@@ -17,7 +18,99 @@ async function sha256Hex(text: string) {
 	return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-export async function buildDocument(db: D1Database, now: number): Promise<DetailsDocument> {
+/** Related writers shown per page (amendment 2, FR-030): in the library, then beyond it. */
+export const RELATED_HERE = 6;
+export const RELATED_BEYOND = 6;
+/**
+ * What the owner has checked for one writer's page (amendment 3, FR-037), from
+ * `docs/showcase/writer-review.csv`. Matched by exact name, ignoring case. It removes or
+ * reorders what the lookups found, and never adds (FR-027).
+ */
+export interface WriterReview {
+	/** Related writers, places and works to leave out. */
+	related?: string[];
+	places?: string[];
+	works?: string[];
+	/** Leave Wikidata's description out of the life line, keeping the dates. */
+	description?: boolean;
+	/** Related writers to show first, in this order. */
+	pin?: string[];
+}
+
+/** The public library's own build settings, passed to `publish`. */
+export interface ShowcaseBuild {
+	/** Reviews by Calibre author name. */
+	reviews?: Record<string, WriterReview>;
+}
+
+const same = (list: string[] | undefined) => {
+	const set = new Set(list?.map((s) => s.toLowerCase()));
+	return (s: string) => set.has(s.toLowerCase());
+};
+
+const TIE_ORDER = ['coauthor', 'teacher', 'student', 'influencedBy', 'influenced'];
+
+/**
+ * The public library's stored writer, made into what the page shows (amendment 3, FR-034; owner:
+ * "age isn't the important factor, it is not a list of contemporaries"). Related writers are
+ * direct ties first (wrote a work together, teacher or student, influence either way), in the
+ * library or beyond it; a shared movement only fills the library places left, writers with the
+ * most books here first. Pinned writers lead; hidden ones go, and so do hidden works.
+ */
+export function showcaseEntry(
+	stored: StoredWriter,
+	library: Map<string, { authorId: string; books: number }>,
+	review: WriterReview = {}
+): AuthorDetails {
+	const { relatedFound = [], bibliography, places, lifeDates, ...rest } = stored;
+	const hiddenRelated = same(review.related);
+	const hiddenPlace = same(review.places);
+	const hiddenWork = same(review.works);
+	const pins = (review.pin ?? []).map((p) => p.toLowerCase());
+	const pinRank = (name: string) => {
+		const i = pins.indexOf(name.toLowerCase());
+		return i < 0 ? pins.length : i;
+	};
+	const shown = relatedFound
+		.filter((r) => !hiddenRelated(r.name))
+		.map((r) => ({ r, lib: library.get(r.item) }))
+		.filter(({ r, lib }) => lib || (r.how !== 'movement' && r.article));
+	const rank = ({ r, lib }: (typeof shown)[number]) =>
+		r.how === 'movement'
+			? [pinRank(r.name), 1, -(lib?.books ?? 0)]
+			: [pinRank(r.name), 0, TIE_ORDER.indexOf(r.how)];
+	shown.sort((a, b) => {
+		const [x, y] = [rank(a), rank(b)];
+		return x[0] - y[0] || x[1] - y[1] || x[2] - y[2] || a.r.name.localeCompare(b.r.name);
+	});
+	const here: NonNullable<AuthorDetails['related']> = [];
+	const beyond: NonNullable<AuthorDetails['related']> = [];
+	for (const { r, lib } of shown) {
+		if (lib) here.push({ name: r.name, authorId: lib.authorId, note: r.note });
+		else
+			beyond.push({
+				name: r.name,
+				href: `https://en.wikipedia.org/wiki/${encodeURIComponent(r.article!)}`,
+				note: r.note
+			});
+	}
+	const related = [...here.slice(0, RELATED_HERE), ...beyond.slice(0, RELATED_BEYOND)];
+	const shownPlaces = places?.filter((p) => !hiddenPlace(p.place));
+	const life = review.description ? lifeDates?.split(' · ')[0] : lifeDates;
+	return {
+		...rest,
+		...(life ? { lifeDates: life } : {}),
+		...(shownPlaces?.length ? { places: shownPlaces } : {}),
+		...(related.length ? { related } : {}),
+		bibliography: bibliography.filter((w) => !hiddenWork(w.title))
+	};
+}
+
+export async function buildDocument(
+	db: D1Database,
+	now: number,
+	opts: { showcase?: ShowcaseBuild } = {}
+): Promise<DetailsDocument> {
 	const authors = await db
 		.prepare(
 			`SELECT author_id, details, photo_sha256 FROM author_detail
@@ -38,8 +131,36 @@ export async function buildDocument(db: D1Database, now: number): Promise<Detail
 		authors: {},
 		works: {}
 	};
+	const library = new Map<string, { authorId: string; books: number }>();
+	const names = new Map<string, string>();
+	if (opts.showcase) {
+		const people = await db
+			.prepare(
+				`SELECT json_extract(x.value, '$.id') AS author_id, MIN(json_extract(x.value, '$.name')) AS name,
+					COUNT(*) AS books
+				FROM book, json_each(book.metadata, '$.authors') x GROUP BY author_id`
+			)
+			.all<{ author_id: string; name: string; books: number }>();
+		const books = new Map(people.results.map((p) => [p.author_id, p.books]));
+		for (const p of people.results) names.set(p.author_id, p.name);
+		const items = await db
+			.prepare(
+				`SELECT author_id, wikidata FROM author_detail
+				WHERE state = 'matched' AND wikidata IS NOT NULL ORDER BY author_id`
+			)
+			.all<{ author_id: string; wikidata: string }>();
+		for (const r of items.results)
+			library.set(r.wikidata, { authorId: r.author_id, books: books.get(r.author_id) ?? 0 });
+	}
 	for (const r of authors.results) {
-		const details = JSON.parse(r.details) as AuthorDetails;
+		const parsed = JSON.parse(r.details) as AuthorDetails | StoredWriter;
+		const details = opts.showcase
+			? showcaseEntry(
+					parsed as StoredWriter,
+					library,
+					opts.showcase.reviews?.[names.get(r.author_id) ?? '']
+				)
+			: (parsed as AuthorDetails);
 		const { portrait, ...rest } = details;
 		doc.authors[r.author_id] =
 			portrait && r.photo_sha256
@@ -64,8 +185,13 @@ async function listKeys(bucket: R2Bucket, prefix: string) {
 	return keys;
 }
 
-export async function publish(db: D1Database, bucket: R2Bucket, now: number) {
-	const json = JSON.stringify(await buildDocument(db, now));
+export async function publish(
+	db: D1Database,
+	bucket: R2Bucket,
+	now: number,
+	opts: { showcase?: ShowcaseBuild } = {}
+) {
+	const json = JSON.stringify(await buildDocument(db, now, opts));
 	const sha = await sha256Hex(json);
 	const state = await db
 		.prepare('SELECT details_sha256, previous_sha256 FROM lookup_state WHERE id = 1')

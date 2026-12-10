@@ -109,6 +109,10 @@ ol,ul{list-style:none}
 .bib .y{font-size:.875rem;color:var(--muted);font-variant-numeric:tabular-nums}
 .bib .t{font:400 1.0625rem/1.3 Literata,serif;color:var(--muted)}
 .bib .s{font-size:.8125rem;color:var(--muted);text-align:right}
+.bib a.t{font-weight:600;color:var(--ink);text-decoration:none}.bib a.t:hover{text-decoration:underline;text-underline-offset:.2em}
+.bib .s.on{color:var(--accent);font-weight:600}.bib .s.done{color:var(--ink)}
+.bib a.t.out{font-weight:400;color:var(--muted);text-decoration:underline;text-decoration-color:var(--border);text-underline-offset:.2em}.bib a.t.out:hover{color:var(--ink);text-decoration-color:currentColor}
+.bib a.t.out .i{width:.8em;height:.8em;vertical-align:-.05em;margin-left:.15em}
 .rel{display:grid;grid-template-columns:repeat(auto-fill,minmax(13rem,1fr));gap:.25rem 2rem}
 .rel li{border-bottom:1px solid var(--border)}
 .rel a{display:grid;grid-template-columns:3rem 1fr;gap:.9rem;align-items:center;padding:.6rem 0;text-decoration:none}
@@ -258,7 +262,7 @@ ol,ul{list-style:none}
 
 <!-- 2. A writer's page -->
 <section class="part" aria-labelledby="pw" id="writer"><h2 id="pw">2. A writer’s page</h2>
-<p class="why">Where a name becomes a person (amendment 2). <b>Portrait, dates and a longer bio first</b>: Wikipedia’s whole introduction, not one paragraph, with the article and its licence named under it. Then <b>her books here</b>, the places that shaped her, the works <b>not here yet and why</b>, related writers in the library and beyond it, and where to read more. Every part is left out, not shown empty, when nothing was found.</p>
+<p class="why">Where a name becomes a person (amendment 2). <b>Portrait, dates and a longer bio first</b>: Wikipedia’s whole introduction, not one paragraph, with the article and its licence named under it. Then <b>her books here</b>, the places that shaped her, her notable works, <b>the ones not here linking to their Wikipedia article</b> (amendment 4; a work with no article is a plain row, as Seraph shows here), related writers in the library and beyond it, and where to read more. Every part is left out, not shown empty, when nothing was found.</p>
 <div class="frame">
 <header class="hd"><a class="wm" href="#" aria-label="Longshelf Diaspora, library"><svg aria-hidden="true"><use href="#logo"/></svg><span class="wt">Longshelf Diaspora</span></a><nav class="nav" aria-label="Main"><a href="#" aria-current="page">Library</a><a href="#about">About</a></nav><span class="srch"><svg class="i"><use href="#srch"/></svg>Search the library</span></header>
 <p class="crumb"><a href="#">Library</a> / <a href="#">Writers</a></p>
@@ -288,14 +292,17 @@ ol,ul{list-style:none}
 <p class="why" style="margin:1rem 0 0">Three more (Cudjo’s Own Story, De Turkey and de Law, Poker!) follow in the real grid.</p>
 
 <div class="au-cols">
- <section aria-labelledby="nh"><h4 class="sec-h" id="nh">Not here yet</h4>
+ <section aria-labelledby="nh"><h4 class="sec-h" id="nh">Notable works</h4>
   <ol class="bib">
-   <li><span class="y">1934</span><span class="t">Jonah’s Gourd Vine</span><span class="s">Free in the US by 2030</span></li>
-   <li><span class="y">1935</span><span class="t">Mules and Men</span><span class="s">Free in the US by 2031</span></li>
-   <li><span class="y">1938</span><span class="t">Tell My Horse</span><span class="s">Free in the US by 2034</span></li>
-   <li><span class="y">1939</span><span class="t">Moses, Man of the Mountain</span><span class="s">Free in the US by 2035</span></li>
-   <li><span class="y">1942</span><span class="t">Dust Tracks on a Road</span><span class="s">Free in the US by 2038</span></li>
-   <li><span class="y">1948</span><span class="t">Seraph on the Suwanee</span><span class="s">Free in the US by 2044</span></li>
+   <li><span class="y">1928</span><a class="t" href="#">How It Feels to Be Colored Me</a><span class="s">Here</span></li>
+   <li><span class="y">1930</span><a class="t" href="#">The Mule-Bone</a><span class="s">Here</span></li>
+   <li><span class="y">1934</span><a class="t out" href="#" aria-label="Jonah’s Gourd Vine, on Wikipedia, leaves this site">Jonah’s Gourd Vine <svg class="i" aria-hidden="true"><use href="#out"/></svg></a><span class="s">Not here yet</span></li>
+   <li><span class="y">1935</span><a class="t out" href="#" aria-label="Mules and Men, on Wikipedia, leaves this site">Mules and Men <svg class="i" aria-hidden="true"><use href="#out"/></svg></a><span class="s">Not here yet</span></li>
+   <li><span class="y">1937</span><a class="t" href="#">Their Eyes Were Watching God</a><span class="s">Here</span></li>
+   <li><span class="y">1938</span><a class="t out" href="#" aria-label="Tell My Horse, on Wikipedia, leaves this site">Tell My Horse <svg class="i" aria-hidden="true"><use href="#out"/></svg></a><span class="s">Not here yet</span></li>
+   <li><span class="y">1939</span><a class="t out" href="#" aria-label="Moses, Man of the Mountain, on Wikipedia, leaves this site">Moses, Man of the Mountain <svg class="i" aria-hidden="true"><use href="#out"/></svg></a><span class="s">Not here yet</span></li>
+   <li><span class="y">1942</span><a class="t out" href="#" aria-label="Dust Tracks on a Road, on Wikipedia, leaves this site">Dust Tracks on a Road <svg class="i" aria-hidden="true"><use href="#out"/></svg></a><span class="s">Not here yet</span></li>
+   <li><span class="y">1948</span><span class="t">Seraph on the Suwanee</span><span class="s">Not here yet</span></li>
   </ol>
  </section>
  <section aria-labelledby="lp"><h4 class="sec-h" id="lp">Life and places</h4>
@@ -324,9 +331,54 @@ ol,ul{list-style:none}
 </ul>
 
 <h4 class="sec-h">Read more</h4>
-<div class="ext"><a href="#">Wikipedia <svg class="i" aria-hidden="true"><use href="#out"/></svg></a><a href="#">Library of Congress <svg class="i" aria-hidden="true"><use href="#out"/></svg></a><a href="#">Wikidata <svg class="i" aria-hidden="true"><use href="#out"/></svg></a><a href="#">Project Gutenberg <svg class="i" aria-hidden="true"><use href="#out"/></svg></a></div>
+<div class="ext"><a href="#">Wikipedia <svg class="i" aria-hidden="true"><use href="#out"/></svg></a><a href="#">Project Gutenberg <svg class="i" aria-hidden="true"><use href="#out"/></svg></a><a href="#">Open Library <svg class="i" aria-hidden="true"><use href="#out"/></svg></a><a href="#">Library of Congress <svg class="i" aria-hidden="true"><use href="#out"/></svg></a><a href="#">SNAC <svg class="i" aria-hidden="true"><use href="#out"/></svg></a><a href="#">VIAF <svg class="i" aria-hidden="true"><use href="#out"/></svg></a></div>
 </div>
-<p class="why" style="margin-top:1rem">The bio here is <b>written for the mock</b> in the shape of a Wikipedia introduction; the real page shows the article’s own words. Dates, places, works and related writers are illustrative, from Wikidata’s kind of data. <b>Writers beyond the library carry no portrait</b>, only the leaving-the-site mark, and nothing links to buy a book. “By 2030” is the latest date; a book whose copyright wasn’t renewed can be free sooner.</p>
+<p class="why" style="margin-top:1rem">The bio here is <b>written for the mock</b> in the shape of a Wikipedia introduction; the real page shows the article’s own words. Dates, places, works and related writers are illustrative, from Wikidata’s kind of data. <b>Writers beyond the library carry no portrait</b>, only the leaving-the-site mark, and nothing links to buy a book. Read more is Wikipedia, Project Gutenberg, Open Library’s author page, Library of Congress, SNAC and VIAF, where Wikidata holds them (FR-043); no Goodreads.</p>
+</section>
+
+<!-- 2b. The same page with less found (amendment 4) -->
+<section class="part" aria-labelledby="pw2" id="writer-sparse"><h2 id="pw2">2b. The same page, with less found</h2>
+<p class="why">Amendment 4: <b>both libraries use this one page</b>, with the same words. Here it's filled with what your own library's lookups find (spec 007): a short bio, dates and a description, no places, no related writers, and works with no reason. <b>Each part that has nothing is left out.</b> Your reading status stays on the covers, and the life line adds how many you've finished. <b>Notable works stays, as DR-0005 set it</b>: every work by year, the ones here linked with their status, the rest muted as “Not here yet”, with the title linking to the work's Wikipedia article (amendment 4, FR-042). The public page uses the same list, so its works here show “Here”.</p>
+<div class="frame">
+<header class="hd"><a class="wm" href="#" aria-label="Longshelf, library"><svg aria-hidden="true"><use href="#logo"/></svg><span class="wt">Longshelf</span></a><nav class="nav" aria-label="Main"><a href="#" aria-current="page">Library</a></nav><span class="srch"><svg class="i"><use href="#srch"/></svg>Search the library</span></header>
+<p class="crumb"><a href="#">Library</a> / <a href="#">Writers</a></p>
+<div class="au-top">
+ <figure><img src="authors/jane-austen.jpg" alt="Jane Austen"><figcaption>Cassandra Austen · <a href="#">Public domain</a></figcaption></figure>
+ <div>
+  <h3 class="au-name">Jane Austen</h3>
+  <p class="au-life"><b>1775–1817</b> · English novelist · <span class="num">4</span> books here · <span class="num">2</span> finished</p>
+  <div class="bio">
+   <p>Jane Austen was an English novelist known for six novels that look closely at the lives of the English landed gentry at the end of the 18th century, and at how much a woman’s security rested on marriage.</p>
+  </div>
+  <p class="cite">Biography from Wikipedia, CC BY-SA 4.0 · <a href="#">Read more</a></p>
+ </div>
+</div>
+
+<h4 class="sec-h">Books here<span class="n">4</span></h4>
+<ol class="grid">
+ <li class="tile"><a class="cvl" href="#"><img class="cv" src="se-covers/jane-austen_persuasion.jpg" alt=""></a><a class="tt" href="#">Persuasion</a><span class="au">Reading · 40%</span></li>
+ <li class="tile"><a class="cvl" href="#"><img class="cv" src="se-covers/jane-austen_pride-and-prejudice.jpg" alt=""></a><a class="tt" href="#">Pride and Prejudice</a><span class="au">Finished</span></li>
+ <li class="tile"><a class="cvl" href="#"><img class="cv" src="se-covers/jane-austen_emma.jpg" alt=""></a><a class="tt" href="#">Emma</a><span class="au">Finished</span></li>
+ <li class="tile"><a class="cvl" href="#"><img class="cv" src="se-covers/jane-austen_sense-and-sensibility.jpg" alt=""></a><a class="tt" href="#">Sense and Sensibility</a><span class="au">Not started</span></li>
+</ol>
+
+<div class="au-cols">
+ <section aria-labelledby="nh2"><h4 class="sec-h" id="nh2">Notable works</h4>
+  <ol class="bib">
+   <li><span class="y">1811</span><a class="t" href="#">Sense and Sensibility</a><span class="s">Here</span></li>
+   <li><span class="y">1813</span><a class="t" href="#">Pride and Prejudice</a><span class="s done">Finished</span></li>
+   <li><span class="y">1814</span><a class="t out" href="#" aria-label="Mansfield Park, on Wikipedia, leaves this site">Mansfield Park <svg class="i" aria-hidden="true"><use href="#out"/></svg></a><span class="s">Not here yet</span></li>
+   <li><span class="y">1815</span><a class="t" href="#">Emma</a><span class="s done">Finished</span></li>
+   <li><span class="y">1817</span><a class="t out" href="#" aria-label="Northanger Abbey, on Wikipedia, leaves this site">Northanger Abbey <svg class="i" aria-hidden="true"><use href="#out"/></svg></a><span class="s">Not here yet</span></li>
+   <li><span class="y">1817</span><a class="t" href="#">Persuasion</a><span class="s on">Reading</span></li>
+  </ol>
+ </section>
+</div>
+
+<h4 class="sec-h">Read more</h4>
+<div class="ext"><a href="#">Wikipedia <svg class="i" aria-hidden="true"><use href="#out"/></svg></a><a href="#">Project Gutenberg <svg class="i" aria-hidden="true"><use href="#out"/></svg></a><a href="#">Open Library <svg class="i" aria-hidden="true"><use href="#out"/></svg></a><a href="#">VIAF <svg class="i" aria-hidden="true"><use href="#out"/></svg></a></div>
+</div>
+<p class="why" style="margin-top:1rem">Nothing here is new markup: it's part 2 with fewer fields. <b>Read more only shows if your library's lookups saved links</b>; if they didn't, the page ends at Notable works. The bio is written for the mock.</p>
 </section>
 
 <!-- 3. Book page -->

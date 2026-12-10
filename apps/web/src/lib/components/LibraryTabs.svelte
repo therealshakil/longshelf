@@ -1,20 +1,21 @@
 <!--
-	The Library's tabs, in a fixed order (FR-003). The chosen tab lives in the URL (?tab=), so Back
-	and reload keep your place. Keyboard follows the ARIA tabs pattern: arrows move, Home and End
-	jump. Downloaded (spec 006) is last and icon only, set apart on the right after a hairline, and
-	stays in view on a phone while the other tabs scroll.
+	The Library's tabs (spec 011 FR-004). The page passes the tabs it has, in its order: a tab with
+	nothing in it isn't passed. The chosen tab lives in the URL (?tab=), so Back and reload keep
+	your place; the first tab needs no query. Keyboard follows the ARIA tabs pattern: arrows move,
+	Home and End jump. Downloaded is last and icon only, set apart on the right after a hairline,
+	and stays in view on a phone while the other tabs scroll.
 -->
 <script lang="ts" module>
-	export const TABS = [
-		{ id: 'recent', label: 'Recently added' },
-		{ id: 'authors', label: 'Authors' },
-		{ id: 'genres', label: 'Genres' },
+	export const ALL_TABS = [
+		{ id: 'books', label: 'Books' },
+		{ id: 'authors', label: 'Writers' },
 		{ id: 'collections', label: 'Collections' },
+		{ id: 'genres', label: 'Genres' },
 		{ id: 'news', label: 'News & magazines' },
-		{ id: 'all', label: 'All Books' },
 		{ id: 'downloaded', label: 'Downloaded', icon: true }
 	] as const;
-	export type TabId = (typeof TABS)[number]['id'];
+	export type TabId = (typeof ALL_TABS)[number]['id'];
+	export type Tab = (typeof ALL_TABS)[number];
 </script>
 
 <script lang="ts">
@@ -23,10 +24,16 @@
 	import CircleArrowDown from '@lucide/svelte/icons/circle-arrow-down';
 
 	let {
+		tabs,
 		current,
 		onSelect,
 		panel
-	}: { current: TabId; onSelect: (id: TabId) => void; panel: Snippet<[TabId]> } = $props();
+	}: {
+		tabs: readonly Tab[];
+		current: TabId;
+		onSelect: (id: TabId) => void;
+		panel: Snippet<[TabId]>;
+	} = $props();
 
 	let links: HTMLAnchorElement[] = $state([]);
 
@@ -39,7 +46,7 @@
 	}
 
 	function key(e: KeyboardEvent, i: number) {
-		const n = TABS.length;
+		const n = tabs.length;
 		const to =
 			e.key === 'ArrowRight'
 				? (i + 1) % n
@@ -52,17 +59,17 @@
 							: -1;
 		if (to < 0) return;
 		e.preventDefault();
-		onSelect(TABS[to].id);
+		onSelect(tabs[to].id);
 		links[to]?.focus();
 	}
 </script>
 
-<div class="tabs" role="tablist" aria-label="Browse the library">
-	{#each TABS as tab, i (tab.id)}
+<div class="tabs" id="library-tabs" role="tablist" aria-label="Browse the library">
+	{#each tabs as tab, i (tab.id)}
 		<!-- A real link, so a tap works before the page is interactive. -->
 		<a
 			bind:this={links[i]}
-			href="{resolve('/library')}{tab.id === 'recent' ? '' : `?tab=${tab.id}`}"
+			href="{resolve('/')}{i === 0 ? '' : `?tab=${tab.id}`}"
 			role="tab"
 			id="tab-{tab.id}"
 			aria-selected={current === tab.id}
@@ -91,6 +98,7 @@
 		border-bottom: 1px solid var(--r-border);
 		margin-bottom: 1.25rem;
 		overflow-x: auto;
+		scroll-margin-top: 0.5rem;
 		scrollbar-width: none;
 	}
 	a {

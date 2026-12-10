@@ -36,7 +36,7 @@ test('download, the Downloaded tab, and offline marking', async ({ page, context
 	await expect(kept).toBeVisible({ timeout: 15_000 });
 
 	// US1: the Downloaded tab is last, icon only, and lists it with its size.
-	await page.goto('/library?tab=downloaded');
+	await page.goto('/?tab=downloaded');
 	const tabs = page.getByRole('tab');
 	await expect(tabs.last()).toHaveAccessibleName('Downloaded');
 	await expect(tabs.last()).toHaveAttribute('aria-selected', 'true');
@@ -48,16 +48,13 @@ test('download, the Downloaded tab, and offline marking', async ({ page, context
 	await expect(page.getByRole('link', { name: 'Manage storage' })).toBeVisible();
 
 	// US2: offline, the same books in the same order; the others say why they can't open.
-	// Like reopening the installed app: it starts at Home and moves inside the app (spec 004 R8).
-	await page.goto('/library?tab=all');
+	// Like reopening the installed app: it starts at the Library and moves inside the app (spec 004 R8).
+	await page.goto('/?tab=books');
 	const online = await titles(page);
 	await context.setOffline(true);
 	await page.goto('/');
-	await page
-		.getByRole('navigation', { name: 'Main' })
-		.getByRole('link', { name: 'Library' })
-		.click();
-	await page.getByRole('tab', { name: 'All Books' }).click();
+	await page.getByRole('link', { name: 'Longshelf, library' }).click();
+	await page.getByRole('tab', { name: 'Books' }).click();
 	await expect(page.getByRole('status').filter({ hasText: 'Offline.' })).toBeVisible();
 	await expect(page.getByRole('link', { name: 'See downloaded books' })).toBeVisible();
 	expect(await titles(page)).toEqual(online);
@@ -67,8 +64,8 @@ test('download, the Downloaded tab, and offline marking', async ({ page, context
 	).toBeVisible();
 
 	// Search runs on the device: the rest need a connection, and still open their page.
-	await page.getByRole('searchbox').first().fill('the');
-	await page.getByRole('searchbox').first().press('Enter');
+	await page.getByRole('combobox', { name: 'Search' }).first().fill('the');
+	await page.getByRole('combobox', { name: 'Search' }).first().press('Enter');
 	const results = page.getByRole('list', { name: 'Search results' });
 	await expect(results.getByText('Needs a connection').first()).toBeVisible();
 	await results.getByRole('link').filter({ hasText: 'Needs a connection' }).first().click();
@@ -83,7 +80,7 @@ test('download, the Downloaded tab, and offline marking', async ({ page, context
 
 test('a cover that can’t load shows its title and author, without moving', async ({ page }) => {
 	await page.route('**/sample/covers/mary-shelley_frankenstein.jpg', (r) => r.abort());
-	await page.goto('/library?tab=all');
+	await page.goto('/?tab=books');
 	const tile = page.locator('.tile').filter({ hasText: 'Frankenstein' }).first();
 	const binding = tile.locator('.bind');
 	await expect(binding).toBeVisible();

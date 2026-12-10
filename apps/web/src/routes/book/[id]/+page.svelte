@@ -8,6 +8,7 @@
 	import BookHeader from '#lib/components/BookHeader.svelte';
 	import GenreChips from '#lib/components/GenreChips.svelte';
 	import ReadNextShelf from '#lib/components/ReadNextShelf.svelte';
+	import Voices from '#lib/components/Voices.svelte';
 	import { fileSize } from '#lib/library/format.ts';
 	import { downloads, entryFor } from '#lib/offline/downloads.ts';
 	import type { PageProps } from './$types';
@@ -26,7 +27,18 @@
 	const fileBytes = $derived(data.file?.size ?? keptSize);
 	const item = $derived(data.book);
 	const author = $derived(item.book.authors[0]);
-	const paras = $derived((item.book.description ?? '').split(/\n\s*\n/).filter(Boolean));
+	const voices = $derived(item.book.voices ?? []);
+	const allParas = $derived((item.book.description ?? '').split(/\n\s*\n/).filter(Boolean));
+	/** A short closing credit ("Adapted from Wikipedia, CC BY-SA 4.0.") is set as the fine print. */
+	const credit = $derived.by(() => {
+		const last = allParas.at(-1)?.trim() ?? '';
+		return allParas.length > 1 &&
+			last.length < 120 &&
+			/^(adapted from|from|courtesy of)\s/i.test(last)
+			? last
+			: null;
+	});
+	const paras = $derived(credit ? allParas.slice(0, -1) : allParas);
 </script>
 
 <svelte:head>
@@ -35,7 +47,7 @@
 
 <main class="page">
 	<nav class="crumbs" aria-label="Breadcrumb">
-		<a href={resolve('/library')}>Library</a>
+		<a href={resolve('/')}>Library</a>
 		{#if author}<span aria-hidden="true">/</span><a
 				href={resolve('/library/authors/[id]', { id: author.id })}>{author.name}</a
 			>{/if}
@@ -44,17 +56,30 @@
 	<BookHeader {item} file={data.file} />
 
 	<div class="cols">
-		<section aria-labelledby="about-h">
-			<h2 id="about-h" class="section-h">About this book</h2>
-			{#if paras.length}
-				<div class="desc">
-					{#each paras as p, i (i)}<p>{p}</p>{/each}
-				</div>
-				<p class="src">Description from Calibre</p>
-			{:else}
-				<p class="text-text-muted">There’s no description for this book in Calibre.</p>
+		<div>
+			<!-- With no description, In its time takes About's place (spec 008 FR-044). -->
+			{#if paras.length || !voices.length}
+				<section aria-labelledby="about-h">
+					<h2 id="about-h" class="section-h">About this book</h2>
+					{#if paras.length}
+						<div class="desc">
+							{#each paras as p, i (i)}<p>{p}</p>{/each}
+						</div>
+						{#if credit}<p class="src">{credit}</p>{/if}
+					{:else}
+						<p class="text-text-muted">There’s no description for this book in Calibre.</p>
+					{/if}
+				</section>
 			{/if}
-		</section>
+			{#if voices.length}
+				<section aria-labelledby="time-h">
+					<h2 id="time-h" class="section-h">In its time</h2>
+					{#key item.book.id}
+						<Voices {voices} firstYear={item.book.firstYear} writers={data.writers} />
+					{/key}
+				</section>
+			{/if}
+		</div>
 		<aside>
 			{#if data.genres.length}
 				<h2 class="section-h">Genres</h2>

@@ -23,7 +23,7 @@
 	<ErrorState
 		{what}
 		lost="Your books and reading places are safe."
-		next={{ label: 'Go to your library', href: resolve('/library') }}
+		next={{ label: 'Go to your library', href: resolve('/') }}
 	/>
 </main>
 
