@@ -120,8 +120,14 @@ components:
     textColor: '{colors.on-accent}'
     typography: '{typography.label}'
     rounded: '{rounded.pill}'
-    padding: '0.35rem 0.9rem'
+    padding: '0 0.5rem'
     height: '2.25rem'
+  choice-tile-selected:
+    backgroundColor: '{colors.accent-surface}'
+    textColor: '{colors.accent}'
+    typography: '{typography.meta}'
+    rounded: '{rounded.md}'
+    padding: '0.55rem 0.25rem 0.5rem'
   cover-binding:
     backgroundColor: '{colors.leather}'
     textColor: '{colors.on-leather}'
@@ -154,6 +160,8 @@ Rules:
 - The Reading Leads Rule. On the Library, the books you're reading come first, as compact rows, then the tabs (DR-0016, spec 011).
 - The Same Place Rule. Navigation, tabs and reader tools keep their order and position on every device and visit.
 - The Only Books Lift Rule. Do not use shadows on content sections or rows.
+- The Reader's Own Fonts Rule. Book text can be set in six reading fonts the reader chooses (Literata, Source Serif 4, EB Garamond, Gentium Book Plus, Atkinson Hyperlegible Next, OpenDyslexic); headings and the interface keep Literata and Atkinson (spec 010).
+- The Page Stays In View Rule. On a phone, the Text sheet rises from the bottom and never dims the page, so each change shows as it's made (spec 010).
 - The Cover Steps Back Rule. Offline, a cover that cannot open fades and turns grey; its words stay readable at 4.5:1 and a line says why.
   Elevation:
 - Cover: --r-shadow-cover

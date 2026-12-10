@@ -105,8 +105,8 @@ returns every setting to its default.
 
 - [X] T022 [P] Accessibility in `tests/e2e/a11y.spec.ts` (or the reader spec's axe block): zero axe violations in the open sheet, first view and More, in Paper, dark and Night, at 360 and 1280px (SC-006, FR-023); Night with Bold keeps text contrast in the calm band (spec edge case).
 - [X] T023 [P] Spec 002 pointers: confirm spec 002 FR-004 and FR-009 point to this spec (done 2026-12-01) and the design catalogue pages for `Segmented` and `ChoiceTiles` exist with rationale and sources (`src/routes/design/`), as the catalogue tests require.
-- [ ] T024 Finish review with the impeccable skill against `design-mocks/reader-settings.html` at 360 and 1280px in all three themes; fix what it finds.
-- [ ] T025 Run the quickstart by hand on a phone-width browser (`specs/010-reader-settings/quickstart.md`, steps 1–9); record the result in `docs/JOURNAL.md`.
+- [X] T024 Finish review with the impeccable skill against `design-mocks/reader-settings.html` at 360 and 1280px in all three themes; fix what it finds.
+- [X] T025 Run the quickstart by hand on a phone-width browser (`specs/010-reader-settings/quickstart.md`, steps 1–9); record the result in `docs/JOURNAL.md`.
 - [ ] T026 Docs: `docs/PLAN.md` row for 010, `apps/web/DESIGN.md` for the sheet and tiles (via impeccable document), and a `docs/JOURNAL.md` entry. Then merge `worktree-reader-improvements` into main (pulling main in first), and deploy only from main, with the owner's OK.
 
 ---
