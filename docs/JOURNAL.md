@@ -1119,3 +1119,9 @@ Deployed both libraries: public app fc34f7f4 (lookups 1fd1952f), private app bf8
 - **Learning:** SvelteKit's `afterNavigate` also fires on initial hydration (`type: 'enter'`). Ignoring `'enter'` and picking up pre-hydration input in `onMount` keeps early keystrokes intact on slow loads.
 - **Checks:** unit tests (134 + 75 + 469), typecheck (0 errors), ESLint + Prettier on all changed files, Playwright e2e + axe in light and dark at 390 and 1280 px (`search-autocomplete`, `search`, `offline-mode`, `catalogue`), and live visual review of desktop, phone and catalogue captures.
 - **Deployed (2026-12-10):** merged to `main` and deployed both libraries: private app `9c650336` (lookups `270ff1ae`), public app `33519681` (lookups `2824cdaa`); no migrations, no re-upload. Both private and public access probes pass.
+
+## 2026-12-10: Spec 009 merged to main and redeployed from main
+
+- The earlier deploys went out from `009-public-opds`, which didn't yet have spec 012, so for a while the live sites lacked the search autocomplete. Main (with spec 012) was merged into the branch (one journal conflict, both entries kept; typecheck, all unit tests and 21 feed, search and catalogue e2e tests pass), main fast-forwarded, and both libraries redeployed from main: public 9654b081, private 3a42258d.
+- Checked live: `test:opds` passes; the feed page copies its address and axe is clean; the header autocomplete offers 8 suggestions for "dougl".
+- Owner, 2026-12-10: production deploys track main. Deploy only from main, never from a feature branch.
