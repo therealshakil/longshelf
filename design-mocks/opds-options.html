@@ -1,0 +1,170 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The feed page, three options · Longshelf (design mock)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400..700&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Review sheet (2026-12-10): three options for the page the footer's "OPDS feed" link opens,
+   after research and a council (research R8). Tokens from apps/web/src/lib/styles/tokens.css. Not app code. */
+:root{--bg:oklch(0.976 0.003 106);--ink:oklch(0.214 0.002 68);--text:oklch(0.314 0.008 85);--muted:oklch(0.491 0.011 78);--border:oklch(0.894 0.008 91);--control:oklch(0.600 0.011 82);--accent:oklch(0.413 0.106 13);--accent-surface:oklch(0.934 0.012 17)}
+:root:has(#t-dark:checked){--bg:oklch(0.227 0.004 85);--ink:oklch(0.938 0.010 82);--text:oklch(0.874 0.013 82);--muted:oklch(0.708 0.016 81);--border:oklch(0.330 0.011 85);--control:oklch(0.564 0.015 82);--accent:oklch(0.759 0.087 11);--accent-surface:oklch(0.294 0.031 9)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--text);font:400 1rem/1.5 'Atkinson Hyperlegible Next',system-ui,sans-serif}
+::selection{background:var(--accent-surface);color:var(--ink)}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:.25rem}
+
+/* Review chrome (dashed): not product UI */
+.review{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px dashed var(--control);padding:.6rem clamp(1rem,4vw,3.5rem);display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;align-items:center;font-size:.8125rem;color:var(--muted)}
+.review fieldset{border:0;display:flex;gap:.25rem;align-items:center;flex-wrap:wrap}
+.review legend{float:left;margin-right:.4rem}
+.review label{padding:.3rem .6rem;border:1px dashed var(--control);border-radius:.4rem;cursor:pointer}
+.review label:has(:checked){background:var(--accent-surface);color:var(--ink);border-style:solid;font-weight:650}
+.review input{position:absolute;opacity:0}
+.review label:has(:focus-visible){outline:3px solid var(--accent);outline-offset:1px}
+.notes{max-width:80rem;margin:0 auto;padding:1rem clamp(1rem,4vw,3.5rem) 0;color:var(--muted);font-size:.9375rem}
+.notes p{max-width:46rem}.notes p+p{margin-top:.4rem}.notes b{color:var(--ink);font-weight:650}
+.cap{max-width:80rem;margin:2.5rem auto 0;padding:0 clamp(1rem,4vw,3.5rem);font-size:.8125rem;color:var(--muted);border-top:1px dashed var(--control);padding-top:.6rem}
+.stage{max-width:80rem;margin:0 auto}
+:root:has(#w-phone:checked) .stage{max-width:24.375rem;margin:1rem auto;border:1px dashed var(--control);border-radius:1rem;overflow:hidden}
+
+/* Header, as live */
+.hdr{display:flex;align-items:center;gap:2.5rem;padding:1.25rem clamp(1rem,4vw,3.5rem)}
+.brand{display:flex;align-items:center;gap:.6rem;font:600 1.5rem/1 Literata,serif;color:var(--ink);text-decoration:none}
+.brand svg{width:1.75rem;height:1.75rem}.brand .shelf{fill:var(--ink)}.brand .book{fill:var(--accent)}
+.hdr nav{display:flex;gap:1.5rem;font-weight:650}
+.hdr nav a{color:var(--muted);text-decoration:none;padding-bottom:.3rem}
+.hdr nav a[aria-current]{color:var(--ink);border-bottom:2px solid var(--accent)}
+.search{margin-left:auto;width:20rem;height:2.75rem;border:1px solid var(--control);border-radius:999px;display:flex;align-items:center;gap:.6rem;padding:0 1rem;color:var(--muted)}
+:root:has(#w-phone:checked) .hdr{flex-wrap:wrap;gap:1rem 1.5rem}
+:root:has(#w-phone:checked) .search{order:3;width:100%;margin:0}
+
+/* About: one column, the numbers first */
+.doc{max-width:52rem;padding:1.5rem clamp(1rem,4vw,3.5rem) 4rem;box-sizing:content-box}
+.doc>p,.doc>h2,.doc>ul{max-width:40rem}
+.doc h1{font:600 clamp(2rem,4.5vw,3rem)/1.08 Literata,serif;color:var(--ink);letter-spacing:-.01em;text-wrap:balance}
+/* The library in four figures: one typeset line, figures bold, words beside them. Not tiles. */
+.figs{display:flex;flex-wrap:wrap;gap:.25rem 2rem;width:max-content;max-width:100%;margin:1.25rem 0 0;padding:1rem 0;border-block:1px solid var(--border);font:400 1.25rem/1.3 Literata,serif;color:var(--muted)}
+.figs div{display:flex;align-items:baseline;gap:.45rem}
+.figs dd{font-weight:700;font-size:1.75rem;color:var(--ink);font-variant-numeric:lining-nums tabular-nums;order:-1}
+.figs dt{order:0}
+:root:has(#w-phone:checked) .figs{gap:.5rem 1.5rem}
+:root:has(#w-phone:checked) .figs dd{font-size:1.5rem}
+.doc h2{font:600 1.375rem/1.25 Literata,serif;color:var(--ink);margin:2.75rem 0 .75rem}
+.doc p{font-size:1.0625rem;line-height:1.65;text-wrap:pretty}
+.doc p+p{margin-top:.9rem}
+.doc a{color:var(--ink);font-weight:650;text-decoration-color:var(--accent)}
+.doc a:hover{color:var(--accent)}
+.doc i{font-style:italic}
+.srcs{list-style:none;margin:1rem 0 0;border-top:1px solid var(--border)}
+.srcs li{display:grid;grid-template-columns:minmax(0,13rem) 1fr;gap:.25rem 1.5rem;padding:1rem 0;border-bottom:1px solid var(--border)}
+.srcs b a{font:600 1.0625rem/1.35 Literata,serif;text-decoration:none}
+.srcs span{line-height:1.55}
+:root:has(#w-phone:checked) .srcs li{grid-template-columns:1fr}
+
+/* Footer: one credit sentence, one row of links (research: NN/g footers; library sites) */
+.foot{border-top:1px solid var(--border);padding:2rem clamp(1rem,4vw,3.5rem) 2.5rem;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem 3rem;align-items:baseline}
+.foot .credit{max-width:38rem;font:400 1.0625rem/1.5 Literata,serif;color:var(--text)}
+.foot .credit a{color:var(--ink);font-weight:600;text-decoration-color:var(--accent)}
+.foot nav{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;font-size:.9375rem}
+.foot nav a{color:var(--muted);text-decoration:none;min-height:2.75rem;display:inline-flex;align-items:center}
+.foot nav a:hover{color:var(--ink);text-decoration:underline}
+.foot .fine{grid-column:1/-1;font-size:.875rem;color:var(--muted)}
+:root:has(#w-phone:checked) .foot{grid-template-columns:1fr;gap:.75rem}
+:root:has(#w-phone:checked) .foot nav{gap:0 1.25rem}
+
+/* The address: the one thing a visitor takes away. A full border, the URL set as data. */
+.addr{margin:1.75rem 0 0;max-width:40rem}
+.addr dt{font-size:.9375rem;font-weight:650;color:var(--ink)}
+.addr dd{margin-top:.4rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;padding:.9rem 1.1rem;border:1px solid var(--control);border-radius:.75rem;background:var(--bg)}
+.addr code{font:600 1.0625rem/1.4 'Atkinson Hyperlegible Next',system-ui,sans-serif;min-width:0;color:var(--ink);user-select:all;-webkit-user-select:all;overflow-wrap:anywhere;cursor:text}
+.addr dd{flex-wrap:nowrap;justify-content:space-between}
+.copy{flex:none;width:2.75rem;height:2.75rem;display:grid;place-items:center;border:0;border-radius:.5rem;background:none;color:var(--muted);cursor:pointer}
+.copy:hover{color:var(--ink);background:var(--accent-surface)}
+.copy svg{width:1.25rem;height:1.25rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;grid-area:1/1}
+.copy .i-done,.copy.done .i-copy{display:none}.copy.done .i-done{display:block;color:var(--accent)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.doc .aside{color:var(--muted);font-size:1rem}
+.foot nav a[aria-current]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent)}
+/* A real phone, not only the review toggle */
+@media (max-width:40rem){.hdr{flex-wrap:wrap;gap:1rem 1.5rem}.search{order:3;width:100%;margin:0}.foot{grid-template-columns:1fr;gap:.75rem}.foot nav{gap:0 1.25rem}.addr code{font-size:1rem}.addr dd{padding:.6rem .5rem .6rem .9rem;gap:.25rem}}
+:root:has(#w-phone:checked) .addr code{font-size:1rem}:root:has(#w-phone:checked) .addr dd{padding:.6rem .5rem .6rem .9rem;gap:.25rem}
+.addr code{overflow-wrap:normal;word-break:normal}
+
+.opt{display:none}
+:root:has(#o-a:checked) .opt-a,:root:has(#o-b:checked) .opt-b,:root:has(#o-c:checked) .opt-c{display:block}
+.doc .lead{font-size:1.1875rem;line-height:1.55;color:var(--text);margin-top:1rem}
+.doc hr{border:0;border-top:1px solid var(--border);margin:2.5rem 0 0;max-width:40rem}
+.doc hr+p{margin-top:1.5rem}
+.opt-a .addr{margin-top:1.5rem}
+.opt-a .addr code{font-size:1.25rem}
+.ways{list-style:none;margin:1.75rem 0 0;border-top:1px solid var(--border);max-width:46rem}
+.ways>li{display:grid;grid-template-columns:minmax(0,12rem) 1fr;gap:.5rem 2rem;padding:1.5rem 0;border-bottom:1px solid var(--border)}
+.ways h2{margin:0!important;font-size:1.25rem!important}
+.ways .addr{margin-top:1rem}
+@media (max-width:40rem){.ways>li{grid-template-columns:1fr}}
+:root:has(#w-phone:checked) .ways>li{grid-template-columns:1fr}
+</style></head>
+<body>
+<form class="review" aria-label="Mock controls (not product UI)">
+  <fieldset><legend>Option</legend><label><input type="radio" name="o" id="o-a" checked>A · Feed first</label><label><input type="radio" name="o" id="o-b">B · Two ways, headed</label><label><input type="radio" name="o" id="o-c">C · Two ways, as a list</label></fieldset>
+  <fieldset><legend>Theme</legend><label><input type="radio" name="t" id="t-light" checked>Light</label><label><input type="radio" name="t" id="t-dark">Dark</label></fieldset>
+  <fieldset><legend>Width</legend><label><input type="radio" name="w" id="w-wide" checked>Desktop</label><label><input type="radio" name="w" id="w-phone">Phone (390)</label></fieldset>
+</form>
+<div class="notes">
+  <p class="opt opt-a"><b>A · Feed first.</b> The link says "OPDS feed", so whoever clicks it likely wants the address: it comes straight after one line. Single books close the page. No subheadings. (Contrarian.)</p>
+  <p class="opt opt-b"><b>B · Two ways, headed.</b> For newcomers: one book first, since it needs no new app, then the whole library with the address. Two subheadings. (ND and editor lenses.)</p>
+  <p class="opt opt-c"><b>C · Two ways, as a list.</b> Same order as B, set like the sources list on About: each way named on the left, its few lines on the right. Reads as one page, not stacked sections.</p>
+  <p>All three: OPDS is named once, where it's used; the Kindle facts are corrected (KOReader needs a jailbroken Kindle; a Kindle takes EPUB through Send to Kindle, so no Calibre conversion).</p>
+</div>
+
+<div class="stage">
+<header class="hdr">
+  <a class="brand" href="https://diaspora.longshelf.org/"><svg viewBox="0 0 256 256" aria-hidden="true"><path class="shelf" d="M16 16H64V192H240V240H16Z"/><path class="book" d="M117.27 176.00L186.82 157.37L149.55 18.27L80.00 36.91Z"/></svg>Longshelf Diaspora</a>
+  <nav aria-label="Main"><a href="https://diaspora.longshelf.org/">Library</a><a href="https://diaspora.longshelf.org/about">About</a></nav>
+  <span class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>Search</span>
+</header>
+
+<main class="doc opt opt-a">
+  <h1>The OPDS feed</h1>
+  <p class="lead">Add this address to a reading app, and you can browse, search and download the whole library from your e-reader or phone.</p>
+  <dl class="addr"><dt>Feed address</dt><dd><code>https://diaspora.longshelf.org/opds</code><button type="button" class="copy" aria-label="Copy the feed address"><svg class="i-copy" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg class="i-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button><span class="sr" role="status"></span></dd></dl>
+  <p style="margin-top:1.75rem"><a href="https://koreader.rocks/">KOReader</a> is a good one to start with. It’s free, and runs on Kobo, PocketBook and Android, and on a Kindle once it’s jailbroken. Its <a href="https://koreader.rocks/user_guide/">user guide</a> shows where catalogs go. Most other apps with an OPDS or catalog option will take the address too.</p>
+  <hr>
+  <p>Only want one book? Each book’s page has a download button for its EPUB file. Copy it to your e-reader by cable, or let <a href="https://calibre-ebook.com/">Calibre</a> move it for you. A Kindle takes EPUB through Amazon’s Send to Kindle.</p>
+</main>
+
+<main class="doc opt opt-b">
+  <h1>Read on your e-reader</h1>
+  <p class="lead">Every book here is free to keep, so take them wherever you read.</p>
+  <h2>One book at a time</h2>
+  <p>Each book’s page has a download button for its EPUB file. Copy it to your e-reader by cable, or let <a href="https://calibre-ebook.com/">Calibre</a> move it for you. A Kindle takes EPUB through Amazon’s Send to Kindle.</p>
+  <h2>The whole library</h2>
+  <p>If your reading app can open an OPDS catalog, give it this address. You can then browse, search and download from the library on the device itself.</p>
+  <dl class="addr"><dt>Feed address</dt><dd><code>https://diaspora.longshelf.org/opds</code><button type="button" class="copy" aria-label="Copy the feed address"><svg class="i-copy" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg class="i-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button><span class="sr" role="status"></span></dd></dl>
+  <p style="margin-top:1.25rem"><a href="https://koreader.rocks/">KOReader</a> is a good one to start with. It’s free, and runs on Kobo, PocketBook and Android, and on a Kindle once it’s jailbroken. Its <a href="https://koreader.rocks/user_guide/">user guide</a> shows where catalogs go. Most other apps with an OPDS or catalog option will take the address too.</p>
+</main>
+
+<main class="doc opt opt-c">
+  <h1>Read on your e-reader</h1>
+  <p class="lead">Every book here is free to keep, so take them wherever you read.</p>
+  <ul class="ways">
+    <li><h2>One book</h2><div><p>Each book’s page has a download button for its EPUB file. Copy it to your e-reader by cable, or let <a href="https://calibre-ebook.com/">Calibre</a> move it for you. A Kindle takes EPUB through Amazon’s Send to Kindle.</p></div></li>
+    <li><h2>The whole library</h2><div><p>If your reading app can open an OPDS catalog, give it this address, and you can browse, search and download from the device itself.</p><dl class="addr"><dt>Feed address</dt><dd><code>https://diaspora.longshelf.org/opds</code><button type="button" class="copy" aria-label="Copy the feed address"><svg class="i-copy" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg class="i-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button><span class="sr" role="status"></span></dd></dl><p style="margin-top:1rem"><a href="https://koreader.rocks/">KOReader</a> is a good one to start with. It’s free, and runs on Kobo, PocketBook and Android, and on a Kindle once it’s jailbroken. Its <a href="https://koreader.rocks/user_guide/">user guide</a> shows where catalogs go. Most other apps with an OPDS or catalog option will take the address too.</p></div></li>
+  </ul>
+</main>
+
+<footer class="foot">
+  <p class="credit">Longshelf Diaspora runs on <a href="https://github.com/therealshakil/longshelf">Longshelf</a>, an open-source reader for <a href="https://calibre-ebook.com/">Calibre</a> libraries. You can <a href="https://github.com/therealshakil/longshelf/blob/main/docs/DEPLOY.md">run one for your own books</a>.</p>
+  <nav aria-label="Footer"><a href="https://diaspora.longshelf.org/">Library</a><a href="https://diaspora.longshelf.org/about">About</a><a href="https://diaspora.longshelf.org/about#privacy">Privacy</a><a href="#" aria-current="page">OPDS feed</a><a href="https://github.com/therealshakil/longshelf">Source code</a></nav>
+</footer>
+</div>
+<script>
+{ const h = location.hash.slice(1); const r = document.getElementById("o-" + h); if (r) r.checked = true; }
+for (const b of document.querySelectorAll('.copy')) b.addEventListener('click', async () => {
+  const live = b.parentElement.querySelector('.sr');
+  await navigator.clipboard.writeText(b.parentElement.querySelector('code').textContent);
+  b.classList.add('done'); live.textContent = 'Copied';
+  setTimeout(() => { b.classList.remove('done'); live.textContent = ''; }, 2000);
+});
+</script>
+</body></html>

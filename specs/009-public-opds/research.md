@@ -188,3 +188,15 @@ whether the steps can stay accurate as apps change.
   download for you."
 - **Verify before building:** the KOReader menu path on the current release (checked by hand at
   T027); KOReader's user guide URL.
+
+**Rewrite (2026-12-10; owner: the page "reads disjointed and built by AI").** Read Standard Ebooks'
+[how to use our ebooks](https://standardebooks.org/help/how-to-use-our-ebooks) and Project
+Gutenberg's [mobile how-to](https://www.gutenberg.org/help/mobile.html): both go file → device, in
+plain second person, and neither mentions OPDS. A second council (editor, ND, Contrarian) agreed on
+the faults: three headings over 90 words, OPDS defined before the reader knows what they can do,
+"reads it well", a muted hedge line, "You don't need the feed" arriving last. It split on order:
+single books first for newcomers (editor, ND), or the address first because the link says "OPDS
+feed" (Contrarian). Facts corrected: KOReader on a Kindle needs a jailbreak
+([MobileRead](https://wiki.mobileread.com/wiki/KOReader)); Send to Kindle has taken EPUB since 2022
+([Vellum](https://blog.vellum.pub/2022/05/send-to-kindle-now-accepts-epub-files/)), so no Calibre
+conversion. The order is shown to the owner as options in `design-mocks/opds-options.html`.
