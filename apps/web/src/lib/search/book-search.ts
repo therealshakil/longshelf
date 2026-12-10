@@ -56,7 +56,8 @@ export function createBookSearch(books: Book[]) {
 		}))
 	);
 
-	return (query: string): SearchResult => {
+	/** `limit` caps the items returned (the site shows 50); `total` always counts every hit. */
+	return (query: string, limit = SEARCH_MAX): SearchResult => {
 		const q = query.trim().slice(0, MAX_QUERY_CHARS);
 		if (!q) return { total: 0, items: [] };
 		const wanted = plain(q);
@@ -64,7 +65,7 @@ export function createBookSearch(books: Book[]) {
 			.search(q)
 			.map((r, rank) => ({ r, rank, exact: plain(byId.get(r.id)?.title ?? '') === wanted }))
 			.sort((a, b) => Number(b.exact) - Number(a.exact) || a.rank - b.rank);
-		const items = hits.slice(0, SEARCH_MAX).flatMap(({ r }) => {
+		const items = hits.slice(0, limit).flatMap(({ r }) => {
 			const book = byId.get(r.id);
 			return book ? [{ book, reason: reasonFor(new Set(Object.values(r.match).flat())) }] : [];
 		});

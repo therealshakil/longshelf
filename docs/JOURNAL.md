@@ -1096,3 +1096,11 @@ Small finding: a book's accessible name can carry a decimal percent ("3.8%"); th
 
 Collection and genre shelves no longer say "Longshelf never changes it"; the AI-suggested genre note stays on the private library. The footer's public-domain line is gone.
 Deployed both libraries: public app fc34f7f4 (lookups 1fd1952f), private app bf8ac6c3 (lookups a77ced83); no migrations. Checked live on the Historical fiction shelf.
+
+## 2026-12-10: Public OPDS feed built (spec 009, on `009-public-opds`)
+
+- **Measured first (T001):** on the live public library, a 25-book page costs 1–5 ms of CPU, the authors list 0–1 ms, search 14–32 ms to build its index then 2–5 ms. Owner ruling: keep the site's search in the Worker. Numbers in `docs/PLAN.md`.
+- **Built:** `/opds` and nine pages below it (`apps/web/src/lib/server/opds/`, `routes/opds/`): Newest, Authors and each writer, Genres, Collections, search, OpenSearch. Each page reads only its rows from D1 and is cached per catalogue and build. Files and covers use the existing routes. The private library answers 404.
+- **Found while building:** cached responses have locked headers, which broke the server hook (fixed by answering a copy); an edition year was passing as `dc:issued` (now only a known first year, spec 008 FR-054); cached answers could outlive a deploy (the key now carries the build version).
+- **Tests:** 22 feed unit tests on a local D1 (rules, paging, credits, search parity with the site, a second library's settings), gate tests, an e2e check that a non-public build serves no feed, the access probe's new paths, and `pnpm --filter web test:opds <url>` for a real public library (schema check with `jing` when installed).
+- **Next:** a page about the feed, which the owner asked for (research, debate, design session), then deploy and the hand check in KOReader.

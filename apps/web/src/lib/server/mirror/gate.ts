@@ -10,6 +10,7 @@ export type Decision = 'allow' | 'refuse' | 'not-found';
 
 /**
  * Reads anyone may make on a public library. Everything else under /api/ is closed there.
+ * Pages outside /api/, the OPDS feed under /opds among them (spec 009), are open to reads.
  * The details document and portraits feed the writer pages (spec 008 amendment 2, FR-033).
  */
 const PUBLIC_READS = [

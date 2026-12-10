@@ -56,7 +56,7 @@ shelf pages use. An unknown id or slug answers 404.
 | `updated` | the book row's `updated_at` |
 | `author` (one per author, in order) | `name`, and `uri` to `/opds/authors/{id}` |
 | `dc:language` | the book's Calibre language (ISO 639-2), when set |
-| `dc:issued` | the first year (spec 008 FR-052), else the edition year |
+| `dc:issued` | the first year (spec 008 FR-052), when known; never the edition year (FR-054) |
 | `summary type="text"` | the description, as plain text, first 1,000 characters |
 | `category term label` | one per genre |
 | `rights` | the source's licence, and its credit where it asks for one (`sourceInfo`, FR-009) |

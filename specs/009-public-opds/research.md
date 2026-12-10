@@ -117,6 +117,11 @@ ASSUMPTION, checked when the schema check is set up: the OPDS 1.2 RELAX NG schem
 (RNG XML rather than compact RNC); if not, `trang` converts it once and the converted file is kept in
 `apps/web/tests/opds/`.
 
+**Revised 2026-12-10 (build).** No `xmllint` or `trang` here, and the schema is compact syntax
+only, so the schema check uses `jing -c` (reads RNC directly; `apt install jing`). It runs inside
+`pnpm --filter web test:opds <url>` against a real public library rather than a rendered test
+catalogue: the e2e setup has no public build, and the live check also proves a real download.
+
 ## R7. Finding the feed: a footer link
 
 **Decision.** The public footer (`SiteFooter.svelte`) gains "OPDS feed" in its row of links,

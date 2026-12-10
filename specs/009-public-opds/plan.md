@@ -21,7 +21,7 @@ through an "OPDS feed" link in the public footer (R7).
 
 **Primary Dependencies**: existing stack; MiniSearch (already used, DR-0008). `@xmldom/xmldom`
 (already in the workspace) added to `apps/web` as a dev dependency for the feed tests only (R6);
-approved by the owner 2026-12-09. `xmllint` (libxml2) for the on-demand schema check, not
+approved by the owner 2026-12-09. `jing` for the on-demand schema check (research R6, revised), not
 installed by the project.
 
 **Storage**: D1 `book`, `book_file` and `catalog`, read only; the Workers Cache API for answers. No

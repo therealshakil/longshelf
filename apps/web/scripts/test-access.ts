@@ -40,12 +40,18 @@ const BROWSER = [
 	'/api/progress',
 	'/api/details',
 	'/api/details/status',
-	`/api/portraits/${ANY}`
+	`/api/portraits/${ANY}`,
+	// The OPDS feed is public libraries only (spec 009 FR-012, SC-006).
+	'/opds',
+	'/opds/new',
+	'/opds/search?q=a',
+	'/opds/opensearch.xml'
 ];
 const INGEST = '/api/ingest/abort';
 
-/** Signs of library data in a body: catalogue JSON or book fields. */
-const LEAK = /"books"\s*:|"title"\s*:|"authors"\s*:|"metadata"\s*:|"places"\s*:|application\/epub/;
+/** Signs of library data in a body: catalogue JSON, book fields, or an OPDS feed. */
+const LEAK =
+	/"books"\s*:|"title"\s*:|"authors"\s*:|"metadata"\s*:|"places"\s*:|application\/epub|<feed[\s>]|<entry>/;
 
 let failures = 0;
 const check = (ok: boolean, line: string) => {

@@ -65,6 +65,25 @@ describe('gate, public library (spec 008 contracts/gate-and-ingest.md)', () => {
 		expect(pub('/api/files/0123abc', 'HEAD')).toBe('allow');
 	});
 
+	it('opens the OPDS feed to anyone, for reads only (spec 009 FR-002, FR-003)', () => {
+		for (const path of [
+			'/opds',
+			'/opds/new',
+			'/opds/authors/12',
+			'/opds/search?q=war',
+			'/opds/opensearch.xml'
+		]) {
+			expect(pub(path)).toBe('allow');
+			expect(pub(path, 'HEAD')).toBe('allow');
+			expect(pub(path, 'POST')).toBe('refuse');
+		}
+	});
+
+	it('leaves the private library’s rules for /opds as they are (spec 009 FR-012)', () => {
+		expect(decide('/opds', 'GET', null, false, false)).toBe('refuse');
+		expect(decide('/opds', 'GET', cli, false, false)).toBe('refuse');
+	});
+
 	it('keeps uploads for the CLI token only (FR-005)', () => {
 		expect(pub('/api/ingest/plan', 'POST')).toBe('refuse');
 		expect(pub('/api/ingest/plan', 'POST', owner)).toBe('refuse');
