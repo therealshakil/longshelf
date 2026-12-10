@@ -77,7 +77,9 @@
 			href="#{idPrefix}{m.key}"
 			class:y={dated && m.yearMark}
 			class:m={dated && !m.yearMark}
-			aria-label={dated && m.yearMark && !m.label.includes(m.year ?? '') ? `${m.label}, ${m.year}` : m.label}
+			aria-label={dated && m.yearMark && !m.label.includes(m.year ?? '')
+				? `${m.label}, ${m.year}`
+				: m.label}
 			onclick={(e) => (e.preventDefault(), jump(m.key))}
 			>{dated ? (m.yearMark ? m.year : '') : m.short}</a
 		>

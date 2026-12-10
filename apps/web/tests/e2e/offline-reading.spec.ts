@@ -24,8 +24,7 @@ async function bookText(page: Page) {
 const place = (page: Page) =>
 	page.evaluate(() => localStorage.getItem('longshelf.reader.place.bram-stoker_dracula') ?? '');
 
-const library = (page: Page) =>
-	page.getByRole('link', { name: 'Longshelf, library' }).click();
+const library = (page: Page) => page.getByRole('link', { name: 'Longshelf, library' }).click();
 
 test('a downloaded book opens and reads with no connection', async ({ page, context }) => {
 	// The service worker's first install precaches the app shell: slower under the full parallel run.
