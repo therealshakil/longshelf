@@ -77,9 +77,9 @@ page stays visible and undimmed, and every option row stays on one line.
 **Independent test**: pick each font in turn and see the page use it; go offline and a font picked
 earlier still shows.
 
-- [ ] T016 [P] [US2] e2e first in `tests/e2e/reader.spec.ts`: the Font radiogroup holds Literata, Source Serif, Garamond, Gentium, Atkinson and OpenDyslexic; opening a book with default settings requests no `/reading-fonts/` file (SC-004); opening the sheet requests only `/fonts/preview/` files; picking Garamond requests only Garamond's files and the book's computed font-family starts with it; after picking it, going offline and reloading, the book still shows Garamond (SC-005); offline, picking Gentium never fetched shows "Gentium comes back when you're online." and the page stays in Literata.
-- [ ] T017 [US2] In `TextPanel.svelte`, when the sheet opens offline (`navigator.onLine === false`) and the chosen font's file isn't in `fonts-v1` (one `caches.match`), show the one quiet line "<Name> comes back when you're online." under Font; the choice is kept (research R11, spec edge case).
-- [ ] T018 [US2] In `Reader.svelte`, set `lang` on a section document that has none, from the book's language, so Justify's hyphenation (US3) and the fonts' language features use the right rules (plan, Reader.svelte).
+- [X] T016 [P] [US2] e2e first in `tests/e2e/reader.spec.ts`: the Font radiogroup holds Literata, Source Serif, Garamond, Gentium, Atkinson and OpenDyslexic; opening a book with default settings requests no `/reading-fonts/` file (SC-004); opening the sheet requests only `/fonts/preview/` files; picking Garamond requests only Garamond's files and the book's computed font-family starts with it; after picking it, going offline and reloading, the book still shows Garamond (SC-005); offline, picking Gentium never fetched shows "Gentium comes back when you're online." and the page stays in Literata.
+- [X] T017 [US2] In `TextPanel.svelte`, when the sheet opens offline (`navigator.onLine === false`) and the chosen font's file isn't in `fonts-v1` (one `caches.match`), show the one quiet line "<Name> comes back when you're online." under Font; the choice is kept (research R11, spec edge case).
+- [X] T018 [US2] In `Reader.svelte`, set `lang` on a section document that has none, from the book's language, so Justify's hyphenation (US3) and the fonts' language features use the right rules (plan, Reader.svelte).
 
 **Checkpoint**: fonts work online and offline, with nothing downloaded until chosen.
 

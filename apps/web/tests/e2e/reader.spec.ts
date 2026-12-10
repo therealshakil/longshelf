@@ -328,3 +328,73 @@ test.describe('Text sheet', () => {
 		expect(box.width).toBe(360);
 	});
 });
+
+// Spec 010 US2: choose a font that suits the reader.
+test.describe('Reading fonts', () => {
+	test('none downloads until chosen, and a chosen one loads only its own files', async ({
+		page
+	}) => {
+		const fonts: string[] = [];
+		page.on('request', (r) => {
+			const path = new URL(r.url()).pathname;
+			if (path.startsWith('/reading-fonts/') || path.startsWith('/fonts/preview/'))
+				fonts.push(path);
+		});
+		await openBook(page);
+		expect(fonts.filter((f) => f.startsWith('/reading-fonts/'))).toEqual([]); // SC-004
+		const sheet = await openText(page);
+		await expect.poll(() => fonts.length).toBeGreaterThan(0);
+		expect(fonts.every((f) => f.startsWith('/fonts/preview/'))).toBe(true); // FR-021
+		fonts.length = 0;
+		await sheet.getByText('Garamond', { exact: true }).click();
+		await expect.poll(() => bodyStyle(page, 'font-family')).toMatch(/^"EB Garamond"/);
+		await expect.poll(() => fonts.length).toBeGreaterThan(0);
+		expect(fonts.every((f) => f.startsWith('/reading-fonts/EBGaramond'))).toBe(true);
+	});
+
+	test('every font reaches the page', async ({ page }) => {
+		await openBook(page);
+		const sheet = await openText(page);
+		const families: [string, RegExp][] = [
+			['Source Serif', /^"Source Serif 4"/],
+			['Gentium', /^"Gentium Book Plus"/],
+			['Atkinson', /^"Atkinson Hyperlegible Next"/],
+			['OpenDyslexic', /^OpenDyslexic/],
+			['Literata', /^Literata/]
+		];
+		for (const [name, family] of families) {
+			await sheet.getByText(name, { exact: true }).click();
+			await expect.poll(() => bodyStyle(page, 'font-family')).toMatch(family);
+		}
+	});
+
+	test('a chosen font is kept for offline; one never chosen says it will come back', async ({
+		page,
+		context
+	}) => {
+		test.setTimeout(90_000);
+		await page.goto(MIDDLEMARCH);
+		await page.evaluate(() => navigator.serviceWorker.ready);
+		await page.reload();
+		await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
+		await openBook(page);
+		let sheet = await openText(page);
+		await sheet.getByText('Garamond', { exact: true }).click();
+		const kept = () =>
+			page.evaluate(async () =>
+				Boolean(await (await caches.open('fonts-v1')).match('/reading-fonts/EBGaramond-var.woff2'))
+			);
+		await expect.poll(kept).toBe(true); // SC-005
+		await context.setOffline(true);
+		expect(
+			await page.evaluate(async () => (await fetch('/reading-fonts/EBGaramond-var.woff2')).ok)
+		).toBe(true);
+		await page.keyboard.press('Escape');
+		sheet = await openText(page);
+		await expect(sheet.getByText(/comes back when you're online/)).toHaveCount(0);
+		await sheet.getByText('Gentium', { exact: true }).click();
+		await expect(sheet.getByText("Gentium comes back when you're online.")).toBeVisible();
+		await expect(sheet.getByRole('radio', { name: 'Gentium' })).toBeChecked();
+		await context.setOffline(false);
+	});
+});
