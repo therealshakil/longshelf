@@ -15,8 +15,7 @@ reaching the book, offline font, axe), and the project ships each feature with t
 `worktree-reader-improvements`. Approved mock: `design-mocks/reader-settings.html`.
 
 **Out of scope** (spec): presets, reading ruler, brightness, page-turn animation, tap zones, and the
-foliate-js move to Readest's fork. That fork experiment is set aside in a named `git stash` in this
-worktree, untouched, for the owner to decide separately.
+foliate-js move to Readest's fork, which shipped on its own (DR-0017, 2026-12-10).
 
 ## Format: `[ID] [P?] [Story] Description`
 

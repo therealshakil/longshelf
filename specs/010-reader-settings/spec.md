@@ -252,4 +252,4 @@ defaults and check that every setting returns to its default.
 - Brightness or warmth controls.
 - Page-turn animation.
 - Changes to tap zones for turning pages.
-- Moving the foliate-js submodule to Readest's fork (a separate, reversible change).
+- Moving the foliate-js submodule to Readest's fork: done separately, DR-0017 (2026-12-10).
