@@ -1149,3 +1149,4 @@ Deployed both libraries: public app fc34f7f4 (lookups 1fd1952f), private app bf8
 - **Fix:** one rule in `bookCss`, `body :where(*:not(pre, code, kbd, samp, pre *, code *, kbd *, samp *))`, with `font-family: inherit !important` (left out when Book's own fonts is on) and `color: inherit !important`. Inside `:where()` it adds no specificity, so the heading, quote and link rules after it still win. Modelled on Readest's `body *` revert for fonts; for colour, one inherit rule in place of Readest's element list and black rewriting.
 - **Left for later:** Pachinko's scene breaks keep their light grey background, which shows as pale bars in Night.
 - **Checked:** `bookCss` unit tests (11), a new reader e2e with a wrapper that sets its own font and colour, full everyday e2e 97 passed, 1 skipped as before; lint and typecheck clean.
+- **Deployed from main (2026-12-11):** private app dcaad5c6 (lookups 7f781ae2), public app 4d48e18c (lookups f0202b9f); no migrations.
