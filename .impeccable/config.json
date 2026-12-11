@@ -62,6 +62,24 @@
         ],
         "createdAt": "2026-12-11T06:37:20.020Z",
         "reason": "Claude: test assertions quote CSS strings (font-family: inherit), not fonts used in UI"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "design-mocks/reader-progress.html"
+        ],
+        "createdAt": "2026-12-11T11:44:43.159Z",
+        "reason": "Claude: device frames in a review mock; text is clipped at the frame edge to imitate a screen, not a card"
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "design-mocks/reader-progress.html"
+        ],
+        "createdAt": "2026-12-11T11:44:43.347Z",
+        "reason": "Claude: the outer boxes are phone and desktop frames in a review mock, not cards"
       }
     ]
   }
