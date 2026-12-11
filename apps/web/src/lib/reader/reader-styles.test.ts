@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bookCss, type BookColours } from './reader-styles.ts';
+import { bookCss, DESCENDANTS, type BookColours } from './reader-styles.ts';
 import { DEFAULTS, type ReaderSettings } from './settings.ts';
 
 const colours: BookColours = {
@@ -41,6 +41,18 @@ describe('bookCss (contracts/text-sheet.md)', () => {
 			"font-family: 'Gentium Book Plus', 'Literata', serif !important"
 		);
 		expect(rule(css({ font: 'gentium', ownFonts: true }), 'body')).not.toContain('font-family');
+	});
+
+	it('reaches past book wrappers that set their own font and colour', () => {
+		const all = rule(css(), DESCENDANTS);
+		expect(all).toContain('font-family: inherit !important');
+		expect(all).toContain('color: inherit !important');
+		const own = rule(css({ ownFonts: true }), DESCENDANTS);
+		expect(own).not.toContain('font-family');
+		expect(own).toContain('color: inherit !important');
+		const out = css();
+		expect(out.indexOf(DESCENDANTS)).toBeLessThan(out.indexOf('h1, h2, h3, h4 {'));
+		expect(out.indexOf(DESCENDANTS)).toBeLessThan(out.indexOf('a {'));
 	});
 
 	it('keeps headings in Literata, unless the book’s own fonts are on', () => {

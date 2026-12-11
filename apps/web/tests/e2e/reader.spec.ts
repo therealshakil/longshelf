@@ -368,6 +368,32 @@ test.describe('Reading fonts', () => {
 		}
 	});
 
+	test('font and theme reach past a wrapper that sets its own (Pachinko’s galley div)', async ({
+		page
+	}) => {
+		await openBook(page);
+		const sheet = await openText(page);
+		await sheet.getByText('OpenDyslexic', { exact: true }).click();
+		await sheet.getByText('Night', { exact: true }).click();
+		const wrapped = () =>
+			bookFrame(page).then((f) =>
+				f.evaluate(() => {
+					let p = document.getElementById('wrapped');
+					if (!p) {
+						const div = document.createElement('div');
+						div.style.cssText = 'font-family: serif; color: rgb(0, 0, 0)';
+						p = div.appendChild(document.createElement('p'));
+						p.id = 'wrapped';
+						p.textContent = 'History has failed us, but no matter.';
+						document.body.prepend(div);
+					}
+					const cs = getComputedStyle(p);
+					return [cs.fontFamily, cs.color === getComputedStyle(document.body).color];
+				})
+			);
+		await expect.poll(wrapped).toEqual([expect.stringMatching(/^OpenDyslexic/), true]);
+	});
+
 	test('a chosen font is kept for offline; one never chosen says it will come back', async ({
 		page,
 		context

@@ -38,6 +38,13 @@ const LETTERS: Record<ReaderSettings['letters'], [string, string]> = {
 };
 
 /**
+ * Every element inside body except code. Many books set font and colour on a wrapper (Pachinko's
+ * div.galley-rw: serif, black), which beats what it would inherit, so ours must reach each element.
+ * Zero specificity past `body`, so the heading, quote and link rules after it still win.
+ */
+export const DESCENDANTS = 'body :where(*:not(pre, code, kbd, samp, pre *, code *, kbd *, samp *))';
+
+/**
  * Book typography, injected into each section (approved reader mock, spec 002 research R8;
  * spec 010 contracts/text-sheet.md). The chosen font, then Literata, then a generic; headings stay
  * in Literata. Ragged right with no hyphens unless Justify is on (spec 010 FR-002). Old-style
@@ -75,6 +82,7 @@ body {${forced(`font-family: ${stack} !important;`)}
 	font-variant-numeric: oldstyle-nums;
 	text-wrap: pretty;
 }
+${DESCENDANTS} {${forced('font-family: inherit !important;')} color: inherit !important; }
 p { margin: 0 !important; text-indent: 1.4em; ${align} }
 h1 + p, h2 + p, h3 + p, h4 + p, blockquote + p, hr + p, p:first-child { text-indent: 0; }
 h1, h2, h3, h4 {${forced("font-family: 'Literata', Georgia, serif !important;")} color: ${c.ink} !important; font-weight: 500; line-height: 1.15; text-align: center; margin: 1.5em 0 1em; text-indent: 0; hyphens: manual; }

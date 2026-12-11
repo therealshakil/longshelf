@@ -53,6 +53,15 @@
         "value": "source serif 4",
         "createdAt": "2026-12-10T16:57:09.442Z",
         "reason": "spec 010 FR-009, owner locked 2026-12-01: reading fonts for book text only"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "apps/web/src/lib/reader/reader-styles.test.ts"
+        ],
+        "createdAt": "2026-12-11T06:37:20.020Z",
+        "reason": "Claude: test assertions quote CSS strings (font-family: inherit), not fonts used in UI"
       }
     ]
   }
