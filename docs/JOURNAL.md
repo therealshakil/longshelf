@@ -1150,3 +1150,11 @@ Deployed both libraries: public app fc34f7f4 (lookups 1fd1952f), private app bf8
 - **Left for later:** Pachinko's scene breaks keep their light grey background, which shows as pale bars in Night.
 - **Checked:** `bookCss` unit tests (11), a new reader e2e with a wrapper that sets its own font and colour, full everyday e2e 97 passed, 1 skipped as before; lint and typecheck clean.
 - **Deployed from main (2026-12-11):** private app dcaad5c6 (lookups 7f781ae2), public app 4d48e18c (lookups f0202b9f); no migrations.
+
+## 2026-12-11: Book's font moves into the font group (spec 010 amended)
+
+- **Owner:** choosing the book's embedded font should sit with the font choices, not as a switch under More. A council (Claude and Gemini, five seats, two rounds) split 3 to 2 between a seventh tile and the switch moved under the tiles; the fault line was the fallback, since today the chosen tile filled in where a book names no font. The owner agreed the recommendation: a seventh choice, with Literata as the fallback.
+- **Grounding:** of the 654 books in the owner's Calibre library, 204 carry font files, 266 name a font without files, 184 name none. Only those 184 ever used the fallback.
+- **Layouts tried at 320, 360 and 1280 px in Paper and Night:** a wide tile below the 3×2 grid, above it, and a 4+3 grid. 4+3 clipped tile names at every width. Below reads best: the six fonts first, the book's font after them as the alternative.
+- **Change:** "Book's font, As the edition was designed" is a full-width option in the Font radio group, below the six, with no "Aa" since it can't be previewed. The switch and its note are gone. The model keeps `ownFonts` and `font`, so nothing migrates and choosing a tile again brings back the last font. With the book's font chosen, `bookCss` names Literata as the fallback and loads no other reading font. `ChoiceTiles` gained a `wide` option with a `hint`; the catalogue page shows it.
+- **Checked:** unit tests (36 in the reader), reader e2e 41 including the sheet's axe checks in Paper, dark and Night at 360 and 1280 px, catalogue e2e; lint and typecheck clean.

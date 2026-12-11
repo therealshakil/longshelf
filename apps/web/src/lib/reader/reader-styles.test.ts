@@ -55,6 +55,12 @@ describe('bookCss (contracts/text-sheet.md)', () => {
 		expect(out.indexOf(DESCENDANTS)).toBeLessThan(out.indexOf('a {'));
 	});
 
+	it('with the book’s font chosen, Literata fills in and the last tile’s font isn’t loaded', () => {
+		const out = css({ font: 'garamond', ownFonts: true });
+		expect(rule(out, 'html')).toContain("font-family: 'Literata', 'Literata', serif");
+		expect(out).not.toContain('EBGaramond');
+	});
+
 	it('keeps headings in Literata, unless the book’s own fonts are on', () => {
 		expect(rule(css({ font: 'garamond' }), 'h1, h2, h3, h4')).toContain(
 			"font-family: 'Literata', Georgia, serif !important"

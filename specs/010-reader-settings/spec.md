@@ -4,7 +4,8 @@
 
 **Created**: 2026-12-01
 
-**Status**: Locked 2026-12-01 (owner)
+**Status**: Locked 2026-12-01 (owner). Amended 2026-12-11 (owner agreed, after a council): the
+book's own fonts became a choice in the font group (FR-001, FR-017, scenarios 1 and 6, edge cases).
 
 **Input**: User description: "Spec 010, reader text settings. Amends spec 002 FR-004 (text panel
 contents) and FR-009 (no hyphenation becomes the default, with an opt-in Justify setting that
@@ -106,8 +107,7 @@ defaults and check that every setting returns to its default.
 **Acceptance Scenarios**:
 
 1. **Given** the Text sheet, **When** the owner opens More settings, **Then** they see line
-   spacing, margins, weight, letter spacing, Justify and Book's own fonts, and on a phone the sheet
-   grows to fit them.
+   spacing, margins, weight, letter spacing and Justify, and on a phone the sheet grows to fit them.
 2. **Given** Justify is off, **When** the owner reads, **Then** text is ragged right with no
    hyphens, as today.
 3. **Given** the owner turns Justify on, **When** they read, **Then** lines have an even right edge
@@ -116,8 +116,8 @@ defaults and check that every setting returns to its default.
    every font.
 5. **Given** the owner picks Wider or Widest letter spacing, **When** they read, **Then** the space
    between letters and between words both grow.
-6. **Given** the owner turns on Book's own fonts, **When** the book carries its own fonts, **Then**
-   the page uses them, and the font tiles show that the book's fonts are in use.
+6. **Given** the owner chooses Book's font in the font group, **When** the book carries its own
+   fonts, **Then** the page uses them, and Book's font is the one font shown as chosen.
 7. **Given** any settings, **When** the owner chooses Back to the defaults, **Then** every setting
    returns to its default at once.
 
@@ -128,8 +128,8 @@ defaults and check that every setting returns to its default.
 - A font was chosen but can't be fetched (offline, never downloaded): the page uses Literata and the
   sheet says, in one quiet line, that the font will come back when the device is online. The choice
   is kept.
-- Book's own fonts is on, but the book carries no fonts: the page uses the chosen font.
-- Book's own fonts is on: the owner's size, spacing, margins, theme and page mode still apply; only
+- Book's font is chosen, but the book names no font: the page uses Literata.
+- Book's font is chosen: the owner's size, spacing, margins, theme and page mode still apply; only
   the font comes from the book.
 - Justify on a language with no hyphenation rules in the browser: lines are justified without
   hyphens.
@@ -146,8 +146,8 @@ defaults and check that every setting returns to its default.
 **Amendments to spec 002**
 
 - **FR-001**: This spec amends spec 002 FR-004. The text panel MUST provide size, font, theme and
-  page mode on its first view, and line spacing, margins, weight, letter spacing, Justify, Book's
-  own fonts and Back to the defaults under More settings.
+  page mode on its first view, with Book's font as a choice in the font group, and line spacing,
+  margins, weight, letter spacing, Justify and Back to the defaults under More settings.
 - **FR-002**: This spec amends spec 002 FR-009. Reading text MUST NOT be hyphenated by default.
   It MAY be hyphenated only while the owner has Justify turned on.
 
@@ -185,8 +185,10 @@ defaults and check that every setting returns to its default.
   widen word spacing as well as letter spacing.
 - **FR-016**: Justify MUST be a switch, off by default. On, it justifies body text and hyphenates it
   in the book's language.
-- **FR-017**: Book's own fonts MUST be a switch, off by default. On, the page uses fonts the book
-  carries, and the font tiles show that the book's fonts are in use.
+- **FR-017**: Book's font MUST be a choice in the font group, after the six fonts, not chosen by
+  default. Chosen, the page uses the fonts the book names, with Literata where it names none.
+  Choosing a font tile again brings that font back. (Amended 2026-12-11; it was a switch under
+  More settings, with the chosen tile filling in where the book had no font.)
 - **FR-018**: Back to the defaults MUST return every text setting to its default in one action,
   with no confirmation, since every setting is one tap to change back.
 

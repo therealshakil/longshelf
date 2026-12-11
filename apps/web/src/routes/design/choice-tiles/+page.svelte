@@ -4,6 +4,7 @@
 	import { meta } from './meta';
 
 	let theme = $state<'system' | 'paper' | 'night'>('paper');
+	let font = $state<'serif' | 'sans' | 'book'>('serif');
 </script>
 
 <EntryPage {meta}>
@@ -23,6 +24,22 @@
 			{/snippet}
 		</ChoiceTiles>
 	</div>
+	<div class="mt-8 max-w-[24rem]">
+		<ChoiceTiles
+			legend="Font, with a wide option"
+			name="demo-font"
+			bind:value={font}
+			options={[
+				{ value: 'serif', label: 'Serif' },
+				{ value: 'sans', label: 'Sans' },
+				{ value: 'book', label: "Book's font", wide: true, hint: 'As the edition was designed' }
+			]}
+		>
+			{#snippet visual(id)}
+				<span class="aa {id}" aria-hidden="true">Aa</span>
+			{/snippet}
+		</ChoiceTiles>
+	</div>
 </EntryPage>
 
 <style>
@@ -34,6 +51,13 @@
 		border: 1px solid var(--r-control);
 		border-radius: 0.3rem;
 		font: var(--r-weight-title) var(--r-text-xs) var(--r-font-reading);
+	}
+	.aa {
+		font-size: 1.25rem;
+		line-height: 1.5rem;
+	}
+	.aa.serif {
+		font-family: var(--r-font-reading);
 	}
 	.paper {
 		background: var(--r-swatch-paper);

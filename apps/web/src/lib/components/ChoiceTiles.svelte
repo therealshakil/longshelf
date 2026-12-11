@@ -17,8 +17,11 @@
 	}: {
 		legend: string;
 		name: string;
-		/** `aria` names the option for assistive technology when its label is shorter. */
-		options: { value: T; label: string; aria?: string }[];
+		/**
+		 * `aria` names the option for assistive technology when its label is shorter. A `wide` option
+		 * spans the row and shows `hint` beside its name in place of a visual.
+		 */
+		options: { value: T; label: string; aria?: string; wide?: boolean; hint?: string }[];
 		value: T;
 		visual: Snippet<[T]>;
 		/** Visual and label side by side on phones (the theme row). */
@@ -32,7 +35,7 @@
 	<span class="legend" id="{name}-label">{legend}</span>
 	<div class="tiles" class:compact id={name} role="radiogroup" aria-labelledby="{name}-label">
 		{#each options as o (o.value)}
-			<label>
+			<label class:wide={o.wide}>
 				<input
 					class="sr-only"
 					type="radio"
@@ -42,8 +45,13 @@
 					bind:group={value}
 				/>
 				<span class="tile">
-					<span class="visual" aria-hidden="true">{@render visual(o.value)}</span>
-					<span class="name">{o.label}</span>
+					{#if o.wide}
+						<span class="name">{o.label}</span>
+						{#if o.hint}<span class="hint">{o.hint}</span>{/if}
+					{:else}
+						<span class="visual" aria-hidden="true">{@render visual(o.value)}</span>
+						<span class="name">{o.label}</span>
+					{/if}
 				</span>
 			</label>
 		{/each}
@@ -91,6 +99,21 @@
 	}
 	.visual {
 		display: contents;
+	}
+	.wide {
+		grid-column: 1 / -1;
+	}
+	.wide .tile {
+		flex-direction: row;
+		flex-wrap: wrap;
+		justify-content: center;
+		column-gap: 0.5rem;
+		row-gap: 0;
+	}
+	.hint {
+		font-size: 0.75rem;
+		line-height: 1.2;
+		color: var(--r-text-muted);
 	}
 	.name {
 		display: block;

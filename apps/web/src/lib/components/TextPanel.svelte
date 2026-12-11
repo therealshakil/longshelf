@@ -53,8 +53,19 @@
 		};
 	});
 
-	const fontOptions = READING_FONTS.map((f) => ({ value: f.id, label: f.name }));
-	const previewFamily = (id: Font) => `'Longshelf preview ${id}'`; // @font-face rules below
+	// The book's own fonts are one more choice in the font group (spec 010 FR-017, amended
+	// 2026-12-11). `font` keeps the last tile chosen, so choosing a tile again brings it back.
+	type FontChoice = Font | 'book';
+	const fontOptions: { value: FontChoice; label: string; wide?: boolean; hint?: string }[] = [
+		...READING_FONTS.map((f) => ({ value: f.id, label: f.name })),
+		{ value: 'book', label: "Book's font", wide: true, hint: 'As the edition was designed' }
+	];
+	const getFont = (): FontChoice => (settings.ownFonts ? 'book' : settings.font);
+	const setFont = (v: FontChoice) => {
+		settings.ownFonts = v === 'book';
+		if (v !== 'book') settings.font = v;
+	};
+	const previewFamily = (id: FontChoice) => `'Longshelf preview ${id}'`; // @font-face rules below
 	const themeOptions: { value: ReaderTheme; label: string; aria?: string }[] = [
 		{ value: 'system', label: 'System', aria: 'Match system' },
 		{ value: 'paper', label: 'Paper' },
@@ -105,18 +116,14 @@
 			</div>
 
 			<div class="row">
-				<ChoiceTiles legend="Font" name="font" options={fontOptions} bind:value={settings.font}>
+				<ChoiceTiles legend="Font" name="font" options={fontOptions} bind:value={getFont, setFont}>
 					{#snippet visual(id)}
 						<span class="aa" class:small={id === 'dyslexic'} style:font-family={previewFamily(id)}
 							>Aa</span
 						>
 					{/snippet}
 					{#snippet note()}
-						{#if settings.ownFonts}
-							<p class="note">
-								The book's own fonts are in use, so these apply only where it has none.
-							</p>
-						{:else if unavailable}
+						{#if unavailable && !settings.ownFonts}
 							<p class="note">{unavailable} comes back when you're online.</p>
 						{/if}
 					{/snippet}
@@ -210,19 +217,6 @@
 						aria-checked={settings.justify}
 						aria-labelledby="justify-label"
 						onclick={() => (settings.justify = !settings.justify)}
-					></button>
-				</div>
-				<div class="row switch-row">
-					<span class="legend" id="own-fonts-label"
-						>Book's own fonts<span class="hint">As the edition was designed</span></span
-					>
-					<button
-						type="button"
-						class="switch"
-						role="switch"
-						aria-checked={settings.ownFonts}
-						aria-labelledby="own-fonts-label"
-						onclick={() => (settings.ownFonts = !settings.ownFonts)}
 					></button>
 				</div>
 			</details>

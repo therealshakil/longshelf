@@ -52,7 +52,9 @@ export const DESCENDANTS = 'body :where(*:not(pre, code, kbd, samp, pre *, code 
  * chosen font's files are named, so no other font downloads (FR-020).
  */
 export function bookCss(s: ReaderSettings, c: BookColours, origin: string): string {
-	const font = fontById(s.font);
+	// With the book's font chosen, Literata fills in where the book names none (FR-017, amended
+	// 2026-12-11), and the last tile's font isn't loaded.
+	const font = fontById(s.ownFonts ? 'literata' : s.font);
 	const stack = `'${font.family}', 'Literata', ${font.generic}`;
 	const faces =
 		font.id === 'literata'

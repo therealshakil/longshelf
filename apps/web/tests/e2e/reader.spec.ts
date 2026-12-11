@@ -219,7 +219,15 @@ test.describe('Text sheet', () => {
 		await expect(sheet.getByRole('status')).toHaveText('20 px');
 		await expect(sheet.getByRole('button', { name: 'Larger text' })).toBeVisible();
 		const fonts = sheet.getByRole('radiogroup', { name: 'Font' }).getByRole('radio');
-		const names = ['Literata', 'Source Serif', 'Garamond', 'Gentium', 'Atkinson', 'OpenDyslexic'];
+		const names = [
+			'Literata',
+			'Source Serif',
+			'Garamond',
+			'Gentium',
+			'Atkinson',
+			'OpenDyslexic',
+			/^Book's font/
+		];
 		await expect(fonts).toHaveCount(names.length);
 		for (const [i, name] of names.entries()) await expect(fonts.nth(i)).toHaveAccessibleName(name);
 		const theme = sheet.getByRole('radiogroup', { name: 'Theme' });
@@ -447,10 +455,7 @@ test.describe('More settings', () => {
 			'aria-checked',
 			'false'
 		);
-		await expect(sheet.getByRole('switch', { name: /^Book's own fonts/ })).toHaveAttribute(
-			'aria-checked',
-			'false'
-		);
+		await expect(sheet.getByRole('switch')).toHaveCount(1); // the book's font moved to the font group
 		await expect.poll(async () => (await sheet.boundingBox())!.height).toBeGreaterThan(before);
 	});
 
@@ -483,11 +488,13 @@ test.describe('More settings', () => {
 		await expect.poll(async () => (await para()).slice(0, 2)).toEqual(['justify', 'auto']);
 	});
 
-	test('Book’s own fonts lets the edition’s fonts through and says so', async ({ page }) => {
+	test('Book’s font is a choice beside the fonts; it lets the edition’s font through, Literata where it has none', async ({
+		page
+	}) => {
 		await openBook(page);
-		const sheet = await openMore(page);
+		const sheet = await openText(page);
 		await sheet.getByText('Garamond', { exact: true }).click();
-		// An edition's own font on body (an inline style stands in for it): forced over while off.
+		// An edition's own font on body (an inline style stands in for it): forced over until chosen.
 		const editionFont = () =>
 			bookFrame(page).then((f) =>
 				f.evaluate(() => {
@@ -495,10 +502,24 @@ test.describe('More settings', () => {
 					return getComputedStyle(document.body).fontFamily;
 				})
 			);
+		const noFont = () =>
+			bookFrame(page).then((f) =>
+				f.evaluate(() => {
+					document.body.style.fontFamily = '';
+					return getComputedStyle(document.body).fontFamily;
+				})
+			);
 		await expect.poll(editionFont).toMatch(/^"EB Garamond"/);
-		await sheet.getByRole('switch', { name: /^Book's own fonts/ }).click();
-		await expect(sheet.getByText(/book's own fonts are in use/)).toBeVisible();
+		const book = sheet.getByRole('radio', { name: /^Book's font/ });
+		await sheet.getByText("Book's font", { exact: true }).click();
+		await expect(book).toBeChecked();
+		await expect(sheet.getByRole('radio', { name: 'Garamond' })).not.toBeChecked();
 		await expect.poll(editionFont).toBe('serif');
+		await expect.poll(noFont).toMatch(/^Literata/);
+		// Choosing a tile again hands the page back to it.
+		await sheet.getByText('Garamond', { exact: true }).click();
+		await expect(book).not.toBeChecked();
+		await expect.poll(editionFont).toMatch(/^"EB Garamond"/);
 	});
 
 	test('Back to the defaults puts every setting back at once', async ({ page }) => {
