@@ -57,6 +57,11 @@
 }
 
 @layer base {
+	/* Tailwind v4 dropped the pointer on buttons; every button here is a click target. */
+	button:not(:disabled),
+	[role='button']:not([aria-disabled='true']) {
+		cursor: pointer;
+	}
 	html {
 		background: var(--r-bg) var(--r-grain);
 		color: var(--r-text);

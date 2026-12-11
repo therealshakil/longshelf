@@ -1173,3 +1173,7 @@ Deployed both libraries: public app fc34f7f4 (lookups 1fd1952f), private app bf8
 - **Change:** no before/after split. Medium and Bold now reach text blocks only (`BLOCKS`), not every element, which fixes a regression from earlier today that flattened class bold. In dark themes the book's own backgrounds inside the page are cleared (Pachinko's grey scene breaks); no borders.
 - **Checked:** reader unit tests (39), reader e2e 42 (wrappers now also carry a self-bold span and a grey background); real chapters from Pachinko, Monte Cristo and Natives rendered with and without our sheet at Night, Bold, OpenDyslexic, Loose, Widest: every bold emphasis kept, one font, theme colours, no backgrounds left. Not checked: Firefox zoom with `inherit` on every element.
 - **Deployed from main (2026-12-11):** private app 6eb25678 (lookups 40118c4a), public app f958ce08 (lookups 91421238); no migrations.
+
+## 2026-12-11: Buttons show a pointer again
+
+- **Owner:** Back to the defaults had no pointer cursor. Tailwind v4 dropped `cursor: pointer` on buttons; only a few controls set their own. One base rule in `app.css` brings it back for every enabled button and `role="button"`, app-wide. Reader e2e checks it on Back to the defaults, Larger text and the Justify switch (42 passed).

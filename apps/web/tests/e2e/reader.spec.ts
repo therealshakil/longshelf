@@ -464,6 +464,12 @@ test.describe('More settings', () => {
 			'false'
 		);
 		await expect(sheet.getByRole('switch')).toHaveCount(1); // the book's font moved to the font group
+		for (const button of [
+			sheet.getByRole('button', { name: 'Back to the defaults' }),
+			sheet.getByRole('button', { name: 'Larger text' }),
+			sheet.getByRole('switch', { name: /^Justify/ })
+		])
+			await expect(button).toHaveCSS('cursor', 'pointer');
 		await expect.poll(async () => (await sheet.boundingBox())!.height).toBeGreaterThan(before);
 	});
 
