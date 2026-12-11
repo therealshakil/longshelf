@@ -166,3 +166,67 @@ file isn't in `fonts-v1`, the sheet shows one line under Font: "Garamond comes b
 online." The book frame's font stack ends in Literata, so the page is readable meanwhile.
 
 **Rationale**: spec edge case. The check is one `caches.match` per open sheet.
+
+## R12. Keeping a book's styles in their place (2026-12-11)
+
+Asked after Pachinko's `div.galley-rw` beat the font, colour, line height, weight and spacing set on
+`body`. How do other readers keep a book's own CSS from defeating the reader's settings?
+
+**What others do**
+
+- **Three tiers, by where the sheet sits.** Readium CSS ranks "USER > AUTHOR > RS": the reading
+  system's defaults lose to the book, and the user's choices beat both
+  ([CSS19 API](https://github.com/readium/readium-css/blob/develop/docs/CSS19-api.md)). Foliate does
+  this by position: a "before" sheet prepended to `<head>` (line height, alignment, hyphens: defaults
+  the book may override) and an "after" sheet appended (theme colours, font override,
+  [reader.js](https://github.com/johnfactotum/foliate/blob/gtk4/src/reader/reader.js)). Our engine,
+  Readest's foliate-js, already makes both elements (`paginator.js` `afterLoad`: `head.prepend` and
+  `head.append`) and fills the first when `setStyles` gets `[before, after]`. Longshelf passes one
+  string, so everything, house style included, lands after the book.
+- **Forcing a setting: inherit or revert, with !important.** KOReader's tweaks are
+  `* { line-height: inherit !important; }` and `* { font-family: inherit !important; }`, then
+  `pre, code, kbd, samp, tt … { font-family: monospace !important; }`
+  ([css_tweaks.lua](https://github.com/koreader/koreader/blob/master/frontend/ui/data/css_tweaks.lua)).
+  Readium and Foliate use `* { font-family: revert !important; }`: `revert` falls back to the
+  browser's own sheet, so code keeps monospace and `b`, `strong`, headings keep bold with no
+  exclusion list. Readium chose `revert` over `inherit` because `inherit` on every element broke
+  zoom in Firefox (comment in `ReadiumCSS-fontFamily_pref.css`).
+- **Line height and spacing on named blocks.** Readium sets `line-height` on `body, p, li, div` and
+  `letter-spacing` on `h1`–`h6, p, li, div, dt, dd`, with the value itself, `!important`. Spans and
+  inline elements keep theirs.
+- **Overrides only when chosen.** Readium gates each user setting on a flag set inline on `html`;
+  nothing is forced until the reader picks a value. Calibre's colour override is never, dark only,
+  or always.
+- **Colours, all of them.** Calibre: `body * { color, background-color, border-color !important }`,
+  then `img, svg, video, canvas` transparent, and links at a higher specificity so they win
+  ([settings.pyj](https://github.com/kovidgoyal/calibre/blob/master/src/pyj/read_book/settings.pyj)).
+  Readest forces colour and background on a list of block and inline elements, and rewrites black in
+  the book's CSS to the theme colour.
+- **Rewriting the book's CSS** (Readest's `transformStylesheet`) is the heavy end: it catches
+  everything, at the cost of a CSS rewriter to maintain.
+- **Cascade layers:** no reader found using `@layer` or `revert-layer` for this. Layers would not
+  help on their own: a book's unlayered CSS beats any layered rule.
+
+**Where Longshelf stands (after the 2026-12-11 fixes)**
+
+Close to KOReader: one after sheet, `inherit !important` on every element for font, colour and
+spacing, line height on named blocks, weight at Medium or Bold with a list of elements left bold.
+Two gaps: house style (first-line indents, `p { margin: 0 !important }`, centred headings, quote and
+poem styling) is forced on every book, even when the owner chose Book's font; and only text colour
+is themed, so a book's own backgrounds and borders (Pachinko's grey scene breaks) show through in
+Night.
+
+**Recommended, not yet decided**
+
+1. Pass `[before, after]` to `setStyles`. Before: house style the book may override (indents,
+   paragraph spacing, heading and quote looks, alignment default). After: only what the owner set
+   (size, font, line spacing, weight, spacing, Justify, theme colours).
+2. In the after sheet, `revert !important` in place of `inherit` for font family and weight, which
+   drops the hand-made exclusion lists: the browser keeps code monospace and `b`, `strong` and
+   headings bold.
+3. Theme backgrounds and borders as well as text colour (Calibre's rule), with images left
+   transparent and links above it.
+4. Skip rewriting book CSS and `@layer`.
+
+Open: moving house style before the book means some editions will show their own indents and
+headings. That's a design change the owner decides.
