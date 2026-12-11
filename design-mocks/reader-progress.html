@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reader progress · Longshelf (design mock)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,300..700;1,7..72,400..600&family=Atkinson+Hyperlegible+Next:wght@400;500;650&display=swap" rel="stylesheet">
+<style>
+/* Tokens copied from apps/web/src/lib/styles/tokens.css (Paper and Night). */
+.paper { --bg: oklch(0.976 0.003 106); --surface: oklch(0.940 0.004 91); --ink: oklch(0.214 0.002 68); --text: oklch(0.314 0.008 85); --muted: oklch(0.491 0.011 78); --border: oklch(0.894 0.008 91); --control: oklch(0.600 0.011 82); --accent: oklch(0.413 0.106 13); --accent-surface: oklch(0.934 0.012 17); --on-accent: oklch(0.982 0.003 85); }
+.night { --bg: oklch(0.165 0.003 68); --surface: oklch(0.222 0.004 85); --ink: oklch(0.869 0.015 81); --text: oklch(0.779 0.017 79); --muted: oklch(0.615 0.019 85); --border: oklch(0.278 0.006 78); --control: oklch(0.525 0.013 85); --accent: oklch(0.698 0.078 11); --accent-surface: oklch(0.245 0.022 9); --on-accent: oklch(0.165 0.003 68); }
+
+* { box-sizing: border-box; }
+html { background: oklch(0.90 0.004 91); }
+body { margin: 0; padding: 2.5rem 2rem 4rem; font: 400 1rem/1.5 'Atkinson Hyperlegible Next', system-ui, sans-serif; color: oklch(0.314 0.008 85); }
+.review { max-width: 74rem; margin: 0 auto; }
+.review > h1 { font: 500 2rem/1.15 Literata, Georgia, serif; margin: 0 0 0.5rem; color: oklch(0.214 0.002 68); }
+.review > p { max-width: 44rem; margin: 0 0 0.75rem; }
+.row { display: flex; flex-wrap: wrap; gap: 2.5rem; align-items: flex-start; margin: 2.5rem 0 0; }
+figure { margin: 0; }
+figcaption { max-width: 22.5rem; margin-top: 0.75rem; font-size: 0.875rem; color: oklch(0.491 0.011 78); }
+figcaption b { color: oklch(0.214 0.002 68); font-weight: 650; }
+.wide figcaption { max-width: 44rem; }
+
+/* A device frame */
+.device { position: relative; overflow: hidden; background: var(--bg); color: var(--text); border-radius: 1.5rem; box-shadow: 0 1px 2px oklch(0 0 0 / 0.08), 0 12px 32px oklch(0 0 0 / 0.12); display: flex; flex-direction: column; }
+.phone { width: 22.5rem; height: 46rem; }
+.desk { width: 60rem; height: 36rem; border-radius: 0.75rem; }
+
+/* Top bar */
+.top { display: flex; align-items: center; gap: 0.25rem; height: 3.5rem; padding: 0 0.5rem; border-bottom: 1px solid var(--border); background: var(--bg); flex: none; }
+.btn { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; color: var(--ink); flex: none; }
+.btn svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.btn.on svg { fill: var(--accent); stroke: var(--accent); }
+.title { flex: 1; min-width: 0; text-align: center; }
+.title b { display: block; font: 600 1rem/1.2 Literata, Georgia, serif; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.title span { display: block; font-size: 0.8125rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* The page */
+.page { position: relative; flex: 1; min-height: 0; overflow: hidden; padding: 1.75rem 1.5rem 0; }
+.text { font: 400 1.125rem/1.7 Literata, Georgia, serif; color: var(--text); font-variant-numeric: oldstyle-nums; }
+.text p { margin: 0; text-indent: 1.4em; }
+.text p.first { text-indent: 0; }
+.desk .page { padding: 2.5rem 3.5rem 0; }
+.desk .text { columns: 2; column-gap: 4rem; font-size: 1.25rem; }
+.night .text img { filter: brightness(0.8); }
+
+/* The quiet folio, in the bottom margin under the text column, while the bars are hidden */
+.folio { display: block; flex: none; padding: 0.75rem 0 0.9rem; text-align: center; font: 400 0.75rem/1 'Atkinson Hyperlegible Next', sans-serif; font-variant-numeric: tabular-nums; color: var(--muted); letter-spacing: 0.02em; }
+.reading .page { display: flex; flex-direction: column; padding-bottom: 0; }
+.reading .text { flex: 1; min-height: 0; overflow: hidden; }
+
+/* Bottom bar: page line */
+.bottom { flex: none; border-top: 1px solid var(--border); background: var(--bg); padding: 0.6rem 1rem 0.75rem; }
+.line { display: flex; align-items: baseline; gap: 0.75rem; }
+.pageline { display: inline-flex; align-items: baseline; gap: 0.3rem; padding: 0.35rem 0.5rem; margin: -0.35rem -0.5rem; border-radius: 0.375rem; font-variant-numeric: tabular-nums; color: var(--muted); font-size: 0.9375rem; cursor: pointer; }
+.pageline:hover { background: var(--surface); }
+.pageline b { color: var(--accent); font-weight: 650; }
+.pageline .of { color: var(--muted); }
+.recap { margin-left: auto; font-size: 0.875rem; color: var(--accent); text-decoration: underline; text-underline-offset: 0.2em; }
+.sub { margin-top: 0.15rem; font-size: 0.8125rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kobo { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* Go to page: a small popover on the page line, not a modal */
+.goto { position: absolute; left: 0.75rem; bottom: 5rem; width: 17rem; padding: 0.9rem 1rem 1rem; background: var(--bg); border: 1px solid var(--border); border-radius: 0.75rem; box-shadow: 0 2px 6px oklch(0 0 0 / 0.08), 0 10px 24px oklch(0 0 0 / 0.10); }
+.goto label { display: block; font-size: 0.8125rem; font-weight: 650; color: var(--text); margin-bottom: 0.45rem; }
+.goto .f { display: flex; align-items: center; gap: 0.5rem; }
+.goto input { width: 5rem; height: 2.75rem; padding: 0 0.6rem; border: 1px solid var(--control); border-radius: 0.375rem; background: var(--bg); color: var(--ink); font: 650 1rem 'Atkinson Hyperlegible Next', sans-serif; font-variant-numeric: tabular-nums; outline: 3px solid var(--accent); outline-offset: 1px; }
+.goto .of { color: var(--muted); font-variant-numeric: tabular-nums; }
+.goto button { margin-left: auto; height: 2.75rem; padding: 0 1rem; border: 0; border-radius: 999rem; background: var(--accent); color: var(--on-accent); font: 650 0.9375rem 'Atkinson Hyperlegible Next', sans-serif; }
+
+/* Contents panel */
+.panel { position: absolute; top: 0; bottom: 0; left: 0; width: 24rem; background: var(--bg); border-right: 1px solid var(--border); padding: 1.25rem 1.5rem; overflow: hidden; box-shadow: 8px 0 24px oklch(0 0 0 / 0.08); }
+.panel h2 { font: 500 1.75rem/1.1 Literata, Georgia, serif; color: var(--ink); margin: 0; }
+.panel .meta { margin: 0.25rem 0 1rem; font-size: 0.8125rem; color: var(--muted); }
+.panel h3 { margin: 1rem 0 0.25rem; font-size: 0.8125rem; font-weight: 650; color: var(--text); }
+.toc { list-style: none; margin: 0; padding: 0; }
+.toc li { display: flex; align-items: baseline; gap: 0.75rem; min-height: 2.75rem; padding: 0.5rem 0.75rem; margin: 0 -0.75rem; border-radius: 0.375rem; color: var(--text); }
+.toc li .n { margin-left: auto; font-size: 0.875rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.toc li.here { background: var(--accent-surface); color: var(--accent); font-weight: 650; }
+.toc li.here .n { color: var(--accent); }
+.toc li.part { min-height: 0; padding-top: 0.9rem; font-size: 0.8125rem; font-weight: 650; color: var(--muted); }
+.toc .bm { display: block; font-size: 0.8125rem; color: var(--muted); font-weight: 400; }
+.panel .note { margin-top: 1rem; font-size: 0.8125rem; color: var(--muted); }
+.dim { position: absolute; inset: 0; }
+
+/* Text sheet excerpt */
+.sheet { position: absolute; left: 0; right: 0; bottom: 0; background: var(--bg); border-top: 1px solid var(--border); border-radius: 1rem 1rem 0 0; padding: 0.5rem 1rem 1rem; }
+.grab { width: 2.25rem; height: 0.25rem; margin: 0 auto 0.6rem; border-radius: 0.125rem; background: var(--control); opacity: 0.6; }
+.sheet h2 { font: 500 1.375rem/1.1 Literata, Georgia, serif; color: var(--ink); margin: 0 0 0.4rem; }
+.srow { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.6rem 0; border-bottom: 1px solid var(--border); font-size: 0.8125rem; }
+.srow:last-child { border-bottom: 0; }
+.srow .l { font-weight: 650; color: var(--text); }
+.srow .h { display: block; font-weight: 400; color: var(--muted); }
+.switch { position: relative; flex: none; width: 2.75rem; height: 1.6rem; border: 1px solid var(--control); border-radius: 1rem; background: var(--surface); }
+.switch::after { content: ''; position: absolute; top: 0.2rem; left: 0.2rem; width: 1.1rem; height: 1.1rem; border-radius: 50%; background: var(--control); }
+.switch.on { border-color: var(--accent); background: var(--accent); }
+.switch.on::after { left: auto; right: 0.2rem; background: var(--on-accent); }
+
+.tag { display: inline-block; margin-left: 0.4rem; padding: 0.05rem 0.45rem; border-radius: 999rem; background: oklch(0.934 0.012 17); color: oklch(0.413 0.106 13); font-size: 0.75rem; font-weight: 650; vertical-align: 0.1em; }
+</style>
+</head>
+<body>
+<div class="review">
+<h1>Reader progress: page-based</h1>
+<p>Page-based progress as the council and you settled it. Book pages are counted for this edition, about half a paperback page each, so the number moves every turn or two on a phone. Your page is oxblood, the total muted. Minutes, the visible percent and the progress bar are gone.</p>
+<p>Two choices to make by eye: frames 1 and 2 show the second line as the chapter name or as turns left. Frames 3 and 4 show the folio while reading.</p>
+
+<!-- 1, 2: phone, bars shown, the two second-line options -->
+<div class="row">
+<figure>
+<div class="device phone paper">
+<header class="top"><span class="btn"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span><div class="title"><b>Middlemarch</b><span>Book IV · Chapter XL</span></div><span class="btn"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></span><span class="btn"><svg viewBox="0 0 24 24"><path d="M3 18 8 6l5 12M4.6 14h6.8M14 18l3.5-8 3.5 8M15 15.5h5"/></svg></span><span class="btn"><svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-4-5 4z"/></svg></span></header>
+<main class="page"><div class="text">
+<p class="first">In watching effects, if only of an electric battery, it is often necessary to change our place and examine a particular mixture or group at some distance from the point where the movement we are interested in was set up. The group I am moving towards is at Caleb Garth’s breakfast-table in the large parlor where the maps and desk were: father, mother, and five of the children.</p>
+<p>The letters had come⁠—nine costly letters, for which the postman had been paid three and twopence, and Mr. Garth was forgetting his tea and toast while he read his letters and laid them open one above the other, sometimes swaying his head slowly, sometimes screwing up his mouth in inward debate.</p>
+<p>The talk among the rest went on unrestrainedly, for nothing disturbed Caleb’s absorption except shaking the table when he was writing.</p>
+</div></main>
+<footer class="bottom"><div class="line"><span class="pageline">Page <b>412</b> <span class="of">of 1,340</span></span><a class="recap">Story so far</a></div><div class="sub">Book IV · Chapter XL</div></footer>
+</div>
+<figcaption><b>1 · Second line: where you are.</b> The chapter name, so a phone shows your place too (it was hidden). Recommended by the council.</figcaption>
+</figure>
+
+<figure>
+<div class="device phone paper">
+<header class="top"><span class="btn"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span><div class="title"><b>Middlemarch</b><span>Book IV · Chapter XL</span></div><span class="btn"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></span><span class="btn"><svg viewBox="0 0 24 24"><path d="M3 18 8 6l5 12M4.6 14h6.8M14 18l3.5-8 3.5 8M15 15.5h5"/></svg></span><span class="btn"><svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-4-5 4z"/></svg></span></header>
+<main class="page"><div class="text">
+<p class="first">In watching effects, if only of an electric battery, it is often necessary to change our place and examine a particular mixture or group at some distance from the point where the movement we are interested in was set up. The group I am moving towards is at Caleb Garth’s breakfast-table in the large parlor where the maps and desk were: father, mother, and five of the children.</p>
+<p>The letters had come⁠—nine costly letters, for which the postman had been paid three and twopence, and Mr. Garth was forgetting his tea and toast while he read his letters and laid them open one above the other, sometimes swaying his head slowly, sometimes screwing up his mouth in inward debate.</p>
+<p>The talk among the rest went on unrestrainedly, for nothing disturbed Caleb’s absorption except shaking the table when he was writing.</p>
+</div></main>
+<footer class="bottom"><div class="line"><span class="pageline">Page <b>412</b> <span class="of">of 1,340</span></span><a class="recap">Story so far</a></div><div class="sub">6 turns to the end of this chapter</div></footer>
+</div>
+<figcaption><b>2 · Second line: turns left.</b> Your choice from the critique. Counted in screen turns, so it changes with text size; shown only when a file section is one chapter.</figcaption>
+</figure>
+</div>
+
+<!-- 3, 4: reading with the folio -->
+<div class="row">
+<figure>
+<div class="device phone paper reading">
+<main class="page"><div class="text">
+<p>“Oh, don’t sew, Mary!” said Ben, pulling her arm down. “Make me a peacock with this breadcrumb.” He had been kneading a small mass for the purpose.</p>
+<p>“No, no, Mischief!” said Mary, good-humoredly, while she pricked his hand lightly with her needle. “Try and mould it yourself: you have seen me do it often enough. I must get this sewing done. It is for Rosamond Vincy: she is to be married next week, and she can’t be married without this handkerchief.” Mary ended merrily, amused with the last notion.</p>
+<p>“Why can’t she, Mary?” said Letty, seriously interested in this mystery, and pushing her head so close to her sister that Mary now turned the threatening needle towards Letty’s nose.</p>
+<p>“Because this is one of a dozen, and without it there would only be eleven,” said Mary, with a grave air of explanation, so that Letty sank back with a sense of knowledge.</p>
+<p>“Have you made up your mind, my dear?” said Mrs. Garth, laying the letters down.</p>
+</div><span class="folio" aria-hidden="true">412</span></main>
+</div>
+<figcaption><b>3 · Reading, Paper, with the folio.</b> Just the number, small and muted, in the bottom margin below the text column, like a printed page. Off by default; one switch turns it on (frame 8).</figcaption>
+</figure>
+
+<figure>
+<div class="device phone night reading">
+<main class="page"><div class="text">
+<p>“Oh, don’t sew, Mary!” said Ben, pulling her arm down. “Make me a peacock with this breadcrumb.” He had been kneading a small mass for the purpose.</p>
+<p>“No, no, Mischief!” said Mary, good-humoredly, while she pricked his hand lightly with her needle. “Try and mould it yourself: you have seen me do it often enough. I must get this sewing done. It is for Rosamond Vincy: she is to be married next week, and she can’t be married without this handkerchief.” Mary ended merrily, amused with the last notion.</p>
+<p>“Why can’t she, Mary?” said Letty, seriously interested in this mystery, and pushing her head so close to her sister that Mary now turned the threatening needle towards Letty’s nose.</p>
+<p>“Because this is one of a dozen, and without it there would only be eleven,” said Mary, with a grave air of explanation, so that Letty sank back with a sense of knowledge.</p>
+<p>“Have you made up your mind, my dear?” said Mrs. Garth, laying the letters down.</p>
+</div><span class="folio" aria-hidden="true">412</span></main>
+</div>
+<figcaption><b>4 · Reading, Night, with the folio.</b> In the muted text colour, the quietest that still reads at 4.5:1. Night's muted colour is already lower than Paper's.</figcaption>
+</figure>
+</div>
+
+<!-- 5: desktop Night, bars shown, Kobo -->
+<div class="row">
+<figure class="wide">
+<div class="device desk night">
+<header class="top"><span class="btn"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span><div class="title"><b>Middlemarch</b><span>Book IV · Chapter XL</span></div><span class="btn"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></span><span class="btn"><svg viewBox="0 0 24 24"><path d="M3 18 8 6l5 12M4.6 14h6.8M14 18l3.5-8 3.5 8M15 15.5h5"/></svg></span><span class="btn on"><svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-4-5 4z"/></svg></span></header>
+<main class="page"><div class="text">
+<p class="first">In watching effects, if only of an electric battery, it is often necessary to change our place and examine a particular mixture or group at some distance from the point where the movement we are interested in was set up. The group I am moving towards is at Caleb Garth’s breakfast-table in the large parlor where the maps and desk were: father, mother, and five of the children. Mary was just now at home waiting for a situation, while Christy, the boy next to her, was getting cheap learning and cheap fare in Scotland.</p>
+<p>The letters had come⁠—nine costly letters, for which the postman had been paid three and twopence, and Mr. Garth was forgetting his tea and toast while he read his letters and laid them open one above the other, sometimes swaying his head slowly, sometimes screwing up his mouth in inward debate, but not forgetting to cut off a large red seal unbroken, which Letty snatched up like an eager terrier.</p>
+<p>The talk among the rest went on unrestrainedly, for nothing disturbed Caleb’s absorption except shaking the table when he was writing.</p>
+<p>Two letters of the nine had been for Mary. After reading them, she had passed them to her mother, and sat playing with her teaspoon absently, till with a sudden recollection she returned to her sewing.</p>
+</div></main>
+<footer class="bottom"><div class="line"><span class="pageline">Page <b>412</b> <span class="of">of 1,340</span></span><span class="sub" style="margin:0">· Book IV · Chapter XL</span><span class="kobo">· Kobo 41%</span><a class="recap">Story so far</a></div></footer>
+</div>
+<figcaption><b>5 · Desktop, Night, bars shown.</b> One line on wide screens. The Kobo stays a grey percent (other device, grey), since turning it into a page would look more exact than it is. The bookmark is filled: this page is saved. The bigger Kobo-is-further-on offer in the top bar is unchanged.</figcaption>
+</figure>
+</div>
+
+<!-- 6, 7, 8: go to page, contents, text sheet switch -->
+<div class="row">
+<figure>
+<div class="device phone paper">
+<header class="top"><span class="btn"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span><div class="title"><b>Middlemarch</b><span>Book IV · Chapter XL</span></div><span class="btn"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></span><span class="btn"><svg viewBox="0 0 24 24"><path d="M3 18 8 6l5 12M4.6 14h6.8M14 18l3.5-8 3.5 8M15 15.5h5"/></svg></span><span class="btn"><svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-4-5 4z"/></svg></span></header>
+<main class="page"><div class="text">
+<p class="first">In watching effects, if only of an electric battery, it is often necessary to change our place and examine a particular mixture or group at some distance from the point where the movement we are interested in was set up.</p>
+<p>The letters had come⁠—nine costly letters, for which the postman had been paid three and twopence, and Mr. Garth was forgetting his tea and toast while he read his letters.</p>
+</div></main>
+<div class="goto" role="dialog" aria-label="Go to page"><label for="g">Go to page</label><div class="f"><input id="g" inputmode="numeric" value="600"><span class="of">of 1,340</span><button>Go</button></div></div>
+<footer class="bottom"><div class="line"><span class="pageline" style="background:var(--surface)">Page <b>412</b> <span class="of">of 1,340</span></span><a class="recap">Story so far</a></div><div class="sub">Book IV · Chapter XL</div></footer>
+</div>
+<figcaption><b>6 · Go to page.</b> Tap the page line. A small box, not a full-screen dialog; Escape or a tap on the page closes it. Your current place is kept, so going back is one tap.</figcaption>
+</figure>
+
+<figure>
+<div class="device phone paper">
+<div class="panel" style="width:100%;border-right:0;box-shadow:none">
+<h2>Contents</h2>
+<p class="meta">Middlemarch · 1,340 pages</p>
+<h3>Bookmarks</h3>
+<ul class="toc">
+<li>Chapter XXXVII<span class="bm" style="display:none"></span><span class="n">318</span></li>
+<li>Chapter XL<span class="n">412</span></li>
+</ul>
+<h3>Chapters</h3>
+<ol class="toc">
+<li class="part">Book IV · Three Love Problems</li>
+<li>Chapter XXXVIII<span class="n">372</span></li>
+<li>Chapter XXXIX<span class="n">390</span></li>
+<li class="here">Chapter XL<span class="n">405</span></li>
+<li>Chapter XLI<span class="n">421</span></li>
+<li>Chapter XLII<span class="n">433</span></li>
+</ol>
+<p class="note">Pages are counted for this edition, about half a paperback page each, so they're the same on every device and at any text size.</p>
+</div>
+</div>
+<figcaption><b>7 · Contents.</b> Each chapter shows the page it starts on; yours is marked. Bookmarks sit above, with their pages. One line says how pages are counted.</figcaption>
+</figure>
+
+<figure>
+<div class="device phone paper">
+<main class="page"><div class="text">
+<p class="first">In watching effects, if only of an electric battery, it is often necessary to change our place and examine a particular mixture or group at some distance from the point where the movement we are interested in was set up.</p>
+</div></main>
+<div class="sheet">
+<div class="grab"></div>
+<h2>Text</h2>
+<div class="muted-rows">
+<div class="srow"><span class="l">Line spacing</span><span>Tight · Normal · Loose</span></div>
+<div class="srow"><span class="l">Weight</span><span>Regular · Medium · Bold</span></div>
+<div class="srow"><span class="l">Justify<span class="h">Even right edge, with hyphens</span></span><span class="switch"></span></div>
+</div>
+<div class="srow"><span class="l">Page number while reading<span class="h">A small number in the bottom margin</span></span><span class="switch on"></span></div>
+</div>
+</div>
+<figcaption><b>8 · The folio switch</b>, under More settings, after Justify. Off by default; per device, like every text setting.</figcaption>
+</figure>
+</div>
+</div>
+</body>
+</html>
