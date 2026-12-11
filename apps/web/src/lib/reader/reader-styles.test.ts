@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bookCss, DESCENDANTS, type BookColours } from './reader-styles.ts';
+import { BLOCKS, bookCss, DESCENDANTS, WEIGHTED, type BookColours } from './reader-styles.ts';
 import { DEFAULTS, type ReaderSettings } from './settings.ts';
 
 const colours: BookColours = {
@@ -59,6 +59,21 @@ describe('bookCss (contracts/text-sheet.md)', () => {
 		const out = css({ font: 'garamond', ownFonts: true });
 		expect(rule(out, 'html')).toContain("font-family: 'Literata', 'Literata', serif");
 		expect(out).not.toContain('EBGaramond');
+	});
+
+	it('passes spacing down to every element and line height to text blocks, not headings or spans', () => {
+		const all = rule(css(), DESCENDANTS);
+		expect(all).toContain('letter-spacing: inherit !important');
+		expect(all).toContain('word-spacing: inherit !important');
+		expect(rule(css(), BLOCKS)).toContain('line-height: inherit !important');
+		expect(BLOCKS).not.toMatch(/\bh1\b|\bspan\b/);
+	});
+
+	it('passes Medium and Bold down, but leaves the book’s weights alone at Regular', () => {
+		expect(css()).not.toContain(WEIGHTED);
+		expect(rule(css({ weight: 'bold' }), WEIGHTED)).toContain('font-weight: inherit !important');
+		expect(rule(css({ weight: 'medium' }), WEIGHTED)).toContain('font-weight: inherit !important');
+		expect(WEIGHTED).toContain('strong');
 	});
 
 	it('keeps headings in Literata, unless the book’s own fonts are on', () => {
