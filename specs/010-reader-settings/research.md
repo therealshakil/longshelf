@@ -230,3 +230,19 @@ Night.
 
 Open: moving house style before the book means some editions will show their own indents and
 headings. That's a design change the owner decides.
+
+**Decided (owner, 2026-12-11, after a council)**
+
+A scan of the owner's 654 books settled it: 99% set paragraph margins, 79% their own indents, 87% bold
+by class rather than `b` or `strong`, 26% their own backgrounds, 14% a heading font.
+
+- No split: house style in a before sheet would lose in nearly every book, and the look would vary.
+  One after sheet, as now.
+- Weight at Medium or Bold reaches text blocks only, like line height, so bold set by class on
+  inline text stays bolder. Forcing weight on every element (shipped earlier the same day) flattened
+  it.
+- `inherit` stays for font and spacing; switch font family to `revert` only if Firefox shows
+  Readium's zoom bug (untested).
+- In dark themes, backgrounds inside the page are cleared; no borders, which would glare.
+- No rewriting of book CSS, no `@layer`.
+

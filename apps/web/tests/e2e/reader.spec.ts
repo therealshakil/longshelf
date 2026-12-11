@@ -389,17 +389,25 @@ test.describe('Reading fonts', () => {
 					let p = document.getElementById('wrapped');
 					if (!p) {
 						const div = document.createElement('div');
-						div.style.cssText = 'font-family: serif; color: rgb(0, 0, 0)';
+						div.style.cssText =
+							'font-family: serif; color: rgb(0, 0, 0); background-color: rgb(220, 220, 220)';
 						p = div.appendChild(document.createElement('p'));
 						p.id = 'wrapped';
 						p.textContent = 'History has failed us, but no matter.';
 						document.body.prepend(div);
 					}
 					const cs = getComputedStyle(p);
-					return [cs.fontFamily, cs.color === getComputedStyle(document.body).color];
+					return [
+						cs.fontFamily,
+						cs.color === getComputedStyle(document.body).color,
+						getComputedStyle(p.parentElement!).backgroundColor
+					];
 				})
 			);
-		await expect.poll(wrapped).toEqual([expect.stringMatching(/^OpenDyslexic/), true]);
+		// Night clears the book's own background (Pachinko's grey scene breaks).
+		await expect
+			.poll(wrapped)
+			.toEqual([expect.stringMatching(/^OpenDyslexic/), true, 'rgba(0, 0, 0, 0)']);
 	});
 
 	test('a chosen font is kept for offline; one never chosen says it will come back', async ({
@@ -483,20 +491,29 @@ test.describe('More settings', () => {
 							'line-height: 1.2em; font-weight: normal; letter-spacing: 0; word-spacing: 0';
 						p = div.appendChild(document.createElement('p'));
 						p.id = 'wrapped';
-						p.innerHTML = 'History has <b>failed</b> us, but no matter.';
+						p.innerHTML =
+							'History has <b>failed</b> us, <span style="font-weight: bold">but</span> no matter.';
 						document.body.prepend(div);
 					}
 					const cs = getComputedStyle(p);
 					const b = getComputedStyle(p.querySelector('b')!);
-					return [cs.lineHeight, cs.fontWeight, cs.letterSpacing, Number(b.fontWeight) > 650];
+					const span = getComputedStyle(p.querySelector('span')!);
+					return [
+						cs.lineHeight,
+						cs.fontWeight,
+						cs.letterSpacing,
+						Number(b.fontWeight) > 650,
+						span.fontWeight
+					];
 				})
 			);
 		const sheet = await openMore(page);
 		await sheet.getByText('Loose', { exact: true }).click();
 		await sheet.getByText('Bold', { exact: true }).click();
 		await sheet.getByText('Widest', { exact: true }).click();
-		// 1.9 × 20 px; 650; 0.08em at 20 px; bold text stays bolder than Bold.
-		await expect.poll(wrapped).toEqual(['38px', '650', '1.6px', true]);
+		// 1.9 × 20 px; 650; 0.08em at 20 px; bold text stays bolder than Bold, and so does a span the
+		// book makes bold itself (most books do it by class).
+		await expect.poll(wrapped).toEqual(['38px', '650', '1.6px', true, '700']);
 	});
 
 	test('Justify gives an even edge with hyphens; off, ragged with none', async ({ page }) => {

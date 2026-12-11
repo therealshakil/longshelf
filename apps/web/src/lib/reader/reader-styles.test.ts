@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BLOCKS, bookCss, DESCENDANTS, WEIGHTED, type BookColours } from './reader-styles.ts';
+import { BACKGROUNDS, BLOCKS, bookCss, DESCENDANTS, type BookColours } from './reader-styles.ts';
 import { DEFAULTS, type ReaderSettings } from './settings.ts';
 
 const colours: BookColours = {
@@ -69,11 +69,18 @@ describe('bookCss (contracts/text-sheet.md)', () => {
 		expect(BLOCKS).not.toMatch(/\bh1\b|\bspan\b/);
 	});
 
-	it('passes Medium and Bold down, but leaves the book’s weights alone at Regular', () => {
-		expect(css()).not.toContain(WEIGHTED);
-		expect(rule(css({ weight: 'bold' }), WEIGHTED)).toContain('font-weight: inherit !important');
-		expect(rule(css({ weight: 'medium' }), WEIGHTED)).toContain('font-weight: inherit !important');
-		expect(WEIGHTED).toContain('strong');
+	it('passes Medium and Bold to text blocks only, so bold set by class on inline text stays', () => {
+		expect(rule(css(), BLOCKS)).not.toContain('font-weight');
+		expect(rule(css({ weight: 'bold' }), BLOCKS)).toContain('font-weight: inherit !important');
+		expect(rule(css({ weight: 'medium' }), BLOCKS)).toContain('font-weight: inherit !important');
+		expect(css({ weight: 'bold' })).not.toMatch(/body :where\(\*[^{]*\{[^}]*font-weight/);
+	});
+
+	it('clears the book’s own backgrounds in dark themes only', () => {
+		const dark = bookCss(DEFAULTS, { ...colours, scheme: 'dark' }, 'https://example.org');
+		expect(rule(dark, BACKGROUNDS)).toContain('background-color: transparent !important');
+		expect(rule(dark, BACKGROUNDS)).not.toContain('border');
+		expect(css()).not.toContain(`${BACKGROUNDS} {`);
 	});
 
 	it('keeps headings in Literata, unless the book’s own fonts are on', () => {

@@ -43,12 +43,15 @@ const LETTERS: Record<ReaderSettings['letters'], [string, string]> = {
  * Zero specificity past `body`, so the heading, quote and link rules after it still win.
  */
 export const DESCENDANTS = 'body :where(*:not(pre, code, kbd, samp, pre *, code *, kbd *, samp *))';
-/** Text blocks take the line spacing; headings and spans (a raised first capital) keep their own. */
+/**
+ * Text blocks take the line spacing and, at Medium or Bold, the weight. Headings and inline elements
+ * keep their own: a raised first capital's line height, and bold set by class, which 87% of the
+ * owner's books use, mostly on spans (research R12, council 2026-12-11).
+ */
 export const BLOCKS =
 	'body :where(p, div, section, article, li, blockquote, dd, dt, td, figcaption)';
-/** Medium and Bold reach every element but the ones bold for meaning, which stay bolder. */
-export const WEIGHTED =
-	'body :where(*:not(b, strong, h1, h2, h3, h4, h5, h6, th, pre, code, kbd, samp, b *, strong *, pre *, code *, kbd *, samp *))';
+/** Elements inside the page whose own backgrounds are cleared in dark themes (26% of books set one). */
+export const BACKGROUNDS = 'body :where(*)';
 
 /**
  * Book typography, injected into each section (approved reader mock, spec 002 research R8;
@@ -91,7 +94,7 @@ body {${forced(`font-family: ${stack} !important;`)}
 	text-wrap: pretty;
 }
 ${DESCENDANTS} {${forced('font-family: inherit !important;')} color: inherit !important; letter-spacing: inherit !important; word-spacing: inherit !important; }
-${BLOCKS} { line-height: inherit !important; }${s.weight === 'regular' ? '' : `\n${WEIGHTED} { font-weight: inherit !important; }`}
+${BLOCKS} { line-height: inherit !important;${s.weight === 'regular' ? '' : ' font-weight: inherit !important;'} }${c.scheme === 'dark' ? `\n${BACKGROUNDS} { background-color: transparent !important; }` : ''}
 p { margin: 0 !important; text-indent: 1.4em; ${align} }
 h1 + p, h2 + p, h3 + p, h4 + p, blockquote + p, hr + p, p:first-child { text-indent: 0; }
 h1, h2, h3, h4 {${forced("font-family: 'Literata', Georgia, serif !important;")} color: ${c.ink} !important; font-weight: 500; line-height: 1.15; text-align: center; margin: 1.5em 0 1em; text-indent: 0; hyphens: manual; }
