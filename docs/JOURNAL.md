@@ -1177,3 +1177,10 @@ Deployed both libraries: public app fc34f7f4 (lookups 1fd1952f), private app bf8
 ## 2026-12-11: Buttons show a pointer again
 
 - **Owner:** Back to the defaults had no pointer cursor. Tailwind v4 dropped `cursor: pointer` on buttons; only a few controls set their own. One base rule in `app.css` brings it back for every enabled button and `role="button"`, app-wide. Reader e2e checks it on Back to the defaults, Larger text and the Justify switch (42 passed).
+
+## 2026-12-12: Page-based progress, mock approved and spec 013 drafted
+
+- **Owner:** a thin bar back in, Story so far out (AI waits while Longshelf stays on Cloudflare's free plan), no Kobo percentage, and no chapter name in the bottom bar, since the header has it. Mock approved: `design-mocks/reader-progress.html`.
+- **Measured** on three books at diaspora.longshelf.org, 30 turns from 40%: the page number changes every 3 to 4.3 turns on a phone at 20px, every 6 to 10 at 28px, and about every turn on a laptop. The mock had said every turn or two, and "half a paperback page"; both are corrected.
+- **Counted:** 139 of the 654 EPUBs in the owner's library carry a print page list (108 in the nav, 106 in the NCX).
+- **Next:** the owner locks spec 013, then the plan.
