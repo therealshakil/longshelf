@@ -246,6 +246,8 @@ Home row, newest issue first, with new issues marked.
   margins, scroll or turn pages, theme: match system, Paper or Night); contents; bookmarks;
   progress with the other device's position; and the Kobo-further-on notice in the top bar.
   Text panel contents amended by [spec 010](../010-reader-settings/spec.md) FR-001 (2026-12-01).
+  Progress amended by [spec 013](../013-reader-progress/spec.md) FR-001 (2026-12-12): pages or
+  locations, with no percentage and no other-device position in the bottom bar.
 - **FR-005**: Read status MUST be shown on every book tile and follow one rule everywhere:
   nothing when unread, "N% read" when in progress, "Finished" when finished.
 - **FR-006**: The sync status MUST sit in the header on every page outside the reader. No

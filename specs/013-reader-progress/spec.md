@@ -4,10 +4,10 @@
 
 **Created**: 2026-12-12
 
-**Status**: Draft. Mock frames 1 to 8 approved by the owner 2026-12-12. Print pages (frames 9 to 13)
+**Status**: Locked 2026-12-12 (owner). Mock frames 1 to 8 approved by the owner 2026-12-12. Print pages (frames 9 to 13)
 added the same day at the owner's request, after research and a council
 ([research.md](./research.md)). The owner then chose Kindle's names: "Page" for print pages,
-"Location" for counted ones. The spec waits for the owner's lock.
+"Location" for counted ones.
 
 **Input**: Owner, 2026-12-11: "I don't like the reader progress bar... I want page based progress as
 primary." and "too much oxblood everywhere, I esp want the progress bar to be quiet". Owner,
