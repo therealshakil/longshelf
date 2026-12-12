@@ -1193,3 +1193,11 @@ Deployed both libraries: public app fc34f7f4 (lookups 1fd1952f), private app bf8
 - **Learning:** foliate-js silently drops a jump made within about 200 ms of a page turn, so Go to and Back ask again until the reader moves.
 - **Learning:** a print page's marker can be the last thing on the screen before its words, so Go to aims for the page's first words.
 - **Next:** the owner's look on a phone, then merge and deploy from main.
+
+## 2026-12-12: Dragging the progress bar, researched and mocked
+
+- **Owner:** wants to move through a book by dragging the progress bar. This would amend spec 013 FR-007 ("not a control"), so it gets its own spec after the mock: `design-mocks/reader-scrub.html`.
+- **Measured** in Middlemarch: opening another place takes a median 0.27 s on the laptop and about 1 s with the CPU slowed 4×; reading a chapter's text without showing it takes 11 ms and 42 ms. One pixel on a 360px phone is about 4 locations.
+- **Council:** the page stays still during the drag and a label says where you'd land. The seats split on adding the first words there; the owner liked the version with them.
+- **Learning:** Readest, on the same engine, later had to fix a label that didn't update, a slider that shifted as the number changed width, and Back landing in the wrong place.
+- **Found:** in spec 013 a second Go to overwrites the Back place. It should keep the place you were reading until a page is turned.
