@@ -1186,4 +1186,6 @@ Deployed both libraries: public app fc34f7f4 (lookups 1fd1952f), private app bf8
 - **Print pages (owner):** used where a book has them, with a name that says which kind. Research and a council settled on "Print page 212 of 358" and, for counted pages, "Page 412 of 1,340" (spec 013 research R1 to R3). Mock frames 9 to 13.
 - **Names (owner, after the council):** Kindle's instead. "Page 212 of 358" only for print pages, "Location 412 of 1,340" for counted ones (R4). Mock and spec updated.
 - **Locked** by the owner the same day.
-- **Next:** the plan.
+- **Planned** the same day (research R5 to R11), measured on the live public library and both libraries on disk. Counting from the text gives the same location at 360 and 1280px; turns left is exact.
+- **Learning:** foliate-js reads an EPUB's older NCX print list only when the EPUB 3 contents is missing. 146 of the 441 public books have a print list and all of them are skipped this way, so the app reads the NCX itself before the book opens.
+- **Next:** the tasks, then the build on `013-reader-progress`.
