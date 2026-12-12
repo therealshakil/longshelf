@@ -5,6 +5,7 @@
 -->
 <script lang="ts">
 	import { onDestroy } from 'svelte';
+	import { SvelteMap } from 'svelte/reactivity';
 	import { resolve } from '$app/paths';
 	import Reader from '#lib/reader/Reader.svelte';
 	import type { FoliateLocation, ReaderApi } from '#lib/reader/foliate.d.ts';
@@ -104,12 +105,14 @@
 	/** Where the last jump left from, exactly (spec 013 FR-012). */
 	let back = $state<{ cfi: string; place: Place }>();
 	let counted = $state<ReturnType<NonNullable<typeof reader>['counted']>>();
-	let chapterNumbers = $state<Map<string, string>>();
+	const chapterNumbers = new SvelteMap<string, string>();
+	let numbering = false;
 
 	// Worked out when Contents first opens, then kept (research R9).
 	$effect(() => {
-		if (contentsOpen && !chapterNumbers)
-			void reader?.chapterNumbers().then((found) => (chapterNumbers = found));
+		if (!contentsOpen || !counted || numbering) return;
+		numbering = true;
+		void reader?.chapterNumbers(chapterNumbers);
 	});
 	// The bars take the box with them.
 	$effect(() => {
@@ -123,9 +126,7 @@
 		return true;
 	}
 	async function goBack() {
-		if (!back) return;
-		await api?.goTo(back.cfi);
-		back = undefined;
+		if (back && (await reader?.goBack(back.cfi))) back = undefined;
 	}
 
 	const fraction = $derived(loc?.fraction ?? (positions.here?.percent ?? 0) / 100);

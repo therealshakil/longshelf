@@ -300,14 +300,41 @@
 	export function counted(): { kind: PlaceKind; total: string } | undefined {
 		return numbers ? { kind: numbers.kind, total: numbers.totalText } : undefined;
 	}
+	/** The engine drops a jump, without a word, while a page turn is settling: ask again until it moves. */
+	async function jump(go: () => Promise<void>): Promise<boolean> {
+		const { renderer } = view!;
+		let moved = false;
+		const seen = (e: Event) => {
+			if ((e as CustomEvent<{ reason?: string }>).detail.reason === 'navigation') moved = true;
+		};
+		renderer.addEventListener('relocate', seen);
+		for (let tries = 0; tries < 30; tries++) {
+			await go();
+			if (moved) break;
+			await new Promise((done) => setTimeout(done, 75));
+		}
+		renderer.removeEventListener('relocate', seen);
+		return moved;
+	}
+	/** Back to an exact place left by a jump. False if it didn't get there. */
+	export async function goBack(cfi: string): Promise<boolean> {
+		return !!view && jump(() => view!.goTo(cfi));
+	}
 	/** Go to a typed page or location. False if it's no place in this book. */
 	export async function goToNumber(typed: string): Promise<boolean> {
 		const target = numbers?.find(typed);
 		if (!target || !view || !numbers) return false;
-		if ('page' in target) await view.goTo(target.page.href);
-		else {
+		if ('page' in target) {
+			// The page's own first words: its marker can fall at the very end of the screen before.
+			const { index, anchor } = view.book.resolveHref!(target.page.href)!;
+			const words = (doc: Document) => {
+				const marker = anchor(doc);
+				return firstText(doc, typeof marker === 'number' ? null : marker);
+			};
+			await jump(() => view!.renderer.goTo({ index, anchor: words }));
+		} else {
 			const { index, fraction } = numbers.sectionAt(target.location);
-			await view.renderer.goTo({ index, anchor: (doc) => textAt(doc, fraction) });
+			await jump(() => view!.renderer.goTo({ index, anchor: (doc) => textAt(doc, fraction) }));
 		}
 		const place =
 			'page' in target
@@ -317,10 +344,12 @@
 		await reportPlace();
 		return true;
 	}
-	/** The number each contents entry starts at, by its link. One that can't be found is left out. */
-	export async function chapterNumbers(): Promise<Map<string, string>> {
-		const out = new Map<string, string>();
-		if (!view || !numbers) return out;
+	/**
+	 * The number each contents entry starts at, by its link. Every file has to be unpacked to count
+	 * it, so each goes into `out` as it's found. One that can't be found is left out.
+	 */
+	export async function chapterNumbers(out: Map<string, string>): Promise<void> {
+		if (!view || !numbers) return;
 		const docs = new Map<number, Promise<Document>>();
 		for (const { href } of flatToc) {
 			try {
@@ -344,7 +373,6 @@
 				// No number for this one (US3 scenario 2).
 			}
 		}
-		return out;
 	}
 	export function next() {
 		return view?.goRight();

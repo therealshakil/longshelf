@@ -57,9 +57,7 @@
 		<Sheet.Header class="px-6 pt-6 pb-2">
 			<Sheet.Title class="title-reading text-2xl text-ink">Contents</Sheet.Title>
 			<Sheet.Description class="font-reading text-text-muted"
-				>{title}{#if counted}<span class="count">
-						· {counted.total} {counted.kind}s</span
-					>{/if}</Sheet.Description
+				>{title}{counted ? ` · ${counted.total} ${counted.kind}s` : ''}</Sheet.Description
 			>
 		</Sheet.Header>
 		<nav class="overflow-y-auto px-6 pb-6" aria-label="Chapters">
@@ -99,7 +97,7 @@
 	}
 	.toc-item[aria-current] {
 		background: var(--r-surface);
-		font-weight: var(--r-weight-title);
+		font-weight: var(--r-weight-strong);
 	}
 	.number {
 		font-family: var(--r-font-ui);
@@ -109,9 +107,6 @@
 	}
 	.toc-item[aria-current] .number {
 		color: inherit;
-	}
-	.count {
-		font-variant-numeric: tabular-nums;
 	}
 	.note {
 		margin-top: 1rem;

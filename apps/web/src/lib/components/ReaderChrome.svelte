@@ -60,6 +60,11 @@
 		onBack: () => void;
 	} = $props();
 
+	// "Book IV · Chapter 40": where room is short, the book shortens before the chapter does.
+	const split = $derived(chapter?.lastIndexOf(' · ') ?? -1);
+	const part = $derived(split > 0 ? chapter!.slice(0, split) : '');
+	const chapterName = $derived(split > 0 ? chapter!.slice(split + 3) : chapter);
+
 	let placeLine = $state<HTMLButtonElement>();
 	const left = $derived(
 		turnsLeft === undefined
@@ -77,7 +82,11 @@
 	>
 	<div class="title">
 		<b>{title}</b>
-		{#if chapter}<span>{chapter}</span>{/if}
+		{#if chapter}<span class="where"
+				>{#if part}<span class="part">{part}</span><span class="sep">&nbsp;·&nbsp;</span>{/if}<span
+					class="chapter">{chapterName}</span
+				></span
+			>{/if}
 	</div>
 	{#if notice}<div class="notice">{@render notice()}</div>{/if}
 	<nav class="tools" aria-label="Reader">
@@ -194,6 +203,29 @@
 	.btn:hover {
 		background: color-mix(in oklab, var(--r-bg), var(--r-ink) 6%);
 	}
+	.title b,
+	.part,
+	.chapter {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	.title b,
+	.title .where {
+		max-width: 100%;
+	}
+	.title .where {
+		display: flex;
+		justify-content: center;
+		white-space: nowrap;
+	}
+	.part {
+		min-width: 0;
+	}
+	.chapter {
+		flex: none;
+		max-width: 100%;
+	}
 	.bar {
 		position: absolute;
 		inset: 0 0 auto;
@@ -254,6 +286,12 @@
 		text-overflow: ellipsis;
 		font-size: var(--r-text-xs);
 	}
+	@media (max-width: 22rem) {
+		.part,
+		.sep {
+			display: none;
+		}
+	}
 	@media (max-width: 24rem) {
 		.of.tight {
 			display: none;
@@ -262,14 +300,7 @@
 	@media (max-width: 40rem) {
 		.top {
 			grid-template-columns: auto 1fr auto;
-			row-gap: 0.4rem;
-		}
-		.title b,
-		.title span {
-			max-width: 100%;
-			overflow: hidden;
-			text-overflow: ellipsis;
-			white-space: nowrap;
+			gap: 0.4rem 0.25rem;
 		}
 		.notice {
 			grid-column: 1 / -1;

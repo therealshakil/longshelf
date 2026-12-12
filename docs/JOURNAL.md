@@ -1188,4 +1188,8 @@ Deployed both libraries: public app fc34f7f4 (lookups 1fd1952f), private app bf8
 - **Locked** by the owner the same day.
 - **Planned** the same day (research R5 to R11), measured on the live public library and both libraries on disk. Counting from the text gives the same location at 360 and 1280px; turns left is exact.
 - **Learning:** foliate-js reads an EPUB's older NCX print list only when the EPUB 3 contents is missing. 146 of the 441 public books have a print list and all of them are skipped this way, so the app reads the NCX itself before the book opens.
-- **Next:** the tasks, then the build on `013-reader-progress`.
+- **Built** the same day on `013-reader-progress`, no new dependency. The shipped rule uses 136 of the 139 print lists in the owner's library and all 146 in the public one, as planned. Twelve pages tried in four real books all opened on the right page.
+- **Learning:** foliate-js reports every jump twice, the second time about 250 ms later as `container-scroll`, and again when fonts load. Neither is a page turn, so the number asked for stays until the screen really changes.
+- **Learning:** foliate-js silently drops a jump made within about 200 ms of a page turn, so Go to and Back ask again until the reader moves.
+- **Learning:** a print page's marker can be the last thing on the screen before its words, so Go to aims for the page's first words.
+- **Next:** the owner's look on a phone, then merge and deploy from main.

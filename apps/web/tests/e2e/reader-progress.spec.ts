@@ -43,7 +43,8 @@ async function saveSettings(page: Page, settings: object) {
 async function contentsNumbers(page: Page) {
 	await page.getByRole('button', { name: 'Contents' }).click();
 	const nav = page.getByRole('navigation', { name: 'Chapters' });
-	await expect(nav.locator('.number').first()).toBeVisible();
+	// They fill in from the top; every Middlemarch entry has one.
+	await expect(nav.locator('.number')).toHaveCount(await nav.getByRole('button').count());
 	const all = await nav.locator('.number').allTextContents();
 	return all.map((t) => Number(t.replace(',', '')));
 }
@@ -69,7 +70,10 @@ test.describe('Reader progress, by location', () => {
 			expect(box.height).toBeGreaterThanOrEqual(44);
 			expect(await line(page).evaluate((b) => b.scrollWidth <= b.clientWidth)).toBe(true);
 			// The chapter is in the header at every width (FR-008).
-			await expect(page.locator('header.top .title span')).toBeVisible();
+			await expect(page.locator('header.top .chapter')).toHaveText('Chapter 40');
+			expect(
+				await page.locator('header.top .chapter').evaluate((c) => c.scrollWidth <= c.clientWidth)
+			).toBe(true);
 		});
 
 	test('turns left go down by one each turn, and nothing shows in Scroll', async ({ page }) => {
@@ -146,7 +150,7 @@ test.describe('Reader progress, by location', () => {
 		).toBe(true);
 		await page.keyboard.press('ArrowRight');
 		await expect(back).toBeVisible();
-		await back.click();
+		await back.click(); // straight after a turn, when the engine would drop it
 		await expect(back).toHaveCount(0);
 		await expect.poll(() => said(page)).toBe(before);
 		await expect.poll(at).toBe(cfi); // once the chapter's fonts have loaded
