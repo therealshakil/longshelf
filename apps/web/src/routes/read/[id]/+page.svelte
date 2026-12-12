@@ -1,7 +1,7 @@
 <!--
 	The reader (spec 002 US2). Matches design-mocks/reader.html: a typeset page first, controls
-	second. A tap in the middle of the page hides or shows the bars; in page mode the edges turn
-	pages. Text settings apply to every book on this device.
+	second. A tap in the middle of the page, or Escape, hides or shows the bars; in page mode the
+	edges turn pages. Text settings apply to every book on this device.
 -->
 <script lang="ts">
 	import { onDestroy } from 'svelte';
@@ -9,6 +9,7 @@
 	import Reader from '#lib/reader/Reader.svelte';
 	import type { FoliateLocation, ReaderApi } from '#lib/reader/foliate.d.ts';
 	import { placeLabel } from '#lib/reader/chapters.ts';
+	import type { Place } from '#lib/reader/place-numbers.ts';
 	import {
 		isPending,
 		loadPlace,
@@ -39,8 +40,6 @@
 	import { flushNow, queueSend } from '#lib/reader/outbox.ts';
 	import { sendSummary } from '#lib/reader/summaries.ts';
 	import { RECAPS_ENABLED } from '#lib/ai/features.ts';
-	import StorySoFar from '#lib/components/StorySoFar.svelte';
-	import { recapWithBackfill, type RecapView } from '#lib/ai/recap.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -99,43 +98,37 @@
 	let loc = $state<FoliateLocation | null>(null);
 	let reader = $state<ReturnType<typeof Reader> | null>(null);
 	let topHeight = $state(60);
-	let recapOpen = $state(false);
-	let recap = $state<RecapView>({ state: 'loading' });
+	let goToOpen = $state(false);
+	let place = $state<Place>();
+	let turnsLeft = $state<number>();
+	/** Where the last jump left from, exactly (spec 013 FR-012). */
+	let back = $state<{ cfi: string; place: Place }>();
+	let counted = $state<ReturnType<NonNullable<typeof reader>['counted']>>();
+	let chapterNumbers = $state<Map<string, string>>();
 
-	// Story so far (US4), up to where you are now.
-	let recapRun: AbortController | null = null;
-	const openRecap = () => runRecap(false);
-	async function runRecap(all: boolean) {
-		if (!book) return;
-		recapRun?.abort();
-		const run = (recapRun = new AbortController());
-		recap = { state: 'loading' };
-		recapOpen = true;
-		const out = await recapWithBackfill(
-			book.id,
-			{ percent, label: chapterLabel, ordinal: reader?.currentOrdinal() },
-			reader?.openedBook(),
-			{
-				signal: run.signal,
-				all,
-				onProgress: (done, total) => {
-					if (!run.signal.aborted) recap = { state: 'loading', progress: { done, total } };
-				}
-			}
-		);
-		if (out && !run.signal.aborted) recap = out;
-	}
-	// Closing the sheet stops any summarising, so nothing is spent unseen.
+	// Worked out when Contents first opens, then kept (research R9).
 	$effect(() => {
-		if (!recapOpen) recapRun?.abort();
+		if (contentsOpen && !chapterNumbers)
+			void reader?.chapterNumbers().then((found) => (chapterNumbers = found));
+	});
+	// The bars take the box with them.
+	$effect(() => {
+		if (hidden) goToOpen = false;
 	});
 
-	const percent = $derived(loc ? Math.round(loc.fraction * 100) : (positions.here?.percent ?? 0));
-	const other = $derived(
-		positions.other
-			? { device: deviceName(positions.other), percent: positions.other.percent }
-			: undefined
-	);
+	async function goToNumber(typed: string): Promise<boolean> {
+		const from = loc && place ? { cfi: loc.cfi, place: $state.snapshot(place) } : undefined;
+		if (!(await reader?.goToNumber(typed))) return false;
+		back = from;
+		return true;
+	}
+	async function goBack() {
+		if (!back) return;
+		await api?.goTo(back.cfi);
+		back = undefined;
+	}
+
+	const fraction = $derived(loc?.fraction ?? (positions.here?.percent ?? 0) / 100);
 	const offered = $derived(opening?.offer);
 	const chapterLabel = $derived(
 		loc?.tocItem ? placeLabel(api?.toc ?? [], loc.tocItem) : (positions.here?.chapterLabel ?? '')
@@ -209,6 +202,12 @@
 	// Keyboard page turning: arrows and Page Up/Down, unless a panel is open or a field has focus.
 	function onKey(e: KeyboardEvent) {
 		if (textOpen || contentsOpen || e.altKey || e.ctrlKey || e.metaKey) return;
+		if (e.key === 'Escape') {
+			// With the box open, Escape only closes it.
+			if (goToOpen) goToOpen = false;
+			else hidden = !hidden;
+			return;
+		}
 		const t = e.target as HTMLElement | null;
 		if (t?.closest('input, textarea, select, [contenteditable]')) return;
 		if (e.key === 'ArrowRight' || e.key === 'PageDown') {
@@ -232,13 +231,18 @@
 	}
 
 	function onTap(zone: 'left' | 'middle' | 'right') {
+		if (goToOpen) {
+			goToOpen = false;
+			return;
+		}
 		if (zone === 'middle' || settings.page === 'scroll') hidden = !hidden;
 		else if (zone === 'left') reader?.prev();
 		else reader?.next();
 	}
 </script>
 
-<svelte:window onkeydown={onKey} />
+<!-- Captured, so a sheet that Escape is closing still counts as open here. -->
+<svelte:window onkeydowncapture={onKey} />
 
 <svelte:head>
 	<title>{book?.title ?? 'Book'} · Reading · Longshelf</title>
@@ -256,9 +260,14 @@
 	<ReaderChrome
 		title={book.title}
 		chapter={chapterLabel}
-		{percent}
-		{other}
-		minutesLeft={loc?.time ? Math.round(loc.time.section) : undefined}
+		{fraction}
+		{place}
+		{turnsLeft}
+		back={back?.place}
+		bookTotal={counted?.total}
+		bind:goToOpen
+		onGo={goToNumber}
+		onBack={goBack}
 		{hidden}
 		{bookmarked}
 		bind:topHeight
@@ -266,14 +275,12 @@
 		onContents={() => (contentsOpen = true)}
 		onText={() => (textOpen = true)}
 		onBookmark={() => (bookmarked = !bookmarked)}
-		onStorySoFar={RECAPS_ENABLED && data.ai ? openRecap : undefined}
 	>
 		{#snippet notice()}
 			{#if showNotice && offered}
 				<KoboNotice
 					device={deviceName(offered)}
 					chapter={offered.chapterLabel}
-					percent={offered.percent}
 					onGo={() => {
 						void goToOther();
 						noticeDismissed = true;
@@ -314,6 +321,11 @@
 				startFraction={opening?.start.fraction}
 				onReady={(a) => (api = a)}
 				{onRelocate}
+				onPlace={(p, left) => {
+					place = p;
+					turnsLeft = left;
+					counted ??= reader?.counted();
+				}}
 				{onTap}
 				{onKey}
 				onChapterFinished={(c) =>
@@ -331,20 +343,19 @@
 		{/if}
 	</main>
 
+	{#if settings.placeNumber && hidden && place?.margin}
+		<!-- For the eyes only; the place line says it in words (spec 013 FR-015). -->
+		<div class="margin-number" aria-hidden="true">{place.margin}</div>
+	{/if}
+
 	<TextPanel bind:open={textOpen} bind:settings />
-	<StorySoFar
-		bind:open={recapOpen}
-		title={book.title}
-		author={book.authors[0]?.name}
-		place={{ label: chapterLabel, percent }}
-		{recap}
-		onIncludeEarlier={() => runRecap(true)}
-	/>
 	<ContentsPanel
 		bind:open={contentsOpen}
 		title={book.title}
 		toc={api?.toc ?? []}
 		currentHref={loc?.tocItem?.href}
+		{counted}
+		numbers={chapterNumbers}
 		onPick={(href) => api?.goTo(href)}
 	/>
 {/if}
@@ -388,6 +399,16 @@
 	}
 	.page {
 		position: fixed;
-		inset: 3.75rem 0 4.25rem;
+		inset: 3.75rem 0 calc(3.75rem + env(safe-area-inset-bottom));
+	}
+	/* In the space the bottom bar leaves, so the text never moves. */
+	.margin-number {
+		position: fixed;
+		inset: auto 0 calc(1.25rem + env(safe-area-inset-bottom));
+		text-align: center;
+		font-size: var(--r-text-xs);
+		font-variant-numeric: tabular-nums;
+		color: var(--r-text-muted);
+		pointer-events: none;
 	}
 </style>

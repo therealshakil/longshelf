@@ -219,6 +219,21 @@
 						onclick={() => (settings.justify = !settings.justify)}
 					></button>
 				</div>
+				<div class="row switch-row">
+					<span class="legend" id="place-number-label"
+						>Page or location while reading<span class="hint"
+							>A small number in the bottom margin</span
+						></span
+					>
+					<button
+						type="button"
+						class="switch"
+						role="switch"
+						aria-checked={settings.placeNumber}
+						aria-labelledby="place-number-label"
+						onclick={() => (settings.placeNumber = !settings.placeNumber)}
+					></button>
+				</div>
 			</details>
 
 			<button type="button" class="reset" onclick={reset}>Back to the defaults</button>

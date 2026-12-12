@@ -33,6 +33,8 @@ export interface ReaderSettings {
 	justify: boolean;
 	/** Use the fonts the book carries (FR-017). */
 	ownFonts: boolean;
+	/** The page or location in the bottom margin while the bars are hidden (spec 013 FR-014). */
+	placeNumber: boolean;
 }
 
 export const DEFAULTS: ReaderSettings = {
@@ -45,7 +47,8 @@ export const DEFAULTS: ReaderSettings = {
 	weight: 'regular',
 	letters: 'normal',
 	justify: false,
-	ownFonts: false
+	ownFonts: false,
+	placeNumber: false
 };
 
 const pick = <T extends string>(v: unknown, allowed: readonly T[], d: T): T =>
@@ -80,7 +83,8 @@ export function parseSettings(raw: string | null): ReaderSettings {
 			weight: pick(o.weight, ['regular', 'medium', 'bold'], DEFAULTS.weight),
 			letters: pick(o.letters, ['normal', 'wider', 'widest'], DEFAULTS.letters),
 			justify: o.justify === true,
-			ownFonts: o.ownFonts === true
+			ownFonts: o.ownFonts === true,
+			placeNumber: o.placeNumber === true
 		};
 	} catch {
 		return { ...DEFAULTS };

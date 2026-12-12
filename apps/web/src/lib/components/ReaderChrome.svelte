@@ -1,7 +1,7 @@
 <!--
 	The reader's two thin bars. Top: back, title and chapter, a slot for the device notice,
-	Contents, text settings, bookmark. Bottom: a full-width progress line with a tick for the other
-	device, the percentage, minutes left in the chapter, and Story so far.
+	Contents, text settings, bookmark. Bottom: one line (spec 013), your page or location and
+	the turns left in the chapter, under a thin bar that shows how far through the book you are.
 	A tap in the middle of the page hides both (handled by the route); they slide only when the
 	system allows motion.
 -->
@@ -11,13 +11,17 @@
 	import ListIcon from '@lucide/svelte/icons/list';
 	import ALargeSmall from '@lucide/svelte/icons/a-large-small';
 	import Bookmark from '@lucide/svelte/icons/bookmark';
+	import type { Place } from '#lib/reader/place-numbers.ts';
+	import GoToPlace from './GoToPlace.svelte';
 
 	let {
 		title,
 		chapter,
-		percent,
-		other,
-		minutesLeft,
+		fraction,
+		place,
+		turnsLeft,
+		back,
+		bookTotal = '',
 		hidden = false,
 		topHeight = $bindable(0),
 		bookmarked = false,
@@ -26,13 +30,21 @@
 		onContents,
 		onText,
 		onBookmark,
-		onStorySoFar
+		goToOpen = $bindable(false),
+		onGo,
+		onBack
 	}: {
 		title: string;
 		chapter?: string;
-		percent: number;
-		other?: { device: string; percent: number };
-		minutesLeft?: number;
+		/** Through the whole book, 0 to 1. */
+		fraction: number;
+		/** Absent until the book has opened. */
+		place?: Place;
+		turnsLeft?: number;
+		/** Where the last jump left from: "Back to page 212". */
+		back?: Place;
+		/** "1,340": the highest page, or the number of locations. */
+		bookTotal?: string;
 		hidden?: boolean;
 		/** Height of the top bar, so the page starts below it (it grows when a notice shows). */
 		topHeight?: number;
@@ -42,8 +54,20 @@
 		onContents: () => void;
 		onText: () => void;
 		onBookmark: () => void;
-		onStorySoFar?: () => void;
+		goToOpen?: boolean;
+		/** Go to what was typed; false if it's no place in this book. */
+		onGo: (typed: string) => Promise<boolean>;
+		onBack: () => void;
 	} = $props();
+
+	let placeLine = $state<HTMLButtonElement>();
+	const left = $derived(
+		turnsLeft === undefined
+			? ''
+			: turnsLeft === 0
+				? 'End of chapter'
+				: `${turnsLeft} ${turnsLeft === 1 ? 'turn' : 'turns'} left in chapter`
+	);
 </script>
 
 <header class="top reveal" class:off={hidden} inert={hidden} bind:clientHeight={topHeight}>
@@ -79,23 +103,31 @@
 </header>
 
 <footer class="bottom reveal" class:off={hidden} inert={hidden}>
-	<div
-		class="track"
-		role="img"
-		aria-label="{percent}% through the book{other ? `; ${other.device} at ${other.percent}%` : ''}"
-	>
-		<i style:width="{percent}%"></i>
-		{#if other}<s style:left="{other.percent}%" title="{other.device} {other.percent}%"></s>{/if}
+	<!-- The place line says the same in words (FR-007). -->
+	<div class="bar" aria-hidden="true"><i style:width="{fraction * 100}%"></i></div>
+	<div class="line">
+		{#if place}
+			<button
+				type="button"
+				class="place"
+				bind:this={placeLine}
+				aria-haspopup="dialog"
+				aria-expanded={goToOpen}
+				onclick={() => (goToOpen = !goToOpen)}
+				>{place.before} <b>{place.number}</b>{#if place.total}<span class="of" class:tight={back}
+						>&nbsp;of {place.total}</span
+					>{/if}<span class="sr-only">, go to {place.kind}</span></button
+			>
+			{#if back}
+				<button type="button" class="back" onclick={onBack}
+					>Back to {back.before.toLowerCase()} {back.number}</button
+				>
+			{:else if left}<span class="left">{left}</span>{/if}
+		{/if}
 	</div>
-	<div class="foot">
-		<b>{percent}%</b>
-		{#if minutesLeft !== undefined}<span
-				>{minutesLeft < 1 ? 'Less than a minute' : `${minutesLeft} min`} left in chapter</span
-			>{/if}
-		{#if onStorySoFar}<button type="button" class="recap" onclick={onStorySoFar}
-				>Story so far</button
-			>{:else}<span></span>{/if}
-	</div>
+	{#if place}
+		<GoToPlace bind:open={goToOpen} kind={place.kind} total={bookTotal} opener={placeLine} {onGo} />
+	{/if}
 </footer>
 
 <style>
@@ -118,8 +150,7 @@
 	}
 	.bottom {
 		bottom: 0;
-		padding-block: 0.6rem max(0.75rem, env(safe-area-inset-bottom));
-		border-top: 1px solid var(--r-border);
+		padding-block: 0.375rem max(0.375rem, env(safe-area-inset-bottom));
 	}
 	.off.top {
 		transform: translateY(-100%);
@@ -163,59 +194,82 @@
 	.btn:hover {
 		background: color-mix(in oklab, var(--r-bg), var(--r-ink) 6%);
 	}
-	.btn[aria-pressed='true'] {
-		color: var(--r-accent);
-	}
-	.track {
-		position: relative;
-		height: 0.1875rem;
-		margin: 0.35rem 0 0.6rem;
+	.bar {
+		position: absolute;
+		inset: 0 0 auto;
+		height: 0.125rem;
 		background: var(--r-border);
 	}
-	.track i {
-		position: absolute;
-		inset: 0 auto 0 0;
-		background: var(--r-accent);
+	.bar i {
+		display: block;
+		height: 100%;
+		background: var(--r-text-muted);
 	}
-	.track s {
-		position: absolute;
-		top: -0.25rem;
-		width: 0.125rem;
-		height: 0.6875rem;
-		background: var(--r-text);
-		text-decoration: none;
-	}
-	.foot {
+	.line {
 		display: flex;
-		justify-content: space-between;
 		align-items: center;
-		gap: 1rem;
-		font-size: var(--r-text-xs);
+		justify-content: space-between;
+		gap: 0.5rem;
+		min-height: var(--r-target);
 		color: var(--r-text-muted);
 		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
 	}
-	.foot b {
-		color: var(--r-accent);
+	.place,
+	.back {
+		min-height: var(--r-target);
+		padding: 0 0.5rem;
+		border: 0;
+		border-radius: var(--r-radius-sm);
+		background: transparent;
+		color: inherit;
+		font: inherit;
+		font-variant-numeric: tabular-nums;
+		cursor: pointer;
+	}
+	.place {
+		flex: none;
+		margin-inline-start: -0.5rem;
 		font-size: var(--r-text-sm);
 	}
-	.recap {
-		border: 0;
-		background: transparent;
-		font: inherit;
-		font-weight: var(--r-weight-strong);
-		color: var(--r-accent);
+	.place b {
+		font-weight: var(--r-weight-title);
+		color: var(--r-text);
+	}
+	.place:hover,
+	.place[aria-expanded='true'],
+	.back:hover {
+		background: var(--r-surface);
+	}
+	.back {
+		margin-inline-end: -0.5rem;
+		font-size: var(--r-text-xs);
 		text-decoration: underline;
 		text-underline-offset: 0.2em;
-		cursor: pointer;
-		min-height: 1.5rem;
+	}
+	/* The turns left give way before your place does. */
+	.left {
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		font-size: var(--r-text-xs);
+	}
+	@media (max-width: 24rem) {
+		.of.tight {
+			display: none;
+		}
 	}
 	@media (max-width: 40rem) {
 		.top {
 			grid-template-columns: auto 1fr auto;
 			row-gap: 0.4rem;
 		}
+		.title b,
 		.title span {
-			display: none;
+			max-width: 100%;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
 		}
 		.notice {
 			grid-column: 1 / -1;

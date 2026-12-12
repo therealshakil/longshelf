@@ -16,6 +16,6 @@ export const meta: CatalogueMeta = {
 		III: ['pass', 'One message, two choices.'],
 		IV: ['pass', 'Remembers the other device’s place for you.'],
 		V: ['pass', 'Stay is as easy as Go there.'],
-		VI: ['pass', '“Kobo is further on · Chapter 41, 41%”.']
+		VI: ['pass', '“Kobo is further on · Chapter 41”.']
 	})
 };

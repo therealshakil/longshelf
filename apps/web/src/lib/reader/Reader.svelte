@@ -4,9 +4,19 @@
 	bars, the edges turn pages in page mode.
 -->
 <script lang="ts">
+	/* eslint-disable svelte/prefer-svelte-reactivity -- the maps here are lookups, never shown as state */
 	import { onMount } from 'svelte';
-	import { chapterText, flattenToc, type Chapter, type FoliateBook } from './chapters.ts';
-	import type { FoliateLocation, FoliateView, ReaderApi } from './foliate.d.ts';
+	import { chapterText, flattenToc, openBook, type Chapter, type FoliateBook } from './chapters.ts';
+	import type { FoliateLocation, FoliateView, ReaderApi, TocItem } from './foliate.d.ts';
+	import {
+		firstText,
+		ncxPageList,
+		PlaceNumbers,
+		printPages,
+		textAt,
+		type Place,
+		type PlaceKind
+	} from './place-numbers.ts';
 	import { bookCss, readColours } from './reader-styles.ts';
 	import { measurePx } from './settings.ts';
 	import type { ReaderSettings } from './settings.ts';
@@ -20,6 +30,7 @@
 		startFraction,
 		onReady,
 		onRelocate,
+		onPlace,
 		onChapterFinished,
 		onTap,
 		onKey,
@@ -34,6 +45,8 @@
 		startFraction?: number;
 		onReady?: (api: ReaderApi) => void;
 		onRelocate?: (loc: FoliateLocation) => void;
+		/** Where you are as a page or location, and the turns left in the chapter if they can be counted. */
+		onPlace?: (place: Place, turnsLeft: number | undefined) => void;
 		/**
 		 * A chapter (contents entry) was left for the next one, so the owner finished it (US4). The
 		 * text is handed over once for summarising; Longshelf doesn't keep it.
@@ -54,6 +67,81 @@
 	let view: FoliateView | null = null;
 	let flatToc: Chapter[] = [];
 	let lastOrdinal = -1;
+
+	let numbers: PlaceNumbers | null = null;
+	/** After a jump, the number asked for stands until the next turn: it's on the screen (R10). */
+	let asked: { place: Place; at: number } | null = null;
+	const screenAt = () => {
+		const { page, start } = view!.renderer;
+		return settings.page === 'pages' ? (page ?? start) : start;
+	};
+
+	const sectionOf = (book: FoliateBook, href: string) => {
+		const index = book.resolveHref?.(href)?.index;
+		return index !== undefined && index >= 0 ? index : undefined;
+	};
+
+	/** Chapters (entries with none under them) by the file they start in, and every entry's file. */
+	let chapterFiles: { leaves: Map<number, string[]>; starts: Set<number> } | null = null;
+	function filesOfChapters() {
+		if (chapterFiles) return chapterFiles;
+		const leaves = new Map<number, string[]>();
+		const starts = new Set<number>();
+		const add = (items: TocItem[]) => {
+			for (const item of items) {
+				const index = item.href ? sectionOf(view!.book, item.href) : undefined;
+				if (index !== undefined) starts.add(index);
+				if (item.subitems?.length) add(item.subitems);
+				else if (index !== undefined) leaves.set(index, [...(leaves.get(index) ?? []), item.href]);
+			}
+		};
+		add(view?.book.toc ?? []);
+		return (chapterFiles = { leaves, starts });
+	}
+
+	/** Turns left, only when this file is exactly one chapter (FR-006). */
+	function turnsLeft(index: number): number | undefined {
+		const { pages, page } = view!.renderer;
+		if (settings.page !== 'pages' || pages === undefined || page === undefined) return undefined;
+		const { leaves, starts } = filesOfChapters();
+		const here = leaves.get(index);
+		if (here?.length !== 1) return undefined;
+		const next = view!.book.sections.findIndex((s, i) => i > index && s.linear !== 'no');
+		if (next >= 0 && !starts.has(next)) return undefined;
+		// The chapter must start the file; anything more than a page number before it is another's end.
+		const doc = view!.renderer.getContents().find((c) => c.index === index)?.doc;
+		const start = doc && view!.book.resolveHref?.(here[0])?.anchor(doc);
+		if (doc && start instanceof doc.defaultView!.Element) {
+			const before = doc.createRange();
+			before.setStart(doc.body, 0);
+			before.setEndBefore(start);
+			if (before.toString().trim().length > 40) return undefined;
+		}
+		return Math.max(0, pages - page - 1);
+	}
+
+	async function placeOf(loc: FoliateLocation): Promise<Place> {
+		const n = numbers!;
+		const section = loc.section?.current ?? 0;
+		if (n.kind === 'page') {
+			const start = loc.range?.cloneRange();
+			start?.collapse(true);
+			const item = start && view!.getProgressOf(section, start).pageItem;
+			return n.page(item?.label ?? undefined, section);
+		}
+		if (view!.renderer.atEnd) return n.location(n.total);
+		const at = await view!.getCFIProgress(loc.cfi);
+		return n.location(at ? n.locationAt(at.fraction) : (loc.location?.current ?? 0) + 1);
+	}
+
+	async function reportPlace() {
+		const loc = view?.lastLocation;
+		if (!loc || !numbers) return;
+		const place = asked?.place ?? (await placeOf(loc));
+		// A later turn may have overtaken this one.
+		if (view?.lastLocation !== loc) return;
+		onPlace?.(place, turnsLeft(loc.section?.current ?? 0));
+	}
 
 	async function finished(ordinal: number) {
 		try {
@@ -158,9 +246,32 @@
 						lastOrdinal = ordinal;
 					}
 					onRelocate?.(loc);
+					void reportPlace();
 				}) as EventListener);
 
-				await view.open(src);
+				const book = await openBook(src);
+				if (cancelled) return;
+				const listed = book.pageList?.length ? book.pageList : await ncxPageList(book);
+				const pages = printPages(listed, (href) => sectionOf(book, href));
+				// The engine looks pages up in this list; one it can't use is left out (FR-021).
+				book.pageList = pages;
+				numbers = new PlaceNumbers(book.sections, pages);
+				if (cancelled) return;
+				await view.open(book);
+				// Fonts and text settings reflow the page around its anchor, and the engine repeats a
+				// position a moment after reaching it; only a real move drops the number asked for.
+				// Capture runs this before the engine reports the new place.
+				view.renderer.addEventListener(
+					'relocate',
+					(e) => {
+						if (!asked) return;
+						const { reason } = (e as CustomEvent<{ reason?: string }>).detail;
+						if (reason === 'anchor') asked.at = screenAt();
+						else if (reason !== 'container-scroll' || Math.abs(screenAt() - asked.at) >= 1)
+							asked = null;
+					},
+					{ capture: true }
+				);
 				flatToc = flattenToc(view.book.toc ?? []);
 				applyStyles();
 				if (startCfi) {
@@ -185,13 +296,55 @@
 		};
 	});
 
-	/** The contents entry you're in, counted through the flattened contents (the recap cut-off). */
-	export function currentOrdinal(): number | undefined {
-		return lastOrdinal >= 0 ? lastOrdinal : undefined;
+	/** What the book counts in, and how many there are. */
+	export function counted(): { kind: PlaceKind; total: string } | undefined {
+		return numbers ? { kind: numbers.kind, total: numbers.totalText } : undefined;
 	}
-	/** The open book and its chapters, for summarising earlier chapters on demand. */
-	export function openedBook(): { book: FoliateBook; chapters: Chapter[] } | undefined {
-		return view?.book ? { book: view.book, chapters: flatToc } : undefined;
+	/** Go to a typed page or location. False if it's no place in this book. */
+	export async function goToNumber(typed: string): Promise<boolean> {
+		const target = numbers?.find(typed);
+		if (!target || !view || !numbers) return false;
+		if ('page' in target) await view.goTo(target.page.href);
+		else {
+			const { index, fraction } = numbers.sectionAt(target.location);
+			await view.renderer.goTo({ index, anchor: (doc) => textAt(doc, fraction) });
+		}
+		const place =
+			'page' in target
+				? numbers.page(target.page.label, target.page.index)
+				: numbers.location(target.location);
+		asked = { place, at: screenAt() };
+		await reportPlace();
+		return true;
+	}
+	/** The number each contents entry starts at, by its link. One that can't be found is left out. */
+	export async function chapterNumbers(): Promise<Map<string, string>> {
+		const out = new Map<string, string>();
+		if (!view || !numbers) return out;
+		const docs = new Map<number, Promise<Document>>();
+		for (const { href } of flatToc) {
+			try {
+				const target = href ? view.book.resolveHref?.(href) : null;
+				if (!target || target.index < 0) continue;
+				if (numbers.kind === 'location') {
+					const at = href.includes('#')
+						? await view.getCFIProgress(href)
+						: { fraction: numbers.sectionStart(target.index) };
+					if (at) out.set(href, numbers.location(numbers.locationAt(at.fraction)).number);
+					continue;
+				}
+				let doc = docs.get(target.index);
+				if (!doc) docs.set(target.index, (doc = view.book.sections[target.index].createDocument()));
+				const start = target.anchor(await doc);
+				const range = firstText(await doc, typeof start === 'number' ? null : start);
+				const label = view.getProgressOf(target.index, range).pageItem?.label ?? undefined;
+				const { margin } = numbers.page(label, target.index);
+				if (margin) out.set(href, margin);
+			} catch {
+				// No number for this one (US3 scenario 2).
+			}
+		}
+		return out;
 	}
 	export function next() {
 		return view?.goRight();

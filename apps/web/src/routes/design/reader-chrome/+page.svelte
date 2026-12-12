@@ -11,14 +11,22 @@
 		<ReaderChrome
 			title="Middlemarch"
 			chapter="Book IV · Chapter 40"
-			percent={38}
-			other={{ device: 'Kobo', percent: 41 }}
-			minutesLeft={9}
+			fraction={0.307}
+			place={{
+				kind: 'location',
+				before: 'Location',
+				number: '412',
+				total: '1,340',
+				margin: '412'
+			}}
+			turnsLeft={6}
+			bookTotal="1,340"
 			backHref="#"
 			onContents={() => {}}
 			onText={() => {}}
 			onBookmark={() => {}}
-			onStorySoFar={() => {}}
+			onGo={async () => true}
+			onBack={() => {}}
 		/>
 	</div>
 </EntryPage>
