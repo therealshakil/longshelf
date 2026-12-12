@@ -1201,3 +1201,4 @@ Deployed both libraries: public app fc34f7f4 (lookups 1fd1952f), private app bf8
 - **Council:** the page stays still during the drag and a label says where you'd land. The seats split on adding the first words there; the owner liked the version with them.
 - **Learning:** Readest, on the same engine, later had to fix a label that didn't update, a slider that shifted as the number changed width, and Back landing in the wrong place.
 - **Found:** in spec 013 a second Go to overwrites the Back place. It should keep the place you were reading until a page is turned.
+- **Mock approved** by the owner the same day, with the dot shown at rest. Spec 014 drafted, for the owner to lock.
