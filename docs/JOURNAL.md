@@ -1184,4 +1184,5 @@ Deployed both libraries: public app fc34f7f4 (lookups 1fd1952f), private app bf8
 - **Measured** on three books at diaspora.longshelf.org, 30 turns from 40%: the page number changes every 3 to 4.3 turns on a phone at 20px, every 6 to 10 at 28px, and about every turn on a laptop. The mock had said every turn or two, and "half a paperback page"; both are corrected.
 - **Counted:** 139 of the 654 EPUBs in the owner's library carry a print page list (108 in the nav, 106 in the NCX).
 - **Print pages (owner):** used where a book has them, with a name that says which kind. Research and a council settled on "Print page 212 of 358" and, for counted pages, "Page 412 of 1,340" (spec 013 research R1 to R3). Mock frames 9 to 13.
+- **Names (owner, after the council):** Kindle's instead. "Page 212 of 358" only for print pages, "Location 412 of 1,340" for counted ones (R4). Mock and spec updated.
 - **Next:** the owner looks at the new frames and locks spec 013, then the plan.

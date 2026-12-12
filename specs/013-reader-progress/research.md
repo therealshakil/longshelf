@@ -20,7 +20,7 @@ Not checked: how many books in the public library carry a list.
 
 | Reader | Print numbers | Without them |
 |---|---|---|
-| Kindle | "Page in book" | "Location" |
+| Kindle | "Page in book" | "Location in book" |
 | KOReader | "Publisher page numbers" | "Stable page numbers" |
 | Readest | "Reference Pages" | "Page Number" |
 
@@ -31,6 +31,11 @@ Not checked: how many books in the public library carry a list.
 - [EPUB Locators, W3C editors' draft](https://w3c.github.io/epub-specs/epub33/locators/): use the book's
   list where there is one, else calculate one page per 1,000 visible characters (number to be decided).
   It says readers should see no difference between the two. The owner chose to name them differently.
+
+**Kobo** (added after the council): store books use Kobo's own count. Ordinary EPUBs use the book's page
+list, or a page for about every 1,024 characters. I found no label telling the reader which kind it is.
+This comes from [MobileRead threads](https://www.mobileread.com/forums/showthread.php?t=352446), some
+years old, and hasn't been checked on a Kobo.
 
 ## R3. Council (2026-12-12)
 
@@ -48,3 +53,10 @@ ND/User.
   number; never mix kinds in one book; fall back silently.
 - **Cost accepted:** a counted "Page 412" could be quoted as if it were a print page. The line in
   Contents is there for that.
+
+## R4. Owner's decision (2026-12-12)
+
+After the council and a look at Kindle and Kobo, the owner chose Kindle's names: "Page 212 of 358" for
+print pages, "Location 412 of 1,340" for counted ones. This replaces the council's "Print page" and
+"Page", and it removes the cost R3 accepted, since "Page" now always means a print page. Everything the
+council agreed throughout still stands. A location here is 1,500 bytes; the number won't match Kindle's.
