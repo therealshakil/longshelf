@@ -26,6 +26,7 @@ figcaption b { color: oklch(0.214 0.002 68); font-weight: 650; }
 /* A device frame */
 .device { position: relative; overflow: hidden; background: var(--bg); color: var(--text); border-radius: 1.5rem; box-shadow: 0 1px 2px oklch(0 0 0 / 0.08), 0 12px 32px oklch(0 0 0 / 0.12); display: flex; flex-direction: column; }
 .phone { width: 22.5rem; height: 46rem; }
+.strip { width: 22.5rem; border-radius: 0.75rem; }
 .desk { width: 60rem; height: 36rem; border-radius: 0.75rem; }
 
 /* Top bar */
@@ -55,7 +56,7 @@ figcaption b { color: oklch(0.214 0.002 68); font-weight: 650; }
 .bottom { position: relative; flex: none; background: var(--bg); padding: 0.6rem 1rem 0.75rem; }
 /* Progress: the bar's own top edge, filled up to your page. Decorative; the page line says it in words. */
 .bar { position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--border); }
-.bar::after { content: ''; display: block; width: 30.7%; height: 100%; background: var(--muted); }
+.bar::after { content: ''; display: block; width: var(--at, 30.7%); height: 100%; background: var(--muted); }
 .line { display: flex; align-items: baseline; gap: 0.75rem; }
 .pageline { display: inline-flex; align-items: baseline; gap: 0.3rem; padding: 0.35rem 0.5rem; margin: -0.35rem -0.5rem; border-radius: 0.375rem; font-variant-numeric: tabular-nums; color: var(--muted); font-size: 0.9375rem; cursor: pointer; }
 .pageline:hover { background: var(--surface); }
@@ -106,7 +107,7 @@ figcaption b { color: oklch(0.214 0.002 68); font-weight: 650; }
 <div class="review">
 <h1>Reader progress: page-based</h1>
 <p>Page-based progress as the council and you settled it. Book pages are counted for this edition, a little under a paperback page each, so on a phone the number moves every three or four turns (measured 2026-12-12). No oxblood: your page is in the text colour, the total muted, so the bottom line is as quiet as the margin. A thin grey bar along its top edge shows how far through the book you are. It's only for looking at: tap the page line to move. Minutes and the visible percent are gone, and Story so far is left out while the AI features are parked.</p>
-<p>The chapter name is in the header, so the bottom line doesn’t repeat it. Frames 3 and 4 show the folio while reading.</p>
+<p>The chapter name is in the header, so the bottom line doesn’t repeat it. Frames 3 and 4 show the folio while reading. Frames 9 to 13 show books that carry their print edition’s page numbers (council, 2026-12-12).</p>
 
 <!-- 1, 2: phone, bars shown, with and without turns left -->
 <div class="row">
@@ -241,6 +242,50 @@ figcaption b { color: oklch(0.214 0.002 68); font-weight: 650; }
 </div>
 <figcaption><b>8 · The folio switch</b>, under More settings, after Justify. Off by default; per device, like every text setting.</figcaption>
 </figure>
+</div>
+
+<!-- 9 to 13: books that carry print page numbers -->
+<div class="row">
+<figure>
+<div class="device phone paper">
+<header class="top"><span class="btn"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span><div class="title"><b>Middlemarch</b><span>Book IV · Chapter XL</span></div><span class="btn"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></span><span class="btn"><svg viewBox="0 0 24 24"><path d="M3 18 8 6l5 12M4.6 14h6.8M14 18l3.5-8 3.5 8M15 15.5h5"/></svg></span><span class="btn"><svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-4-5 4z"/></svg></span></header>
+<main class="page"><div class="text">
+<p class="first">In watching effects, if only of an electric battery, it is often necessary to change our place and examine a particular mixture or group at some distance from the point where the movement we are interested in was set up. The group I am moving towards is at Caleb Garth’s breakfast-table in the large parlor where the maps and desk were: father, mother, and five of the children.</p>
+<p>The letters had come⁠—nine costly letters, for which the postman had been paid three and twopence, and Mr. Garth was forgetting his tea and toast while he read his letters and laid them open one above the other, sometimes swaying his head slowly, sometimes screwing up his mouth in inward debate.</p>
+<p>The talk among the rest went on unrestrainedly, for nothing disturbed Caleb’s absorption except shaking the table when he was writing.</p>
+</div></main>
+<footer class="bottom"><div class="bar" style="--at:57%" aria-hidden="true"></div><div class="line"><span class="pageline">Print page <b>212</b> <span class="of">of 358</span></span><span class="left">6 turns left in chapter</span></div></footer>
+</div>
+<figcaption><b>9 · A book with print page numbers.</b> “Print page”, with the number from the paper edition. The total is the highest print page. The thin bar still shows how far through the whole book you are. (Numbers here are made up for the mock.)</figcaption>
+</figure>
+
+<figure>
+<div class="device phone paper">
+<div class="panel" style="width:100%;border-right:0;box-shadow:none">
+<h2>Contents</h2>
+<p class="meta">Middlemarch · 358 print pages</p>
+<h3>Bookmarks</h3>
+<ul class="toc">
+<li>Chapter XXXVII<span class="bm" style="display:none"></span><span class="n">168</span></li>
+<li>Chapter XL<span class="n">212</span></li>
+</ul>
+<h3>Chapters</h3>
+<ol class="toc">
+<li class="part">Book IV · Three Love Problems</li>
+<li>Chapter XXXVIII<span class="n">190</span></li>
+<li>Chapter XXXIX<span class="n">200</span></li>
+<li class="here">Chapter XL<span class="n">208</span></li>
+<li>Chapter XLI<span class="n">216</span></li>
+<li>Chapter XLII<span class="n">223</span></li>
+</ol>
+<p class="note">These are the page numbers of the print edition.</p>
+</div>
+</div>
+<figcaption><b>10 · Contents, print pages.</b> Each chapter’s print page, and one line saying what the numbers are.</figcaption>
+</figure>
+
+<figure>
+<div class="device strip paper"><footer class="bottom"><div class="bar" style="--at:2%" aria-hidden="true"></div><div class="line"><span class="pageline">Print page <b>xii</b></span><span class="left">3 turns left in chapter</span></div></footer></div><figcaption style="margin-bottom:1.5rem"><b>11 · Front matter.</b> The book’s own roman number, with no total.</figcaption><div class="device strip paper"><footer class="bottom"><div class="bar" style="--at:97%" aria-hidden="true"></div><div class="line"><span class="pageline">After page <b>358</b></span></div></footer></div><figcaption style="margin-bottom:1.5rem"><b>12 · After the last print page.</b> Notes and back matter that the print numbers don’t cover.</figcaption><div class="device strip paper"><footer class="bottom"><div class="bar" style="--at:30.7%" aria-hidden="true"></div><div class="line"><span class="pageline">Page <b>412</b> <span class="of">of 1,340</span></span><span class="left">6 turns left in chapter</span></div></footer></div><figcaption style="margin-bottom:1.5rem"><b>13 · No usable print numbers.</b> Counted pages, called “Page”, as in frame 1.</figcaption></figure>
 </div>
 </div>
 </body>

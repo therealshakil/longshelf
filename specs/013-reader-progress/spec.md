@@ -4,12 +4,15 @@
 
 **Created**: 2026-12-12
 
-**Status**: Draft. Mock approved by the owner 2026-12-12; the spec waits for the owner's lock.
+**Status**: Draft. Mock frames 1 to 8 approved by the owner 2026-12-12. Print pages (frames 9 to 13)
+added the same day at the owner's request, after research and a council
+([research.md](./research.md)); they and the spec wait for the owner.
 
 **Input**: Owner, 2026-12-11: "I don't like the reader progress bar... I want page based progress as
 primary." and "too much oxblood everywhere, I esp want the progress bar to be quiet". Owner,
 2026-12-12: "add a minimal progress bar, remove story so far" and "don't want the kobo percentage
-when no other percentage is shown elsewhere. chapter name is already in the header".
+when no other percentage is shown elsewhere. chapter name is already in the header". Owner, 2026-12-12:
+"use page numbers where present... naming pages depending on what we are using".
 
 Approved design: [`design-mocks/reader-progress.html`](../../design-mocks/reader-progress.html).
 
@@ -25,7 +28,7 @@ minutes left in the chapter.
 A design review and a council (2026-12-11) led to the mock.
 
 **Measured 2026-12-12**, 30 turns from 40% into three public books (Brazilian Tales, Cane, Equiano).
-A page here is a fixed stretch of the book, the same on every device.
+A page here is a counted page: a fixed stretch of the book, the same on every device.
 
 | Screen | Turns before the page number changes | Longest it stood still |
 |---|---|---|
@@ -33,7 +36,11 @@ A page here is a fixed stretch of the book, the same on every device.
 | Phone, 360px, 28px text | 6 to 10 | 8 turns |
 | Laptop, 1280px, 20px text | about 1 | 2 turns |
 
-The count of turns left in the chapter changes on every turn, so something always moves.
+Print pages run longer, about 1.4 counted pages each, so they move less often on a phone. The count of
+turns left in the chapter changes on every turn, so something still moves.
+
+**Print page numbers**: 139 of the owner's 654 EPUBs (21%) list the pages of their print edition. Three
+of those lists can't be used.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -114,8 +121,31 @@ bottom margin while the bars are hidden, like a printed page.
    and never over it.
 3. **Given** the switch is on, **When** the bars show or hide, **Then** the text does not move.
 
+### User Story 5 - Print page numbers where the book has them (Priority: P2)
+
+The owner opens a book that lists its print edition's pages. The bottom bar says "Print page 212 of
+358", so it matches a paper copy. In every other book it says "Page 412 of 1,340". The name says which
+kind it is.
+
+**Independent Test**: Open one book with a print list, one without, and one with a broken list.
+
+**Acceptance Scenarios**:
+
+1. **Given** a book with a usable print list, **When** the bars show, **Then** the line reads "Print
+   page N of T", where T is the highest print page number.
+2. **Given** front matter numbered in roman numerals, **Then** the line reads "Print page xii", with no
+   total.
+3. **Given** text after the last print page, **Then** the line reads "After page 358".
+4. **Given** a list that can't be used, **Then** the whole book uses counted pages, with no message.
+5. **Given** a print-numbered book, **When** Contents or Go to page opens, **Then** both use print page
+   numbers and say so.
+
 ### Edge Cases
 
+- A print number the book skips, such as a blank page: Go to page opens the nearest listed page before it.
+- An excerpt whose print pages run 142 to 166 shows those numbers as they are.
+- Labels such as "[Pg 250]" show as 250.
+- A print list that ends with its copyright page ("iv"): the total is still the highest number.
 - The last page of a book reads "Page 1,340 of 1,340", never more than the total.
 - A book with no contents list: the page and bar still work; the chapter name and turns left are absent.
 - Go to page with a number past the end goes to the last page; zero goes to the first; an empty field
@@ -138,16 +168,30 @@ bottom margin while the bars are hidden, like a printed page.
 
 **Pages**
 
-- **FR-003**: A page MUST be a fixed stretch of the book, counted from the file, so the number is the
-  same on every device and at every text size.
-- **FR-004**: Pages MUST NOT be presented as print pages. Contents MUST say once: "Pages are counted
-  for this edition, a little under a paperback page each, so they're the same on every device and at
-  any text size."
+- **FR-003**: A counted page MUST be a fixed stretch of the book, counted from the file, so the number
+  is the same on every device and at every text size. It stays at the engine's 1,500 bytes.
+- **FR-004**: Counted pages MUST be called "Page" and never be presented as print pages. Contents MUST
+  say once: "Pages are counted for this edition, a little under a paperback page each,
+  so they're the same on every device and at any text size."
+
+**Print pages**
+
+- **FR-018**: A book with a usable print list MUST show its print page numbers everywhere the reader
+  shows a page: the page line, Go to page, Contents and the number while reading. One book never mixes
+  the two kinds.
+- **FR-019**: Print pages MUST be called "Print page". Go to page reads "Go to print page" and accepts
+  roman numerals. Contents says once: "These are the page numbers of the print edition."
+- **FR-020**: The total MUST be the highest print page number. Roman pages show no total. After the last
+  print page the line reads "After page N", and the number while reading is absent.
+- **FR-021**: A print list MUST be used only if most of its links lead to a place in the book, its labels
+  differ from one another, and its numbers mostly rise. Skipped numbers are fine. Otherwise the whole
+  book uses counted pages.
+- **FR-022**: The thin bar MUST show the place in the whole book, whichever kind of page is in use.
 
 **The bars**
 
-- **FR-005**: The bottom bar MUST be one line at every width from 320px: "Page N of T" on the left and
-  "N turns left in chapter" on the right.
+- **FR-005**: The bottom bar MUST be one line at every width from 320px: the page (FR-004, FR-019) on
+  the left and "N turns left in chapter" on the right.
 - **FR-006**: Turns left MUST show only in Turn pages and only when the file section holds exactly one
   chapter. Otherwise the space stays empty.
 - **FR-007**: A 2px bar along the bottom bar's top edge MUST show how far through the book the reader
@@ -160,7 +204,7 @@ bottom margin while the bars are hidden, like a printed page.
 
 **Go to page**
 
-- **FR-011**: The page line MUST be a button that opens a small box with a number field, the total and
+- **FR-011**: The page line MUST be a button that opens a small box with a page field, the total and
   Go. It MUST NOT dim the page.
 - **FR-012**: After going to a page, "Back to page N" MUST stand in place of the turns left until it is
   used or the book is closed, and MUST return to the exact place.
@@ -181,21 +225,24 @@ bottom margin while the bars are hidden, like a printed page.
 
 ### Key Entities
 
-- **Page**: a number from 1 to the book's total, worked out from the place in the file. It is not
-  stored; the saved place stays as it is in spec 004.
+- **Page**: a counted page (1 to the book's total) or a print page (the label in the book's list),
+  worked out from the place in the file. It is not stored; the saved place stays as it is in spec 004.
 - **Reader settings** (spec 010): gains "Page number while reading", off by default.
 
 ## Success Criteria *(mandatory)*
 
 ### Measurable Outcomes
 
-- **SC-001**: At 360px and 20px text, the page number changes at least once in every 5 turns in the
-  three measured books.
+- **SC-001**: At 360px and 20px text, the counted page number changes at least once in every 5
+  turns in the three measured books.
 - **SC-002**: The same place shows the same page at 360px and 1280px, and at 14px and 32px text.
 - **SC-003**: The bottom bar stays on one line from 320px to 1280px.
 - **SC-004**: Choosing a chapter in Contents lands on the page Contents showed, within one page.
 - **SC-005**: Zero automated accessibility violations in the bars, the box and Contents, in all three
   themes, at phone and laptop widths.
+- **SC-006**: Of the 139 books in the owner's library with a print list, the three known bad ones use
+  counted pages, and at least 130 use print pages.
+- **SC-007**: In three books checked against their print list, the page shown matches the listed page.
 
 ## Assumptions
 
@@ -207,9 +254,8 @@ bottom margin while the bars are hidden, like a printed page.
 
 ## Out of Scope
 
-- Print page numbers. 139 of the owner's 654 EPUBs (21%) carry a print page list, and the council
-  would use it. Left out of this draft because it gives two kinds of page across the library, and the
-  approved mock shows one.
+- Typing in a print page count for a book that has no list, as Readest allows.
+- A setting to choose the kind of page. The book decides.
 - Saved bookmarks. The mock's Contents shows them, but today the Bookmark button only fills in and is
   forgotten on reload. They need storage and sync, so they get their own spec, and Contents ships
   without that section.
