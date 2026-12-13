@@ -1205,3 +1205,5 @@ Deployed both libraries: public app fc34f7f4 (lookups 1fd1952f), private app bf8
 - **Locked** by the owner, then built the same day on `014-reader-scrub`, on top of 013. No new dependency. The keyboard and screen readers get the browser's own slider; pointers are handled by the app, so a drag can be cancelled.
 - **Checked** 240 landings in three sample books, at 360 and 1280px: the place line always matched the label, and the label's opening words were always on the screen. In two, the sentence began with the screen's last word.
 - **Learning:** foliate-js finds a bare point in the text by widening it one letter. Just before italics it can widen back onto a space, find nothing, and open the start of the file instead. Go to in spec 013 had this too. The app now always hands over a visible letter.
+- **One PR** (owner, 2026-12-13): 013 and 014 go together in #9. Full e2e: 131 passed, 1 skipped.
+- **Learning:** if an e2e run is cut off during the `ai-off` tests, AI can stay off in the local database, and the four genres tests fail on the next run. That run switches it back on at the end, so run again.
