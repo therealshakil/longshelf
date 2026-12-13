@@ -201,6 +201,9 @@
 		const rootPx = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
 		view.renderer.setAttribute('max-inline-size', `${measurePx(settings, rootPx)}px`);
 		view.renderer.setAttribute('gap', '6%');
+		// The progress bar is 1.75rem taller for touch; that comes out of the blank 48px under the text.
+		const taller = matchMedia('(pointer: coarse)').matches ? 1.75 * rootPx : 0;
+		view.renderer.setAttribute('margin-bottom', `${Math.max(0, 48 - taller)}px`);
 	}
 
 	$effect(() => {

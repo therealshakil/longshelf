@@ -48,3 +48,10 @@ Two rounds, five seats, two model families. Gemini 4 Neon: Contrarian, Executor.
 - Speed and thumb accuracy.
 - The screen reader on the bar.
 - Whether the ends of the bar clash with the system's edge gestures.
+
+## R7. Thumbs (2026-12-13)
+
+- **Owner, on a phone:** hard to hit without touching the location button, or setting off the browser's back swipe at early locations.
+- **Cause:** the bar was 24px tall, touched the location button, and started 12px from the edge. Android reads a back swipe in the outer 20dp by default, and the owner of the phone can widen it ([Android](https://medium.com/androiddevelopers/gesture-navigation-handling-gesture-conflicts-8ee9c2665c69)). About 25px was measured on an iPhone ([gist](https://gist.github.com/MartijnHols/709965559cbdb6b241c12e5866941e69)).
+- **Decision:** FR-016. The 28px it needs come from the 48px left blank under the text. The bar is about a fifth shorter, so a pixel is about five locations in Middlemarch, not four.
+- **Found while building:** Chrome gives a touch near a control's edge to the nearest thing it counts as clickable. Svelte puts plain listeners on the root, so the bar didn't count, and touches near its edge went to the book. A capture listener on the bar itself fixes it.

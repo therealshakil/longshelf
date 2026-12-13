@@ -156,7 +156,11 @@
 	}
 </script>
 
-<!-- The slider inside is the control for the keyboard and screen readers; this is its touch area. -->
+<!--
+	The slider inside is the control for the keyboard and screen readers; this is its touch area. The
+	capture listener sits on this element, where Svelte would put a plain one on the root: without it
+	Chrome doesn't see a control here, and gives touches near its edge to the book or the place line.
+-->
 <!-- svelte-ignore a11y_no_static_element_interactions -->
 <div
 	class="track"
@@ -167,7 +171,7 @@
 	onpointermove={(e) => finger === e.pointerId && moving && follow(e)}
 	onpointerup={up}
 	onpointercancel={(e) => finger === e.pointerId && (moving = null)}
-	onmousedown={(e) => e.preventDefault()}
+	onmousedowncapture={(e) => e.preventDefault()}
 >
 	<input
 		type="range"
@@ -277,6 +281,23 @@
 			width: 1rem;
 			height: 1rem;
 			background: var(--r-ink);
+		}
+	}
+	/* Thumbs (FR-016): taller, apart from the place line, and clear of the edges, where phones read a
+	   back swipe. The route and Reader.svelte make the same room under the text. */
+	@media (pointer: coarse) {
+		.track {
+			height: var(--r-target);
+			margin: 0 2rem 0.5rem;
+		}
+		.knob {
+			width: 0.75rem;
+			height: 0.75rem;
+		}
+		.moving .knob,
+		input:focus-visible ~ .knob {
+			width: 1.25rem;
+			height: 1.25rem;
 		}
 	}
 	/* One size and one spot, so nothing shifts while the number changes. */
