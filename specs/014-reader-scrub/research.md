@@ -37,6 +37,12 @@ Two rounds, five seats, two model families. Gemini 4 Neon: Contrarian, Executor.
 - Tapping the track is an accepted alternative to dragging ([WCAG 2.5.7](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements)).
 - W3C warns that sliders can be hard with touch screen readers ([slider pattern](https://www.w3.org/WAI/ARIA/apg/patterns/slider/)), so Go to stays.
 
+## R6. Preview on hover (2026-12-13)
+
+- **Decision (owner):** no change. Hovering only thickens the bar; press and drag previews, and dragging up or Escape cancels.
+- **Council**, five seats, two model families: three for showing the label on hover (First-principles, ND/User, Executor), two against (Contrarian, Subtractor). None for a picture of the page (R2).
+- **If it comes back:** the label must stay while the pointer moves onto it, and Escape must close it ([WCAG 1.4.13](https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus)). It shouldn't reappear straight after a click.
+
 ## To check on a real phone
 
 - Speed and thumb accuracy.
