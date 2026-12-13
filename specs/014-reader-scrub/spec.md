@@ -171,6 +171,13 @@ The owner reaches the bar by keyboard or screen reader, steps to a place and ope
   screen readers find sliders hard.
 - **FR-015**: The feature MUST NOT add a runtime dependency.
 
+**Thumbs** (added 2026-12-13, after the owner tried it on a phone; mock
+[`reader-scrub-touch.html`](../../design-mocks/reader-scrub-touch.html), approved the same day)
+
+- **FR-016**: On a touch screen, the bar's touch area MUST be at least 44px tall, at least 8px from the place
+  line, and at least 44px from each side of the screen, where phones read a back swipe. No line of text may be
+  lost to it in Turn pages. With a mouse the bar stays as it was.
+
 ## Success Criteria _(mandatory)_
 
 ### Measurable Outcomes

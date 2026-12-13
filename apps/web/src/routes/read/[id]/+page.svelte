@@ -429,6 +429,12 @@
 		position: fixed;
 		inset: 3.75rem 0 calc(4.875rem + env(safe-area-inset-bottom));
 	}
+	/* The taller bar for touch (ProgressBar.svelte). Reader.svelte takes the same off its blank margin. */
+	@media (pointer: coarse) {
+		.page {
+			bottom: calc(6.625rem + env(safe-area-inset-bottom));
+		}
+	}
 	/* In the space the bottom bar leaves, so the text never moves. */
 	.margin-number {
 		position: fixed;

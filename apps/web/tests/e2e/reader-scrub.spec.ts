@@ -170,6 +170,56 @@ test.describe('Dragging the progress bar', () => {
 		await context.close();
 	});
 
+	for (const width of [320, 360, 412])
+		test(`for thumbs: tall, apart from the place line, clear of the edges, at ${width}px`, async ({
+			browser,
+			baseURL
+		}) => {
+			const size = { baseURL, viewport: { width, height: 740 } };
+			const lastLine = (page: Page) =>
+				page.evaluate(() => {
+					const { lastLocation, renderer } = document.querySelector('foliate-view') as unknown as {
+						lastLocation: { range: Range };
+						renderer: { getContents(): { doc: Document }[] };
+					};
+					const frame = renderer.getContents()[0].doc.defaultView!.frameElement!;
+					const top = frame.getBoundingClientRect().top;
+					return Math.max(...[...lastLocation.range.getClientRects()].map((r) => r.bottom + top));
+				});
+			const mouse = await browser.newContext(size);
+			const before = await mouse.newPage();
+			await openBook(before);
+			const context = await browser.newContext({ ...size, hasTouch: true, isMobile: true });
+			const page = await context.newPage();
+			await openBook(page);
+			const bar = (await track(page).boundingBox())!;
+			const place = (await line(page).boundingBox())!;
+			expect(bar.height).toBeGreaterThanOrEqual(44);
+			expect(bar.x).toBeGreaterThanOrEqual(44);
+			expect(bar.x + bar.width).toBeLessThanOrEqual(width - 44);
+			expect(place.y - (bar.y + bar.height)).toBeGreaterThanOrEqual(8);
+			// No line of text is lost, or covered by the taller bar.
+			expect(Math.abs((await lastLine(page)) - (await lastLine(before)))).toBeLessThanOrEqual(1);
+			expect(await lastLine(page)).toBeLessThanOrEqual(
+				(await page.locator('footer.bottom').boundingBox())!.y
+			);
+			// A fingertip on the bar's very edge is the bar's, not the book's or the place line's.
+			for (const [across, down] of [
+				[0.3, 2],
+				[0.2, bar.height - 2],
+				[0, 4]
+			]) {
+				const was = await said(page);
+				await page.touchscreen.tap(bar.x + bar.width * across + 0.1, bar.y + down);
+				await expect.poll(() => said(page), `${across}, ${down}`).not.toBe(was);
+				await expect(page.getByRole('dialog')).toHaveCount(0);
+				await page.waitForTimeout(400);
+			}
+			expect(await said(page)).toMatch(/^Location [12]$/);
+			await mouse.close();
+			await context.close();
+		});
+
 	test('works in Scroll', async ({ page }) => {
 		await page.addInitScript(() =>
 			localStorage.setItem('longshelf.reader.v1', JSON.stringify({ page: 'scroll' }))
