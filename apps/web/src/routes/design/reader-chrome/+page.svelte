@@ -11,7 +11,7 @@
 		<ReaderChrome
 			title="Middlemarch"
 			chapter="Book IV · Chapter 40"
-			fraction={0.307}
+			at={0.307}
 			place={{
 				kind: 'location',
 				before: 'Location',
@@ -26,6 +26,7 @@
 			onText={() => {}}
 			onBookmark={() => {}}
 			onGo={async () => true}
+			onScrub={async () => {}}
 			onBack={() => {}}
 		/>
 	</div>

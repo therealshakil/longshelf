@@ -1202,3 +1202,6 @@ Deployed both libraries: public app fc34f7f4 (lookups 1fd1952f), private app bf8
 - **Learning:** Readest, on the same engine, later had to fix a label that didn't update, a slider that shifted as the number changed width, and Back landing in the wrong place.
 - **Found:** in spec 013 a second Go to overwrites the Back place. It should keep the place you were reading until a page is turned.
 - **Mock approved** by the owner the same day, with the dot shown at rest. Spec 014 drafted, for the owner to lock.
+- **Locked** by the owner, then built the same day on `014-reader-scrub`, on top of 013. No new dependency. The keyboard and screen readers get the browser's own slider; pointers are handled by the app, so a drag can be cancelled.
+- **Checked** 240 landings in three sample books, at 360 and 1280px: the place line always matched the label, and the label's opening words were always on the screen. In two, the sentence began with the screen's last word.
+- **Learning:** foliate-js finds a bare point in the text by widening it one letter. Just before italics it can widen back onto a space, find nothing, and open the start of the file instead. Go to in spec 013 had this too. The app now always hands over a visible letter.

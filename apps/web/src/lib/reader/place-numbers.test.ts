@@ -4,8 +4,10 @@ import type { FoliateView } from './foliate.d.ts';
 import {
 	cleanLabel,
 	ncxPageList,
+	nearestSpot,
 	PlaceNumbers,
 	printPages,
+	sentenceStart,
 	type PageItem
 } from './place-numbers.ts';
 
@@ -163,5 +165,56 @@ describe('print pages', () => {
 			null,
 			null
 		]);
+	});
+});
+
+describe('stops along the bar (spec 014)', () => {
+	it('gives every location one, end to end', () => {
+		const spots = new PlaceNumbers(sections, null).spots();
+		expect(spots.map((s) => s.place.number)).toEqual(['1', '2', '3', '4', '5', '6']);
+		expect([spots[0].at, spots[5].at]).toEqual([0, 1]);
+		expect(spots.map((s) => nearestSpot(spots, s.at))).toEqual([0, 1, 2, 3, 4, 5]);
+		expect([-1, 0.09, 0.11, 2].map((f) => nearestSpot(spots, f))).toEqual([0, 0, 1, 5]);
+	});
+	it('copes with a book of one location', () => {
+		const spots = new PlaceNumbers([{ size: 10 }], null).spots();
+		expect(spots.map((s) => [s.at, s.place.number])).toEqual([[0, '1']]);
+		expect(nearestSpot(spots, 0.7)).toBe(0);
+	});
+	it('gives print pages one each, with the text before and after them', () => {
+		const book = [{ size: 3000 }, { size: 6000 }, { size: 6000 }, { size: 3000 }];
+		const pages = printPages(list(['ix', 1], ['1', 1], ['2', 2]), sectionOf);
+		const spots = new PlaceNumbers(book, pages).spots();
+		expect(spots.map((s) => `${s.place.before} ${s.place.number}`)).toEqual([
+			'Before page ix',
+			'Page ix',
+			'Page 1',
+			'Page 2',
+			'After page 2',
+			'After page 2'
+		]);
+		expect(spots.slice(0, 4).map((s) => s.at * 18)).toEqual([0, 3, 6, 9]);
+		expect(spots.map((s) => s.at)).toEqual(spots.map((s) => s.at).sort((a, b) => a - b));
+	});
+});
+
+describe('where the words start (spec 014 D4)', () => {
+	const from = (text: string, offset: number) => {
+		const node = { nodeType: 3, nodeValue: text };
+		const range = {
+			startContainer: node,
+			startOffset: offset,
+			setStart: (_: unknown, n: number) => (range.startOffset = n),
+			collapse: () => {}
+		};
+		sentenceStart(range as unknown as Range);
+		return text.slice(range.startOffset);
+	};
+	it('moves to the next sentence, else the next word, else stays', () => {
+		expect(from('He went out. “Why?” she said.', 4)).toBe('“Why?” she said.');
+		expect(from('the long road to town', 6)).toBe('road to town');
+		expect(from('the long road', 4)).toBe('long road');
+		expect(from('the long road', 10)).toBe('oad');
+		expect(from('All of it.', 0)).toBe('All of it.');
 	});
 });

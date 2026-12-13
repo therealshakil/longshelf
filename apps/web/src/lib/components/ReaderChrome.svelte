@@ -1,7 +1,8 @@
 <!--
 	The reader's two thin bars. Top: back, title and chapter, a slot for the device notice,
 	Contents, text settings, bookmark. Bottom: one line (spec 013), your page or location and
-	the turns left in the chapter, under a thin bar that shows how far through the book you are.
+	the turns left in the chapter, under a thin bar that shows how far through the book you are and can
+	be dragged (spec 014).
 	A tap in the middle of the page hides both (handled by the route); they slide only when the
 	system allows motion.
 -->
@@ -11,13 +12,15 @@
 	import ListIcon from '@lucide/svelte/icons/list';
 	import ALargeSmall from '@lucide/svelte/icons/a-large-small';
 	import Bookmark from '@lucide/svelte/icons/bookmark';
-	import type { Place } from '#lib/reader/place-numbers.ts';
+	import type { Place, Spot } from '#lib/reader/place-numbers.ts';
+	import type { Scrub } from '#lib/reader/Reader.svelte';
 	import GoToPlace from './GoToPlace.svelte';
+	import ProgressBar from './ProgressBar.svelte';
 
 	let {
 		title,
 		chapter,
-		fraction,
+		at,
 		place,
 		turnsLeft,
 		back,
@@ -32,12 +35,15 @@
 		onBookmark,
 		goToOpen = $bindable(false),
 		onGo,
+		scrub,
+		moving = $bindable(null),
+		onScrub,
 		onBack
 	}: {
 		title: string;
 		chapter?: string;
-		/** Through the whole book, 0 to 1. */
-		fraction: number;
+		/** Where you are along the progress bar, 0 to 1. */
+		at: number;
 		/** Absent until the book has opened. */
 		place?: Place;
 		turnsLeft?: number;
@@ -57,6 +63,11 @@
 		goToOpen?: boolean;
 		/** Go to what was typed; false if it's no place in this book. */
 		onGo: (typed: string) => Promise<boolean>;
+		/** What the bar needs to be dragged; absent until the book has opened. */
+		scrub?: Scrub;
+		/** A move along the bar is being chosen; null cancels it. */
+		moving?: 'drag' | 'keys' | null;
+		onScrub: (spot: Spot) => Promise<unknown>;
 		onBack: () => void;
 	} = $props();
 
@@ -66,6 +77,8 @@
 	const chapterName = $derived(split > 0 ? chapter!.slice(split + 3) : chapter);
 
 	let placeLine = $state<HTMLButtonElement>();
+	let bar = $state<ReturnType<typeof ProgressBar>>();
+	let aimed = $state<Place>();
 	const left = $derived(
 		turnsLeft === undefined
 			? ''
@@ -111,9 +124,26 @@
 	</nav>
 </header>
 
-<footer class="bottom reveal" class:off={hidden} inert={hidden}>
-	<!-- The place line says the same in words (FR-007). -->
-	<div class="bar" aria-hidden="true"><i style:width="{fraction * 100}%"></i></div>
+<footer
+	class="bottom reveal"
+	class:off={hidden}
+	inert={hidden}
+	onfocusout={(e) => {
+		// Leaving the bar with the keyboard cancels; its Open button is still here.
+		if (moving === 'keys' && !e.currentTarget.contains(e.relatedTarget as Node | null))
+			moving = null;
+	}}
+>
+	<ProgressBar
+		{at}
+		{place}
+		{chapter}
+		{scrub}
+		bind:moving
+		bind:aimed
+		bind:this={bar}
+		onGo={onScrub}
+	/>
 	<div class="line">
 		{#if place}
 			<button
@@ -122,12 +152,21 @@
 				bind:this={placeLine}
 				aria-haspopup="dialog"
 				aria-expanded={goToOpen}
-				onclick={() => (goToOpen = !goToOpen)}
-				>{place.before} <b>{place.number}</b>{#if place.total}<span class="of" class:tight={back}
-						>&nbsp;of {place.total}</span
+				onclick={() => {
+					moving = null;
+					goToOpen = !goToOpen;
+				}}
+				>{place.before} <b>{place.number}</b>{#if place.total}<span
+						class="of"
+						class:tight={back || moving}>&nbsp;of {place.total}</span
 					>{/if}<span class="sr-only">, go to {place.kind}</span></button
 			>
-			{#if back}
+			{#if moving === 'drag'}<span class="left">Drag up to cancel</span>
+			{:else if moving === 'keys' && aimed}
+				<button type="button" class="back" onclick={() => bar?.open()}
+					>Open {aimed.before.toLowerCase()} {aimed.number}</button
+				>
+			{:else if back}
 				<button type="button" class="back" onclick={onBack}
 					>Back to {back.before.toLowerCase()} {back.number}</button
 				>
@@ -159,7 +198,7 @@
 	}
 	.bottom {
 		bottom: 0;
-		padding-block: 0.375rem max(0.375rem, env(safe-area-inset-bottom));
+		padding-block: 0.25rem max(0.375rem, env(safe-area-inset-bottom));
 	}
 	.off.top {
 		transform: translateY(-100%);
@@ -225,17 +264,6 @@
 	.chapter {
 		flex: none;
 		max-width: 100%;
-	}
-	.bar {
-		position: absolute;
-		inset: 0 0 auto;
-		height: 0.125rem;
-		background: var(--r-border);
-	}
-	.bar i {
-		display: block;
-		height: 100%;
-		background: var(--r-text-muted);
 	}
 	.line {
 		display: flex;

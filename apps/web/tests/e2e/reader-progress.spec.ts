@@ -65,7 +65,7 @@ test.describe('Reader progress, by location', () => {
 			expect(await said(page)).toMatch(/^Location [\d,]+ of [\d,]+$/);
 			const bottom = page.locator('footer.bottom');
 			await expect(bottom).not.toContainText(/%|min|Kobo|Story/);
-			expect((await bottom.boundingBox())!.height).toBeLessThanOrEqual(60);
+			expect((await bottom.boundingBox())!.height).toBeLessThanOrEqual(80); // spec 014 FR-003
 			const box = (await line(page).boundingBox())!;
 			expect(box.height).toBeGreaterThanOrEqual(44);
 			expect(await line(page).evaluate((b) => b.scrollWidth <= b.clientWidth)).toBe(true);
@@ -291,7 +291,8 @@ test.describe('Reader progress, by print page', () => {
 			await expect(page.getByRole('dialog', { name: 'Go to page' })).toHaveCount(0);
 			await expect.poll(() => said(page)).toMatch(new RegExp(`^${want}( of 7)?$`));
 		}
-		await expect(page.getByRole('button', { name: 'Back to page 7' })).toBeVisible();
+		// Back keeps the first place of the run (spec 014 FR-010).
+		await expect(page.getByRole('button', { name: 'Back to before page ix' })).toBeVisible();
 	});
 
 	test('Contents shows the print edition’s pages', async ({ page }) => {

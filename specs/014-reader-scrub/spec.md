@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-12
 
-**Status**: Draft, for the owner to lock. Mock approved by the owner 2026-12-12, with the dot shown.
+**Status**: Locked 2026-12-12 (owner). Mock approved the same day, with the dot shown.
 
 **Input**: Owner, 2026-12-12: "I'd like scribbing through pages via the progress bar, research", then
 "council", "I like the approach, mock it" and "I love it, show the dot".
@@ -25,7 +25,7 @@ the way a thumb riffles a paper book.
 Going to two places in a row also loses where you were reading, because Back then leads to the
 first landing.
 
-## User Scenarios & Testing *(mandatory)*
+## User Scenarios & Testing _(mandatory)_
 
 ### User Story 1 - Drag to another part of the book (Priority: P1)
 
@@ -121,7 +121,7 @@ The owner reaches the bar by keyboard or screen reader, steps to a place and ope
 - Scroll mode: the same, with no turns.
 - A very short book: every place can be reached.
 
-## Requirements *(mandatory)*
+## Requirements _(mandatory)_
 
 ### Functional Requirements
 
@@ -171,7 +171,7 @@ The owner reaches the bar by keyboard or screen reader, steps to a place and ope
   screen readers find sliders hard.
 - **FR-015**: The feature MUST NOT add a runtime dependency.
 
-## Success Criteria *(mandatory)*
+## Success Criteria _(mandatory)_
 
 ### Measurable Outcomes
 

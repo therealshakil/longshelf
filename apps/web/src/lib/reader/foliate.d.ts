@@ -53,7 +53,10 @@ export interface FoliateView extends HTMLElement {
 	open(file: string | Blob | FoliateView['book']): Promise<void>;
 	/** Counted from the text, so it's the same at any width or text size. Takes a CFI or a link. */
 	getCFIProgress(target: string): Promise<{ fraction: number } | null>;
-	getProgressOf(index: number, range: Range): { pageItem?: PageItem | null };
+	getProgressOf(
+		index: number,
+		range: Range
+	): { pageItem?: PageItem | null; tocItem?: { label: string; href: string } | null };
 	init(opts: { lastLocation?: string; showTextStart?: boolean }): Promise<void>;
 	goTo(target: string): Promise<void>;
 	goToFraction(fraction: number): Promise<void>;

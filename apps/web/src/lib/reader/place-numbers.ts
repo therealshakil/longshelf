@@ -109,6 +109,28 @@ export async function ncxPageList(
 /** What was typed in the Go to box, worked out (contract, "Go to box"). */
 export type Target = { page: PrintPage } | { location: number };
 
+/** One stop along the progress bar (spec 014 D1). */
+export interface Spot {
+	/** Where it sits on the bar, 0 to 1. */
+	at: number;
+	/** How far through the book's text it is, 0 to 1; a print page's is an estimate. */
+	through: number;
+	place: Place;
+	target: Target;
+}
+
+/** The stop nearest a point on the bar. They're in order. */
+export function nearestSpot(spots: Spot[], at: number): number {
+	let low = 0;
+	let high = spots.length - 1;
+	while (low < high) {
+		const mid = (low + high) >> 1;
+		if (spots[mid].at < at) low = mid + 1;
+		else high = mid;
+	}
+	return low > 0 && at - spots[low - 1].at <= spots[low].at - at ? low - 1 : low;
+}
+
 /** Turns places into numbers and back, for one open book. */
 export class PlaceNumbers {
 	readonly kind: PlaceKind;
@@ -156,6 +178,51 @@ export class PlaceNumbers {
 			left -= size;
 		}
 		return { index: 0, fraction: 0 };
+	}
+
+	/** Where a location sits on the bar: the first at one end, the last at the other. */
+	barAt(location: number): number {
+		return (location - 1) / Math.max(1, this.total - 1);
+	}
+
+	/** Every stop along the progress bar, in order. */
+	spots(): Spot[] {
+		const count = Math.max(1, Math.ceil(this.#size / LOCATION_BYTES));
+		const through = (n: number) =>
+			this.#size ? Math.min(1, ((n - 0.5) * LOCATION_BYTES) / this.#size) : 0;
+		const locations = Array.from({ length: count }, (_, i) => i + 1);
+		if (this.kind === 'location')
+			return locations.map((n) => ({
+				at: this.barAt(n),
+				through: through(n),
+				place: this.location(n),
+				target: { location: n }
+			}));
+		const perFile = new Map<number, number>();
+		for (const { index } of this.#pages) perFile.set(index, (perFile.get(index) ?? 0) + 1);
+		const seen = new Map<number, number>();
+		const listed = this.#pages.map((page): Spot => {
+			const nth = seen.get(page.index) ?? 0;
+			seen.set(page.index, nth + 1);
+			const share = (nth / perFile.get(page.index)!) * (this.#sizes[page.index] ?? 0);
+			const at = this.sectionStart(page.index) + (this.#size ? share / this.#size : 0);
+			return { at, through: at, place: this.page(page.label, page.index), target: { page } };
+		});
+		const first = this.#pages[0].index;
+		const last = this.#pages.at(-1)!.index;
+		const before: Spot[] =
+			this.sectionStart(first) > 0
+				? [{ at: 0, through: 0, place: this.page(undefined, 0), target: { location: 1 } }]
+				: [];
+		const after = locations
+			.filter((n) => this.sectionAt(n).index > last)
+			.map((n) => ({
+				at: through(n),
+				through: through(n),
+				place: this.page(undefined, last + 1),
+				target: { location: n }
+			}));
+		return [...before, ...listed, ...after];
 	}
 
 	location(n: number): Place {
@@ -222,4 +289,59 @@ export function textAt(doc: Document, fraction: number): Range {
 		left -= length(node);
 	}
 	return firstText(doc);
+}
+
+/**
+ * A place that falls mid-sentence moves to the next sentence if one starts close by, else to the
+ * next word, so what's shown reads well (spec 014 D4).
+ */
+export function sentenceStart(range: Range): Range {
+	const { startContainer: node, startOffset: from } = range;
+	const text = node.nodeType === 3 ? (node.nodeValue ?? '') : '';
+	if (from === 0 || from >= text.length) return range;
+	const rest = text.slice(from, from + 160);
+	const gap =
+		/[.?!…]["”’)\]]*\s+(?=\S)/.exec(rest) ??
+		(/\s/.test(text[from - 1]) ? null : /\s+(?=\S)/.exec(rest));
+	if (gap) range.setStart(node, from + gap.index + gap[0].length);
+	range.collapse(true);
+	return range;
+}
+
+/**
+ * The first letter at or after a place. The engine finds a bare point by widening it, sometimes back
+ * onto a space, which is nowhere on the page: it then opens the start of the file instead.
+ */
+export function firstLetter(doc: Document, place: Range): Range {
+	const walker = doc.createTreeWalker(doc.body ?? doc.documentElement, NodeFilter.SHOW_TEXT);
+	const { startContainer, startOffset } = place;
+	for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+		if (node !== startContainer && place.comparePoint(node, 0) < 0) continue;
+		const from = node === startContainer ? startOffset : 0;
+		const letter = node.nodeValue!.slice(from).search(/\S/);
+		if (letter < 0) continue;
+		const range = doc.createRange();
+		range.setStart(node, from + letter);
+		range.setEnd(node, from + letter + 1);
+		return range;
+	}
+	return place;
+}
+
+const BLOCK = 'p, h1, h2, h3, h4, h5, h6, li, dt, dd, div, blockquote, figcaption, td, th, section';
+
+/** The words from a place on, enough for two short lines. */
+export function wordsFrom(doc: Document, start: Range, length = 160): string {
+	const walker = doc.createTreeWalker(doc.body ?? doc.documentElement, NodeFilter.SHOW_TEXT);
+	const { startContainer, startOffset } = start;
+	let words = '';
+	let block: Element | null | undefined;
+	for (let node = walker.nextNode(); node && words.length < length; node = walker.nextNode()) {
+		if (node !== startContainer && start.comparePoint(node, 0) < 0) continue;
+		const inside = node.parentElement?.closest(BLOCK);
+		if (block !== undefined && inside !== block) words += ' ';
+		block = inside;
+		words += node.nodeValue!.slice(node === startContainer ? startOffset : 0);
+	}
+	return words.replace(/\s+/g, ' ').trim().slice(0, length);
 }

@@ -7,10 +7,10 @@
 	import { onDestroy } from 'svelte';
 	import { SvelteMap } from 'svelte/reactivity';
 	import { resolve } from '$app/paths';
-	import Reader from '#lib/reader/Reader.svelte';
+	import Reader, { type Scrub } from '#lib/reader/Reader.svelte';
 	import type { FoliateLocation, ReaderApi } from '#lib/reader/foliate.d.ts';
 	import { placeLabel } from '#lib/reader/chapters.ts';
-	import type { Place } from '#lib/reader/place-numbers.ts';
+	import type { Place, Spot } from '#lib/reader/place-numbers.ts';
 	import {
 		isPending,
 		loadPlace,
@@ -101,8 +101,13 @@
 	let topHeight = $state(60);
 	let goToOpen = $state(false);
 	let place = $state<Place>();
+	/** Where that sits on the progress bar, 0 to 1. */
+	let bar = $state<number>();
+	let scrub = $state.raw<Scrub>();
+	/** A move along the bar is being chosen (spec 014). */
+	let moving = $state<'drag' | 'keys' | null>(null);
 	let turnsLeft = $state<number>();
-	/** Where the last jump left from, exactly (spec 013 FR-012). */
+	/** Where you were before the last run of moves, exactly (spec 013 FR-012, 014 FR-010). */
 	let back = $state<{ cfi: string; place: Place }>();
 	let counted = $state<ReturnType<NonNullable<typeof reader>['counted']>>();
 	const chapterNumbers = new SvelteMap<string, string>();
@@ -114,19 +119,34 @@
 		numbering = true;
 		void reader?.chapterNumbers(chapterNumbers);
 	});
-	// The bars take the box with them.
+	// The bars take the box and a half-made move with them.
 	$effect(() => {
-		if (hidden) goToOpen = false;
+		if (!hidden) return;
+		goToOpen = false;
+		moving = null;
 	});
 
-	async function goToNumber(typed: string): Promise<boolean> {
-		const from = loc && place ? { cfi: loc.cfi, place: $state.snapshot(place) } : undefined;
-		if (!(await reader?.goToNumber(typed))) return false;
-		back = from;
-		return true;
+	/** Not offered while you're there already. */
+	const backTo = $derived(back && back.cfi !== loc?.cfi ? back.place : undefined);
+	/** Where the run of moves in hand began. One ends when a page is turned. */
+	let origin: typeof back;
+	let pending = 0;
+	/** Drag or Go to: Back keeps the place you were reading, however many moves follow. */
+	async function move(go: () => Promise<boolean | undefined>): Promise<boolean> {
+		const before = origin;
+		if (!origin || (!pending && !reader?.atLanding()))
+			origin = loc && place ? { cfi: loc.cfi, place: $state.snapshot(place) } : undefined;
+		pending++;
+		const moved = await go();
+		pending--;
+		if (moved) back = origin;
+		else if (!pending) origin = before;
+		return !!moved;
 	}
+	const goToNumber = (typed: string) => move(async () => reader?.goToNumber(typed));
+	const goToSpot = (spot: Spot) => move(async () => scrub?.go(spot));
 	async function goBack() {
-		if (back && (await reader?.goBack(back.cfi))) back = undefined;
+		if (back && (await reader?.goBack(back.cfi))) back = origin = undefined;
 	}
 
 	const fraction = $derived(loc?.fraction ?? (positions.here?.percent ?? 0) / 100);
@@ -204,11 +224,13 @@
 	function onKey(e: KeyboardEvent) {
 		if (textOpen || contentsOpen || e.altKey || e.ctrlKey || e.metaKey) return;
 		if (e.key === 'Escape') {
-			// With the box open, Escape only closes it.
-			if (goToOpen) goToOpen = false;
+			// With a move half made or the box open, Escape only ends that.
+			if (moving) moving = null;
+			else if (goToOpen) goToOpen = false;
 			else hidden = !hidden;
 			return;
 		}
+		if (moving === 'drag') return;
 		const t = e.target as HTMLElement | null;
 		if (t?.closest('input, textarea, select, [contenteditable]')) return;
 		if (e.key === 'ArrowRight' || e.key === 'PageDown') {
@@ -261,13 +283,16 @@
 	<ReaderChrome
 		title={book.title}
 		chapter={chapterLabel}
-		{fraction}
+		at={bar ?? fraction}
 		{place}
 		{turnsLeft}
-		back={back?.place}
+		back={backTo}
 		bookTotal={counted?.total}
 		bind:goToOpen
 		onGo={goToNumber}
+		{scrub}
+		bind:moving
+		onScrub={goToSpot}
 		onBack={goBack}
 		{hidden}
 		{bookmarked}
@@ -322,10 +347,12 @@
 				startFraction={opening?.start.fraction}
 				onReady={(a) => (api = a)}
 				{onRelocate}
-				onPlace={(p, left) => {
+				onPlace={(p, at, left) => {
 					place = p;
+					bar = at;
 					turnsLeft = left;
 					counted ??= reader?.counted();
+					scrub ??= reader?.scrub();
 				}}
 				{onTap}
 				{onKey}
@@ -400,12 +427,12 @@
 	}
 	.page {
 		position: fixed;
-		inset: 3.75rem 0 calc(3.75rem + env(safe-area-inset-bottom));
+		inset: 3.75rem 0 calc(4.875rem + env(safe-area-inset-bottom));
 	}
 	/* In the space the bottom bar leaves, so the text never moves. */
 	.margin-number {
 		position: fixed;
-		inset: auto 0 calc(1.25rem + env(safe-area-inset-bottom));
+		inset: auto 0 calc(1.8rem + env(safe-area-inset-bottom));
 		text-align: center;
 		font-size: var(--r-text-xs);
 		font-variant-numeric: tabular-nums;

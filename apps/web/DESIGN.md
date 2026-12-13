@@ -151,7 +151,7 @@ North Star: "The Bedside Page"
 Rules:
 
 - The One Oxblood Rule. Oxblood means your place, a way onward, or the current state; and leather bindings, which are books, not interface (owner, 2026-12-03).
-- The Other Device Is Grey Rule. This device's progress is oxblood. In the reader itself, progress is ink and grey: the place line, its thin bar, the current row in Contents and a set bookmark (spec 013).
+- The Other Device Is Grey Rule. This device's progress is oxblood. In the reader itself, progress is ink and grey: the place line, its thin bar and dot, the current row in Contents and a set bookmark (specs 013 and 014).
 - The Night Is Quieter Rule. Night removes the grain and lowers contrast from pure white while keeping reading text comfortably legible.
 - The Two Voices Rule. Book names and titles speak in Literata.
 - The Weight For Emphasis Rule. Interface emphasis uses weight (650), not italics or underline.

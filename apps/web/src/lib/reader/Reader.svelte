@@ -3,19 +3,46 @@
 	text settings, reports where you are, and reports taps by zone: the middle third toggles the
 	bars, the edges turn pages in page mode.
 -->
+<script module lang="ts">
+	import type { Spot as Stop } from './place-numbers.ts';
+
+	/** Where a drag along the progress bar would land, and how to go there (spec 014). */
+	export interface Scrub {
+		spots: Stop[];
+		/** A drag has started: count exact chapter starts where several share a file. */
+		begin(): void;
+		chapterAt(spot: Stop): string;
+		/** The first words there, read without moving the page. */
+		peek(spot: Stop): Promise<{ words: string; chapter?: string }>;
+		/** False if it didn't get there. */
+		go(spot: Stop): Promise<boolean>;
+	}
+</script>
+
 <script lang="ts">
 	/* eslint-disable svelte/prefer-svelte-reactivity -- the maps here are lookups, never shown as state */
 	import { onMount } from 'svelte';
-	import { chapterText, flattenToc, openBook, type Chapter, type FoliateBook } from './chapters.ts';
+	import {
+		chapterText,
+		flattenToc,
+		openBook,
+		placeLabel,
+		type Chapter,
+		type FoliateBook
+	} from './chapters.ts';
 	import type { FoliateLocation, FoliateView, ReaderApi, TocItem } from './foliate.d.ts';
 	import {
+		firstLetter,
 		firstText,
 		ncxPageList,
 		PlaceNumbers,
 		printPages,
+		sentenceStart,
 		textAt,
+		wordsFrom,
 		type Place,
-		type PlaceKind
+		type PlaceKind,
+		type Target
 	} from './place-numbers.ts';
 	import { bookCss, readColours } from './reader-styles.ts';
 	import { measurePx } from './settings.ts';
@@ -45,8 +72,11 @@
 		startFraction?: number;
 		onReady?: (api: ReaderApi) => void;
 		onRelocate?: (loc: FoliateLocation) => void;
-		/** Where you are as a page or location, and the turns left in the chapter if they can be counted. */
-		onPlace?: (place: Place, turnsLeft: number | undefined) => void;
+		/**
+		 * Where you are as a page or location, where that sits on the progress bar (0 to 1), and the
+		 * turns left in the chapter if they can be counted.
+		 */
+		onPlace?: (place: Place, bar: number, turnsLeft: number | undefined) => void;
 		/**
 		 * A chapter (contents entry) was left for the next one, so the owner finished it (US4). The
 		 * text is handed over once for summarising; Longshelf doesn't keep it.
@@ -70,7 +100,8 @@
 
 	let numbers: PlaceNumbers | null = null;
 	/** After a jump, the number asked for stands until the next turn: it's on the screen (R10). */
-	let asked: { place: Place; at: number } | null = null;
+	let asked: { place: Place; bar?: number; at: number } | null = null;
+	let jumps = 0;
 	const screenAt = () => {
 		const { page, start } = view!.renderer;
 		return settings.page === 'pages' ? (page ?? start) : start;
@@ -120,27 +151,36 @@
 		return Math.max(0, pages - page - 1);
 	}
 
-	async function placeOf(loc: FoliateLocation): Promise<Place> {
+	async function placeOf(loc: FoliateLocation): Promise<{ place: Place; bar: number }> {
 		const n = numbers!;
 		const section = loc.section?.current ?? 0;
+		const { atEnd } = view!.renderer;
+		const through = atEnd ? 1 : (await view!.getCFIProgress(loc.cfi))?.fraction;
 		if (n.kind === 'page') {
 			const start = loc.range?.cloneRange();
 			start?.collapse(true);
 			const item = start && view!.getProgressOf(section, start).pageItem;
-			return n.page(item?.label ?? undefined, section);
+			return { place: n.page(item?.label ?? undefined, section), bar: through ?? loc.fraction };
 		}
-		if (view!.renderer.atEnd) return n.location(n.total);
-		const at = await view!.getCFIProgress(loc.cfi);
-		return n.location(at ? n.locationAt(at.fraction) : (loc.location?.current ?? 0) + 1);
+		const at = atEnd
+			? n.total
+			: through !== undefined
+				? n.locationAt(through)
+				: (loc.location?.current ?? 0) + 1;
+		return { place: n.location(at), bar: n.barAt(at) };
 	}
 
 	async function reportPlace() {
 		const loc = view?.lastLocation;
 		if (!loc || !numbers) return;
-		const place = asked?.place ?? (await placeOf(loc));
+		const here = await placeOf(loc);
 		// A later turn may have overtaken this one.
 		if (view?.lastLocation !== loc) return;
-		onPlace?.(place, turnsLeft(loc.section?.current ?? 0));
+		onPlace?.(
+			asked?.place ?? here.place,
+			asked?.bar ?? here.bar,
+			turnsLeft(loc.section?.current ?? 0)
+		);
 	}
 
 	async function finished(ordinal: number) {
@@ -320,29 +360,94 @@
 	export async function goBack(cfi: string): Promise<boolean> {
 		return !!view && jump(() => view!.goTo(cfi));
 	}
+	/** The file a page or location is in, and where its words start there. */
+	function wordsOf(target: Target): { index: number; anchor: (doc: Document) => Range } {
+		if ('page' in target) {
+			// The page's own first words: its marker can fall at the very end of the screen before.
+			const { index, anchor } = view!.book.resolveHref!(target.page.href)!;
+			return {
+				index,
+				anchor: (doc) => {
+					const marker = anchor(doc);
+					return firstLetter(doc, firstText(doc, typeof marker === 'number' ? null : marker));
+				}
+			};
+		}
+		const { index, fraction } = numbers!.sectionAt(target.location);
+		// The first location is the very start; any other is its middle, so it's sure to be on the screen.
+		if (target.location === 1) return { index, anchor: (doc) => firstLetter(doc, firstText(doc)) };
+		return { index, anchor: (doc) => firstLetter(doc, sentenceStart(textAt(doc, fraction))) };
+	}
+	/** Open a page or location, and show the number asked for while it's on the screen. */
+	async function open(target: Target, place: Place, bar?: number) {
+		const mine = ++jumps;
+		const moved = await jump(() => view!.renderer.goTo(wordsOf(target)));
+		// A later move has taken over.
+		if (!moved || mine !== jumps) return moved;
+		asked = { place, bar, at: screenAt() };
+		await reportPlace();
+		return true;
+	}
 	/** Go to a typed page or location. False if it's no place in this book. */
 	export async function goToNumber(typed: string): Promise<boolean> {
 		const target = numbers?.find(typed);
 		if (!target || !view || !numbers) return false;
-		if ('page' in target) {
-			// The page's own first words: its marker can fall at the very end of the screen before.
-			const { index, anchor } = view.book.resolveHref!(target.page.href)!;
-			const words = (doc: Document) => {
-				const marker = anchor(doc);
-				return firstText(doc, typeof marker === 'number' ? null : marker);
-			};
-			await jump(() => view!.renderer.goTo({ index, anchor: words }));
-		} else {
-			const { index, fraction } = numbers.sectionAt(target.location);
-			await jump(() => view!.renderer.goTo({ index, anchor: (doc) => textAt(doc, fraction) }));
-		}
-		const place =
-			'page' in target
-				? numbers.page(target.page.label, target.page.index)
-				: numbers.location(target.location);
-		asked = { place, at: screenAt() };
-		await reportPlace();
+		if ('page' in target) await open(target, numbers.page(target.page.label, target.page.index));
+		else await open(target, numbers.location(target.location), numbers.barAt(target.location));
 		return true;
+	}
+	/** Whether the reader still sits where the last drag or Go to landed (spec 014 FR-010). */
+	export function atLanding(): boolean {
+		return asked !== null;
+	}
+
+	/** What the progress bar needs to say where a drag would land (spec 014). */
+	export function scrub(): Scrub | undefined {
+		if (!view || !numbers) return undefined;
+		const { book } = view;
+		const toc = book.toc ?? [];
+		const n = numbers;
+		// Where each contents entry starts. Several in one file are spread through it until counted.
+		const byFile = new Map<number, Chapter[]>();
+		for (const item of flatToc) {
+			const index = item.href ? sectionOf(book, item.href) : undefined;
+			if (index !== undefined) byFile.set(index, [...(byFile.get(index) ?? []), item]);
+		}
+		let starts = [...byFile].flatMap(([index, items]) => {
+			const from = n.sectionStart(index);
+			const size = n.sectionStart(index + 1) - from;
+			return items.map((item, i) => ({
+				at: from + (size * i) / items.length,
+				href: item.href,
+				label: placeLabel(toc, item),
+				shared: items.length > 1
+			}));
+		});
+		const inOrder = () => (starts = starts.sort((a, b) => a.at - b.at));
+		inOrder();
+		let counting = false;
+		async function count() {
+			if (counting) return;
+			counting = true;
+			for (const start of starts.filter((s) => s.shared)) {
+				const at = await view?.getCFIProgress(start.href);
+				if (at) start.at = at.fraction;
+			}
+			inOrder();
+		}
+		return {
+			spots: n.spots(),
+			begin: () => void count(),
+			chapterAt: ({ through }) => starts.findLast((s) => s.at <= through + 1e-9)?.label ?? '',
+			async peek({ target }) {
+				const { index, anchor } = wordsOf(target);
+				const doc = await book.sections[index].createDocument();
+				const start = anchor(doc);
+				const item = view?.getProgressOf(index, start).tocItem;
+				return { words: wordsFrom(doc, start), chapter: item ? placeLabel(toc, item) : undefined };
+			},
+			go: ({ target, place, at }) => open(target, place, n.kind === 'location' ? at : undefined)
+		};
 	}
 	/**
 	 * The number each contents entry starts at, by its link. Every file has to be unpacked to count
