@@ -11,7 +11,11 @@
 	import CircleAlert from '@lucide/svelte/icons/circle-alert';
 	import type { SyncState } from '@longshelf/shared/library';
 
-	let { sync, now = new Date() }: { sync: SyncState; now?: Date } = $props();
+	let {
+		sync,
+		now = new Date(),
+		publicOnly = false
+	}: { sync: SyncState; now?: Date; publicOnly?: boolean } = $props();
 
 	const RECENT_DAYS = 7;
 	const minutes = $derived(
@@ -31,12 +35,12 @@
 	});
 	const shown = $derived(
 		sync.state === 'offline' ||
-			sync.state === 'syncing' ||
-			(minutes !== null && minutes < RECENT_DAYS * 24 * 60)
+			(!publicOnly &&
+				(sync.state === 'syncing' || (minutes !== null && minutes < RECENT_DAYS * 24 * 60)))
 	);
 </script>
 
-{#if sync.state === 'attention'}
+{#if !publicOnly && sync.state === 'attention'}
 	<span class="attn">
 		<CircleAlert class="size-4 shrink-0" aria-hidden="true" />
 		{#if sync.reason === 'sign-in'}

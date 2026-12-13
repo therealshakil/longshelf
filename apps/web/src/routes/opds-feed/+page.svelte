@@ -38,9 +38,10 @@
 
 	<h2>One book at a time</h2>
 	<p>
-		Each book’s page has a download button for its EPUB file. Copy it to your e-reader by cable, or
-		let <a href="https://calibre-ebook.com/" rel="noopener">Calibre</a> move it for you. A Kindle takes
-		EPUB through Amazon’s Send to Kindle.
+		Under Details on each book’s page, the EPUB link saves a copy of the file to your device. Copy
+		it to your e-reader by cable, or let <a href="https://calibre-ebook.com/" rel="noopener"
+			>Calibre</a
+		> move it for you. A Kindle takes EPUB through Amazon’s Send to Kindle.
 	</p>
 
 	<h2>The whole library</h2>

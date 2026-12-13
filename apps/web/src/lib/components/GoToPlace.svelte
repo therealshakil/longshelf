@@ -26,19 +26,29 @@
 	let box = $state<HTMLDivElement>();
 	let field = $state<HTMLInputElement>();
 	let typed = $state('');
+	let invalid = $state<string | null>(null);
 	const name = $derived(`Go to ${kind}`);
 
 	$effect(() => {
 		if (!open) return;
 		typed = '';
+		invalid = null;
 		field?.focus();
 		return () => void tick().then(() => opener?.focus());
 	});
 
 	async function go(e: SubmitEvent) {
 		e.preventDefault();
-		if (await onGo(typed)) open = false;
-		else field?.select();
+		if (await onGo(typed)) {
+			invalid = null;
+			open = false;
+		} else {
+			const clean = typed.trim();
+			invalid = clean
+				? `No ${kind} “${clean}” in this book (1–${total}).`
+				: `Enter a ${kind} (1–${total}).`;
+			field?.select();
+		}
 	}
 
 	function outside(e: PointerEvent) {
@@ -62,13 +72,18 @@
 					autocomplete="off"
 					autocapitalize="off"
 					enterkeyhint="go"
-					aria-describedby="{uid}-total"
+					aria-invalid={invalid ? 'true' : undefined}
+					aria-describedby={invalid ? `${uid}-err ${uid}-total` : `${uid}-total`}
 					bind:this={field}
 					bind:value={typed}
+					oninput={() => (invalid = null)}
 				/>
 				<span class="of" id="{uid}-total">of {total}</span>
 				<button type="submit">Go</button>
 			</div>
+			{#if invalid}
+				<p class="err" id="{uid}-err" role="status">{invalid}</p>
+			{/if}
 		</form>
 	</div>
 {/if}
@@ -123,5 +138,10 @@
 		font: inherit;
 		font-weight: var(--r-weight-strong);
 		cursor: pointer;
+	}
+	.err {
+		margin-top: 0.5rem;
+		font-size: var(--r-text-xs);
+		color: var(--r-accent);
 	}
 </style>

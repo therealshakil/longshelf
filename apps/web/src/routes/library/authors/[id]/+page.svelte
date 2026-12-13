@@ -9,6 +9,7 @@
 	import { resolve } from '$app/paths';
 	import BookTile from '#lib/components/BookTile.svelte';
 	import WriterMore from '#lib/components/WriterMore.svelte';
+	import { pageTitle } from '#lib/library/index.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -26,7 +27,7 @@
 </script>
 
 <svelte:head>
-	<title>{a.name} · Longshelf</title>
+	<title>{pageTitle(a.name)}</title>
 </svelte:head>
 
 <main class="page">

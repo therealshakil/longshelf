@@ -4,21 +4,50 @@
 -->
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import Check from '@lucide/svelte/icons/check';
+	import CloudOff from '@lucide/svelte/icons/cloud-off';
 	import { statusLabel, type Book, type ReadStatus } from '@longshelf/shared/library';
 	import Cover from './Cover.svelte';
+	import { onDevice } from '#lib/offline/on-device.svelte.ts';
+	import { connection } from '#lib/offline/connection.svelte.ts';
 
 	let { books, statuses = {} }: { books: Book[]; statuses?: Record<string, ReadStatus> } = $props();
+
+	const offline = $derived(connection().offline);
+	const stored = $derived(onDevice());
 </script>
 
 <ul class="list">
 	{#each books as book (book.id)}
 		{@const s = statuses[book.id]}
 		{@const label = s ? statusLabel(s) : null}
-		<li>
-			<span class="cover" aria-hidden="true"><Cover {book} /></span>
-			<a class="title" href={resolve('/book/[id]', { id: book.id })}>{book.title}</a>
+		{@const here = stored.has(book.id)}
+		{@const away = offline && !here}
+		<li class:away>
+			<span class="cover" aria-hidden="true"><Cover {book} {away} /></span>
+			<a class="title" href={resolve('/book/[id]', { id: book.id })}
+				>{book.title}{#if here}<span class="sr-only"> (on this device)</span>{/if}{#if away}<span
+						class="sr-only">. Needs a connection</span
+					>{/if}</a
+			>
 			<span class="author">{book.authors[0]?.name ?? 'Unknown author'}</span>
-			{#if label}<span class="st" class:done={s?.kind === 'finished'}>{label}</span>{/if}
+			<span class="meta">
+				{#if label}<span class="st" class:done={s?.kind === 'finished' || away}>{label}</span>{/if}
+				{#if offline}
+					{#if away}
+						<span class="off" aria-hidden="true"
+							><CloudOff class="size-3.5" />Needs a connection</span
+						>
+					{:else}
+						<span class="off here" aria-hidden="true"><Check class="size-3.5" />On this device</span
+						>
+					{/if}
+				{:else if here}
+					<span class="here-mark" title="On this device" aria-hidden="true"
+						><Check class="size-3.5" /></span
+					>
+				{/if}
+			</span>
 		</li>
 	{/each}
 </ul>
@@ -81,14 +110,37 @@
 		text-overflow: ellipsis;
 		white-space: nowrap;
 	}
-	.st {
+	.away .title {
+		color: var(--r-text-muted);
+	}
+	.meta {
 		grid-column: 3;
 		grid-row: 1 / span 2;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-end;
+		gap: 0.15rem;
+	}
+	.st {
 		font-size: var(--r-text-xs);
 		color: var(--r-accent);
 		font-variant-numeric: tabular-nums;
 	}
 	.st.done {
+		color: var(--r-text-muted);
+	}
+	.off {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3rem;
+		font-size: var(--r-text-xs);
+		color: var(--r-text-muted);
+	}
+	.off.here {
+		color: var(--r-ink);
+	}
+	.here-mark {
+		display: inline-flex;
 		color: var(--r-text-muted);
 	}
 </style>

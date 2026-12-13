@@ -38,6 +38,7 @@
 		</p>
 		<nav aria-label="Footer">
 			<a href={resolve('/settings/storage')}>Storage</a>
+			<a href={resolve('/settings/ai')}>Settings</a>
 			<a href={REPO} rel="noopener">Source code</a>
 		</nav>
 	{/if}

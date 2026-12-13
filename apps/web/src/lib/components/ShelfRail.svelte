@@ -23,10 +23,15 @@
 	);
 	const dated = $derived(groups.some((g) => g.year !== undefined));
 
-	let covering = $state(false);
+	let covering = $state(true);
+	const hidden = $derived(Boolean(clearOf) && covering);
 	$effect(() => {
 		const target = clearOf ? document.querySelector(clearOf) : null;
-		if (!target) return;
+		if (!target) {
+			covering = false;
+			return;
+		}
+		covering = true;
 		const io = new IntersectionObserver(
 			([e]) => (covering = e.isIntersecting || e.boundingClientRect.top > 0)
 		);
@@ -57,9 +62,9 @@
 <nav
 	class="rail"
 	class:scrubbing
-	class:covering
+	class:covering={hidden}
 	class:dated
-	inert={covering}
+	inert={hidden}
 	aria-label="Jump to"
 	bind:this={rail}
 	onpointerdown={(e) => {

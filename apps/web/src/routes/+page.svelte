@@ -193,6 +193,8 @@
 							Tap the arrow on a book’s page and it’ll be here, ready to read with no connection.
 						</p>
 					</div>
+				{:else}
+					<p class="mine" role="status">Checking downloads on this device…</p>
 				{/if}
 			{/if}
 		{/snippet}

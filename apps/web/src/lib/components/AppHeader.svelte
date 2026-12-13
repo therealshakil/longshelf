@@ -50,7 +50,7 @@
 		</nav>
 	{/if}
 	<SearchCombobox {query} />
-	<SyncStatus {sync} />
+	<SyncStatus {sync} publicOnly={Boolean(info)} />
 </header>
 
 <style>

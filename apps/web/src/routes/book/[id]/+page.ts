@@ -1,12 +1,13 @@
 import { error } from '@sveltejs/kit';
-import { library } from '#lib/library/index.ts';
+import { IS_PUBLIC, library } from '#lib/library/index.ts';
 import { loadBookGenres } from '#lib/ai/genres.ts';
 import { loadSuggestions } from '#lib/ai/suggestions.ts';
 import type { PageLoad } from './$types';
 
 export const load: PageLoad = async ({ params, fetch, parent }) => {
 	const book = await library.book(params.id);
-	if (!book) error(404, 'That book isn’t in your library.');
+	if (!book)
+		error(404, IS_PUBLIC ? 'That book isn’t in the library.' : 'That book isn’t in your library.');
 	const { ai } = await parent();
 	const id = encodeURIComponent(params.id);
 	const [moreLike, genres] = ai

@@ -3,6 +3,7 @@ import { createSnapshotLibrary } from '@longshelf/shared/library/snapshot';
 import { createSampleLibrary } from '@longshelf/shared/sample';
 import localCalibre from 'virtual:longshelf/calibre';
 import { fetchMirror, lazyLibrary } from './mirror.ts';
+import { libraryInfo } from './info.ts';
 
 /**
  * Set at build time: `mirror` for the private deployment (`pnpm run deploy`), `public` for a
@@ -36,6 +37,12 @@ export const library: LibrarySource = localCalibre
 		: createSampleLibrary();
 
 export { statusLabel, statusFrom } from '@longshelf/shared/library';
+
+/** The deployed library's display name (public name on Diaspora, Longshelf on private). */
+export const siteName = () => (IS_PUBLIC ? libraryInfo().name : 'Longshelf');
+
+/** Page title joined with the deployed library's name. */
+export const pageTitle = (part?: string) => (part ? `${part} · ${siteName()}` : siteName());
 
 import type { Book, ReadStatus } from '@longshelf/shared/library';
 

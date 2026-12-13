@@ -3,27 +3,31 @@
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import ErrorState from '#lib/components/ErrorState.svelte';
+	import { IS_PUBLIC, pageTitle, siteName } from '#lib/library/index.ts';
 
 	const missing = $derived(page.status === 404);
+	const name = siteName();
 	const what = $derived(
 		missing
 			? page.error?.message && page.error.message !== 'Not Found'
 				? page.error.message
-				: 'That page isn’t in Longshelf.'
-			: 'Longshelf couldn’t open this page.'
+				: `That page isn’t in ${name}.`
+			: `${name} couldn’t open this page.`
 	);
 </script>
 
 <svelte:head>
-	<title>{missing ? 'Not found' : 'Something went wrong'} · Longshelf</title>
+	<title>{pageTitle(missing ? 'Not found' : 'Something went wrong')}</title>
 </svelte:head>
 
 <main class="page">
 	<h1>{missing ? 'Not found' : 'Something went wrong'}</h1>
 	<ErrorState
 		{what}
-		lost="Your books and reading places are safe."
-		next={{ label: 'Go to your library', href: resolve('/') }}
+		lost={IS_PUBLIC
+			? 'Your reading places and downloaded books on this device are safe.'
+			: 'Your books and reading places are safe.'}
+		next={{ label: IS_PUBLIC ? 'Go to the library' : 'Go to your library', href: resolve('/') }}
 	/>
 </main>
 

@@ -7,6 +7,7 @@
 	credit the licence asks for (spec 008 FR-012, design-mocks/showcase.html part 3).
 -->
 <script lang="ts">
+	import { tick } from 'svelte';
 	import { resolve } from '$app/paths';
 	import ArrowRight from '@lucide/svelte/icons/arrow-right';
 	import ArrowUpRight from '@lucide/svelte/icons/arrow-up-right';
@@ -15,6 +16,7 @@
 	import Ellipsis from '@lucide/svelte/icons/ellipsis';
 	import { READABLE_FORMATS, sourceInfo, type BookWithPositions } from '@longshelf/shared/library';
 	import { deviceName, publicationLine, splitPositions } from '#lib/library/format.ts';
+	import { IS_PUBLIC } from '#lib/library/index.ts';
 
 	let {
 		item,
@@ -45,8 +47,33 @@
 	/** Spec 003 US2 scenario 4: no EPUB or KEPUB means no Read action, and a plain reason. */
 	const readable = $derived(book.formats.some((f) => READABLE_FORMATS.includes(f)));
 	let menuOpen = $state(false);
+	let moreButton = $state<HTMLButtonElement>();
+	let moreMenu = $state<HTMLUListElement>();
 	/** Null on the private library, whose books have no source. */
 	const source = $derived(sourceInfo(book.source));
+
+	function closeMenu(focus: boolean) {
+		if (!menuOpen) return;
+		menuOpen = false;
+		if (focus) void tick().then(() => moreButton?.focus());
+	}
+
+	$effect(() => {
+		if (!menuOpen) return;
+		const onKey = (e: KeyboardEvent) => {
+			if (e.key === 'Escape') closeMenu(true);
+		};
+		const onOutside = (e: PointerEvent) => {
+			const t = e.target as Node;
+			if (!moreMenu?.contains(t) && !moreButton?.contains(t)) closeMenu(false);
+		};
+		addEventListener('keydown', onKey);
+		addEventListener('pointerdown', onOutside);
+		return () => {
+			removeEventListener('keydown', onKey);
+			removeEventListener('pointerdown', onOutside);
+		};
+	});
 </script>
 
 <div class="top">
@@ -76,36 +103,41 @@
 				<p class="unreadable">
 					{book.formats.length
 						? `Can’t be read here (${book.formats.join(', ')}). Save a copy from Details.`
-						: 'There’s no book file in Calibre.'}
+						: IS_PUBLIC
+							? 'There’s no book file available yet.'
+							: 'There’s no book file in Calibre.'}
 				</p>
 			{/if}
 			{#if readable}
 				<DownloadButton book={{ id: book.id, title: book.title, cover: book.cover }} {file} />
 			{/if}
-			<div class="more">
-				<button
-					type="button"
-					class="icon"
-					aria-label="More actions"
-					aria-expanded={menuOpen}
-					aria-controls="book-more"
-					onclick={() => (menuOpen = !menuOpen)}
-					><Ellipsis class="size-5" aria-hidden="true" /></button
-				>
-				{#if menuOpen}
-					<ul id="book-more" class="menu">
-						<li>
-							<button
-								type="button"
-								onclick={() => {
-									onMarkFinished?.();
-									menuOpen = false;
-								}}>Mark as finished</button
-							>
-						</li>
-					</ul>
-				{/if}
-			</div>
+			{#if onMarkFinished}
+				<div class="more">
+					<button
+						bind:this={moreButton}
+						type="button"
+						class="icon"
+						aria-label="More actions"
+						aria-expanded={menuOpen}
+						aria-controls="book-more"
+						onclick={() => (menuOpen = !menuOpen)}
+						><Ellipsis class="size-5" aria-hidden="true" /></button
+					>
+					{#if menuOpen}
+						<ul id="book-more" class="menu" bind:this={moreMenu}>
+							<li>
+								<button
+									type="button"
+									onclick={() => {
+										onMarkFinished?.();
+										closeMenu(true);
+									}}>Mark as finished</button
+								>
+							</li>
+						</ul>
+					{/if}
+				</div>
+			{/if}
 		</div>
 		{#if source}
 			<dl class="edition" aria-label="Edition">

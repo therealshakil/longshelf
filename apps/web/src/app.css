@@ -158,3 +158,16 @@
 	font-family: var(--r-font-reading);
 	font-weight: var(--r-weight-title);
 }
+
+/* Shown only before client mount on ssr=false routes; hidden the instant the app shell paints. */
+.boot-status {
+	max-width: 90rem;
+	margin: 0 auto;
+	padding: 2rem clamp(1rem, 4vw, 3.5rem);
+	font-family: var(--r-font-ui);
+	font-size: var(--r-text-sm);
+	color: var(--r-text-muted);
+}
+body:has(header, main) .boot-status {
+	display: none;
+}

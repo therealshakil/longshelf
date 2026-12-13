@@ -24,7 +24,7 @@
 	import ContentsPanel from '#lib/components/ContentsPanel.svelte';
 	import ErrorState from '#lib/components/ErrorState.svelte';
 	import { deviceName, splitPositions } from '#lib/library/format.ts';
-	import { SYNCS_PLACES } from '#lib/library/index.ts';
+	import { IS_PUBLIC, pageTitle, SYNCS_PLACES } from '#lib/library/index.ts';
 	import {
 		adoptedPlace,
 		chooseOpen,
@@ -267,15 +267,17 @@
 <svelte:window onkeydowncapture={onKey} />
 
 <svelte:head>
-	<title>{book?.title ?? 'Book'} · Reading · Longshelf</title>
+	<title>{pageTitle(`${book?.title ?? 'Book'} · Reading`)}</title>
 </svelte:head>
 
 {#if !book}
 	<main class="mx-auto max-w-[36rem] px-4 py-16">
 		<ErrorState
 			what="This isn’t on this device yet."
-			lost="Nothing is lost. It opens here once it has been downloaded from Calibre."
-			next={{ label: 'Back to Home', href: resolve('/') }}
+			lost={IS_PUBLIC
+				? 'Nothing is lost. Go back to the library to open another book.'
+				: 'Nothing is lost. It opens here once it has been downloaded from Calibre.'}
+			next={{ label: IS_PUBLIC ? 'Back to the library' : 'Back to Home', href: resolve('/') }}
 		/>
 	</main>
 {:else}
@@ -334,6 +336,9 @@
 				/>
 			</div>
 		{:else}
+			{#if !api}
+				<p class="opening" role="status">Opening {book.title}…</p>
+			{/if}
 			<Reader
 				bind:this={reader}
 				src={data.fileUrl}
@@ -425,6 +430,20 @@
 	.page {
 		position: fixed;
 		inset: 3.75rem 0 calc(4.875rem + env(safe-area-inset-bottom));
+	}
+	.opening {
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+		display: grid;
+		place-items: center;
+		padding: 2rem 1.5rem;
+		max-inline-size: none;
+		text-align: center;
+		font-family: var(--r-font-reading);
+		font-size: var(--r-text-base);
+		color: var(--r-text-muted);
+		pointer-events: none;
 	}
 	/* The taller bar for touch (ProgressBar.svelte). Reader.svelte takes the same off its blank margin. */
 	@media (pointer: coarse) {

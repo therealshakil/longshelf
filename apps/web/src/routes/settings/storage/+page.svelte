@@ -19,7 +19,7 @@
 		type StorageInfo
 	} from '#lib/offline/downloads.ts';
 	import { renameDevice, thisDevice } from '#lib/offline/device.ts';
-	import { library } from '#lib/library/index.ts';
+	import { IS_PUBLIC, library, pageTitle } from '#lib/library/index.ts';
 	import { fileSize } from '#lib/library/format.ts';
 	import Cover from '#lib/components/Cover.svelte';
 
@@ -62,7 +62,7 @@
 </script>
 
 <svelte:head>
-	<title>Storage · Longshelf</title>
+	<title>{pageTitle('Storage')}</title>
 </svelte:head>
 
 <main class="st" aria-labelledby="st-h">
@@ -102,6 +102,8 @@
 					</div>
 				</div>
 			{/if}
+		{:else}
+			<p class="lead" role="status">Checking storage…</p>
 		{/if}
 	</section>
 
@@ -128,7 +130,11 @@
 							<p class="m">
 								{[k?.author, e.format, fileSize(e.size)].filter(Boolean).join(' · ')}
 							</p>
-							{#if !k}<p class="gone">No longer in your library. This copy still opens.</p>{/if}
+							{#if !k}<p class="gone">
+									{IS_PUBLIC
+										? 'No longer in the library. This copy still opens.'
+										: 'No longer in your library. This copy still opens.'}
+								</p>{/if}
 						</div>
 						<button
 							type="button"
@@ -146,7 +152,9 @@
 							>Remove all {entries.length}
 							{entries.length === 1 ? 'book' : 'books'} from this device?</b
 						>
-						They stay in your library, and your places are kept. You can download them again when online.
+						{IS_PUBLIC
+							? 'They stay in the library, and your places are kept. You can download them again when online.'
+							: 'They stay in your library, and your places are kept. You can download them again when online.'}
 					</p>
 					<div class="row">
 						<button
@@ -172,35 +180,41 @@
 			{/if}
 		{:else if info}
 			<p class="lead">Nothing downloaded yet. Use Download on a book’s page to keep it here.</p>
+		{:else}
+			<p class="lead" role="status">Checking downloaded books…</p>
 		{/if}
 	</section>
 
-	<section aria-labelledby="dv-h">
-		<h2 id="dv-h">This device</h2>
-		{#if renaming}
-			<form class="row" onsubmit={saveName}>
-				<label class="sr-only" for="dev-name">Device name</label>
-				<input id="dev-name" bind:value={newName} maxlength="60" autocomplete="off" />
-				<button type="submit" class="pill">Save</button>
-				<button type="button" class="link" onclick={() => (renaming = false)}>Cancel</button>
-			</form>
-		{:else}
-			<div class="row">
-				<b class="name">{device.name}</b>
-				<button
-					type="button"
-					class="pill"
-					onclick={() => {
-						newName = device.name;
-						renaming = true;
-					}}>Rename</button
-				>
-			</div>
-		{/if}
-		<p class="lead">
-			Your other devices show this name when they offer to take you to where you stopped here.
-		</p>
-	</section>
+	{#if !IS_PUBLIC}
+		<section aria-labelledby="dv-h">
+			<h2 id="dv-h">This device</h2>
+			{#if !device.name}
+				<p class="lead" role="status">Checking this device…</p>
+			{:else if renaming}
+				<form class="row" onsubmit={saveName}>
+					<label class="sr-only" for="dev-name">Device name</label>
+					<input id="dev-name" bind:value={newName} maxlength="60" autocomplete="off" />
+					<button type="submit" class="pill">Save</button>
+					<button type="button" class="link" onclick={() => (renaming = false)}>Cancel</button>
+				</form>
+			{:else}
+				<div class="row">
+					<b class="name">{device.name}</b>
+					<button
+						type="button"
+						class="pill"
+						onclick={() => {
+							newName = device.name;
+							renaming = true;
+						}}>Rename</button
+					>
+				</div>
+			{/if}
+			<p class="lead">
+				Your other devices show this name when they offer to take you to where you stopped here.
+			</p>
+		</section>
+	{/if}
 </main>
 
 <style>

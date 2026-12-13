@@ -10,6 +10,7 @@
 	import ReadNextShelf from '#lib/components/ReadNextShelf.svelte';
 	import Voices from '#lib/components/Voices.svelte';
 	import { fileSize } from '#lib/library/format.ts';
+	import { IS_PUBLIC, pageTitle } from '#lib/library/index.ts';
 	import { downloads, entryFor } from '#lib/offline/downloads.ts';
 	import type { PageProps } from './$types';
 
@@ -42,7 +43,7 @@
 </script>
 
 <svelte:head>
-	<title>{item.book.title} · Longshelf</title>
+	<title>{pageTitle(item.book.title)}</title>
 </svelte:head>
 
 <main class="page">
@@ -67,7 +68,11 @@
 						</div>
 						{#if credit}<p class="src">{credit}</p>{/if}
 					{:else}
-						<p class="text-text-muted">There’s no description for this book in Calibre.</p>
+						<p class="text-text-muted">
+							{IS_PUBLIC
+								? 'There’s no description for this book yet.'
+								: 'There’s no description for this book in Calibre.'}
+						</p>
 					{/if}
 				</section>
 			{/if}

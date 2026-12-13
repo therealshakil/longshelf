@@ -26,6 +26,7 @@
 	} from '#lib/offline/downloads.ts';
 	import { connection } from '#lib/offline/connection.svelte.ts';
 	import { fileSize } from '#lib/library/format.ts';
+	import { IS_PUBLIC } from '#lib/library/index.ts';
 
 	let {
 		book,
@@ -251,7 +252,11 @@
 					</li>
 				</ul>
 				{#if current === 'update'}
-					<p class="note">The book changed in Calibre. Your copy still opens until you update.</p>
+					<p class="note">
+						{IS_PUBLIC
+							? 'A newer edition of this book is ready. Your copy still opens until you update.'
+							: 'The book changed in Calibre. Your copy still opens until you update.'}
+					</p>
 				{/if}
 			</div>
 		{/if}

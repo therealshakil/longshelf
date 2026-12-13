@@ -5,6 +5,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import BookGrid from '#lib/components/BookGrid.svelte';
+	import { pageTitle } from '#lib/library/index.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -21,7 +22,7 @@
 </script>
 
 <svelte:head>
-	<title>{s.name} · Longshelf</title>
+	<title>{pageTitle(s.name)}</title>
 </svelte:head>
 
 <main class="page">

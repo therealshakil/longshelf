@@ -4,6 +4,7 @@
 	import ArrowRight from '@lucide/svelte/icons/arrow-right';
 	import SearchResults from '#lib/components/SearchResults.svelte';
 	import OfflineNote from '#lib/components/OfflineNote.svelte';
+	import { IS_PUBLIC, pageTitle } from '#lib/library/index.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -14,12 +15,18 @@
 </script>
 
 <svelte:head>
-	<title>{data.q ? `Results for “${data.q}”` : 'Search'} · Longshelf</title>
+	<title>{pageTitle(data.q ? `Results for “${data.q}”` : 'Search')}</title>
 </svelte:head>
 
 <main class="page">
 	<div class="head">
-		<h1>{data.q ? `Results for “${data.q}”` : 'Search your library'}</h1>
+		<h1>
+			{data.q
+				? `Results for “${data.q}”`
+				: IS_PUBLIC
+					? 'Search the library'
+					: 'Search your library'}
+		</h1>
 		{#if data.q}<span class="count">{count}</span>{/if}
 	</div>
 
@@ -28,7 +35,11 @@
 		<SearchResults items={data.items} />
 	{:else}
 		<div class="empty">
-			{#if data.q}<p class="lead">No books in your library match this.</p>{/if}
+			{#if data.q}<p class="lead">
+					{IS_PUBLIC
+						? 'No books in the library match this.'
+						: 'No books in your library match this.'}
+				</p>{/if}
 			<p>Try a title, an author or a tag.</p>
 			<a href={resolve('/')}>Browse the library <ArrowRight class="size-4" aria-hidden="true" /></a>
 		</div>
