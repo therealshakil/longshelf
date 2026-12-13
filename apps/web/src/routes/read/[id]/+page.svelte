@@ -25,6 +25,7 @@
 	import ErrorState from '#lib/components/ErrorState.svelte';
 	import { deviceName, splitPositions } from '#lib/library/format.ts';
 	import { SYNCS_PLACES } from '#lib/library/index.ts';
+	import { libraryInfo } from '#lib/library/info.ts';
 	import {
 		adoptedPlace,
 		chooseOpen,
@@ -267,7 +268,7 @@
 <svelte:window onkeydowncapture={onKey} />
 
 <svelte:head>
-	<title>{book?.title ?? 'Book'} · Reading · Longshelf</title>
+	<title>{book?.title ?? 'Book'} · Reading · {libraryInfo().name}</title>
 </svelte:head>
 
 {#if !book}

@@ -222,6 +222,12 @@
 		margin: 0;
 		padding: 0;
 	}
+	@media (max-width: 40rem) {
+		.colls {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 2rem 1rem;
+		}
+	}
 	.colls li {
 		max-inline-size: none;
 	}

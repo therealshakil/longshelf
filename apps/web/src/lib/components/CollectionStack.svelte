@@ -40,6 +40,19 @@
 	.fan + .fan {
 		margin-left: -3.5rem;
 	}
+	/* Two to a row on a phone, as the mock: the fan scales with its column. */
+	@media (max-width: 40rem) {
+		.spread {
+			height: auto;
+			aspect-ratio: 4 / 3;
+		}
+		.fan {
+			width: 50%;
+		}
+		.fan + .fan {
+			margin-left: -25%;
+		}
+	}
 	b {
 		font-family: var(--r-font-reading);
 		font-size: var(--r-text-lg);

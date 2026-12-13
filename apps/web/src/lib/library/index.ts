@@ -2,7 +2,7 @@ import type { LibrarySource } from '@longshelf/shared/library';
 import { createSnapshotLibrary } from '@longshelf/shared/library/snapshot';
 import { createSampleLibrary } from '@longshelf/shared/sample';
 import localCalibre from 'virtual:longshelf/calibre';
-import { fetchMirror, lazyLibrary } from './mirror.ts';
+import { fetchMirror, lazyLibrary, localPlaces } from './mirror.ts';
 
 /**
  * Set at build time: `mirror` for the private deployment (`pnpm run deploy`), `public` for a
@@ -32,7 +32,7 @@ export const library: LibrarySource = localCalibre
 			fileUrl: (b) => (b.formats.includes('EPUB') ? `/__calibre/book/${b.id}.epub` : null)
 		})
 	: READS_MIRROR
-		? lazyLibrary(() => fetchMirror())
+		? lazyLibrary(() => (IS_PUBLIC ? fetchMirror(fetch, localPlaces()) : fetchMirror()))
 		: createSampleLibrary();
 
 export { statusLabel, statusFrom } from '@longshelf/shared/library';

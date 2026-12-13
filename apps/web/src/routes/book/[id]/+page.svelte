@@ -12,6 +12,7 @@
 	import { fileSize } from '#lib/library/format.ts';
 	import { downloads, entryFor } from '#lib/offline/downloads.ts';
 	import type { PageProps } from './$types';
+	import { libraryInfo } from '#lib/library/info.ts';
 
 	let { data }: PageProps = $props();
 
@@ -42,7 +43,7 @@
 </script>
 
 <svelte:head>
-	<title>{item.book.title} · Longshelf</title>
+	<title>{item.book.title} · {libraryInfo().name}</title>
 </svelte:head>
 
 <main class="page">
@@ -67,7 +68,7 @@
 						</div>
 						{#if credit}<p class="src">{credit}</p>{/if}
 					{:else}
-						<p class="text-text-muted">There’s no description for this book in Calibre.</p>
+						<p class="text-text-muted">There’s no description for this book yet.</p>
 					{/if}
 				</section>
 			{/if}

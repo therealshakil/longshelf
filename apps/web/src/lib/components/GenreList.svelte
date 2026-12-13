@@ -45,6 +45,7 @@
 	a {
 		display: grid;
 		grid-template-columns: 1fr auto;
+		align-items: baseline;
 		gap: 0.1rem 1rem;
 		padding: 0.75rem 0;
 		text-decoration: none;

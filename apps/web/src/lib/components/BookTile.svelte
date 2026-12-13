@@ -104,6 +104,10 @@
 		line-clamp: 2;
 		-webkit-box-orient: vertical;
 		overflow: hidden;
+		/* A word wider than the cover breaks with a hyphen instead of being cut off. */
+		overflow-wrap: break-word;
+		hyphens: auto;
+		hyphenate-limit-chars: 11 4 3;
 	}
 	.away .title {
 		color: var(--r-text-muted);

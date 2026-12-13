@@ -6,6 +6,7 @@
 	import { resolve } from '$app/paths';
 	import BookGrid from '#lib/components/BookGrid.svelte';
 	import type { PageProps } from './$types';
+	import { libraryInfo } from '#lib/library/info.ts';
 
 	let { data }: PageProps = $props();
 	const s = $derived(data.shelf);
@@ -21,7 +22,7 @@
 </script>
 
 <svelte:head>
-	<title>{s.name} · Longshelf</title>
+	<title>{s.name} · {libraryInfo().name}</title>
 </svelte:head>
 
 <main class="page">

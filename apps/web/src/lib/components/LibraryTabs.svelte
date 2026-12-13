@@ -36,6 +36,25 @@
 	} = $props();
 
 	let links: HTMLAnchorElement[] = $state([]);
+	let row: HTMLElement | undefined = $state();
+
+	/**
+	 * On a phone the row can be wider than the screen: bring the chosen tab clear of both edges and of
+	 * the pinned Downloaded tab. Sideways only, so the page itself never moves.
+	 */
+	function reveal(tab: HTMLElement) {
+		if (!row || tab.classList.contains('icon-tab')) return;
+		const pinned = row.querySelector<HTMLElement>('.icon-tab')?.offsetWidth ?? 0;
+		const box = row.getBoundingClientRect();
+		const at = tab.getBoundingClientRect();
+		if (at.left < box.left) row.scrollLeft -= box.left - at.left;
+		else if (at.right > box.right - pinned) row.scrollLeft += at.right - (box.right - pinned);
+	}
+	$effect(() => {
+		const tab = links[tabs.findIndex((t) => t.id === current)];
+		// Measured once the font is in: the fallback's letters are wider.
+		if (tab) void document.fonts.ready.then(() => reveal(tab));
+	});
 
 	/** Once interactive, switch in place and keep focus; a new-tab click stays a normal link. */
 	function click(e: MouseEvent, id: TabId, i: number) {
@@ -64,7 +83,7 @@
 	}
 </script>
 
-<div class="tabs" id="library-tabs" role="tablist" aria-label="Browse the library">
+<div bind:this={row} class="tabs" id="library-tabs" role="tablist" aria-label="Browse the library">
 	{#each tabs as tab, i (tab.id)}
 		<!-- A real link, so a tap works before the page is interactive. -->
 		<a
@@ -100,6 +119,11 @@
 		overflow-x: auto;
 		scroll-margin-top: 0.5rem;
 		scrollbar-width: none;
+	}
+	@media (max-width: 40rem) {
+		.tabs {
+			gap: 1.125rem;
+		}
 	}
 	a {
 		display: inline-block;
