@@ -34,4 +34,4 @@ branch `014-reader-scrub`. Approved mock: `design-mocks/reader-scrub.html`.
 
 - [X] T009 Catalogue page, `DESIGN.md`, axe in three themes at rest and mid-drag, and a design check against the mock.
 - [ ] T010 Real books (SC-001), full e2e, lint, typecheck, unit tests; PR.
-- [ ] T011 Owner: try it on a phone (SC-004, screen reader, edge swipes), then merge after spec 013 and deploy from main.
+- [ ] T011 Owner: try it on a phone (SC-004, screen reader, edge swipes), then merge with spec 013 in one PR (#9, owner 2026-12-13) and deploy from main.

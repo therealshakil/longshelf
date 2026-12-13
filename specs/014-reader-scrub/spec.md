@@ -196,7 +196,7 @@ The owner reaches the bar by keyboard or screen reader, steps to a place and ope
   "furthest read" record, which only the parked Story so far uses.
 - The words may sit a little below the top of the screen, because pages break where they break.
 - The bar runs left to right in every book, as it does today.
-- It's built on spec 013, so it merges after that.
+- It's built on spec 013, and merges with it in one PR (owner, 2026-12-13).
 
 ## Out of Scope
 
