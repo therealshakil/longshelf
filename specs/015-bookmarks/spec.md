@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-13
 
-**Status**: Draft, awaiting owner review and lock.
+**Status**: Parked 2026-12-13 (owner). Research and council recorded in [research.md](./research.md); the non-functional Bookmark button is hidden in the reader until this spec is picked up. Revisit the council adjustments in research R8 before moving to `plan`.
 
 **Input**: Owner, 2026-12-13: "research bookmark implementation, how can bookmarks be synched between calibre / kobo (or readers in general) / web", then "lgtm, continue in a new wt".
 

@@ -24,7 +24,6 @@
 			backHref="#"
 			onContents={() => {}}
 			onText={() => {}}
-			onBookmark={() => {}}
 			onGo={async () => true}
 			onScrub={async () => {}}
 			onBack={() => {}}

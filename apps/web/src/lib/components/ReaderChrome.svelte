@@ -1,6 +1,6 @@
 <!--
 	The reader's two thin bars. Top: back, title and chapter, a slot for the device notice,
-	Contents, text settings, bookmark. Bottom: one line (spec 013), your page or location and
+	Contents, text settings (and bookmark when wired, spec 015). Bottom: one line (spec 013), your page or location and
 	the turns left in the chapter, under a thin bar that shows how far through the book you are and can
 	be dragged (spec 014).
 	A tap in the middle of the page hides both (handled by the route); they slide only when the
@@ -59,7 +59,8 @@
 		notice?: Snippet;
 		onContents: () => void;
 		onText: () => void;
-		onBookmark: () => void;
+		/** Shown only when provided; bookmarks are parked in spec 015. */
+		onBookmark?: () => void;
 		goToOpen?: boolean;
 		/** Go to what was typed; false if it's no place in this book. */
 		onGo: (typed: string) => Promise<boolean>;
@@ -109,18 +110,20 @@
 		<button type="button" class="btn" aria-label="Text settings" onclick={onText}
 			><ALargeSmall class="size-5" aria-hidden="true" /></button
 		>
-		<button
-			type="button"
-			class="btn"
-			aria-label="Bookmark this page"
-			aria-pressed={bookmarked}
-			onclick={onBookmark}
-			><Bookmark
-				class="size-5"
-				fill={bookmarked ? 'currentColor' : 'none'}
-				aria-hidden="true"
-			/></button
-		>
+		{#if onBookmark}
+			<button
+				type="button"
+				class="btn"
+				aria-label="Bookmark this page"
+				aria-pressed={bookmarked}
+				onclick={onBookmark}
+				><Bookmark
+					class="size-5"
+					fill={bookmarked ? 'currentColor' : 'none'}
+					aria-hidden="true"
+				/></button
+			>
+		{/if}
 	</nav>
 </header>
 

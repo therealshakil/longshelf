@@ -1212,3 +1212,9 @@ Deployed both libraries: public app fc34f7f4 (lookups 1fd1952f), private app bf8
 - **Thumbs** (owner, after trying it on a phone): the bar was hard to hit, and set off the browser's back swipe at early locations. Mock approved the same day (`design-mocks/reader-scrub-touch.html`), then built as 014 FR-016: on touch screens 44px tall, 8px from the place line, 44px from each edge, with no text lost.
 - **Learning:** Chrome hands a touch near a control's edge to the nearest thing it counts as clickable. Svelte delegates plain listeners to the root, so a bare `div` doesn't count. Use a capture listener on the element.
 - **Merged and deployed (2026-12-13):** PR #10, from main: private app 7a3fbfeb (lookups 1a0e6fbe), public app a839d37c (lookups bac096bc); no migrations. The owner tried it on a phone: no back swipe.
+
+## 2026-12-13: Bookmarks researched, councilled and parked; button hidden
+
+- **Researched** saved bookmarks and cross-reader sync across Longshelf web, Calibre (`metadata.db` `annotations` + `calibredb annotations`), Kobo Nickel (`.kobo/KoboReader.sqlite` `Bookmark` rows vs Kobo wireless sync), KOReader (`.sdr/metadata.epub.lua` XPointers; `kosync` is progress-only), Readest, Thorium, Apple Books, Moon+ and Kindle (`specs/015-bookmarks/research.md`).
+- **Council:** five seats across Claude and Gemini (R8). Key catches to fold in when picked up: defer unused annotation columns to additive migrations, match top-bar bookmark state by visible screen range rather than CFI string equality, add quiet inline undo on Contents row removal, cap or collapse long bookmark lists on phones, and note device-only storage on the public library.
+- **Parked** (owner): saved the research and draft spec (`specs/015-bookmarks/`), and hid the non-functional Bookmark button in `ReaderChrome` until Spec 015 is picked up.

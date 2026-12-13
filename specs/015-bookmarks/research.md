@@ -218,3 +218,37 @@ Product questions for Spec 015 (web MVP):
 - **Multiple bookmarks on one screen:** if font resizing puts two bookmarks on the same visible page, should tapping the Bookmark button remove the nearest one, remove all on screen, or open Contents?
 - **Bookmark labels:** should a bookmark just save silently with chapter + page/location + opening words (zero friction), with an optional rename inside Contents, or prompt for a label?
 - **Public library:** confirm bookmarks stay local to the visitor's browser on `diaspora.longshelf.org`, with no sync UI shown.
+
+## R8. Council (2026-12-13)
+
+Two rounds, five seats, two model families (no fallbacks).
+Contrarian: `claude` / `claude-opus-5-5` (`claude/Anthropic`).
+Executor: `claude` / `claude-sonnet-5-5` (`claude/Anthropic`).
+First-principles: `agy` / `pro` (`agy/Google`).
+Subtractor and ND/User: `agy` / `flash` (`agy/Google`).
+
+**Where the lenses landed:**
+
+- **Contrarian:** ship bookmarks rather than an annotation platform, drop speculative columns (`note`, `color`, `source_ref`, `native_location`), match visible screen range rather than CFI equality, add quiet undo and a device-only notice on public mode, and settle LWW clock skew explicitly.
+- **Executor:** ship `localStorage` first and D1 sync second using dirty timestamps (`updated_at > syncedAt`), defer unused columns, gate on a phone font-size and orientation reload test, label approximate fallback jumps, and add quiet undo.
+- **First-principles:** keep Layer 0 to bookmarks only (keeping `percent` separate from chapter `fraction`), ship local storage first then private sync, match by visible range, and keep long bookmark lists from burying Chapters.
+- **Subtractor:** defer unused columns (`note`, `color`, `source`, `source_ref`, `native_location`), skip a separate outbox queue, keep a polite screen-reader announcement on the silent toggle, and collapse long bookmark lists above Chapters.
+- **ND/User:** keep the one-tap silent toggle and Back behaviour, add quiet inline undo on Contents per-row remove via `deleted_at` to guard against touch mis-taps, verify visible-range matching across font changes, and note device-only storage in public mode.
+
+**Key findings to fold in when Spec 015 is picked up:**
+
+- **Trim speculative columns in Layer 0:** keep the table named `annotations` with `kind = 'bookmark'`, and defer `note`, `color`, `source`, `source_ref` and `native_location` to additive `ALTER TABLE ... ADD COLUMN` migrations when highlights or Layer 1/2 ship.
+- **Visible-range matching, not CFI string equality:** font or orientation changes shift a screen's opening CFI; "already bookmarked" must test whether any active bookmark falls inside the visible screen range.
+- **Quiet inline Undo in Contents:** per-row remove next to a jump row invites touch mis-taps; reuse `deleted_at` for an inline undo state with no confirmation modal.
+- **Long bookmark lists on phones:** cap or collapse Bookmarks above Chapters once a book has many bookmarks so Chapters stay reachable.
+- **Public honesty and accessibility:** add a quiet "Bookmarks stay on this device" note in public Contents, announce the silent toggle politely to screen readers, and label approximate `percent`-fallback jumps.
+- **Two-step build order:** verify `localStorage` bookmarks on a real phone first, then layer D1 sync using the existing `outbox.ts` dirty-timestamp pattern.
+
+**Verify-queue before building:**
+
+- Whether `foliate-js`'s `epubcfi.compare` handles point-in-range checks reliably across paginated and scroll modes.
+- Safari's 7-day script-writable storage eviction rule for non-installed websites vs installed PWAs on `diaspora.longshelf.org`.
+- WCAG 4.1.3 requirements for toggle buttons (`aria-pressed` vs `aria-live="polite"`).
+- WCAG 2.5.8 target spacing between a Contents bookmark jump row and its remove button at 320px and 360px.
+
+**Owner decision (2026-12-13):** save research and council findings, park Spec 015 for now, and hide the non-functional Bookmark button in the reader until it is picked up.

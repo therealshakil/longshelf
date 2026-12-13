@@ -92,7 +92,6 @@
 	let hidden = $state(false);
 	let textOpen = $state(false);
 	let contentsOpen = $state(false);
-	let bookmarked = $state(false);
 	let noticeDismissed = $state(false);
 	let error = $state<string | null>(null);
 	let api = $state<ReaderApi | null>(null);
@@ -295,12 +294,10 @@
 		onScrub={goToSpot}
 		onBack={goBack}
 		{hidden}
-		{bookmarked}
 		bind:topHeight
 		backHref={resolve('/book/[id]', { id: book.id })}
 		onContents={() => (contentsOpen = true)}
 		onText={() => (textOpen = true)}
-		onBookmark={() => (bookmarked = !bookmarked)}
 	>
 		{#snippet notice()}
 			{#if showNotice && offered}
