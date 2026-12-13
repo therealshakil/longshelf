@@ -56,4 +56,4 @@ data model, `contracts/reader-progress.md`, quickstart).
 - [X] T018 Axe on the box, Contents and the bars in three themes (SC-005); lint, typecheck, unit tests, everyday e2e.
 - [X] T019 Run the module's rule over both Calibre libraries (SC-006), and check three real print-numbered books against their lists (SC-007). Time Contents in the book with the most chapters (R9).
 - [X] T020 Look at the built screens beside the mock; journal and plan; open the PR.
-- [ ] T021 The owner's look on a phone, then merge and deploy from main.
+- [X] T021 The owner's look on a phone, then merge and deploy from main. Merged (#9) and deployed 2026-12-13; looked at on a phone the same day.
