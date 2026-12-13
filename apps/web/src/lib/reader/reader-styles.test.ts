@@ -135,6 +135,10 @@ describe('bookCss (contracts/text-sheet.md)', () => {
 		expect(rule(on, 'blockquote')).toContain('text-align: start');
 	});
 
+	it('wraps preformatted text, so long lines stay on their own page', () => {
+		expect(rule(css(), 'pre')).toContain('white-space: pre-wrap !important');
+	});
+
 	it('leaves spacing, margins, colours and chapter openings as they were', () => {
 		const out = css({ spacing: 'loose', margins: 'wide' });
 		expect(rule(out, 'body')).toContain('line-height: 1.9 !important');

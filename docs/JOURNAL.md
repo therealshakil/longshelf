@@ -1207,3 +1207,4 @@ Deployed both libraries: public app fc34f7f4 (lookups 1fd1952f), private app bf8
 - **Learning:** foliate-js finds a bare point in the text by widening it one letter. Just before italics it can widen back onto a space, find nothing, and open the start of the file instead. Go to in spec 013 had this too. The app now always hands over a visible letter.
 - **One PR** (owner, 2026-12-13): 013 and 014 go together in #9. Full e2e: 131 passed, 1 skipped.
 - **Learning:** if an e2e run is cut off during the `ai-off` tests, AI can stay off in the local database, and the four genres tests fail on the next run. That run switches it back on at the end, so run again.
+- **Fixed** (owner, on the PR preview): text printed over the next page. Project Gutenberg puts Moby Dick's footnotes in `<pre>`, which doesn't wrap, so long lines ran off the page. Older than this PR, and worst on phones. `<pre>` now wraps and keeps its own line breaks.

@@ -57,7 +57,8 @@ export const BACKGROUNDS = 'body :where(*)';
  * Book typography, injected into each section (approved reader mock, spec 002 research R8;
  * spec 010 contracts/text-sheet.md). The chosen font, then Literata, then a generic; headings stay
  * in Literata. Ragged right with no hyphens unless Justify is on (spec 010 FR-002). Old-style
- * figures, first-line indents with no gaps between paragraphs, quiet chapter openings. Only the
+ * figures, first-line indents with no gaps between paragraphs, quiet chapter openings. Preformatted
+ * text wraps, or its long lines print over the next page (Moby Dick's footnotes). Only the
  * chosen font's files are named, so no other font downloads (FR-020).
  */
 export function bookCss(s: ReaderSettings, c: BookColours, origin: string): string {
@@ -101,6 +102,7 @@ h1, h2, h3, h4 {${forced("font-family: 'Literata', Georgia, serif !important;")}
 blockquote { font-size: 0.85em; font-style: italic; color: ${c.muted} !important; margin: 1em auto 2em; width: fit-content; text-align: start; }
 p.poem { font-size: 0.85em; font-style: italic; color: ${c.muted} !important; width: fit-content; margin: 1em auto 2em !important; text-indent: 0; text-align: start !important; hyphens: manual !important; -webkit-hyphens: manual !important; }
 .poem + p { text-indent: 0; }
+pre { white-space: pre-wrap !important; overflow-wrap: anywhere !important; }
 a { color: ${c.accent} !important; }
 img { max-width: 100%; height: auto; }
 ::selection { background: ${c.accent}; color: ${c.bg}; }
