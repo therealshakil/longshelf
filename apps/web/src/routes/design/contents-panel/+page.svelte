@@ -27,6 +27,13 @@
 			}
 		]}
 		currentHref="c40"
+		counted={{ kind: 'location', total: '1,340' }}
+		numbers={new Map([
+			['b4', '371'],
+			['c39', '390'],
+			['c40', '405'],
+			['c41', '421']
+		])}
 		onPick={() => {}}
 	/>
 </EntryPage>

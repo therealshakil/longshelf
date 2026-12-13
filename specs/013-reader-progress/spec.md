@@ -9,6 +9,9 @@ added the same day at the owner's request, after research and a council
 ([research.md](./research.md)). The owner then chose Kindle's names: "Page" for print pages,
 "Location" for counted ones.
 
+**Amended by**: [spec 014](../014-reader-scrub/spec.md) (locked 2026-12-12): the bar can be dragged (FR-007), and Back
+keeps its place through several moves (FR-012).
+
 **Input**: Owner, 2026-12-11: "I don't like the reader progress bar... I want page based progress as
 primary." and "too much oxblood everywhere, I esp want the progress bar to be quiet". Owner,
 2026-12-12: "add a minimal progress bar, remove story so far" and "don't want the kobo percentage

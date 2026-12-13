@@ -8,7 +8,7 @@ export const meta: CatalogueMeta = {
 	kind: 'component',
 	order: 320,
 	rationale:
-		'The book’s chapters, grouped as the book groups them, opening from the left. The chapter you’re in is marked with “You’re here” and a tint, not colour alone.',
+		'The book’s chapters, grouped as the book groups them, opening from the left. The chapter you’re in is marked by weight and a grey tint, not colour alone. Each chapter shows the page or location it starts at, and one line says what the numbers are.',
 	sources: [S.approvedMocks, S.wcag22],
 	checks: checks({
 		I: ['pass', 'No motion.'],

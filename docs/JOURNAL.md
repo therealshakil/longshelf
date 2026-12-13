@@ -1188,4 +1188,23 @@ Deployed both libraries: public app fc34f7f4 (lookups 1fd1952f), private app bf8
 - **Locked** by the owner the same day.
 - **Planned** the same day (research R5 to R11), measured on the live public library and both libraries on disk. Counting from the text gives the same location at 360 and 1280px; turns left is exact.
 - **Learning:** foliate-js reads an EPUB's older NCX print list only when the EPUB 3 contents is missing. 146 of the 441 public books have a print list and all of them are skipped this way, so the app reads the NCX itself before the book opens.
-- **Next:** the tasks, then the build on `013-reader-progress`.
+- **Built** the same day on `013-reader-progress`, no new dependency. The shipped rule uses 136 of the 139 print lists in the owner's library and all 146 in the public one, as planned. Twelve pages tried in four real books all opened on the right page.
+- **Learning:** foliate-js reports every jump twice, the second time about 250 ms later as `container-scroll`, and again when fonts load. Neither is a page turn, so the number asked for stays until the screen really changes.
+- **Learning:** foliate-js silently drops a jump made within about 200 ms of a page turn, so Go to and Back ask again until the reader moves.
+- **Learning:** a print page's marker can be the last thing on the screen before its words, so Go to aims for the page's first words.
+- **Next:** the owner's look on a phone, then merge and deploy from main.
+
+## 2026-12-12: Dragging the progress bar, researched and mocked
+
+- **Owner:** wants to move through a book by dragging the progress bar. This would amend spec 013 FR-007 ("not a control"), so it gets its own spec after the mock: `design-mocks/reader-scrub.html`.
+- **Measured** in Middlemarch: opening another place takes a median 0.27 s on the laptop and about 1 s with the CPU slowed 4×; reading a chapter's text without showing it takes 11 ms and 42 ms. One pixel on a 360px phone is about 4 locations.
+- **Council:** the page stays still during the drag and a label says where you'd land. The seats split on adding the first words there; the owner liked the version with them.
+- **Learning:** Readest, on the same engine, later had to fix a label that didn't update, a slider that shifted as the number changed width, and Back landing in the wrong place.
+- **Found:** in spec 013 a second Go to overwrites the Back place. It should keep the place you were reading until a page is turned.
+- **Mock approved** by the owner the same day, with the dot shown at rest. Spec 014 drafted, for the owner to lock.
+- **Locked** by the owner, then built the same day on `014-reader-scrub`, on top of 013. No new dependency. The keyboard and screen readers get the browser's own slider; pointers are handled by the app, so a drag can be cancelled.
+- **Checked** 240 landings in three sample books, at 360 and 1280px: the place line always matched the label, and the label's opening words were always on the screen. In two, the sentence began with the screen's last word.
+- **Learning:** foliate-js finds a bare point in the text by widening it one letter. Just before italics it can widen back onto a space, find nothing, and open the start of the file instead. Go to in spec 013 had this too. The app now always hands over a visible letter.
+- **One PR** (owner, 2026-12-13): 013 and 014 go together in #9. Full e2e: 131 passed, 1 skipped.
+- **Learning:** if an e2e run is cut off during the `ai-off` tests, AI can stay off in the local database, and the four genres tests fail on the next run. That run switches it back on at the end, so run again.
+- **Fixed** (owner, on the PR preview): text printed over the next page. Project Gutenberg puts Moby Dick's footnotes in `<pre>`, which doesn't wrap, so long lines ran off the page. Older than this PR, and worst on phones. `<pre>` now wraps and keeps its own line breaks.

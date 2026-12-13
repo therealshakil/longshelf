@@ -109,8 +109,9 @@ libraries on disk.
 - **Rationale**: all 57 entries in Cane took about 0.1 s. An entry that points at a whole file needs no
   parsing for a location. The number is measured from the first text at or after the entry, the same way
   as the line, so the two agree.
-- **To watch**: a book with hundreds of entries hasn't been timed. The list shows first and the numbers
-  follow, so a slow book never holds up Contents.
+- **Timed while building** (2026-12-12): Middlemarch, 102 entries over 90 files, took 1.1 s on a laptop
+  and about 5 s at a quarter of its speed. Nearly all of it is unpacking the files; counting takes 5 ms. So
+  the list shows first and each number appears as it's found, from the top.
 
 ## R10. Landing on a number
 

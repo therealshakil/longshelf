@@ -17,7 +17,8 @@ describe('reader settings', () => {
 			weight: 'regular',
 			letters: 'normal',
 			justify: false,
-			ownFonts: false
+			ownFonts: false,
+			placeNumber: false
 		});
 	});
 	it('keeps valid values and replaces invalid ones', () => {
@@ -34,14 +35,20 @@ describe('reader settings', () => {
 		for (const letters of ['normal', 'wider', 'widest'])
 			expect(parseSettings(JSON.stringify({ letters })).letters).toBe(letters);
 	});
-	it('reads the two switches only as booleans', () => {
-		expect(parseSettings(JSON.stringify({ justify: true, ownFonts: true }))).toMatchObject({
+	it('reads the switches only as booleans', () => {
+		expect(
+			parseSettings(JSON.stringify({ justify: true, ownFonts: true, placeNumber: true }))
+		).toMatchObject({
 			justify: true,
-			ownFonts: true
+			ownFonts: true,
+			placeNumber: true
 		});
-		expect(parseSettings(JSON.stringify({ justify: 'yes', ownFonts: 1 }))).toMatchObject({
+		expect(
+			parseSettings(JSON.stringify({ justify: 'yes', ownFonts: 1, placeNumber: 'on' }))
+		).toMatchObject({
 			justify: false,
-			ownFonts: false
+			ownFonts: false,
+			placeNumber: false
 		});
 	});
 	it('maps a saved size index from before spec 010 to its pixels', () => {

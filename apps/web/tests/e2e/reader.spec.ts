@@ -463,7 +463,7 @@ test.describe('More settings', () => {
 			'aria-checked',
 			'false'
 		);
-		await expect(sheet.getByRole('switch')).toHaveCount(1); // the book's font moved to the font group
+		await expect(sheet.getByRole('switch')).toHaveCount(2); // Justify, and the place number (spec 013)
 		for (const button of [
 			sheet.getByRole('button', { name: 'Back to the defaults' }),
 			sheet.getByRole('button', { name: 'Larger text' }),
@@ -605,7 +605,8 @@ test.describe('More settings', () => {
 				weight: 'regular',
 				letters: 'normal',
 				justify: false,
-				ownFonts: false
+				ownFonts: false,
+				placeNumber: false
 			});
 	});
 

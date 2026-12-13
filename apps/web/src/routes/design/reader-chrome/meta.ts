@@ -8,14 +8,14 @@ export const meta: CatalogueMeta = {
 	kind: 'component',
 	order: 340,
 	rationale:
-		'The reader’s two thin bars. Top: back, title and chapter, Contents, text settings and bookmark. Bottom: a full-width progress line with a tick for the other device, the percentage, minutes left in the chapter and Story so far. A tap in the middle of the page hides both.',
+		'The reader’s two thin bars. Top: back, title and chapter, Contents, text settings and bookmark. Bottom: one line, your page in the print edition or your location, and the turns left in the chapter, under a thin grey bar. “Page” is kept for real print pages (spec 013). A tap in the middle of the page, or Escape, hides both.',
 	sources: [S.approvedMocks, S.wcag22],
 	checks: checks({
 		I: ['pass', 'The bars slide only when you tap, and not at all with reduced motion.'],
 		II: ['pass', 'Same bars in every book.'],
 		III: ['pass', 'Hidden while you read.'],
-		IV: ['pass', 'Shows where you are and where the other device is.'],
-		V: ['pass', 'Minutes left is information, not a goal.'],
+		IV: ['pass', 'Says where you are in words; the bar repeats it for the eye.'],
+		V: ['pass', 'No minutes and no percentage; turns left is a place to stop, not a goal.'],
 		VI: ['pass', 'Plain labels.']
 	})
 };

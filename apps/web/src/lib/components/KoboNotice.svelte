@@ -10,13 +10,11 @@
 	let {
 		device,
 		chapter,
-		percent,
 		onGo,
 		onStay
 	}: {
 		device: string;
 		chapter: string;
-		percent: number;
 		onGo: () => void;
 		onStay: () => void;
 	} = $props();
@@ -26,7 +24,7 @@
 	<RefreshCw class="size-4 shrink-0 text-accent" aria-hidden="true" />
 	<span class="msg"
 		><b>{device} is further on</b>
-		<span class="detail">· {chapter}, {percent}%</span></span
+		{#if chapter}<span class="detail">· {chapter}</span>{/if}</span
 	>
 	<button type="button" class="go" onclick={onGo}>Go there</button>
 	<button type="button" class="stay" onclick={onStay}>Stay</button>
