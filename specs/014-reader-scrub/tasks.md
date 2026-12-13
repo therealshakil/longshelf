@@ -36,4 +36,4 @@ branch `014-reader-scrub`. Approved mock: `design-mocks/reader-scrub.html`.
 - [X] T010 Real books (SC-001), full e2e, lint, typecheck, unit tests; PR.
 - [X] T011 Owner: try it on a phone (SC-004, screen reader, edge swipes), then merge with spec 013 in one PR (#9, owner 2026-12-13) and deploy from main. Merged and deployed 2026-12-13; the owner checked it on a phone the same day: hard to hit (T012).
 - [X] T012 The bar for thumbs (FR-016), with E2E at 320, 360 and 412px.
-- [ ] T013 Merged (#10) and deployed 2026-12-13. Owner: the back swipe at early locations, on a phone.
+- [X] T013 Merged (#10) and deployed 2026-12-13. The owner tried it on a phone the same day: no back swipe.
