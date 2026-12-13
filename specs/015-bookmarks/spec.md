@@ -95,7 +95,7 @@ It stays in their browser across visits, with no sign-in, no cookies and no netw
 
 ### Edge Cases
 
-- **Multiple bookmarks on one screen:** if resizing text brings two bookmarks onto the same visible screen, tapping the top-bar Bookmark button removes the earliest bookmark on screen (or opens Contents — see Open Questions).
+- **Multiple bookmarks on one screen:** if resizing text brings two bookmarks onto the same visible screen, tapping the top-bar Bookmark button removes the earliest bookmark on screen; any individual bookmark can also be removed directly in Contents.
 - **File replaced in Calibre (`file_sha256` mismatch):** exact structural locator does not apply to the new file; jumping to the bookmark falls back to chapter `href` + matching the saved text `quote`, then `href` + chapter `fraction`, then book `percent`.
 - **Book with no chapters:** Contents still renders the Bookmarks section when bookmarks exist, showing the opening excerpt and place number without a chapter name.
 - **Scroll mode:** tapping Bookmark saves the spot at the top of the visible viewport; jumping scrolls to that spot.
@@ -109,12 +109,12 @@ It stays in their browser across visits, with no sign-in, no cookies and no netw
 
 **Saving and showing bookmarks**
 
-- **FR-001**: Tapping the Bookmark button in the reader top bar MUST toggle a bookmark for the current visible screen with one tap and no confirmation modal.
+- **FR-001**: Tapping the Bookmark button in the reader top bar MUST toggle a bookmark for the current visible screen silently with one tap, with no confirmation modal, label prompt, or rename UI.
 - **FR-002**: The pressed Bookmark button and Contents bookmark rows MUST use ink and grey, with no oxblood and no animation (continuing spec 013 FR-009).
 - **FR-003**: Each saved bookmark MUST record a client-generated stable ID (UUID), book ID, kind (`bookmark`), exact locator paired with the open file hash, chapter href and label, chapter fraction, book percent, an opening text excerpt (60 to 120 characters when readable), source (`web`), creation timestamp, update timestamp, and nullable deletion timestamp.
-- **FR-004**: Contents MUST display a `Bookmarks` section above `Chapters` whenever the book has at least one active bookmark, ordered by position in the book. When a book has no active bookmarks, the section MUST NOT appear.
+- **FR-004**: Contents MUST display a `Bookmarks` section above `Chapters` whenever the book has at least one active bookmark, ordered by position in the book. Each row MUST show the chapter name (when known), the page or location number, and a quiet single-line opening excerpt underneath (truncated with an ellipsis if longer than one line). When a book has no active bookmarks, the section MUST NOT appear.
 - **FR-005**: Selecting a bookmark in Contents MUST close Contents, open that exact spot (using the fallback order in Edge Cases if the file changed), and record Back per spec 014 FR-010.
-- **FR-006**: Each bookmark row in Contents MUST provide a keyboard-accessible way to remove that bookmark directly without leaving Contents.
+- **FR-006**: Each bookmark row in Contents MUST include a quiet, keyboard-accessible remove control (at least 24px touch target) that removes that bookmark directly without closing Contents.
 
 **Storage and sync**
 
@@ -154,15 +154,9 @@ It stays in their browser across visits, with no sign-in, no cookies and no netw
 
 ## Out of Scope
 
+- **Custom bookmark labels or rename UI** (bookmarks save silently with chapter, place number and opening excerpt; decided 2026-12-13).
 - **Highlights and text notes UI** (the underlying table supports `kind`, `note` and `color`, but selection highlighting and note editing are their own future spec).
 - **Calibre viewer CLI sync** (Layer 1: reading `metadata.db` `annotations` and writing via `calibredb annotations`, paired with spec 005 after the manual Calibre spike).
 - **Kobo Nickel and KOReader USB sync** (Layer 2: `.kobo/KoboReader.sqlite` and `.sdr/metadata.epub.lua` adapters, after confirming KEPUB parity in the spec 005 spike).
 - **Readium `.annotation` file import/export** (optional later interchange feature).
 - **Kobo wireless sync proxy, Kindle write-back, Apple Books and Moon+ bridges** (rejected in [research.md](./research.md) R4/R6).
-
-## Open Questions (to settle before locking)
-
-1. **Bookmark rows in Contents:** [reader-progress.html](../../design-mocks/reader-progress.html) shows chapter name and place number only (`Chapter XL   412`).
-   Do you want a quiet single-line opening excerpt underneath (helpful when you have two bookmarks in one chapter), or keep it to chapter + number only?
-2. **Removing a bookmark from Contents:** include a subtle remove (`×`) button on each row in Contents, or remove only via the top-bar Bookmark button on the page itself?
-3. **Optional custom label:** save silently with zero prompt and no rename UI for now, or allow renaming a bookmark inside Contents?
