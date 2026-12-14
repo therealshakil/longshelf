@@ -7,7 +7,7 @@
 	`away` fades the cover offline for a book that isn't on this device; text is the caller's job.
 -->
 <script lang="ts">
-	import { coverInitial } from '#lib/library/format.ts';
+	import { coverInitial, languageTag } from '#lib/library/format.ts';
 
 	let {
 		book,
@@ -54,12 +54,7 @@
 	});
 </script>
 
-<span
-	class="cover"
-	class:away
-	class:large
-	lang={book.language && book.language !== 'und' ? book.language : undefined}
->
+<span class="cover" class:away class:large lang={languageTag(book.language)}>
 	{#if url && !failed}
 		<img
 			bind:this={img}

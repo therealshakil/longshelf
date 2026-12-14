@@ -21,15 +21,19 @@
 		onStay: () => void;
 	} = $props();
 
-	const detail = $derived(
-		[chapter, percent != null ? `${Math.round(percent)}%` : ''].filter(Boolean).join(', ')
-	);
+	const pct = $derived(percent != null ? `${Math.round(percent)}%` : '');
 </script>
 
 <div class="notice" role="status">
 	<RefreshCw class="size-4 shrink-0 text-accent" aria-hidden="true" />
 	<span class="msg"
-		><b>{device} is further on</b>{#if detail}<span class="detail"> · {detail}</span>{/if}</span
+		><b>{device} is further on</b>{#if chapter || pct}<span class="detail"
+				><span class="sep" aria-hidden="true">&nbsp;·&nbsp;</span>{#if chapter}<span class="chap"
+						>{chapter}</span
+					>{/if}{#if chapter && pct}<span class="comma">,&nbsp;</span>{/if}{#if pct}<span
+						class="pct">{pct}</span
+					>{/if}</span
+			>{/if}</span
 	>
 	<span class="acts">
 		<button type="button" class="go" onclick={onGo}>Go there</button>
@@ -41,8 +45,8 @@
 	.notice {
 		display: flex;
 		align-items: center;
-		gap: 0.5rem 0.6rem;
-		padding: 0.25rem 0.35rem 0.25rem 0.75rem;
+		gap: 0.5rem;
+		padding: 0.25rem 0.35rem 0.25rem 0.7rem;
 		border: 1px solid var(--r-border);
 		border-radius: var(--r-radius-pill);
 		font-size: var(--r-text-xs);
@@ -60,7 +64,7 @@
 	.acts {
 		display: inline-flex;
 		align-items: center;
-		gap: 0.25rem;
+		gap: 0.2rem;
 		flex: none;
 	}
 	button {
@@ -74,7 +78,7 @@
 		background: var(--r-action);
 		color: var(--r-on-accent);
 		font-weight: var(--r-weight-strong);
-		padding: 0.3rem 0.85rem;
+		padding: 0.25rem 0.75rem;
 	}
 	.go:hover {
 		background: var(--r-accent);
@@ -83,30 +87,42 @@
 		background: transparent;
 		color: var(--r-text-muted);
 		font-weight: var(--r-weight-strong);
-		padding: 0.3rem 0.6rem;
+		padding: 0.25rem 0.5rem;
 	}
 	.stay:hover {
 		color: var(--r-ink);
 	}
-	@media (pointer: coarse) {
-		button {
-			min-height: var(--r-target);
-			padding-inline: 0.9rem;
-		}
-	}
 	@media (max-width: 48rem) {
 		.notice {
-			flex-wrap: wrap;
-			white-space: normal;
 			border-radius: var(--r-radius-md);
-			padding: 0.45rem 0.65rem;
+			padding: 0.25rem 0.35rem 0.25rem 0.6rem;
 		}
 		.msg {
-			flex: 1 1 12rem;
+			display: flex;
+			flex-direction: column;
+			flex: 1;
+			min-width: 0;
+			line-height: 1.25;
+		}
+		b {
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+		.detail {
+			display: flex;
 			min-width: 0;
 		}
-		.acts {
-			margin-inline-start: auto;
+		.sep {
+			display: none;
+		}
+		.chap {
+			overflow: hidden;
+			text-overflow: ellipsis;
+			min-width: 0;
+		}
+		.comma,
+		.pct {
+			flex: none;
 		}
 	}
 </style>

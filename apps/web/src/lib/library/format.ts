@@ -80,6 +80,24 @@ export function languageName(code?: string): string | undefined {
 	}
 }
 
+/**
+ * Normalise a Calibre language code (often ISO 639-2 like "eng" or "fin") into a valid BCP 47
+ * tag for HTML `lang` attributes ("en", "fi"), or undefined when undetermined/unknown.
+ */
+export function languageTag(code?: string | null): string | undefined {
+	const trimmed = code?.trim();
+	if (!trimmed || trimmed.toLowerCase() === 'und') return undefined;
+	try {
+		const locale = new Intl.Locale(trimmed).minimize();
+		if (!/^[a-z]{2,3}$/.test(locale.language)) return undefined;
+		const name = new Intl.DisplayNames(['en'], { type: 'language' }).of(locale.language);
+		if (!name || name.toLowerCase() === locale.language.toLowerCase()) return undefined;
+		return locale.toString();
+	} catch {
+		return undefined;
+	}
+}
+
 /** "just now", "10 minutes ago", "3 hours ago", "2 days ago" (spec 007 Settings). */
 export function agoLabel(iso: string, now = new Date()): string {
 	const minutes = Math.floor((now.getTime() - Date.parse(iso)) / 60_000);

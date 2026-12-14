@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { agoLabel, curlyQuotes, publicationLine, restingNote, voiceRelation } from './format.ts';
+import {
+	agoLabel,
+	curlyQuotes,
+	languageTag,
+	publicationLine,
+	restingNote,
+	voiceRelation
+} from './format.ts';
 
 describe('publicationLine (spec 007 T027)', () => {
 	it('shows both years when the work is older than the edition', () => {
@@ -128,5 +135,25 @@ describe('publicationLine: the language is Calibre’s', () => {
 		expect(publicationLine({ pubYear: '2003', formats: ['EPUB'] })).toBe('Published 2003 · EPUB');
 		expect(publicationLine({ language: 'und', formats: ['EPUB'] })).toBe('EPUB');
 		expect(publicationLine({ language: 'zzz', formats: ['EPUB'] })).toBe('EPUB');
+	});
+});
+
+describe('languageTag', () => {
+	it('normalises ISO 639-2 codes to valid BCP 47 HTML lang tags', () => {
+		expect(languageTag('eng')).toBe('en');
+		expect(languageTag('fin')).toBe('fi');
+		expect(languageTag('fre')).toBe('fr');
+		expect(languageTag('fra')).toBe('fr');
+		expect(languageTag('swa')).toBe('sw');
+		expect(languageTag('en-GB')).toBe('en-GB');
+	});
+
+	it('returns undefined for undetermined, empty, or invalid values', () => {
+		expect(languageTag(undefined)).toBeUndefined();
+		expect(languageTag(null)).toBeUndefined();
+		expect(languageTag('')).toBeUndefined();
+		expect(languageTag('und')).toBeUndefined();
+		expect(languageTag('zzz')).toBeUndefined();
+		expect(languageTag('English')).toBeUndefined();
 	});
 });
