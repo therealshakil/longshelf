@@ -26,7 +26,7 @@
 		"TAKEDOWN_CONTACT": "takedown@longshelf.org",
 		// Opens the library to search engines, at this address only (spec 016 R5). Empty means closed.
 		// To open: "diaspora.longshelf.org". To close again: empty it and deploy (docs/DEPLOY.md).
-		"LISTED_AT": ""
+		"LISTED_AT": "diaspora.longshelf.org"
 	},
 	// No "ai" binding: AI is off on a public library (spec 008 FR-009). No lookups Worker.
 	"r2_buckets": [{ "binding": "BUCKET", "bucket_name": "longshelf-diaspora" }],
