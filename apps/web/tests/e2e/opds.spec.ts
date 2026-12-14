@@ -30,8 +30,21 @@ test('a library that isn’t public has no feed page or footer link', async ({ p
 	await expect(page.getByRole('heading', { name: 'Read on your e-reader' })).toHaveCount(0);
 	await page.goto('/library');
 	await expect(page.getByRole('contentinfo')).toBeVisible();
-	await expect(page.getByRole('contentinfo').getByRole('link', { name: 'OPDS feed' })).toHaveCount(
+	await expect(page.getByRole('contentinfo').getByRole('link', { name: 'E-readers' })).toHaveCount(
 		0
 	);
 	await expect(page.locator('link[rel="alternate"][href="/opds"]')).toHaveCount(0);
+});
+
+// Spec 008 FR-013: the takedown page is for public libraries with an address to write to.
+test('a library that isn’t public has no takedown page or footer link', async ({ page }) => {
+	await page.goto('/takedown');
+	await expect(page.getByRole('heading', { name: 'Ask for a book to be taken down' })).toHaveCount(
+		0
+	);
+	await page.goto('/library');
+	await expect(page.getByRole('contentinfo')).toBeVisible();
+	await expect(page.getByRole('contentinfo').getByRole('link', { name: 'Takedown' })).toHaveCount(
+		0
+	);
 });

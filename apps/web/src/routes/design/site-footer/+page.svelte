@@ -3,7 +3,7 @@
 	import SiteFooter from '#lib/components/SiteFooter.svelte';
 	import { meta } from './meta';
 
-	const info = { name: 'Longshelf Diaspora', tagline: '', takedown: '' };
+	const info = { name: 'Longshelf Diaspora', tagline: '', takedown: 'takedown@longshelf.org' };
 </script>
 
 <EntryPage {meta}>

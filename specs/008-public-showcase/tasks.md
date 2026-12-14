@@ -204,6 +204,8 @@ mirror e2e identity refusal, the access probe's public variant).
 - [x] T081 `apps/web/scripts/showcase-first-years.ts propose`: imprint years from each book's own text, then the matched Wikipedia introductions, into a review list; `docs/showcase/first-years.json` starts with the 29 In its time books, already sourced.
 - [x] T082 Owner looks at the proposed years (dry run); accepted rows join `first-years.json`.
 - [x] T083 `showcase-first-years.ts write`: make the column if missing, `calibredb set_custom`, dry run first. Upload with T077. Check SC-017 on the live catalogue.
+- [x] T084 Takedown page at `/takedown` and its footer link (FR-013), from the approved mock `design-mocks/takedown.html`; About's hidden section removed. Both show only when `TAKEDOWN_CONTACT` is set.
+- [x] T085 Email Routing for `takedown@longshelf.org`. Done 2026-12-14: routing on, rule added, a test message arrived, `TAKEDOWN_CONTACT` set in `apps/web/wrangler.showcase.jsonc`. Deployed with PR #13.
 
 ---
 

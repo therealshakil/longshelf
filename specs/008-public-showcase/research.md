@@ -201,6 +201,36 @@ by oversight; a side agent caught it, and the owner put it back.
 **Blind spot, named by the chair.** No open, store-free place has real reader reviews for these
 writers yet. Open Library's author page comes closest.
 
+## R13. Takedown page and footer (calm council 2026-12-14; mock approved by the owner the same day)
+
+Mock: `design-mocks/takedown.html`.
+
+**What others do**
+
+- [Tufts](https://tarc.tufts.edu/research/policies-fees/takedown-protocol-for-sensitive-information-in-tufts-archival-research-center) takes material down temporarily while it looks into a rights issue.
+- The [National Library of Australia](https://www.library.gov.au/services/contact-us/takedown-requests) removes only in extraordinary circumstances, weighs the requester's connection to the material, and may reinstate.
+- The [Digital Library Federation guide](https://reuse.diglib.org/?p=3122) says to name which concerns qualify, community and cultural ones included.
+- [17 USC 512(c)](https://www.law.cornell.edu/uscode/text/17/512) covers storage "at the direction of a user" and needs a registered agent. The owner picks the books here, so it probably doesn't apply (inference, not legal advice).
+- [Project Gutenberg's German case](https://cand.pglaf.org/germany) shows that a book free in the US can still bring a claim elsewhere.
+- [NN/g on footers](https://www.nngroup.com/articles/footers/): people look there for contact and privacy, or as a last resort.
+
+**Council**
+
+Seats: Contrarian (Gemini 4 Neon xhigh) and Executor (Gemini 4 Neon medium) through agy; First principles (Claude Opus), Subtractor and ND/User (Claude Sonnet) native.
+
+- Agreed: a visible email address, no form, no oath or DMCA wording, no deadline, and plain words on what removal can't reach.
+- Rights claims: take down first, then check (four of five after round 2; the Subtractor would read first). Everything else is read first.
+- Name: "Takedown" for the link (four of five; ND/User prefers "Report a problem"). The page heading is in plain verbs.
+- Book pages: no link (three of five).
+- Footer rights line: four of five would restore it. Left out, because the owner removed it on 2026-12-09 and About says it.
+- Source code link: the chair's call, not the council's. The credit sentence already links there, and five links fit one row at 360px.
+
+**Shorter version (owner, 2026-12-14: simpler, shorter, address inline, no copy box)**
+
+Three seats, one round: Subtractor and ND/User (Claude Sonnet), Contrarian (Gemini 4 Neon medium, after xhigh timed out). All three wrote one heading and a few short paragraphs, with no sections. The country question moved into the prefilled email (the Contrarian wanted it on the page). The line about mistakes went (two of three).
+
+**Still open:** how replies are sent. Email Routing only receives, so a reply shows the owner's own address unless sending is set up.
+
 ## Challenger
 
 **Strongest case against the ruling (one account):** one viral link to a book could exhaust the

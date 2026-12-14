@@ -375,8 +375,9 @@ description, the copyright rule and a working contact.
 
 **Acceptance Scenarios**:
 
-1. **Given** any page, **When** the visitor opens About, **Then** they see what the collection is,
-   that every book is public domain in the US, and a contact for takedown requests.
+1. **Given** any page, **When** the visitor opens About, **Then** they see what the collection is
+   and that every book is public domain in the US. The footer's Takedown link opens the contact
+   for takedown requests.
 2. **Given** a book from a source that asks for credit, **When** the visitor opens its page,
    **Then** the source and its licence are named there.
 
@@ -484,8 +485,10 @@ showcase.
   contributor (owner, 2026-11-25).
 - **FR-012**: Each book page MUST name its source edition (for example Standard Ebooks or
   DocSouth) and, where the source asks for it, its licence and credit.
-- **FR-013**: An About page, reachable from every page, MUST describe the collection, state the
-  US public-domain rule, and give a takedown contact.
+- **FR-013**: An About page, reachable from every page, MUST describe the collection and state the
+  US public-domain rule. A takedown page, linked from the footer, MUST give the takedown contact
+  (owner, 2026-12-14; it was a section of About). Both the page and its link stay hidden until the
+  contact is set.
 - **FR-014**: The first release MUST hold as many books as possible (owner, 2026-11-28), both as a
   resource and to test what the platform can do:
   - every cleared book that is ready to read (Standard Ebooks, Gutenberg, DocSouth), with one
@@ -542,7 +545,7 @@ showcase.
   library to the private target, are both refused, with nothing changed on either mirror.
 - **SC-005**: Every book page names its source, and every DocSouth book its CC BY credit: 100% in
   an automated check.
-- **SC-006**: The About page and its takedown contact are reachable in 1 step from every page.
+- **SC-006**: The About page and the takedown page are each reachable in 1 step from every page.
 - **SC-007**: Pages meet the same accessibility checks as the private mirror, with 0 failures.
 
 ## Assumptions
