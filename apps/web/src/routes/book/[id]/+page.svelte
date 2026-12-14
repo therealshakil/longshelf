@@ -5,11 +5,13 @@
 -->
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import { writerParam } from '#lib/library/writer-address.ts';
 	import BookHeader from '#lib/components/BookHeader.svelte';
 	import GenreChips from '#lib/components/GenreChips.svelte';
 	import ReadNextShelf from '#lib/components/ReadNextShelf.svelte';
 	import Voices from '#lib/components/Voices.svelte';
-	import { fileSize } from '#lib/library/format.ts';
+	import { fileSize, publicBookTitle } from '#lib/library/format.ts';
+	import { IS_PUBLIC } from '#lib/library/index.ts';
 	import { downloads, entryFor } from '#lib/offline/downloads.ts';
 	import type { PageProps } from './$types';
 	import { libraryInfo } from '#lib/library/info.ts';
@@ -43,14 +45,14 @@
 </script>
 
 <svelte:head>
-	<title>{item.book.title} · {libraryInfo().name}</title>
+	<title>{IS_PUBLIC ? publicBookTitle(item.book) : item.book.title} · {libraryInfo().name}</title>
 </svelte:head>
 
 <main class="page">
 	<nav class="crumbs" aria-label="Breadcrumb">
 		<a href={resolve('/')}>Library</a>
 		{#if author}<span aria-hidden="true">/</span><a
-				href={resolve('/library/authors/[id]', { id: author.id })}>{author.name}</a
+				href={resolve('/library/authors/[id]', { id: writerParam(author) })}>{author.name}</a
 			>{/if}
 	</nav>
 

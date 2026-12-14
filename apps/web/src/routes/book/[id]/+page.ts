@@ -2,6 +2,7 @@ import { error } from '@sveltejs/kit';
 import { library } from '#lib/library/index.ts';
 import { loadBookGenres } from '#lib/ai/genres.ts';
 import { loadSuggestions } from '#lib/ai/suggestions.ts';
+import { writerParam } from '#lib/library/writer-address.ts';
 import type { PageLoad } from './$types';
 
 export const load: PageLoad = async ({ params, fetch, parent }) => {
@@ -27,7 +28,9 @@ export const load: PageLoad = async ({ params, fetch, parent }) => {
 		: null;
 	// In its time links a quoted writer to their page when the library has one (spec 008 A5-6).
 	const writers: Record<string, string> = book.book.voices?.length
-		? Object.fromEntries((await library.authors()).map(({ author }) => [author.name, author.id]))
+		? Object.fromEntries(
+				(await library.authors()).map(({ author }) => [author.name, writerParam(author)])
+			)
 		: {};
 	return { book, moreLike, genres, files, file, writers };
 };

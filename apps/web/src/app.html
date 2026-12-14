@@ -17,9 +17,11 @@
 			href="%sveltekit.assets%/manifest.webmanifest"
 			crossorigin="use-credentials"
 		/>
-		%sveltekit.head%
+		<!-- A public library's page title, link preview and text (spec 016), empty otherwise. -->
+		%longshelf.head% %sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">
+		%longshelf.text%
 		<div style="display: contents">%sveltekit.body%</div>
 	</body>
 </html>

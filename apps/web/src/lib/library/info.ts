@@ -8,6 +8,8 @@ export interface LibraryInfo {
 	name: string;
 	tagline: string;
 	takedown: string;
+	/** Writers whose address isn't simply their name, by Calibre number (spec 016 R3). Rarely any. */
+	addresses?: Record<string, string>;
 }
 
 /** What a library without these settings shows: the app's own name, nothing else. */
@@ -44,7 +46,10 @@ export function parseInfo(content: string | null | undefined): LibraryInfo {
 		return {
 			name: text(v.name) || NO_INFO.name,
 			tagline: text(v.tagline),
-			takedown: text(v.takedown)
+			takedown: text(v.takedown),
+			...(v.addresses && typeof v.addresses === 'object'
+				? { addresses: v.addresses as Record<string, string> }
+				: {})
 		};
 	} catch {
 		return NO_INFO;

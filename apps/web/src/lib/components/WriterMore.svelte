@@ -17,13 +17,16 @@
 	let {
 		author,
 		owned = new Map(),
-		portraits = {}
+		portraits = {},
+		addresses = {}
 	}: {
 		author: Author;
 		/** The writer's books here with their reading status, by book id. */
 		owned?: Map<string, { status: ReadStatus }>;
 		/** Portrait URLs of related writers in the library, by author id. */
 		portraits?: Record<string, string>;
+		/** Addresses of related writers in the library, by author id. */
+		addresses?: Record<string, string>;
 	} = $props();
 
 	// One list for both libraries (DR-0005, FR-041): a work here links to its book with its
@@ -110,7 +113,7 @@
 		<ul class="rel">
 			{#each here as r (r.authorId)}
 				<li>
-					<a href={resolve('/library/authors/[id]', { id: r.authorId! })}>
+					<a href={resolve('/library/authors/[id]', { id: addresses[r.authorId!] ?? r.authorId! })}>
 						{#if portraits[r.authorId!]}
 							<img src={portraits[r.authorId!]} alt="" />
 						{:else}

@@ -1237,3 +1237,13 @@ Deployed both libraries: public app fc34f7f4 (lookups 1fd1952f), private app bf8
 - **Footer:** Takedown joins the row and "Source code" leaves it on the public library, since "Longshelf" in the sentence goes there. Five links fit one row at 360 px.
 - **Email:** Cloudflare Email Routing is on for longshelf.org and forwards `takedown@` to the owner; a test message arrived. It only receives, so replies come from the owner's own address. The page and its link show only where `TAKEDOWN_CONTACT` is set, now the case for the public library.
 - **About** no longer has its own takedown section.
+
+## 2026-12-14: A library people can find (spec 016), built and still closed
+
+- **Asked for** by the owner, after a council. Every book page is listed, not only those with a description (owner). The 35 books by writers who died in 1956 or later are included.
+- **How:** the server adds each page's title, text and link preview beside the app. Measured first on the live site: 1 to 6 ms a page.
+- **Writer links** are names on the public library; the old numbers lead to them. The private library keeps its numbers.
+- **The owner's corrections hold:** the server reads each writer's details as published. The lookups Worker now saves that copy (`author_detail.published`), so after the first deploy the biographies reach the server's text at its next publish.
+- **Found while building:** phones share the address a page names, so it's removed when the reader moves on inside the app. The public site also answers on plain http, so pages always name https.
+- **Checked** on a local copy of the public library: 600 of 600 pages, closed and open.
+- **Next:** merge, deploy closed, check link previews in two chat apps, then open with `LISTED_AT`, each after the owner's yes.

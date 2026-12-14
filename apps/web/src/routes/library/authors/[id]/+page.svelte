@@ -86,7 +86,7 @@
 		{/each}
 	</ul>
 
-	<WriterMore author={a} {owned} portraits={data.portraits} />
+	<WriterMore author={a} {owned} portraits={data.portraits} addresses={data.addresses} />
 </main>
 
 <style>

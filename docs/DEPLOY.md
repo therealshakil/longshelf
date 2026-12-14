@@ -214,6 +214,24 @@ account's free daily limits with the private library (spec 008 research R1).
    in 14–32 ms; later searches take 2–5 ms. The owner accepted that occasional overrun (spec 009
    research R3); if Cloudflare ever stopped one, that search would fail once and work on a retry.
 
+7. **Search engines (spec 016).** Every page carries its own title, text and link preview, but a new
+   library is closed: each page says not to list it. Check it while it's closed:
+
+   ```sh
+   pnpm --filter web test:findable https://diaspora.longshelf.org
+   ```
+
+   **To open it,** set `LISTED_AT` in `wrangler.showcase.jsonc` to the library's address without
+   `https://` (`diaspora.longshelf.org`), deploy, and run the check again with `--open`. It works only at
+   that address, so previews and the private library stay closed.
+
+   **To close it,** empty `LISTED_AT` and deploy. Pages say "don't list this" at once; search engines
+   drop them as they come back, which can take weeks.
+
+   **Cost.** A crawl of every page is about 600 requests of the 100,000 a day. Each page takes 1-6 ms of the
+   10 ms CPU limit (2026-12-14, spec 016 T001) and is kept for an hour. A crawler that runs the app also
+   fetches the catalogue and covers, so look at the requests chart a week after opening.
+
 **Which library a mirror belongs to.** Every mirror remembers the Calibre library it was first filled
 from and refuses uploads from any other (exit 5, naming both). Your private library records its own
 on its next upload. To move a mirror to a different library on purpose, clear the record, then upload:

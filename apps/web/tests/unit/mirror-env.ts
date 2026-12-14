@@ -40,7 +40,9 @@ export async function mirrorEnv() {
 				'work_detail',
 				'author_detail',
 				'lookup_queue',
-				'mirror_identity'
+				'mirror_identity',
+				'writer_address',
+				'writer_address_state'
 			].map((t) => db.prepare(`DELETE FROM ${t}`)),
 			db.prepare(
 				`UPDATE lookup_state SET enabled = 1, last_run_at = NULL, paused = NULL,

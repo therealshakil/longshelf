@@ -1,5 +1,7 @@
 <script lang="ts">
 	import '../app.css';
+	import { onMount } from 'svelte';
+	import { afterNavigate } from '$app/navigation';
 	import { page } from '$app/state';
 	import AppHeader from '#lib/components/AppHeader.svelte';
 	import SiteFooter from '#lib/components/SiteFooter.svelte';
@@ -10,6 +12,16 @@
 	import type { LayoutProps } from './$types';
 
 	let { children, data }: LayoutProps = $props();
+
+	// The server's plain text of the first page gives way to the app (spec 016 R1).
+	onMount(() => document.getElementById('page-text')?.remove());
+	// Its address and preview describe that page only. After moving on, or offline, where the start
+	// page stands in for every other, they'd be wrong, and phones share the address they name.
+	afterNavigate(() => {
+		const own = document.querySelector<HTMLLinkElement>('link[data-page][rel="canonical"]');
+		if (own && new URL(own.href).pathname !== location.pathname)
+			document.querySelectorAll('[data-page]').forEach((el) => el.remove());
+	});
 
 	// The header says "Offline" as soon as the connection drops, not only at the next load.
 	let online = $state(typeof navigator === 'undefined' ? true : navigator.onLine);
