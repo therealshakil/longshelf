@@ -237,6 +237,23 @@ describe('runShowcaseLookups', () => {
 		expect(z.lifeDates).toBe('1891–1960');
 	});
 
+	it('saves the published text for writers looked up before it was kept, asking nobody (spec 016)', async () => {
+		await seed();
+		const r = runner();
+		for (let i = 0; i < 3; i++) {
+			await r.run();
+			r.tick(5 * 60_000);
+		}
+		await db.prepare('UPDATE author_detail SET published = NULL').run();
+		const before = r.log.length;
+		await r.run();
+		expect(r.log.length).toBe(before);
+		const row = await db
+			.prepare(`SELECT published FROM author_detail WHERE author_id = 'a-hurston'`)
+			.first<{ published: string }>();
+		expect(JSON.parse(row!.published)).toEqual((await currentDocument()).authors['a-hurston']);
+	});
+
 	it('asks nothing again until a refresh is due', async () => {
 		await seed();
 		const r = runner();
