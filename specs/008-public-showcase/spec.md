@@ -107,7 +107,8 @@ a book that is here, see a work that is not here yet, and follow a related write
   bio or a portrait (set by the owner 2026-12-01 after the coverage spike: 85% by name search alone,
   see `docs/PLAN.md`).
 - **SC-009**: In the owner's hand check of every matched writer, none is the wrong person.
-- **SC-010**: Opening a writer's page makes no request outside the library (automated check).
+- **SC-010**: Opening a writer's page makes no request outside the library, other than
+  Cloudflare's visit counts (automated check).
 
 ### What this changes elsewhere
 
@@ -468,7 +469,7 @@ showcase.
   the file, as on the mirror.
 - **FR-007**: The showcase MUST NOT ask visitors for an account, set tracking cookies, or collect
   any data about them beyond what the hosting keeps by default. The reading place stays on the
-  visitor's device and is never sent.
+  visitor's device and is never sent. Basic visit counts are allowed for now (owner, 2026-12-14).
 - **FR-008**: Features that belong to one reader MUST be off: reading-place sync, "further on"
   offers from other devices, and anything that shows the owner's own reading.
 
@@ -562,7 +563,8 @@ showcase.
 - The full first release is roughly 1 GB (ASSUMPTION, measured on the first fill).
 - The subdomain and the showcase's public name are chosen with the mocks, by the owner.
 - The takedown contact is a plain email address or form the owner chooses; no ticketing.
-- Visitors are not tracked. If the owner wants visit counts later, it is a separate decision.
+- Basic visit counts are on for now (owner, 2026-12-14): Cloudflare Web Analytics, which sets no
+  cookies and records page addresses and load times. Nothing beyond that is collected.
 - Hosting stays on the same provider and free plan as the mirror (DR-0010), so a hard stop at
   the limit is possible without a bill.
 
