@@ -225,6 +225,10 @@ Seats: Contrarian (Gemini 4 Neon xhigh) and Executor (Gemini 4 Neon medium) thro
 - Footer rights line: four of five would restore it. Left out, because the owner removed it on 2026-12-09 and About says it.
 - Source code link: the chair's call, not the council's. The credit sentence already links there, and five links fit one row at 360px.
 
+**Shorter version (owner, 2026-12-14: simpler, shorter, address inline, no copy box)**
+
+Three seats, one round: Subtractor and ND/User (Claude Sonnet), Contrarian (Gemini 4 Neon medium, after xhigh timed out). All three wrote one heading and a few short paragraphs, with no sections. The country question moved into the prefilled email (the Contrarian wanted it on the page). The line about mistakes went (two of three).
+
 **Still open:** how replies are sent. Email Routing only receives, so a reply shows the owner's own address unless sending is set up.
 
 ## Challenger
