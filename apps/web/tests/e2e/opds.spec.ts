@@ -30,7 +30,7 @@ test('a library that isn’t public has no feed page or footer link', async ({ p
 	await expect(page.getByRole('heading', { name: 'Read on your e-reader' })).toHaveCount(0);
 	await page.goto('/library');
 	await expect(page.getByRole('contentinfo')).toBeVisible();
-	await expect(page.getByRole('contentinfo').getByRole('link', { name: 'OPDS feed' })).toHaveCount(
+	await expect(page.getByRole('contentinfo').getByRole('link', { name: 'E-readers' })).toHaveCount(
 		0
 	);
 	await expect(page.locator('link[rel="alternate"][href="/opds"]')).toHaveCount(0);

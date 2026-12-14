@@ -200,3 +200,18 @@ feed" (Contrarian). Facts corrected: KOReader on a Kindle needs a jailbreak
 ([MobileRead](https://wiki.mobileread.com/wiki/KOReader)); Send to Kindle has taken EPUB since 2022
 ([Vellum](https://blog.vellum.pub/2022/05/send-to-kindle-now-accepts-epub-files/)), so no Calibre
 conversion. The order is shown to the owner as options in `design-mocks/opds-options.html`.
+
+## R9. The footer link's name (owner, 2026-12-14; amendment 2)
+
+The owner noticed that the link said "OPDS feed" while its page is titled "Read on your e-reader".
+
+**Council.** Subtractor and ND/User (Claude Sonnet), Contrarian (Gemini 4 Neon medium). Round 2 went
+to the Contrarian only, where the disagreement was.
+
+- **Decision:** the link is "E-readers"; the page title and the `/opds-feed` address stay.
+- **Why:** the page was rewritten around e-readers on 2026-12-10, so the link is what went stale.
+  Reading apps still find the feed through the tag on every page.
+- **Against:** people who know OPDS scan for that word. So the page's second heading is now
+  "The whole library: OPDS feed". With that, the Contrarian changed sides.
+- **Room:** "E-readers" is 63px wide and 76px is left on a 360px phone; "Read on your e-reader"
+  is 144px and would wrap.

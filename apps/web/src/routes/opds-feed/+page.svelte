@@ -1,6 +1,6 @@
 <!--
-	Reading the library on an e-reader (spec 009 FR-015, amendment 1): what the footer's "OPDS feed"
-	link opens, since a browser shows the feed itself as code or a download. Option B of the approved
+	Reading the library on an e-reader (spec 009 FR-015, amendment 1): what the footer's "E-readers"
+	link opens (named "OPDS feed" until amendment 2, 2026-12-14), since a browser shows the feed itself as code or a download. Option B of the approved
 	mock, design-mocks/opds-options.html (owner, 2026-12-10): one book first, as it needs no new app,
 	then the whole library with the feed's address. No setup steps; KOReader is linked out. Research
 	and two councils in specs/009-public-opds/research.md R8.
@@ -43,7 +43,7 @@
 		EPUB through Amazon’s Send to Kindle.
 	</p>
 
-	<h2>The whole library</h2>
+	<h2>The whole library: OPDS feed</h2>
 	<p>
 		If your reading app can open an OPDS catalog, give it this address. You can then browse, search
 		and download from the library on the device itself.
