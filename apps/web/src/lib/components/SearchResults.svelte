@@ -115,7 +115,7 @@
 	}
 	.title {
 		font-family: var(--r-font-reading);
-		font-size: 1.125rem;
+		font-size: var(--r-text-lg);
 		font-weight: var(--r-weight-title);
 		line-height: var(--r-leading-tight);
 		color: var(--r-ink);

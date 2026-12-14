@@ -145,7 +145,7 @@
 		margin-top: 0.5rem;
 	}
 	h1 {
-		font-size: clamp(2.25rem, 5vw, 3.5rem);
+		font-size: var(--r-text-display);
 		line-height: 1.05;
 		letter-spacing: -0.01em;
 		font-weight: var(--r-weight-title);
@@ -217,9 +217,6 @@
 	@media (max-width: 40rem) {
 		.bio p {
 			font-size: 1.0625rem;
-		}
-		h1 {
-			font-size: clamp(2.25rem, 9vw, 2.75rem);
 		}
 		.grid {
 			grid-template-columns: repeat(3, minmax(0, 1fr));

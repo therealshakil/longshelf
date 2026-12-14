@@ -356,7 +356,7 @@
 	.t {
 		font-family: var(--r-font-reading);
 		font-weight: var(--r-weight-title);
-		font-size: 1.0625rem;
+		font-size: var(--r-text-base);
 		line-height: 1.25;
 		color: var(--r-ink);
 	}
@@ -414,7 +414,7 @@
 	}
 	.name {
 		font-family: var(--r-font-reading);
-		font-size: 1.125rem;
+		font-size: var(--r-text-lg);
 		color: var(--r-ink);
 	}
 	input {

@@ -80,6 +80,60 @@
         ],
         "createdAt": "2026-12-11T11:44:43.347Z",
         "reason": "Claude: the outer boxes are phone and desktop frames in a review mock, not cards"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "longshelf preview literata",
+        "files": [
+          "apps/web/src/lib/components/TextPanel.svelte"
+        ],
+        "createdAt": "2026-12-14T12:35:00.000Z",
+        "reason": "spec 010 FR-009/FR-021: two-glyph Aa preview subset for the reader font picker"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "longshelf preview source",
+        "files": [
+          "apps/web/src/lib/components/TextPanel.svelte"
+        ],
+        "createdAt": "2026-12-14T12:35:00.000Z",
+        "reason": "spec 010 FR-009/FR-021: two-glyph Aa preview subset for the reader font picker"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "longshelf preview garamond",
+        "files": [
+          "apps/web/src/lib/components/TextPanel.svelte"
+        ],
+        "createdAt": "2026-12-14T12:35:00.000Z",
+        "reason": "spec 010 FR-009/FR-021: two-glyph Aa preview subset for the reader font picker"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "longshelf preview gentium",
+        "files": [
+          "apps/web/src/lib/components/TextPanel.svelte"
+        ],
+        "createdAt": "2026-12-14T12:35:00.000Z",
+        "reason": "spec 010 FR-009/FR-021: two-glyph Aa preview subset for the reader font picker"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "longshelf preview atkinson",
+        "files": [
+          "apps/web/src/lib/components/TextPanel.svelte"
+        ],
+        "createdAt": "2026-12-14T12:35:00.000Z",
+        "reason": "spec 010 FR-009/FR-021: two-glyph Aa preview subset for the reader font picker"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "longshelf preview dyslexic",
+        "files": [
+          "apps/web/src/lib/components/TextPanel.svelte"
+        ],
+        "createdAt": "2026-12-14T12:35:00.000Z",
+        "reason": "spec 010 FR-009/FR-021: two-glyph Aa preview subset for the reader font picker"
       }
     ]
   }

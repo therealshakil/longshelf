@@ -86,9 +86,8 @@
 		{#if phone.current}<div class="grab" aria-hidden="true"></div>{/if}
 		<Sheet.Header class={phone.current ? 'px-4 pt-1.5 pb-0.5' : 'px-6 pt-5 pb-2'}>
 			<Sheet.Title
-				class="title-reading leading-[1.1] text-ink {phone.current
-					? 'text-[1.375rem]'
-					: 'text-[1.75rem]'}">Text</Sheet.Title
+				class="title-reading leading-[1.1] text-ink {phone.current ? 'text-xl' : 'text-heading'}"
+				>Text</Sheet.Title
 			>
 		</Sheet.Header>
 		<div class="body">
@@ -388,7 +387,7 @@
 		width: 2.25rem;
 		height: 1.6rem;
 		border: 1px solid var(--r-control);
-		border-radius: 0.3rem;
+		border-radius: var(--r-radius-sm);
 		font: var(--r-weight-title) var(--r-text-xs) var(--r-font-reading);
 	}
 	:global(.text-sheet.phone) .swatch {
@@ -449,7 +448,7 @@
 		width: 2.75rem;
 		height: 1.6rem;
 		border: 1px solid var(--r-control);
-		border-radius: 1rem;
+		border-radius: var(--r-radius-pill);
 		background: var(--r-surface);
 	}
 	.switch::after {

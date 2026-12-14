@@ -298,7 +298,7 @@
 		display: block;
 		min-height: 2.75rem;
 		padding: 0.45rem 0.65rem;
-		border-radius: 0.25rem;
+		border-radius: var(--r-radius-sm);
 		color: var(--r-ink);
 		font-size: var(--r-text-sm);
 		font-weight: var(--r-weight-strong);

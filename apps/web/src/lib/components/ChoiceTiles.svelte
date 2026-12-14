@@ -111,7 +111,7 @@
 		row-gap: 0;
 	}
 	.hint {
-		font-size: 0.75rem;
+		font-size: var(--r-text-xs);
 		line-height: 1.2;
 		color: var(--r-text-muted);
 	}
@@ -119,7 +119,7 @@
 		display: block;
 		max-width: 100%;
 		overflow: hidden;
-		font-size: 0.75rem;
+		font-size: var(--r-text-xs);
 		line-height: 1.2;
 		color: var(--r-text-muted);
 		text-overflow: ellipsis;

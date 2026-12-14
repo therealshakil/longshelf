@@ -940,7 +940,7 @@
 	}
 	.empty-lead {
 		font-family: var(--r-font-reading);
-		font-size: 1.0625rem;
+		font-size: var(--r-text-lg);
 		font-weight: var(--r-weight-title);
 		color: var(--r-ink);
 		margin-bottom: var(--r-space-1);

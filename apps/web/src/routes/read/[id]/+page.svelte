@@ -411,7 +411,7 @@
 	}
 	.away h2 {
 		font-family: var(--r-font-reading);
-		font-size: 1.375rem;
+		font-size: var(--r-text-xl);
 		line-height: 1.25;
 		font-weight: var(--r-weight-title);
 		color: var(--r-ink);
