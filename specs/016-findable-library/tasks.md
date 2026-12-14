@@ -9,7 +9,7 @@ Paths are from the repo root. "The contract" is `contracts/pages.md`. Run only t
 
 ## Phase 1: Measure
 
-- [ ] T001 Measure before building (FR-020, research R2). A throwaway route,
+- [X] T001 Measure before building (FR-020, research R2). Done 2026-12-14: 1 to 6 ms warm, about 200,000 rows a crawl (docs/PLAN.md). The plan holds. A throwaway route,
   `apps/web/src/routes/measure-016/+server.ts`, builds one page of each kind from D1 (book, the writer with most
   books, the largest shelf, home's lists, the sitemap, the address update) and returns only sizes and rows
   read, never text. Deploy to the public library from this branch (owner approved, 2026-12-14), read CPU with

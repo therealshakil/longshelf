@@ -22,7 +22,7 @@ exists, its `tasks.md` is the source of truth and the list here is not updated.
 | 013 | [Page-based reader progress](../specs/013-reader-progress/spec.md). Amends 002 FR-004 | 002, 004, 010 | Mock approved 2026-12-12 (`design-mocks/reader-progress.html`). Spec drafted the same day; print page numbers added after research and a council ([research](../specs/013-reader-progress/research.md)). Locked 2026-12-12 (owner), with Kindle's names: Page and Location. [Planned](../specs/013-reader-progress/plan.md) the same day: one counting module, no dependency. [Built](../specs/013-reader-progress/tasks.md) the same day on `013-reader-progress`; merged (#9), deployed and checked on a phone by the owner 2026-12-13 |
 | 014 | [Drag the progress bar](../specs/014-reader-scrub/spec.md). Amends 013 FR-007 and FR-012 | 013 | Researched, with a council, 2026-12-12 ([research](../specs/014-reader-scrub/research.md)). Mock approved the same day (`design-mocks/reader-scrub.html`). Locked 2026-12-12 (owner). [Planned](../specs/014-reader-scrub/plan.md) the same day: one new component, no dependency. [Built](../specs/014-reader-scrub/tasks.md) and tested, in one PR with 013 (#9), merged and deployed 2026-12-13. Made easier to hit on a phone (#10), deployed and checked by the owner the same day |
 | 015 | [Saved bookmarks](../specs/015-bookmarks/spec.md): web bookmarks and cross-reader sync path | 004, 013, 014 | Parked 2026-12-13 (owner). Researched across Calibre, Kobo, KOReader and other readers, with a council ([research](../specs/015-bookmarks/research.md)); draft spec saved and the non-functional Bookmark button hidden in the reader until picked up |
-| 016 | [A library people can find](../specs/016-findable-library/spec.md): search engines and link previews for the public library. Replaces 008 R10 | 008, 009 | Council 2026-12-14 ([research R14](../specs/008-public-showcase/research.md)). Locked the same day (owner), with every book page listed. [Planned](../specs/016-findable-library/plan.md): page text added by the server, measured first; opening is the last, separate step |
+| 016 | [A library people can find](../specs/016-findable-library/spec.md): search engines and link previews for the public library. Replaces 008 R10 | 008, 009 | Council 2026-12-14 ([research R14](../specs/008-public-showcase/research.md)). Locked the same day (owner), with every book page listed. [Planned](../specs/016-findable-library/plan.md): page text added by the server, measured first; opening is the last, separate step. [Tasks](../specs/016-findable-library/tasks.md): 1 of 29, measured and within limits |
 
 ## Spike (manual, on the desktop with the Kobo; record findings here)
 - [ ] Install Kobo Utilities, configure columns, confirm store and restore round-trip a position.
@@ -136,6 +136,28 @@ To check:
 - [ ] kosync: confirm the routes and auth in the official server's `config/routes.lua`; how the partial
       MD5 is computed, so the Worker can match a device book to a Calibre book; the position string format.
 - [ ] Outcome: a DR on whether OPDS and/or kosync enter specs 003 and 005.
+
+## Spike log: spec 016 T001 (deployed public Worker, 2026-12-14)
+
+Measured on `diaspora.longshelf.org` (441 books, 122 writers) with `wrangler tail` CPU times, through a
+throwaway route, since removed: the site went back to the version that was live (abe0f4af). Nothing was cached.
+
+| Page | CPU per request, warm | Rows read |
+|---|---|---|
+| Longest book | 1-2 ms | 3 |
+| Writer with the most books (161) | 1-3 ms | 726 |
+| Booker T. Washington, the fifth-longest list | 1-4 ms | 876 |
+| Largest shelf (118 books) | 1-3 ms | 890 |
+| Home: every writer, genre and collection | 2-4 ms | 4,186 |
+| Sitemap | 3-6 ms | 4,627 |
+| Address update | 1-2 ms | 1,451 |
+
+- The first request after the deploy took 23 ms, as in spec 009's spike. Cloudflare didn't stop it.
+- The logs skipped some requests, so each line rests on 4 to 6 readings.
+- One full crawl reads about 200,000 rows uncached, of 5 million a day. This is an estimate: 441 books, 122
+  writers, 33 shelves (each also looks up its name), home and the sitemap.
+- Not measured: escaping a full page with its head tags, and crawlers that run the app.
+- **The plan holds.** Every page is under 10 ms warm and a crawl is under 500,000 rows.
 
 ## Spike log: spec 009 T001 (deployed public Worker, 2026-12-10)
 
