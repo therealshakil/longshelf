@@ -138,11 +138,12 @@
 	.icon-tab::before {
 		content: '';
 		position: absolute;
-		left: -1.25rem;
+		left: -1.5rem;
 		top: 0;
 		bottom: 0;
-		width: 1.25rem;
-		background: linear-gradient(to left, var(--r-bg), transparent);
+		width: 1.5rem;
+		background: var(--r-bg) var(--r-grain);
+		mask-image: linear-gradient(to left, var(--r-ink), transparent);
 		pointer-events: none;
 	}
 	/* A hairline separates the pinned Downloaded icon from scrolling tabs. */
