@@ -51,6 +51,11 @@ export function parseInfo(content: string | null | undefined): LibraryInfo {
 	}
 }
 
+/** The subject and body of a takedown email, with the page's three questions already in it. */
+export const TAKEDOWN_DRAFT = `subject=${encodeURIComponent('Takedown request')}&body=${encodeURIComponent(
+	'Book: \r\n\r\nWhy (if it’s copyright, which country): \r\n\r\nHow I’m connected to it: \r\n'
+)}`;
+
 /** This library's info, from the page's meta tag. */
 export function libraryInfo(): LibraryInfo {
 	if (typeof document === 'undefined') return NO_INFO;

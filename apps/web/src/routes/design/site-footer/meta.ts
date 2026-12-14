@@ -8,12 +8,12 @@ export const meta: CatalogueMeta = {
 	kind: 'component',
 	order: 475,
 	rationale:
-		'One sentence that credits Longshelf and says how to run one, then one row of plain links; a public library’s row includes its OPDS feed page. The private one shows the credit, Storage and the source code. Not shown in the reader.',
+		'One sentence that credits Longshelf and says how to run one, then one row of plain links; a public library’s row includes its takedown and OPDS feed pages. The private one shows the credit, Storage and the source code. Not shown in the reader.',
 	sources: [S.approvedMocks, S.wcag22],
 	checks: checks({
 		I: ['pass', 'Nothing moves; it sits at the end of the page.'],
 		II: ['pass', 'The same place and links on every page.'],
-		III: ['pass', 'One credit sentence and four links at most.'],
+		III: ['pass', 'One credit sentence and five links at most.'],
 		IV: ['pass', 'Each link is at least 44px tall.'],
 		V: ['pass', 'No badge, no social icons.'],
 		VI: ['pass', 'A plain sentence, not “Powered by”.']

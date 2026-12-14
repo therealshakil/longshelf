@@ -4,7 +4,9 @@
 	Project Gutenberg, The Public Domain Review, LibriVox) found library footers work best short:
 	no link columns, no social icons, the credit as a sentence rather than a "Powered by" badge.
 	A public library says it's a Longshelf library and how to run one, and links the page about its
-	OPDS feed (spec 009 amendment 1); the private one credits only.
+	OPDS feed (spec 009 amendment 1) and, once it has a takedown address, the takedown page (approved
+	mock design-mocks/takedown.html, 2026-12-14); "Longshelf" in the sentence is its source code link,
+	so the links fit one row on a phone. The private one credits only.
 	Not shown in the reader or the design catalogue (the layout leaves it out there).
 -->
 <script lang="ts">
@@ -28,8 +30,8 @@
 			<a href={resolve('/')}>Library</a>
 			<a href={resolve('/about')}>About</a>
 			<a href="{resolve('/about')}#privacy">Privacy</a>
+			{#if info.takedown}<a href={resolve('/takedown')}>Takedown</a>{/if}
 			<a href={resolve('/opds-feed')}>OPDS feed</a>
-			<a href={REPO} rel="noopener">Source code</a>
 		</nav>
 	{:else}
 		<p class="credit">
@@ -94,7 +96,7 @@
 			gap: 0.75rem;
 		}
 		nav {
-			gap: 0 1.25rem;
+			gap: 0 0.9rem;
 		}
 	}
 </style>

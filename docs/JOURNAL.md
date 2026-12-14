@@ -1228,3 +1228,11 @@ Deployed both libraries: public app fc34f7f4 (lookups 1fd1952f), private app bf8
 - **Fixed, wording:** "your library" is now "this library" or "the library" where a visitor sees it, and a missing description no longer mentions Calibre. Publisher and Tags are left out when there are none (430 of 441 public books have no publisher). These show on the private library too.
 - **For the owner:** Cloudflare's Web Analytics beacon still loads on every public page. It was kept on for the private library in November, "for now", to revisit before anyone else used a deployment. Spec 008 says visitors aren't tracked, and SC-010 that a writer's page makes no request outside the library. It is a dashboard setting. **Settled 2026-12-14 (owner):** basic visit counts stay on for now, and the spec and PRODUCT.md say so. Checked live: no cookies are set and the reading place isn't sent; the beacon sends the page's address, which on a book page shows which book was opened. About's privacy line is unchanged, since it never said visitors aren't counted.
 - **Not reviewed:** the resting page, which isn't built (T013).
+
+## 2026-12-14: Takedown page and footer (spec 008 T084)
+
+- **Page** at `/takedown`: one heading and three short paragraphs, with the address inline (owner: "simpler and shorter"). Tapping it starts an email with the questions already in it. Research and two councils in spec 008's `research.md` R13.
+- **Promise made there:** a rights holder's book comes down while the request is checked; anything else is read first; everyone gets a reply.
+- **Footer:** Takedown joins the row and "Source code" leaves it on the public library, since "Longshelf" in the sentence goes there. Five links fit one row at 360 px.
+- **Hidden for now:** the page and its link show only once `TAKEDOWN_CONTACT` is set, which waits for Email Routing (T085).
+- **About** no longer has its own takedown section.

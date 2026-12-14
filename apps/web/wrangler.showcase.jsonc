@@ -21,7 +21,7 @@
 		// Set with the approved mock (spec 008 T002, FR-013).
 		"LIBRARY_NAME": "Longshelf Diaspora",
 		"LIBRARY_TAGLINE": "Writers of African descent, in the public domain",
-		// Empty hides About's takedown section. Set it to "takedown@longshelf.org" once Email Routing
+		// Empty hides the takedown page and its footer link. Set it to "takedown@longshelf.org" once Email Routing
 		// forwards that address (owner, 2026-12-05: hide it until it works).
 		"TAKEDOWN_CONTACT": ""
 	},

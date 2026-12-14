@@ -1,13 +1,12 @@
 <!--
 	About a public library (spec 008 FR-013): a page to read, at a reading measure. The library's
-	figures first, then what's here, why it's free, where the books come from, takedowns and privacy.
+	figures first, then what's here, why it's free, where the books come from and privacy.
 	Copy approved by the owner on 2026-12-09 (docs/showcase/about-draft.md); layout from the approved
 	mock, design-mocks/about.html. Only the writers and the two relatives the copy mentions link out;
-	the footer carries the site links and the Longshelf credit.
+	the footer carries the site links, takedowns included, and the Longshelf credit.
 -->
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import Mail from '@lucide/svelte/icons/mail';
 	import { libraryInfo } from '#lib/library/info.ts';
 	import type { PageProps } from './$types';
 
@@ -114,17 +113,6 @@
 		</li>
 	</ul>
 
-	{#if info.takedown}
-		<h2>If a book shouldn’t be here</h2>
-		<p>
-			If you hold the rights to a book here, or think one shouldn’t be here, write in with its title
-			and why. You’ll get a reply.
-		</p>
-		<a class="mail" href="mailto:{info.takedown}"
-			><Mail class="size-[1.125rem]" aria-hidden="true" />{info.takedown}</a
-		>
-	{/if}
-
 	<h2 id="privacy">Your privacy</h2>
 	<p>No account, no cookies. Your place in a book stays in this browser and isn’t sent anywhere.</p>
 </main>
@@ -227,21 +215,6 @@
 		color: var(--r-text);
 		font-size: 1rem;
 		line-height: 1.55;
-	}
-	.mail {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.6rem;
-		margin-top: 1rem;
-		min-height: var(--r-target);
-		padding: 0 1.25rem;
-		border: 1px solid var(--r-control);
-		border-radius: var(--r-radius-pill);
-		color: var(--r-ink);
-		text-decoration: none;
-	}
-	.mail:hover {
-		background: color-mix(in oklab, var(--r-bg), var(--r-ink) 6%);
 	}
 	@media (max-width: 40rem) {
 		.figs {

@@ -201,7 +201,7 @@ by oversight; a side agent caught it, and the owner put it back.
 **Blind spot, named by the chair.** No open, store-free place has real reader reviews for these
 writers yet. Open Library's author page comes closest.
 
-## R13. Takedown page and footer (calm council 2026-12-14, draft until the owner approves the mock)
+## R13. Takedown page and footer (calm council 2026-12-14; mock approved by the owner the same day)
 
 Mock: `design-mocks/takedown.html`.
 
