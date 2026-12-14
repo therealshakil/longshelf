@@ -231,6 +231,31 @@ Three seats, one round: Subtractor and ND/User (Claude Sonnet), Contrarian (Gemi
 
 **Still open:** how replies are sent. Email Routing only receives, so a reply shows the owner's own address unless sending is set up.
 
+## R14. Opening the library to search engines (calm council 2026-12-14, a suggestion; the owner decides)
+
+Replaces R10 if accepted. Nothing is built.
+
+**Today.** `robots.txt` disallows everything and every Worker response says `noindex, nofollow`. Pages are built in the browser, so a crawler gets the same empty shell everywhere. An unknown address answers 200. There's no sitemap.
+
+**Evidence**
+
+- Google runs JavaScript, but from a queue, and says server-side or pre-rendering "is still a great idea" because not all bots can. A page blocked in `robots.txt` can't have its `noindex` read ([JavaScript basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics), [noindex](https://developers.google.com/search/docs/crawling-indexing/block-indexing)).
+- Vercel's December 2024 study found the large AI crawlers didn't run JavaScript ([Vercel](https://vercel.com/blog/the-rise-of-the-ai-crawler)).
+- Cached pages still count towards the Worker limit; only static files are free ([pricing](https://developers.cloudflare.com/workers/platform/pricing/)). A full crawl is about 600 of 100,000 daily requests.
+- Standard Ebooks is open, has a sitemap, and asks some bots to stay off downloads and full text ([robots.txt](https://standardebooks.org/robots.txt)).
+
+**Council.** Contrarian (Gemini 4 Neon xhigh) and Executor (Gemini 4 Neon medium) through agy; First principles (Claude Opus), Subtractor and ND/User (Claude Sonnet) native. Two rounds.
+
+- **Page content:** the Worker adds each page's real text, title, links and preview tags from small D1 queries, as the OPDS feed does (four of five). The Contrarian holds out for static pages, because Worker pages share the daily limit.
+- **Writer addresses:** change to names before anything is indexed, with redirects (four of five). The Subtractor would wait and keep writers out of the sitemap.
+- **Books with little to say:** 191 of 441 have a description or a period passage. Index those; the other 250 open and preview normally but say `noindex` (four of five). The Executor would index all.
+- **Order:** real text first, blocks off last (all five, after round 2).
+- **Closed:** reader, book files, feed, search and API. The private library stays closed by default.
+- **AI bots:** ask for search yes, training no (four of five). The Contrarian would block them. It's a request either way.
+- **Left out:** structured data, generated descriptions, bot-only pages.
+
+**To check first:** CPU per page on the free plan (limit 10 ms), as spec 009 T001 did for the feed.
+
 ## Challenger
 
 **Strongest case against the ruling (one account):** one viral link to a book could exhaust the
