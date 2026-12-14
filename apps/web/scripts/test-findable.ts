@@ -29,8 +29,20 @@ const check = (ok: boolean, line: string, wrong: string[] = []) => {
 	if (!ok) failures++;
 };
 
+/** Tries again when the connection drops. Any answer from the library, good or bad, is kept. */
+async function reach(url: string, init?: RequestInit): Promise<Response> {
+	for (let left = 3; ; left--) {
+		try {
+			return await fetch(url, init);
+		} catch (err) {
+			if (!left) throw err;
+			await new Promise((r) => setTimeout(r, 2000));
+		}
+	}
+}
+
 async function get(path: string) {
-	const res = await fetch(base + path, {
+	const res = await reach(base + path, {
 		redirect: 'manual',
 		headers: { 'user-agent': 'longshelf-findable-check' }
 	});
@@ -62,7 +74,7 @@ const plain = (html: string) =>
 		.trim();
 const tag = (html: string, re: RegExp) => plain(re.exec(html)?.[1] ?? '');
 
-const catalog = (await (await fetch(`${base}/api/catalog`)).json()) as MirrorCatalog;
+const catalog = (await (await reach(`${base}/api/catalog`)).json()) as MirrorCatalog;
 const writers = new Map(catalog.books.flatMap((b) => b.authors.map((a) => [a.id, a.name])));
 const shelves = new Map<string, string>();
 for (const b of catalog.books) {

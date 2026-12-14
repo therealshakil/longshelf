@@ -1247,3 +1247,10 @@ Deployed both libraries: public app fc34f7f4 (lookups 1fd1952f), private app bf8
 - **Found while building:** phones share the address a page names, so it's removed when the reader moves on inside the app. The public site also answers on plain http, so pages always name https.
 - **Checked** on a local copy of the public library: 600 of 600 pages, closed and open.
 - **Next:** merge, deploy closed, check link previews in two chat apps, then open with `LISTED_AT`, each after the owner's yes.
+
+## 2026-12-14: Longshelf Diaspora is open to search engines (spec 016 T025, T027)
+
+- **Opened** at the owner's request, straight after the closed check. All 600 pages passed live, closed and then open. The private library is still closed.
+- **Fixed on the way (PR 15):** no biography had reached the server's text, because the lookups Worker saved it only when a writer's details changed. It now saves any that are missing; all 118 were in place before opening.
+- **CPU is higher than T001 measured** (1 to 6 ms, warm). Right after a deploy, 16 of 200 sampled requests went over the free plan's 10 ms, 40 ms at most. None failed.
+- **Next:** link previews in two chat apps (owner), then limits after a week and listings after eight.
