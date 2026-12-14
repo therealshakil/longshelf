@@ -6,7 +6,7 @@ import type { PageLoad } from './$types';
 
 export const load: PageLoad = async ({ params, fetch, parent }) => {
 	const book = await library.book(params.id);
-	if (!book) error(404, 'That book isn’t in your library.');
+	if (!book) error(404, 'That book isn’t in this library.');
 	const { ai } = await parent();
 	const id = encodeURIComponent(params.id);
 	const [moreLike, genres] = ai

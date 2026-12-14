@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { agoLabel, curlyQuotes, publicationLine, restingNote, voiceRelation } from './format.ts';
+import {
+	agoLabel,
+	curlyQuotes,
+	portraitCredit,
+	publicationLine,
+	restingNote,
+	voiceRelation
+} from './format.ts';
 
 describe('publicationLine (spec 007 T027)', () => {
 	it('shows both years when the work is older than the edition', () => {
@@ -129,4 +136,15 @@ describe('publicationLine: the language is Calibre’s', () => {
 		expect(publicationLine({ language: 'und', formats: ['EPUB'] })).toBe('EPUB');
 		expect(publicationLine({ language: 'zzz', formats: ['EPUB'] })).toBe('EPUB');
 	});
+});
+
+describe('portraitCredit', () => {
+	it.each([
+		['Unknown authorUnknown author', 'Unknown author'],
+		['UnknownUnknown', 'Unknown'],
+		['AnonymousUnknown author', 'Anonymous'],
+		['Unknown author', 'Unknown author'],
+		['Unknown photographer', 'Unknown photographer'],
+		['Carl Van Vechten', 'Carl Van Vechten']
+	])('%s reads %s', (from, to) => expect(portraitCredit(from)).toBe(to));
 });

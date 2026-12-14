@@ -412,8 +412,8 @@ export function createSampleLibrary(opts: SampleOptions = {}): LibrarySource {
 			const details = [
 				{ label: 'Collection', value: book.collection ?? 'None' },
 				{ label: 'Added', value: new Date(book.addedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) },
-				{ label: 'Publisher', value: book.publisher ?? 'Unknown' },
-				{ label: 'Tags', value: book.tags.join(', ') || 'None' }
+				...(book.publisher ? [{ label: 'Publisher', value: book.publisher }] : []),
+				...(book.tags.length ? [{ label: 'Tags', value: book.tags.join(', ') }] : [])
 			];
 			return { ...withPositions(book), details };
 		},

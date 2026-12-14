@@ -55,7 +55,7 @@ In both, Calibre on the owner's desktop stays the only place books are managed.
 
 ## Product Principles
 1. Get out of the way of reading: the book is the interface, and the chrome appears only when asked for.
-2. Nothing between a visitor and a book: no account, no tracking, no cost to anyone.
+2. Nothing between a visitor and a book: no account, no tracking beyond basic visit counts, no cost to anyone.
 3. Say where every book came from and what may be done with it.
 4. Never lose a reader's place, and never overwrite it silently.
 5. Same place, same behaviour, on every device; low maintenance, few moving parts.

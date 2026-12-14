@@ -53,6 +53,18 @@ const NO_PLACES: PlaceSource = {
 	deviceId: ''
 };
 
+/** This browser's places only, for a library that keeps none (spec 008 FR-007). */
+export function localPlaces(): PlaceSource {
+	return {
+		rows: async () => [],
+		local: loadPlace,
+		allLocal: allPlaces,
+		get deviceId() {
+			return thisDevice().id;
+		}
+	};
+}
+
 /** The mirror's places, read again at most once a minute; the last good copy otherwise. */
 export function mirrorPlaces(f: typeof fetch = fetch, now = () => Date.now()): PlaceSource {
 	let last: { at: number; rows: Place[] } | null = null;
@@ -152,7 +164,10 @@ export async function fetchDetails(f: typeof fetch = fetch): Promise<DetailsDocu
 /** How long the library waits for details before showing pages without them (spec 007). */
 export const DETAILS_WAIT_MS = 3000;
 
-export async function fetchMirror(f: typeof fetch = fetch): Promise<LibrarySource> {
+export async function fetchMirror(
+	f: typeof fetch = fetch,
+	places: PlaceSource = mirrorPlaces(f)
+): Promise<LibrarySource> {
 	// Details never hold up the library: after a short wait the pages show without them.
 	const detailsReady = Promise.race([
 		fetchDetails(f),
@@ -180,7 +195,7 @@ export async function fetchMirror(f: typeof fetch = fetch): Promise<LibrarySourc
 			: source === 'offline'
 				? { state: 'offline', lastSync: catalog.readAt }
 				: { state: 'up-to-date', lastSync: catalog.readAt };
-	return mirrorLibrary(catalog, sync, mirrorPlaces(f), await detailsReady);
+	return mirrorLibrary(catalog, sync, places, await detailsReady);
 }
 
 /** A LibrarySource whose methods wait for the real one, so importers need no changes. */

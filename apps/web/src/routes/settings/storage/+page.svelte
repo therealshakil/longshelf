@@ -22,6 +22,7 @@
 	import { library } from '#lib/library/index.ts';
 	import { fileSize } from '#lib/library/format.ts';
 	import Cover from '#lib/components/Cover.svelte';
+	import { libraryInfo } from '#lib/library/info.ts';
 
 	let entries = $state<DownloadEntry[]>([]);
 	let info = $state<StorageInfo | null>(null);
@@ -62,7 +63,7 @@
 </script>
 
 <svelte:head>
-	<title>Storage · Longshelf</title>
+	<title>Storage · {libraryInfo().name}</title>
 </svelte:head>
 
 <main class="st" aria-labelledby="st-h">

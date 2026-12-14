@@ -221,8 +221,8 @@ export function createSnapshotLibrary(
 							) || 'None'
 					},
 					{ label: 'Added', value: added },
-					{ label: 'Publisher', value: book.publisher ?? 'Unknown' },
-					{ label: 'Tags', value: book.tags.join(', ') || 'None' }
+					...(book.publisher ? [{ label: 'Publisher', value: book.publisher }] : []),
+					...(book.tags.length ? [{ label: 'Tags', value: book.tags.join(', ') }] : [])
 				]
 			};
 		},

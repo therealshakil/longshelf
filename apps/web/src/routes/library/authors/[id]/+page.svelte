@@ -8,7 +8,9 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import BookTile from '#lib/components/BookTile.svelte';
+	import { portraitCredit } from '#lib/library/format.ts';
 	import WriterMore from '#lib/components/WriterMore.svelte';
+	import { libraryInfo } from '#lib/library/info.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -26,7 +28,7 @@
 </script>
 
 <svelte:head>
-	<title>{a.name} · Longshelf</title>
+	<title>{a.name} · {libraryInfo().name}</title>
 </svelte:head>
 
 <main class="page">
@@ -40,7 +42,7 @@
 			<figure>
 				<img src={a.portrait.url} alt={a.portrait.alt} />
 				<figcaption>
-					{a.portrait.credit} ·
+					{portraitCredit(a.portrait.credit)} ·
 					{#if a.portrait.source}<a href={a.portrait.source} rel="external">{a.portrait.licence}</a
 						>{:else}{a.portrait.licence}{/if}
 				</figcaption>
@@ -49,10 +51,12 @@
 		<div class="intro">
 			<h1>{a.name}</h1>
 			<p class="life">
-				{#if life.dates}<b>{life.dates}</b>{#if life.rest}{` · ${life.rest}`}{/if} ·
-				{/if}<span class="num">{count}</span>
-				{count === 1 ? 'book' : 'books'} here{#if finished}
-					· <span class="num">{finished}</span> finished{/if}
+				{#if life.dates}<b>{life.dates}</b>{` · ${life.rest ? `${life.rest} · ` : ''}`}{/if}<span
+					class="num">{count}</span
+				>
+				{count === 1 ? 'book' : 'books'} here{#if finished}&nbsp;· <span class="num"
+						>{finished}</span
+					> finished{/if}
 			</p>
 			{#if a.bio}
 				<div class="bio">
@@ -63,13 +67,12 @@
 						From the Wikipedia article <a href={a.bio.source} rel="external">{a.bio.article}</a> ·
 						<a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="external"
 							>{a.bio.licence ?? 'CC BY-SA 4.0'}</a
-						>{#if wikidata}
-							· Facts from <a href={wikidata} rel="external">Wikidata</a>{/if}
+						>{#if wikidata}&nbsp;· Facts from <a href={wikidata} rel="external">Wikidata</a>{/if}
 					</p>
 				{:else}
 					<p class="src">
-						Biography from <a href={a.bio.source} rel="external">Wikipedia</a>, CC BY-SA 4.0{#if wikidata}
-							· Facts from <a href={wikidata} rel="external">Wikidata</a>{/if}
+						Biography from <a href={a.bio.source} rel="external">Wikipedia</a>, CC BY-SA 4.0{#if wikidata}&nbsp;·
+							Facts from <a href={wikidata} rel="external">Wikidata</a>{/if}
 					</p>
 				{/if}
 			{/if}

@@ -15,6 +15,6 @@ export const load: PageLoad = async ({ params, url, fetch, parent }) => {
 				? await loadGenreShelf(fetch, params.id, sort)
 				: await library.shelf('genre', params.id, sort)
 			: await library.shelf(kind, params.id, sort);
-	if (!shelf) error(404, 'That shelf isn’t in your library.');
+	if (!shelf) error(404, 'That shelf isn’t in this library.');
 	return { shelf, sort, statuses: await statusesFor(shelf.books) };
 };

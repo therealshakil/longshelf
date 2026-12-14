@@ -25,7 +25,7 @@ test('a typo still finds the book', async ({ page }) => {
 
 test('no results says so and offers the library', async ({ page }) => {
 	await page.goto('/search?q=xylophone');
-	await expect(page.getByText('No books in your library match this.')).toBeVisible();
+	await expect(page.getByText('No books here match this.')).toBeVisible();
 	await expect(page.getByRole('link', { name: 'Browse the library' })).toBeVisible();
 });
 

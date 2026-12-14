@@ -143,3 +143,11 @@ export function curlyQuotes(s: string): string {
 		.replace(/(^|[\s([{—–-“])'/g, '$1‘')
 		.replace(/'/g, '’');
 }
+
+/**
+ * A portrait's credit as a person would write it. Commons repeats its placeholder names, once for
+ * people and once for machines, so "Unknown authorUnknown author" reaches us as one string.
+ */
+export function portraitCredit(credit: string): string {
+	return credit.replace(/^(Unknown.*?|Anonymous)(?:\1|Unknown author)$/, '$1');
+}

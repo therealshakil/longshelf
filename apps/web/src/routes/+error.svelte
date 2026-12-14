@@ -2,6 +2,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
+	import { libraryInfo } from '#lib/library/info.ts';
 	import ErrorState from '#lib/components/ErrorState.svelte';
 
 	const missing = $derived(page.status === 404);
@@ -9,21 +10,21 @@
 		missing
 			? page.error?.message && page.error.message !== 'Not Found'
 				? page.error.message
-				: 'That page isn’t in Longshelf.'
+				: 'There’s no page at this address.'
 			: 'Longshelf couldn’t open this page.'
 	);
 </script>
 
 <svelte:head>
-	<title>{missing ? 'Not found' : 'Something went wrong'} · Longshelf</title>
+	<title>{missing ? 'Not found' : 'Something went wrong'} · {libraryInfo().name}</title>
 </svelte:head>
 
 <main class="page">
 	<h1>{missing ? 'Not found' : 'Something went wrong'}</h1>
 	<ErrorState
 		{what}
-		lost="Your books and reading places are safe."
-		next={{ label: 'Go to your library', href: resolve('/') }}
+		lost="Your reading places are safe."
+		next={{ label: 'Go to the library', href: resolve('/') }}
 	/>
 </main>
 

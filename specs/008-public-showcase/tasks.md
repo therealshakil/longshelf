@@ -132,7 +132,7 @@ mirror e2e identity refusal, the access probe's public variant).
 - [ ] T036 Cost check in `docs/DEPLOY.md` (FR-016, SC-003): the allowances used (shared with the private library per R1), expected traffic, behaviour at each limit (Workers 1027 and the resting page per T001's finding; D1 and Images stop; R2 bounded by the Worker), the alert setup, and how to move the public library to its own account if the shared limit is ever hit.
 - [X] T037 (Done 2026-12-04 with a dashboard Monitor, no Worker built; see R11.) Alerts (R11): if T001 found a dashboard notification, record that it's on. Otherwise build `apps/web/usage-watch.ts` with `apps/web/wrangler.usage-watch.jsonc` (hourly cron; GraphQL Analytics with a read-only token as a secret; one email a day past 60,000 requests and again past 85,000, through the Email Routing send binding) and add it to `deploy:showcase`. Unit test the thresholds.
 - [ ] T038 [P] `docs/DESIGN.md` and `apps/web/DESIGN.md`: the public mode, the gate's open list, the showcase deployment, targets and identity, recorded from the shipped build.
-- [ ] T039 Impeccable finish review of the public pages against the approved mock; fix what it finds.
+- [x] T039 (Done 2026-12-13 on the live site, reviewed in the session against `showcase.html`, `about.html` and the later owner choices; findings in JOURNAL. The resting page isn't built yet (T013), so it wasn't reviewed.) Impeccable finish review of the public pages against the approved mock; fix what it finds.
 - [ ] T040 The owner's checks: read a book on a phone at `diaspora.longshelf.org` with no sign-in; the live probes in quickstart §4 on both libraries; `docs/PLAN.md` row and `docs/JOURNAL.md` updated.
 
 ---

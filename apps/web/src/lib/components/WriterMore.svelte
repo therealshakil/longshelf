@@ -129,13 +129,14 @@
 		<ul class="rel">
 			{#each beyond as r (r.href)}
 				<li>
-					<a
-						href={r.href}
-						rel="external noopener"
-						aria-label="{r.name}, on Wikipedia, leaves this site"
-					>
+					<a href={r.href} rel="external noopener">
 						<span class="ph out" aria-hidden="true"><ArrowUpRight /></span>
-						<span><b>{r.name}</b><span>{r.note ? `${r.note} · Wikipedia` : 'Wikipedia'}</span></span
+						<span
+							><b>{r.name}</b><span
+								>{r.note ? `${r.note} · Wikipedia` : 'Wikipedia'}<span class="sr-only"
+									>, leaves this site</span
+								></span
+							></span
 						>
 					</a>
 				</li>
