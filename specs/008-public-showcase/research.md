@@ -254,6 +254,8 @@ Replaces R10 if accepted. Nothing is built.
 - **AI bots:** ask for search yes, training no (four of five). The Contrarian would block them. It's a request either way.
 - **Left out:** structured data, generated descriptions, bot-only pages.
 
+**Owner, 2026-12-14:** accepted, with one change: all 441 books are listed, not 191. Spec 016 is locked on that.
+
 **To check first:** CPU per page on the free plan (limit 10 ms), as spec 009 T001 did for the feed.
 
 ## Challenger

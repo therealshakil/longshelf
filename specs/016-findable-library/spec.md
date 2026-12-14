@@ -4,11 +4,11 @@
 
 **Created**: 2026-12-14
 
-**Status**: Draft, for the owner to review and lock
+**Status**: Locked 2026-12-14 (owner), with every book page listed, not only those with a description
 
 **Input**: Owner, 2026-12-14: "now make diaspora lib crawlable, etc. suggest an approach via council",
 then "yes" to a spec from the council's approach, with the 35 books by writers who died in 1956 or
-later included.
+later included. On locking: "sounds good, but I want book pages indexed too".
 
 Research and council: [spec 008 research, R14](../008-public-showcase/research.md).
 
@@ -116,7 +116,8 @@ told each time.
 - **Two writers with the same name**: each gets their own address, and it doesn't change when the
   other is added. No two writers share one today.
 - **A writer is renamed in Calibre**: the old named address leads to the new one.
-- **A book gains a description**: it becomes listed after the next upload, with nothing else to do.
+- **A book gains a description**: its page and summary show it after the next upload, with nothing else
+  to do.
 - **A book is taken down**: its page stops existing and leaves the list of pages with the upload that
   removes it.
 - **A book with two writers**: the page and the preview name both.
@@ -153,9 +154,10 @@ told each time.
 **What is listed**
 
 - **FR-011**: When the library is open, these MUST be listed: home, About, takedown, e-readers, writers,
-  genres, collections, and books with a description or a period passage (191 of 441 today).
-- **FR-012**: Books with neither MUST stay open to visitors and show previews, but ask not to be listed
-  (250 today).
+  genres, collections and every book (441 today).
+- **FR-012**: A book with no description or period passage (250 today) MUST be listed like any other
+  (owner, 2026-12-14; the council had advised leaving these out). Its page MUST say what the library
+  does know: title, writers, first year, language, genres, collections and source.
 - **FR-013**: The reader, book files, the OPDS feed, search results, Settings and the design pages MUST
   stay out of search results.
 - **FR-014**: Books by writers who died in 1956 or later MUST follow the same rules as any other book
