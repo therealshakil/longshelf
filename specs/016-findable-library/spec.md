@@ -152,7 +152,7 @@ told each time.
 
 **What is listed**
 
-- **FR-011**: When the library is open, these MUST be listed: home, About, the e-reader page, writers,
+- **FR-011**: When the library is open, these MUST be listed: home, About, takedown, e-readers, writers,
   genres, collections, and books with a description or a period passage (191 of 441 today).
 - **FR-012**: Books with neither MUST stay open to visitors and show previews, but ask not to be listed
   (250 today).
