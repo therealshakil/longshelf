@@ -68,15 +68,16 @@
 		<a href={writer('Machado de Assis')}>Machado de Assis</a> and others from Europe and Latin America.
 	</p>
 	<p>
-		Most books are in English, but not all. There are 33 in Finnish, all Dumas and Pushkin, because
-		Finnish volunteers at Project Gutenberg made so many of them.
+		Most books are in English, but not all.{#if data.finnish}
+			There are {count(data.finnish)} in Finnish, mostly Dumas and Pushkin, because Finnish volunteers
+			at Project Gutenberg made so many of them.{/if}
 	</p>
 	<p>
 		Each book is by the person whose name is on it. Books that someone only edited or translated
 		aren’t included.
 	</p>
 	<p>
-		Africa has one book so far: <a href={writer('Sol Plaatje')}>Sol Plaatje</a>’s
+		The Africa shelf is still small, starting with <a href={writer('Sol Plaatje')}>Sol Plaatje</a>’s
 		<i>Native Life in South Africa</i>, from 1916. Few books by African writers from before 1931
 		have free editions yet. More will be added as they’re found.
 	</p>

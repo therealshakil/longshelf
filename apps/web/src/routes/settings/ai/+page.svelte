@@ -48,7 +48,14 @@
 	<title>Settings · Longshelf</title>
 </svelte:head>
 
-<main class="mx-auto flex max-w-[40rem] flex-col gap-6 py-8">
+<main class="flex max-w-[40rem] flex-col gap-6 pt-4 pb-16">
+	<nav class="crumbs" aria-label="Breadcrumb">
+		<a href={resolve('/')}>Library</a><span aria-hidden="true">/</span><span>Settings</span>
+	</nav>
+	<nav class="subnav" aria-label="Settings">
+		<a href={resolve('/settings/storage')}>Storage</a>
+		<a href={resolve('/settings/ai')} aria-current="page">AI &amp; details</a>
+	</nav>
 	<h1 class="text-2xl font-title">Settings</h1>
 
 	{#if failed}
@@ -112,6 +119,48 @@
 </main>
 
 <style>
+	.crumbs {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		margin-bottom: -0.75rem;
+		font-size: var(--r-text-sm);
+		color: var(--r-text-muted);
+	}
+	.crumbs a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 1.75rem;
+		color: var(--r-text-muted);
+		text-decoration: none;
+	}
+	.crumbs a:hover {
+		color: var(--r-ink);
+		text-decoration: underline;
+	}
+	.subnav {
+		display: flex;
+		gap: 1.5rem;
+		border-bottom: 1px solid var(--r-border);
+	}
+	.subnav a {
+		display: inline-flex;
+		align-items: center;
+		min-height: var(--r-target);
+		margin-bottom: -1px;
+		border-bottom: 0.125rem solid transparent;
+		font-size: var(--r-text-sm);
+		font-weight: var(--r-weight-strong);
+		color: var(--r-text-muted);
+		text-decoration: none;
+	}
+	.subnav a:hover {
+		color: var(--r-ink);
+	}
+	.subnav a[aria-current='page'] {
+		color: var(--r-ink);
+		border-bottom-color: var(--r-accent);
+	}
 	.switch {
 		align-self: flex-start;
 		min-height: var(--r-target);

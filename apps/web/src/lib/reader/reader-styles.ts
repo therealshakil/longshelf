@@ -99,7 +99,8 @@ ${BLOCKS} { line-height: inherit !important;${s.weight === 'regular' ? '' : ' fo
 p { margin: 0 !important; text-indent: 1.4em; ${align} }
 h1 + p, h2 + p, h3 + p, h4 + p, blockquote + p, hr + p, p:first-child { text-indent: 0; }
 h1, h2, h3, h4 {${forced("font-family: 'Literata', Georgia, serif !important;")} color: ${c.ink} !important; font-weight: 500; line-height: 1.15; text-align: center; margin: 1.5em 0 1em; text-indent: 0; hyphens: manual; }
-blockquote { font-size: 0.85em; font-style: italic; color: ${c.muted} !important; margin: 1em auto 2em; width: fit-content; text-align: start; }
+blockquote { margin: 1em 0 1em 1.5em; text-align: start; }
+blockquote.epigraph, blockquote[epub\\:type~="epigraph"], section[epub\\:type~="epigraph"] blockquote { font-size: 0.85em; font-style: italic; color: ${c.muted} !important; margin: 1em auto 2em; width: fit-content; text-align: start; }
 p.poem { font-size: 0.85em; font-style: italic; color: ${c.muted} !important; width: fit-content; margin: 1em auto 2em !important; text-indent: 0; text-align: start !important; hyphens: manual !important; -webkit-hyphens: manual !important; }
 .poem + p { text-indent: 0; }
 pre { white-space: pre-wrap !important; overflow-wrap: anywhere !important; }

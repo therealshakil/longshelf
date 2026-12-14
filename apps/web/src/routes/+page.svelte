@@ -49,7 +49,8 @@
 			.map((id) => ALL_TABS.find((t) => t.id === id)!)
 	);
 	const tab = $derived.by((): TabId => {
-		const t = page.url.searchParams.get('tab');
+		const raw = page.url.searchParams.get('tab');
+		const t = raw === 'writers' ? 'authors' : raw;
 		return (
 			tabs.find((x) => x.id === t)?.id ??
 			(tabs.some((x) => x.id === 'books') && t ? 'books' : tabs[0].id)

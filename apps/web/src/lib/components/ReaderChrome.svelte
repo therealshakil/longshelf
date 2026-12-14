@@ -12,6 +12,7 @@
 	import ListIcon from '@lucide/svelte/icons/list';
 	import ALargeSmall from '@lucide/svelte/icons/a-large-small';
 	import Bookmark from '@lucide/svelte/icons/bookmark';
+	import ChevronsUpDown from '@lucide/svelte/icons/chevrons-up-down';
 	import type { Place, Spot } from '#lib/reader/place-numbers.ts';
 	import type { Scrub } from '#lib/reader/Reader.svelte';
 	import GoToPlace from './GoToPlace.svelte';
@@ -165,7 +166,9 @@
 				>{place.before} <b>{place.number}</b>{#if place.total}<span
 						class="of"
 						class:tight={back || moving}>&nbsp;of {place.total}</span
-					>{/if}<span class="sr-only">, go to {place.kind}</span></button
+					>{/if}<ChevronsUpDown class="cue size-3.5" aria-hidden="true" /><span class="sr-only"
+					>, go to {place.kind}</span
+				></button
 			>
 			{#if moving === 'drag'}<span class="left">Drag up to cancel</span>
 			{:else if moving === 'keys' && aimed}
@@ -298,8 +301,15 @@
 	}
 	.place {
 		flex: none;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.25rem;
 		margin-inline-start: -0.5rem;
 		font-size: var(--r-text-sm);
+	}
+	.place :global(.cue) {
+		color: var(--r-text-muted);
+		flex: none;
 	}
 	.place b {
 		font-weight: var(--r-weight-title);

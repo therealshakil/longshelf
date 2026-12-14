@@ -25,9 +25,10 @@ export const load: PageLoad = async () => {
 	if (!IS_PUBLIC) error(404, 'Not found');
 	const [books, writers] = await Promise.all([library.allBooks(), library.authors()]);
 	const languages = new Set(books.map((b) => b.language).filter((l) => l && l !== 'und')).size;
+	const finnish = books.filter((b) => b.language === 'fi' || b.language === 'fin').length;
 	const named = new Set<string>(NAMED_WRITERS);
 	const writerIds: Record<string, string> = Object.fromEntries(
 		writers.filter((w) => named.has(w.author.name)).map((w) => [w.author.name, w.author.id])
 	);
-	return { books: books.length, writers: writers.length, languages, writerIds };
+	return { books: books.length, writers: writers.length, languages, finnish, writerIds };
 };

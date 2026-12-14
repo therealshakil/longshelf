@@ -50,10 +50,13 @@
 		<div class="intro">
 			<h1>{a.name}</h1>
 			<p class="life">
-				{#if life.dates}<b>{life.dates}</b>{#if life.rest}{` · ${life.rest}`}{/if} ·
-				{/if}<span class="num">{count}</span>
-				{count === 1 ? 'book' : 'books'} here{#if finished}
-					· <span class="num">{finished}</span> finished{/if}
+				{#if life.dates}<b>{life.dates}</b>{#if life.rest}&nbsp;· {life.rest}{/if}&nbsp;·&nbsp;{/if}<span
+					class="num">{count}</span
+				>
+				{count === 1 ? 'book' : 'books'} here{#if finished}&nbsp;· <span class="num"
+						>{finished}</span
+					>
+					finished{/if}
 			</p>
 			{#if a.bio}
 				<div class="bio">
@@ -80,7 +83,7 @@
 	<h2 class="section-h">Books here<span class="n">{count}</span></h2>
 	<ul class="grid">
 		{#each data.page.books as b (b.book.id)}
-			<li><BookTile book={b.book} status={b.status} /></li>
+			<li><BookTile book={b.book} status={b.status} hideAuthor /></li>
 		{/each}
 	</ul>
 

@@ -14,9 +14,9 @@
 		Object.values(data.statuses).filter((x) => x.kind === 'finished').length
 	);
 	const SORTS = [
+		{ id: 'added', label: 'Recent' },
 		{ id: 'title', label: 'Title' },
-		{ id: 'author', label: 'Author' },
-		{ id: 'added', label: 'Recently added' }
+		{ id: 'author', label: 'Author' }
 	] as const;
 	const tabFor = $derived(s.kind === 'genre' ? 'genres' : 'collections');
 </script>
@@ -101,24 +101,26 @@
 	}
 	.sort {
 		display: inline-flex;
-		padding: 0.2rem;
-		border: 1px solid var(--r-control);
-		border-radius: var(--r-radius-pill);
+		gap: 1rem;
+		border-bottom: 1px solid var(--r-border);
 	}
 	.sort a {
 		display: inline-flex;
 		align-items: center;
-		min-height: 2.25rem;
-		padding: 0.35rem 0.9rem;
-		border-radius: var(--r-radius-pill);
+		min-height: var(--r-target);
+		margin-bottom: -1px;
+		border-bottom: 0.125rem solid transparent;
 		font-size: var(--r-text-sm);
 		color: var(--r-text-muted);
 		text-decoration: none;
 	}
+	.sort a:hover {
+		color: var(--r-ink);
+	}
 	.sort a[aria-current] {
-		background: var(--r-action);
-		color: var(--r-on-accent);
+		color: var(--r-ink);
 		font-weight: var(--r-weight-strong);
+		border-bottom-color: var(--r-accent);
 	}
 	.note {
 		margin-top: 2rem;

@@ -23,7 +23,8 @@
 		reason,
 		size = 'md',
 		fileBytes,
-		hideHere = false
+		hideHere = false,
+		hideAuthor = false
 	}: {
 		book: Book;
 		status?: ReadStatus;
@@ -33,11 +34,14 @@
 		fileBytes?: number;
 		/** The Downloaded tab: everything is on this device, so no ✓. */
 		hideHere?: boolean;
+		/** Single-author pages omit the repeated author line unless the book has co-authors. */
+		hideAuthor?: boolean;
 	} = $props();
 
 	const href = $derived(resolve('/book/[id]', { id: book.id }));
 	const label = $derived(status ? statusLabel(status) : null);
 	const author = $derived(book.authors[0]?.name ?? 'Unknown author');
+	const showAuthor = $derived(!hideAuthor || book.authors.length > 1);
 	const here = $derived(onDevice().has(book.id));
 	const offline = $derived(connection().offline);
 	const away = $derived(offline && !here);
@@ -45,18 +49,18 @@
 </script>
 
 <div class="tile flex flex-col gap-0.5" class:tile-sm={size === 'sm'} class:away>
-	<a {href} class="cover mb-2 block no-underline" tabindex="-1" aria-hidden="true">
+	<span class="cover mb-2 block" aria-hidden="true">
 		<Cover {book} {away} />
 		{#if here && !hideHere && !offline}<span class="here" title="On this device"
 				><Check class="size-4" aria-hidden="true" /></span
 			>{/if}
-	</a>
+	</span>
 	<a {href} class="title"
 		>{book.title}{#if here && !hideHere}<span class="sr-only">
 				(on this device)</span
 			>{/if}{#if away}<span class="sr-only">. Needs a connection</span>{/if}</a
 	>
-	<span class="{small} text-text-muted">{author}</span>
+	{#if showAuthor}<span class="{small} text-text-muted">{author}</span>{/if}
 	{#if label}
 		<span class="status" class:status-done={status?.kind === 'finished'}>{label}</span>
 	{/if}
@@ -77,6 +81,9 @@
 </div>
 
 <style>
+	.tile {
+		position: relative;
+	}
 	.cover {
 		position: relative;
 	}
@@ -107,10 +114,23 @@
 		-webkit-box-orient: vertical;
 		overflow: hidden;
 	}
+	/* One target per tile: the title link covers the cover and metadata cleanly. */
+	.title::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+	}
+	.title:focus-visible {
+		outline: none;
+	}
+	.tile:has(.title:focus-visible) {
+		outline: var(--r-focus-width) solid var(--r-focus);
+		outline-offset: var(--r-focus-offset);
+	}
 	.away .title {
 		color: var(--r-text-muted);
 	}
-	.title:hover {
+	.tile:hover .title {
 		text-decoration: underline;
 		text-decoration-thickness: 1px;
 		text-underline-offset: 0.2em;

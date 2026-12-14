@@ -20,6 +20,7 @@
 			title: string;
 			authors: { name: string }[];
 			cover?: { url: string } | null;
+			language?: string | null;
 		};
 		away?: boolean;
 		/** Only the book page's large cover is described; elsewhere it is decorative. */
@@ -53,7 +54,12 @@
 	});
 </script>
 
-<span class="cover" class:away class:large lang="en">
+<span
+	class="cover"
+	class:away
+	class:large
+	lang={book.language && book.language !== 'und' ? book.language : undefined}
+>
 	{#if url && !failed}
 		<img
 			bind:this={img}

@@ -114,7 +114,9 @@
 						{data.file.format}{#if fileBytes}&nbsp;· {fileSize(fileBytes)}{/if}
 					</dd>
 				{/if}
-				{#each item.details as d (d.label)}
+				{#each item.details.filter((d) => d.value && d.value
+							.trim()
+							.toLowerCase() !== 'none') as d (d.label)}
 					<dt>{d.label}</dt>
 					<dd>{d.value}</dd>
 				{/each}

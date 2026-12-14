@@ -8,6 +8,7 @@
 	import type { Author } from '@longshelf/shared/library';
 	import { letterGroups } from '#lib/library/shelf.ts';
 	import ShelfRail from './ShelfRail.svelte';
+	import BackToTop from './BackToTop.svelte';
 
 	let { authors }: { authors: { author: Author; bookCount: number }[] } = $props();
 
@@ -42,6 +43,7 @@
 	</ul>
 {/each}
 <ShelfRail {groups} idPrefix="writers-" clearOf="#library-tabs" />
+<BackToTop target="#library-tabs" label="Back to the top of the writers" />
 
 <style>
 	.count {

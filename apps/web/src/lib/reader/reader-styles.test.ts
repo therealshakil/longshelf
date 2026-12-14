@@ -139,6 +139,13 @@ describe('bookCss (contracts/text-sheet.md)', () => {
 		expect(rule(css(), 'pre')).toContain('white-space: pre-wrap !important');
 	});
 
+	it('keeps ordinary blockquotes at readable body size and scopes italic muted style to epigraphs', () => {
+		const out = css();
+		expect(rule(out, 'blockquote')).not.toContain('0.85em');
+		expect(rule(out, 'blockquote')).not.toContain('italic');
+		expect(out).toContain('blockquote.epigraph');
+	});
+
 	it('leaves spacing, margins, colours and chapter openings as they were', () => {
 		const out = css({ spacing: 'loose', margins: 'wide' });
 		expect(rule(out, 'body')).toContain('line-height: 1.9 !important');

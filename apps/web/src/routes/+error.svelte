@@ -9,7 +9,7 @@
 	const name = siteName();
 	const what = $derived(
 		missing
-			? page.error?.message && page.error.message !== 'Not Found'
+			? page.error?.message && page.error.message.toLowerCase() !== 'not found'
 				? page.error.message
 				: `That page isn’t in ${name}.`
 			: `${name} couldn’t open this page.`

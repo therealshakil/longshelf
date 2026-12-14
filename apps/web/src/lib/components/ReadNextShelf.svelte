@@ -262,6 +262,7 @@
 	}
 	li :global(.options) {
 		position: absolute;
+		z-index: 2;
 		top: 0.25rem;
 		right: 0.25rem;
 		display: grid;

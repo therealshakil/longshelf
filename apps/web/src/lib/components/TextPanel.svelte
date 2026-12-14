@@ -206,30 +206,34 @@
 						]}
 					/>
 				</div>
-				<button
-					type="button"
-					class="row switch-row"
-					role="switch"
-					aria-checked={settings.justify}
-					onclick={() => (settings.justify = !settings.justify)}
-				>
-					<span class="legend">Justify<span class="hint">Even right edge, with hyphens</span></span>
-					<span class="switch" aria-hidden="true"></span>
-				</button>
-				<button
-					type="button"
-					class="row switch-row"
-					role="switch"
-					aria-checked={settings.placeNumber}
-					onclick={() => (settings.placeNumber = !settings.placeNumber)}
-				>
-					<span class="legend"
-						>Page or location while reading<span class="hint"
-							>A small number in the bottom margin</span
-						></span
+				<div class="sub-group">
+					<button
+						type="button"
+						class="row switch-row"
+						role="switch"
+						aria-checked={settings.justify}
+						onclick={() => (settings.justify = !settings.justify)}
 					>
-					<span class="switch" aria-hidden="true"></span>
-				</button>
+						<span class="legend"
+							>Justify<span class="hint">Even right edge, with hyphens</span></span
+						>
+						<span class="switch" aria-hidden="true"></span>
+					</button>
+					<button
+						type="button"
+						class="row switch-row"
+						role="switch"
+						aria-checked={settings.placeNumber}
+						onclick={() => (settings.placeNumber = !settings.placeNumber)}
+					>
+						<span class="legend"
+							>Page or location while reading<span class="hint"
+								>A small number in the bottom margin</span
+							></span
+						>
+						<span class="switch" aria-hidden="true"></span>
+					</button>
+				</div>
 			</details>
 
 			<button type="button" class="reset" onclick={reset}>Back to the defaults</button>
@@ -410,7 +414,12 @@
 	.more-box {
 		border-bottom: 1px solid var(--r-border);
 	}
-	.more-box .row:last-of-type {
+	.sub-group {
+		margin-top: 0.5rem;
+		padding-top: 0.25rem;
+		border-top: 1px solid var(--r-border);
+	}
+	.sub-group .row:last-of-type {
 		border-bottom: 0;
 	}
 	summary {

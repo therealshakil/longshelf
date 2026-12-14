@@ -66,6 +66,17 @@
 </svelte:head>
 
 <main class="st" aria-labelledby="st-h">
+	<nav class="crumbs" aria-label="Breadcrumb">
+		<a href={resolve('/')}>Library</a><span aria-hidden="true">/</span><span
+			>{IS_PUBLIC ? 'Storage' : 'Settings'}</span
+		>
+	</nav>
+	{#if !IS_PUBLIC}
+		<nav class="subnav" aria-label="Settings">
+			<a href={resolve('/settings/storage')} aria-current="page">Storage</a>
+			<a href={resolve('/settings/ai')}>AI &amp; details</a>
+		</nav>
+	{/if}
 	<div>
 		<h1 id="st-h">Storage</h1>
 		<p class="lead">Books you have downloaded to this device. They open with no connection.</p>
@@ -220,11 +231,53 @@
 <style>
 	.st {
 		max-width: 40rem;
-		margin: 0 auto;
-		padding: 2rem 0 4rem;
+		padding: 1rem 0 4rem;
 		display: flex;
 		flex-direction: column;
 		gap: 2rem;
+	}
+	.crumbs {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		margin-bottom: -1.25rem;
+		font-size: var(--r-text-sm);
+		color: var(--r-text-muted);
+	}
+	.crumbs a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 1.75rem;
+		color: var(--r-text-muted);
+		text-decoration: none;
+	}
+	.crumbs a:hover {
+		color: var(--r-ink);
+		text-decoration: underline;
+	}
+	.subnav {
+		display: flex;
+		gap: 1.5rem;
+		border-bottom: 1px solid var(--r-border);
+		margin-bottom: -0.75rem;
+	}
+	.subnav a {
+		display: inline-flex;
+		align-items: center;
+		min-height: var(--r-target);
+		margin-bottom: -1px;
+		border-bottom: 0.125rem solid transparent;
+		font-size: var(--r-text-sm);
+		font-weight: var(--r-weight-strong);
+		color: var(--r-text-muted);
+		text-decoration: none;
+	}
+	.subnav a:hover {
+		color: var(--r-ink);
+	}
+	.subnav a[aria-current='page'] {
+		color: var(--r-ink);
+		border-bottom-color: var(--r-accent);
 	}
 	h1 {
 		font-family: var(--r-font-reading);
