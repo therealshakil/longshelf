@@ -205,7 +205,7 @@ mirror e2e identity refusal, the access probe's public variant).
 - [x] T082 Owner looks at the proposed years (dry run); accepted rows join `first-years.json`.
 - [x] T083 `showcase-first-years.ts write`: make the column if missing, `calibredb set_custom`, dry run first. Upload with T077. Check SC-017 on the live catalogue.
 - [x] T084 Takedown page at `/takedown` and its footer link (FR-013), from the approved mock `design-mocks/takedown.html`; About's hidden section removed. Both show only when `TAKEDOWN_CONTACT` is set.
-- [ ] T085 Email Routing for `takedown@longshelf.org` (waits for the owner's forwarding address and their click on Cloudflare's verification link), a test message, then set `TAKEDOWN_CONTACT` in `apps/web/wrangler.showcase.jsonc` and deploy.
+- [ ] T085 Email Routing for `takedown@longshelf.org`. Done 2026-12-14: routing on, rule added, a test message arrived, `TAKEDOWN_CONTACT` set in `apps/web/wrangler.showcase.jsonc`. Left: deploy.
 
 ---
 

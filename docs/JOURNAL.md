@@ -1234,5 +1234,5 @@ Deployed both libraries: public app fc34f7f4 (lookups 1fd1952f), private app bf8
 - **Page** at `/takedown`: one heading and three short paragraphs, with the address inline (owner: "simpler and shorter"). Tapping it starts an email with the questions already in it. Research and two councils in spec 008's `research.md` R13.
 - **Promise made there:** a rights holder's book comes down while the request is checked; anything else is read first; everyone gets a reply.
 - **Footer:** Takedown joins the row and "Source code" leaves it on the public library, since "Longshelf" in the sentence goes there. Five links fit one row at 360 px.
-- **Hidden for now:** the page and its link show only once `TAKEDOWN_CONTACT` is set, which waits for Email Routing (T085).
+- **Email:** Cloudflare Email Routing is on for longshelf.org and forwards `takedown@` to the owner; a test message arrived. It only receives, so replies come from the owner's own address. The page and its link show only where `TAKEDOWN_CONTACT` is set, now the case for the public library.
 - **About** no longer has its own takedown section.
