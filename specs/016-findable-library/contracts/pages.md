@@ -1,6 +1,6 @@
 # Contract: what each address answers
 
-On a public library. The private library answers as it does today, apart from writer names working in links.
+On a public library. The private library answers as it does today.
 
 | Address | Status | Listed when open | Text without scripts |
 |---|---|---|---|
@@ -30,6 +30,6 @@ there's a picture.
 
 **Safety**
 
-- Everything from the library is escaped. Descriptions hold HTML from Calibre, so they become plain text.
+- Everything from the library is escaped, descriptions included. The app shows them as plain text too.
 - If building the text fails, the page is served as today with `noindex`. A visitor never sees an error because
   of this feature.

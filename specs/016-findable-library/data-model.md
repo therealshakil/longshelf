@@ -18,15 +18,21 @@ One additive migration, `0008_findable.sql`. The private library gets it too and
 - Old numbers are written once, on the first run.
 - A writer no longer in the library: the row stays, and the address answers not found.
 
-**On each upload**, for every writer in the catalogue, first match wins:
+**After each upload**, when the first page is built, for every writer in the catalogue, first match wins:
 
 1. Same number and name: nothing changes.
-2. Same number, new name: add the new address as current, keep the old one as a redirect.
-3. Same name, and the old number is gone: update the number.
+2. Same name, new number: update the number.
+3. Same number, new name: add the new address as current, keep the old one as a redirect.
 4. Otherwise a new writer: add an address, with `-2`, `-3` if it's taken.
 
-Rule 2 has one trap: Calibre may give a deleted writer's number to someone new. If the old name is still in
-the library under another number, rule 3 is applied to the old name first.
+Rule 2 comes before rule 3 because Calibre may give a deleted writer's number to someone new.
+
+**Known gap.** If a writer leaves for good and someone new gets their number in the same upload, it looks like a
+rename, and the old address leads to the new writer. Calibre reuses a number only when it was the highest one.
+
+`writer_address_state` holds one row: the catalogue the addresses were last matched to. When it differs from the
+current one, the next page brings the table up to date, so uploads need to know nothing about it. A writer who has
+left keeps their address, with `gone:` before it in place of their number.
 
 ## author_detail.published
 

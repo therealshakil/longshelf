@@ -49,7 +49,7 @@ book. ASSUMPTION, checked first: each page type stays under 10 ms warm, and one 
 table remembers every address a writer has had.
 
 - All 122 names today give different addresses.
-- The table is brought up to date after each upload, and once on first use if it's empty.
+- The table notes which catalogue it matches. The first page built after an upload brings it up to date.
 - Same number, new name: a rename. The new address is current and the old one leads to it.
 - Same name, new number, and the old number gone: the same writer re-added. The address stays.
 - Two writers with one name at once: the later one gets `-2`, and keeps it.
@@ -57,7 +57,8 @@ table remembers every address a writer has had.
 - A writer whose number and name change in the same upload can't be followed. The old address is not found.
 
 The app makes the same address from the name. The few exceptions (`-2`) travel in the library's meta tag,
-which is empty today. On the private library, names and numbers both open a writer, worked out in the browser.
+which is empty today. The private library keeps its numbers and doesn't change (decided while building: nothing
+there needs names).
 
 **Alternative.** Work it out from the name alone, with no table. It loses renames and old numbers (FR-002).
 
@@ -85,8 +86,13 @@ shell with status 404 and `noindex`, so the visitor still sees the app's own pag
   an error page.
 - **AI training:** a `Content-Signal` line asks for search yes, AI answers yes, training no
   ([Cloudflare](https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt)). Crawlers
-  that exist only for training are also named. ASSUMPTION: the names are checked against each company's own
-  page when built.
+  that exist only for training are also named. Checked 2026-12-14 on each company's own
+  page: [GPTBot](https://developers.openai.com/api/docs/bots),
+  [ClaudeBot](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler),
+  [Google-Extended](https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers),
+  [Applebot-Extended](https://support.apple.com/en-us/119829), [CCBot](https://commoncrawl.org/ccbot) and
+  [meta-externalagent](https://developers.facebook.com/docs/sharing/webmasters/web-crawlers). Meta's also
+  collects for its products, so some Meta AI answers may leave the library out.
 
 ## R6. The list of pages
 
@@ -97,13 +103,14 @@ hold a true one.
 ## R7. Link previews
 
 **Decision.** Open Graph tags: title, summary, address, and the cover or portrait when there is one, with
-`twitter:card` set to `summary`. Covers are WebP or JPEG. ASSUMPTION, checked by hand in two chat apps: both
-show WebP. If one doesn't, the preview uses the stored JPEG.
+`twitter:card` set to `summary`. A cover is the stored JPEG, not the small WebP the pages show, since some previews
+may not read WebP. After moving to another page in the app, the first page's tags are removed: phones share the
+address they name.
 
 ## R8. Summaries
 
 **Decision.** Made from fields, never generated. A book: its description's first sentences if it has one, else
-"*Title* by Writer, first published 1901. Read it free online or download it." A writer: their dates line and
+"*Title* by Writer, first published in 1901. Free to read online or download." A writer: their dates line and
 how many books are here. Cut at a word near 160 characters.
 
 With every book listed (FR-012), the 250 without a description differ only by their facts. Search engines may

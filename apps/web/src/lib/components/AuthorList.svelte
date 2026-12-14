@@ -5,6 +5,7 @@
 -->
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import { writerParam } from '#lib/library/writer-address.ts';
 	import type { Author } from '@longshelf/shared/library';
 	import { letterGroups } from '#lib/library/shelf.ts';
 	import ShelfRail from './ShelfRail.svelte';
@@ -26,7 +27,7 @@
 	<ul class="writers">
 		{#each g.items as { author, bookCount } (author.id)}
 			<li>
-				<a href={resolve('/library/authors/[id]', { id: author.id })}>
+				<a href={resolve('/library/authors/[id]', { id: writerParam(author) })}>
 					{#if author.portrait}
 						<img src={author.portrait.url} alt="" loading="lazy" />
 					{:else}

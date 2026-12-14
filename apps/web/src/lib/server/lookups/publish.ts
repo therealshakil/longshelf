@@ -185,13 +185,34 @@ async function listKeys(bucket: R2Bucket, prefix: string) {
 	return keys;
 }
 
+/**
+ * Each writer's entry as published, after the owner's corrections, so a writer's page can be built
+ * without reading the whole document (spec 016 R2). Rows that haven't changed aren't written.
+ */
+async function savePublished(db: D1Database, doc: DetailsDocument) {
+	await db.batch([
+		db
+			.prepare(
+				`UPDATE author_detail SET published = j.value FROM json_each(?) j
+				WHERE j.key = author_detail.author_id AND author_detail.published IS NOT j.value`
+			)
+			.bind(JSON.stringify(doc.authors)),
+		db.prepare(
+			`UPDATE author_detail SET published = NULL
+			WHERE published IS NOT NULL AND (state != 'matched' OR details IS NULL)`
+		)
+	]);
+}
+
 export async function publish(
 	db: D1Database,
 	bucket: R2Bucket,
 	now: number,
 	opts: { showcase?: ShowcaseBuild } = {}
 ) {
-	const json = JSON.stringify(await buildDocument(db, now, opts));
+	const doc = await buildDocument(db, now, opts);
+	if (opts.showcase) await savePublished(db, doc);
+	const json = JSON.stringify(doc);
 	const sha = await sha256Hex(json);
 	const state = await db
 		.prepare('SELECT details_sha256, previous_sha256 FROM lookup_state WHERE id = 1')

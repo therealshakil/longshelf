@@ -79,6 +79,11 @@ v1 is layers 0 and 1. Column names are configuration, so the core contains no Ko
   Worker: each page reads only its rows from D1 and is cached per catalogue and build. Downloads and
   covers use the existing `/api/files` and `/api/covers`. `/opds-feed` is the page about it for
   people in a browser. On the private library every feed path is behind Access and answers 404.
+- A public library's pages also carry their own words (spec 016). The app still renders in the browser;
+  the server hook adds a title, link preview and plain text to the HTML it sends, from small D1 queries
+  (`lib/server/pages`). Scripts hide the text and the app replaces it. Missing pages answer 404.
+  Writers' addresses are their names, remembered in `writer_address`, so renames and old numbers still
+  lead there. `LISTED_AT` opens the library to search engines at that one address; empty is closed.
 
 ## Client (PWA)
 - Svelte 5, Tailwind v4, shadcn-svelte (Bits UI), Lucide.

@@ -11,6 +11,7 @@
 	import { onMount, untrack } from 'svelte';
 	import { afterNavigate, goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
+	import { writerParam } from '#lib/library/writer-address.ts';
 	import ArrowRight from '@lucide/svelte/icons/arrow-right';
 	import Check from '@lucide/svelte/icons/check';
 	import CloudOff from '@lucide/svelte/icons/cloud-off';
@@ -197,7 +198,7 @@
 		for (const w of result.writers) {
 			list.push({
 				id: `${uid}-opt-${list.length}`,
-				href: resolve('/library/authors/[id]', { id: w.author.id })
+				href: resolve('/library/authors/[id]', { id: writerParam(w.author) })
 			});
 		}
 		for (const b of result.books) {
@@ -425,7 +426,7 @@
 													role="option"
 													tabindex="-1"
 													aria-selected={selected}
-													href={resolve('/library/authors/[id]', { id: entry.author.id })}
+													href={resolve('/library/authors/[id]', { id: writerParam(entry.author) })}
 													onmousedown={(e) => e.preventDefault()}
 													onclick={closeAll}
 												>

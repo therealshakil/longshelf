@@ -69,6 +69,21 @@ export function publicationLine(book: {
 		.join(' · ');
 }
 
+/**
+ * A book page's title on a public library: "Clotel by William Wells Brown (1853)". Several books
+ * share a title, and a search result shows little else (spec 016 FR-008).
+ */
+export const publicBookTitle = (book: {
+	title: string;
+	authors: { name: string }[];
+	firstYear?: string;
+}) =>
+	`${book.title}${book.authors.length ? ` by ${nameList(book.authors.map((a) => a.name))}` : ''}${book.firstYear ? ` (${book.firstYear})` : ''}`;
+
+/** "A", "A and B", "A, B and C". */
+export const nameList = (names: string[]) =>
+	names.length < 2 ? (names[0] ?? '') : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
+
 /** "fin" → "Finnish"; Calibre's "und" (undetermined) or an unknown code → nothing. */
 export function languageName(code?: string): string | undefined {
 	if (!code || code === 'und') return undefined;

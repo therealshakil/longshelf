@@ -134,7 +134,7 @@ Either way, writes to Calibre go through `calibredb` and `ebook-convert` (princi
 
 ## R10. Search engines
 
-**Decision.** Keep `noindex` for the first release; the owner decides later.
+**Decision.** Keep `noindex` for the first release; the owner decides later. *Replaced by [spec 016](../016-findable-library/spec.md), 2026-12-14.*
 
 **Why.** The spec doesn't ask for indexing, and the app renders in the browser, so indexing would be
 weak anyway. Changing it later is one header.

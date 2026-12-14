@@ -8,6 +8,7 @@
 -->
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import { writerParam } from '#lib/library/writer-address.ts';
 	import ArrowRight from '@lucide/svelte/icons/arrow-right';
 	import ArrowUpRight from '@lucide/svelte/icons/arrow-up-right';
 	import DownloadButton from '#lib/components/DownloadButton.svelte';
@@ -56,7 +57,8 @@
 	<div class="main">
 		<svelte:element this={`h${headingLevel}`} class="title">{book.title}</svelte:element>
 		<p class="by">
-			by {#if author}<a href={resolve('/library/authors/[id]', { id: author.id })}>{author.name}</a
+			by {#if author}<a href={resolve('/library/authors/[id]', { id: writerParam(author) })}
+					>{author.name}</a
 				>{:else}Unknown author{/if}{#if book.subtitle}&nbsp;· <span>{book.subtitle}</span>{/if}
 		</p>
 		<p class="pub">{publicationLine(book)}</p>
