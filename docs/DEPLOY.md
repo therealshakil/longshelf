@@ -228,8 +228,9 @@ account's free daily limits with the private library (spec 008 research R1).
    **To close it,** empty `LISTED_AT` and deploy. Pages say "don't list this" at once; search engines
    drop them as they come back, which can take weeks.
 
-   **Cost.** A crawl of every page is about 600 requests of the 100,000 a day. Each page takes 1-6 ms of the
-   10 ms CPU limit (2026-12-14, spec 016 T001) and is kept for an hour. A crawler that runs the app also
+   **Cost.** A crawl of every page is about 600 requests of the 100,000 a day. Most pages take 1-5 ms of the
+   10 ms CPU limit. Just after a deploy some go over: 16 of 200 sampled, 40 ms at most, and none failed
+   (2026-12-14). Each is kept for an hour. A crawler that runs the app also
    fetches the catalogue and covers, so look at the requests chart a week after opening.
 
 **Which library a mirror belongs to.** Every mirror remembers the Calibre library it was first filled

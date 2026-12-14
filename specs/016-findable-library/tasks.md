@@ -94,16 +94,17 @@ Paths are from the repo root. "The contract" is `contracts/pages.md`. Run only t
   lists, with `--open` for later. Paced, so it stays gentle on the daily limit.
 - [X] T024 Done 2026-12-14. Docs: `docs/DEPLOY.md` (opening, closing, cost), `docs/DESIGN.md`, `docs/JOURNAL.md`, `docs/PLAN.md`, and a pointer in
   spec 008 R10.
-- [ ] T025 Pull request, merge, and deploy the public library from main, still closed. Run `test:findable`, `test:access` on
+- [X] T025 Done 2026-12-14 (PR 14, and PR 15 for the biographies). 600 of 600 pages live, closed. Pull request, merge, and deploy the public library from main, still closed. Run `test:findable`, `test:access` on
   both libraries, and `test:opds`. The private library needs no deploy.
-- [ ] T026 Two chat apps show the right preview for a book and a writer (SC-005). The owner's hand check.
+- [ ] T026 Two chat apps show the right preview for a book and a writer (SC-005). The owner's hand check. Still open: the owner opened the library first.
 
 ## Phase 7: Open
 
-- [ ] T027 After the owner says yes: set `LISTED_AT` in its own pull request, merge, deploy from main, run
+- [X] T027 Done 2026-12-14 (PR 16). 600 of 600 pages live, open. After the owner says yes: set `LISTED_AT` in its own pull request, merge, deploy from main, run
   `test:findable --open` and `test:access` on both (FR-019).
-- [ ] T028 A week later: requests and rows read against the limits (SC-007).
-- [ ] T029 Eight weeks later: how many writer pages are listed (SC-009).
+- [ ] T028 A week later (from 2026-12-21): requests and rows read against the limits (SC-007), and whether any page went
+  over the CPU limit and failed.
+- [ ] T029 Eight weeks later (from 2027-02-08): how many writer pages are listed (SC-009).
 
 ## Dependencies
 
