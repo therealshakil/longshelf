@@ -17,6 +17,7 @@
 	import { READABLE_FORMATS, sourceInfo, type BookWithPositions } from '@longshelf/shared/library';
 	import { deviceName, publicationLine, splitPositions } from '#lib/library/format.ts';
 	import { IS_PUBLIC } from '#lib/library/index.ts';
+	import { connection } from '#lib/offline/connection.svelte.ts';
 
 	let {
 		item,
@@ -35,14 +36,18 @@
 	const book = $derived(item.book);
 	const pos = $derived(splitPositions(item.positions));
 	const author = $derived(book.authors[0]);
-	/** One line for where you are (design-mocks/book-progress.html, option D): the number and
-	 * chapter live in the reader. The other device is a grey tick when 2 or more points apart. */
+	/** One line for where you are (design-mocks/book-progress.html, option D): the bar stays quiet
+	 * on single-device/matched books; when another device differs by 2+ points, name its place. */
 	const place = $derived.by(() => {
 		if (!pos.here) return null;
 		const p = Math.round(pos.here.percent);
 		const tick = pos.other && Math.abs(pos.other.percent - p) >= 2 ? pos.other : null;
-		const name = `${p}% read${tick ? `; ${deviceName(tick)} at ${Math.round(tick.percent)}%` : ''}`;
-		return { p, tick, name };
+		const offline = connection().offline;
+		const otherNote = tick
+			? `${deviceName(tick)} ${offline ? 'last seen at' : 'at'} ${Math.round(tick.percent)}%`
+			: null;
+		const name = `${p}% read${otherNote ? `; ${otherNote}` : ''}`;
+		return { p, tick, otherNote, name };
 	});
 	/** Spec 003 US2 scenario 4: no EPUB or KEPUB means no Read action, and a plain reason. */
 	const readable = $derived(book.formats.some((f) => READABLE_FORMATS.includes(f)));
@@ -88,9 +93,14 @@
 		</p>
 		<p class="pub">{publicationLine(book)}</p>
 		{#if place}
-			<div class="bar" role="img" aria-label={place.name}>
-				<i style:width="{place.p}%"></i>{#if place.tick}<u style:left="{place.tick.percent}%"
-					></u>{/if}
+			<div class="progress">
+				<div class="bar" role="img" aria-label={place.name}>
+					<i style:width="{place.p}%"></i>{#if place.tick}<u style:left="{place.tick.percent}%"
+						></u>{/if}
+				</div>
+				{#if place.otherNote}
+					<p class="other-place">{place.otherNote}</p>
+				{/if}
 			</div>
 		{/if}
 		<div class="actions">
@@ -208,12 +218,20 @@
 		margin: 0;
 		font-variant-numeric: tabular-nums;
 	}
+	.progress {
+		margin: 0 0 1.75rem;
+	}
 	.bar {
 		position: relative;
 		height: 0.125rem;
 		max-width: 20rem;
-		margin: 0 0 1.75rem;
 		background: var(--r-border);
+	}
+	.other-place {
+		margin-top: 0.45rem;
+		font-size: var(--r-text-xs);
+		color: var(--r-text-muted);
+		font-variant-numeric: tabular-nums;
 	}
 	.bar i {
 		display: block;

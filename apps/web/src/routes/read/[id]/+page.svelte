@@ -241,15 +241,20 @@
 		}
 	}
 
-	/** Go to the offered place: exact on the same file, else its chapter, else its percentage. */
-	async function goToOther() {
+	/** Go to the offered place via move() so Back returns if tapped by mistake. */
+	function goToOther() {
 		if (!offered) return;
-		const to = startAt(offered, fileSha);
-		try {
-			await api?.goTo((to.cfi ?? to.href)!);
-		} catch {
-			await api?.goToFraction(offered.percent / 100);
-		}
+		const target = offered;
+		const to = startAt(target, fileSha);
+		void move(async () => {
+			if (!api) return false;
+			try {
+				await api.goTo((to.cfi ?? to.href)!);
+			} catch {
+				await api.goToFraction(target.percent / 100);
+			}
+			return true;
+		});
 	}
 
 	function onTap(zone: 'left' | 'middle' | 'right') {
@@ -306,8 +311,9 @@
 				<KoboNotice
 					device={deviceName(offered)}
 					chapter={offered.chapterLabel}
+					percent={offered.percent}
 					onGo={() => {
-						void goToOther();
+						goToOther();
 						noticeDismissed = true;
 					}}
 					onStay={() => (noticeDismissed = true)}
@@ -320,7 +326,7 @@
 		{#if offlineAway}
 			<!-- Spec 004 FR-005, approved mock offline-states.html section 3. -->
 			<div class="away" role="status">
-				<h1>{book.title} isn’t on this device</h1>
+				<h2>{book.title} isn’t on this device</h2>
 				<p>
 					You’re offline, so it can’t open now. It will open next time you’re connected, or download
 					it then to read it anywhere.
@@ -403,7 +409,7 @@
 		border: 1px solid var(--r-border);
 		border-radius: var(--r-radius-md);
 	}
-	.away h1 {
+	.away h2 {
 		font-family: var(--r-font-reading);
 		font-size: 1.375rem;
 		line-height: 1.25;

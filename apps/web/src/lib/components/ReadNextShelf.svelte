@@ -236,7 +236,7 @@
 		display: none;
 	}
 	.notice button {
-		min-height: 1.5rem;
+		min-height: var(--r-target);
 		font-weight: var(--r-weight-strong);
 		color: var(--r-accent);
 		text-decoration: underline;
@@ -262,12 +262,12 @@
 	}
 	li :global(.options) {
 		position: absolute;
-		top: 0.35rem;
-		right: 0.35rem;
+		top: 0.25rem;
+		right: 0.25rem;
 		display: grid;
 		place-items: center;
-		width: 2.25rem;
-		height: 2.25rem;
+		width: var(--r-target);
+		height: var(--r-target);
 		border-radius: 50%;
 		color: var(--r-ink);
 		background: color-mix(in oklab, var(--r-bg) 88%, transparent);

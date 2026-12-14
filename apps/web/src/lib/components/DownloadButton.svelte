@@ -188,7 +188,9 @@
 	const disabled = $derived(!progress && current === 'none' && !online);
 </script>
 
-{#if file && current !== 'loading'}
+{#if file && current === 'loading'}
+	<span class="dl-slot" aria-hidden="true"></span>
+{:else if file}
 	<div class="dl">
 		<button
 			bind:this={button}
@@ -280,6 +282,12 @@
 	.dl {
 		position: relative;
 		display: inline-flex;
+	}
+	.dl-slot {
+		display: inline-block;
+		width: var(--r-target);
+		height: var(--r-target);
+		flex: none;
 	}
 	.ib {
 		position: relative;

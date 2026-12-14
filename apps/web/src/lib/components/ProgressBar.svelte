@@ -269,8 +269,8 @@
 		background: var(--r-ink);
 	}
 	input:focus-visible ~ .knob {
-		outline: 0.125rem solid var(--r-ink);
-		outline-offset: 0.125rem;
+		outline: var(--r-focus-width) solid var(--r-focus);
+		outline-offset: var(--r-focus-offset);
 	}
 	@media (hover: hover) {
 		.ready:hover .rail {

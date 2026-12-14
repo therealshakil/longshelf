@@ -98,6 +98,8 @@
 		font-weight: var(--r-weight-title);
 		color: var(--r-ink);
 		line-height: var(--r-leading-tight);
+		min-height: 1.5rem;
+		padding-block: 0.125rem;
 		text-decoration: none;
 		display: -webkit-box;
 		-webkit-line-clamp: 2;

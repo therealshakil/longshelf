@@ -15,7 +15,16 @@
 		<p class="text-sm text-text">{lost}</p>
 		{#if next}
 			<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- href is resolved by the caller -->
-			<a class="text-sm" href={next.href}>{next.label}</a>
+			<a class="next text-sm" href={next.href}>{next.label}</a>
 		{/if}
 	</div>
 </div>
+
+<style>
+	.next {
+		display: inline-flex;
+		align-items: center;
+		align-self: flex-start;
+		min-height: var(--r-target);
+	}
+</style>

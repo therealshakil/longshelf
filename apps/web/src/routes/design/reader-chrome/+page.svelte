@@ -27,6 +27,7 @@
 			onGo={async () => true}
 			onScrub={async () => {}}
 			onBack={() => {}}
+			headingLevel={2}
 		/>
 	</div>
 </EntryPage>

@@ -206,34 +206,30 @@
 						]}
 					/>
 				</div>
-				<div class="row switch-row">
-					<span class="legend" id="justify-label"
-						>Justify<span class="hint">Even right edge, with hyphens</span></span
-					>
-					<button
-						type="button"
-						class="switch"
-						role="switch"
-						aria-checked={settings.justify}
-						aria-labelledby="justify-label"
-						onclick={() => (settings.justify = !settings.justify)}
-					></button>
-				</div>
-				<div class="row switch-row">
-					<span class="legend" id="place-number-label"
+				<button
+					type="button"
+					class="row switch-row"
+					role="switch"
+					aria-checked={settings.justify}
+					onclick={() => (settings.justify = !settings.justify)}
+				>
+					<span class="legend">Justify<span class="hint">Even right edge, with hyphens</span></span>
+					<span class="switch" aria-hidden="true"></span>
+				</button>
+				<button
+					type="button"
+					class="row switch-row"
+					role="switch"
+					aria-checked={settings.placeNumber}
+					onclick={() => (settings.placeNumber = !settings.placeNumber)}
+				>
+					<span class="legend"
 						>Page or location while reading<span class="hint"
 							>A small number in the bottom margin</span
 						></span
 					>
-					<button
-						type="button"
-						class="switch"
-						role="switch"
-						aria-checked={settings.placeNumber}
-						aria-labelledby="place-number-label"
-						onclick={() => (settings.placeNumber = !settings.placeNumber)}
-					></button>
-				</div>
+					<span class="switch" aria-hidden="true"></span>
+				</button>
 			</details>
 
 			<button type="button" class="reset" onclick={reset}>Back to the defaults</button>
@@ -308,6 +304,15 @@
 		align-items: center;
 		justify-content: space-between;
 		gap: 1rem;
+	}
+	.switch-row {
+		width: 100%;
+		min-height: var(--r-target);
+		border-inline: 0;
+		border-top: 0;
+		background: transparent;
+		text-align: left;
+		cursor: pointer;
 	}
 	.legend {
 		font-size: var(--r-text-xs);
@@ -448,11 +453,11 @@
 		border-radius: 50%;
 		background: var(--r-control);
 	}
-	.switch[aria-checked='true'] {
+	.switch-row[aria-checked='true'] .switch {
 		border-color: var(--r-action);
 		background: var(--r-action);
 	}
-	.switch[aria-checked='true']::after {
+	.switch-row[aria-checked='true'] .switch::after {
 		left: auto;
 		right: 0.2rem;
 		background: var(--r-on-accent);
@@ -471,7 +476,7 @@
 	}
 	.step button:focus-visible,
 	summary:focus-visible,
-	.switch:focus-visible,
+	.switch-row:focus-visible,
 	.reset:focus-visible {
 		outline: var(--r-focus-width) solid var(--r-focus);
 		outline-offset: var(--r-focus-offset);

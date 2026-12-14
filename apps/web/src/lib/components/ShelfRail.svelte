@@ -22,6 +22,25 @@
 		}))
 	);
 	const dated = $derived(groups.some((g) => g.year !== undefined));
+	let viewportHeight = $state(900);
+	$effect(() => {
+		const update = () => (viewportHeight = window.innerHeight);
+		update();
+		addEventListener('resize', update);
+		return () => removeEventListener('resize', update);
+	});
+	// Keep every link at or above the 1.5rem WCAG target floor on short screens by thinning
+	// displayed marks while pointer scrubbing still maps smoothly over every group.
+	const visibleMarks = $derived.by(() => {
+		const maxMarks = Math.max(6, Math.floor((viewportHeight * 0.72) / 24));
+		if (marks.length <= maxMarks) return marks;
+		const out: typeof marks = [];
+		for (let i = 0; i < maxMarks; i++) {
+			const idx = Math.round((i * (marks.length - 1)) / (maxMarks - 1));
+			if (out.at(-1)?.key !== marks[idx].key) out.push(marks[idx]);
+		}
+		return out;
+	});
 
 	let covering = $state(true);
 	const hidden = $derived(Boolean(clearOf) && covering);
@@ -77,7 +96,7 @@
 	onpointerup={() => ((scrubbing = false), (shown = null))}
 	onpointercancel={() => ((scrubbing = false), (shown = null))}
 >
-	{#each marks as m (m.key)}
+	{#each visibleMarks as m (m.key)}
 		<a
 			href="#{idPrefix}{m.key}"
 			class:y={dated && m.yearMark}
@@ -119,9 +138,8 @@
 		display: grid;
 		place-items: center;
 		min-width: 2.25rem;
-		height: 1.5rem; /* minimum target size (WCAG 2.5.8) */
-		flex: 0 1 1.5rem;
-		min-height: 0.75rem;
+		min-height: 1.5rem; /* minimum target size (WCAG 2.5.8) */
+		flex: 0 0 1.5rem;
 		font-size: var(--r-text-xs);
 		font-weight: var(--r-weight-strong);
 		color: var(--r-text-muted);

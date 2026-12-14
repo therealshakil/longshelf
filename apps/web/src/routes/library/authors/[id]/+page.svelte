@@ -93,11 +93,15 @@
 	}
 	.crumbs {
 		display: flex;
+		align-items: center;
 		gap: 0.5rem;
 		font-size: var(--r-text-sm);
-		margin-bottom: 0.75rem;
+		margin-bottom: 0.5rem;
 	}
 	.crumbs a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 1.75rem;
 		color: var(--r-text-muted);
 		text-decoration: none;
 	}

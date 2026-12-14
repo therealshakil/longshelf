@@ -138,10 +138,15 @@
 	.icon-tab::before {
 		content: '';
 		position: absolute;
-		left: 0;
-		top: 50%;
-		height: 1.25rem;
-		margin-top: -0.625rem;
+		left: -1.25rem;
+		top: 0;
+		bottom: 0;
+		width: 1.25rem;
+		background: linear-gradient(to left, var(--r-bg), transparent);
+		pointer-events: none;
+	}
+	/* A hairline separates the pinned Downloaded icon from scrolling tabs. */
+	.icon-tab {
 		border-left: 1px solid var(--r-border);
 	}
 	/* The selected line sits under the icon, not the gap before the hairline. */

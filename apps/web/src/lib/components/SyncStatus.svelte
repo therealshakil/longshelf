@@ -5,6 +5,7 @@
 	something of the owner. Never animated; never floats over content.
 -->
 <script lang="ts">
+	import { tick } from 'svelte';
 	import { resolve } from '$app/paths';
 	import RefreshCw from '@lucide/svelte/icons/refresh-cw';
 	import CloudOff from '@lucide/svelte/icons/cloud-off';
@@ -16,6 +17,32 @@
 		now = new Date(),
 		publicOnly = false
 	}: { sync: SyncState; now?: Date; publicOnly?: boolean } = $props();
+
+	let open = $state(false);
+	let wrap = $state<HTMLSpanElement>();
+	let trigger = $state<HTMLButtonElement>();
+
+	function close(focus: boolean) {
+		if (!open) return;
+		open = false;
+		if (focus) void tick().then(() => trigger?.focus());
+	}
+
+	$effect(() => {
+		if (!open) return;
+		const onKey = (e: KeyboardEvent) => {
+			if (e.key === 'Escape') close(true);
+		};
+		const onOutside = (e: PointerEvent) => {
+			if (!wrap?.contains(e.target as Node)) close(false);
+		};
+		addEventListener('keydown', onKey);
+		addEventListener('pointerdown', onOutside);
+		return () => {
+			removeEventListener('keydown', onKey);
+			removeEventListener('pointerdown', onOutside);
+		};
+	});
 
 	const RECENT_DAYS = 7;
 	const minutes = $derived(
@@ -51,16 +78,25 @@
 		{/if}
 	</span>
 {:else if shown}
-	<span class="upd">
-		<button type="button" aria-describedby="upd-tip">
-			{#if sync.state === 'offline'}
-				<CloudOff class="size-5" aria-hidden="true" />
-			{:else}
+	<span class="upd" class:open bind:this={wrap}>
+		{#if sync.state === 'offline'}
+			<span class="offline-pill" role="status">
+				<CloudOff class="size-4 shrink-0" aria-hidden="true" />
+				<span>Offline</span>
+			</span>
+		{:else}
+			<button
+				bind:this={trigger}
+				type="button"
+				aria-label={label}
+				aria-expanded={open}
+				aria-describedby="upd-tip"
+				onclick={() => (open = !open)}
+			>
 				<RefreshCw class="size-5" aria-hidden="true" />
-			{/if}
-			<span class="sr-only">Library updates</span>
-		</button>
-		<span class="tip" role="tooltip" id="upd-tip">{label}</span>
+			</button>
+			<span class="tip" role="tooltip" id="upd-tip">{label}</span>
+		{/if}
 	</span>
 {/if}
 
@@ -76,6 +112,17 @@
 		position: relative;
 		margin-left: -1rem;
 	}
+	.offline-pill {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		min-height: var(--r-target);
+		padding: 0 0.5rem;
+		font-size: var(--r-text-sm);
+		font-weight: var(--r-weight-strong);
+		color: var(--r-text-muted);
+		white-space: nowrap;
+	}
 	button {
 		display: grid;
 		place-items: center;
@@ -83,7 +130,7 @@
 		height: 2.75rem;
 		border-radius: var(--r-radius-pill);
 		color: var(--r-text-muted);
-		cursor: default;
+		cursor: pointer;
 	}
 	button:hover,
 	button:focus-visible {
@@ -108,7 +155,8 @@
 		pointer-events: none;
 	}
 	.upd:hover .tip,
-	.upd:focus-within .tip {
+	.upd:focus-within .tip,
+	.upd.open .tip {
 		visibility: visible;
 	}
 	/* On a phone the search drops to its own line, so the icon goes to the right of the wordmark's row. */

@@ -38,7 +38,8 @@
 		scrub,
 		moving = $bindable(null),
 		onScrub,
-		onBack
+		onBack,
+		headingLevel = 1
 	}: {
 		title: string;
 		chapter?: string;
@@ -70,6 +71,8 @@
 		moving?: 'drag' | 'keys' | null;
 		onScrub: (spot: Spot) => Promise<unknown>;
 		onBack: () => void;
+		/** 1 in the reader; 2 inside the design catalogue where the page already has an h1. */
+		headingLevel?: 1 | 2;
 	} = $props();
 
 	// "Book IV · Chapter 40": where room is short, the book shortens before the chapter does.
@@ -95,7 +98,7 @@
 		><ChevronLeft class="size-5" aria-hidden="true" /></a
 	>
 	<div class="title">
-		<b>{title}</b>
+		<svelte:element this={`h${headingLevel}`} class="book-title">{title}</svelte:element>
 		{#if chapter}<span class="where"
 				>{#if part}<span class="part">{part}</span><span class="sep">&nbsp;·&nbsp;</span>{/if}<span
 					class="chapter">{chapterName}</span
@@ -218,9 +221,12 @@
 		min-width: 0;
 		line-height: var(--r-leading-tight);
 	}
-	.title b {
+	.title .book-title {
+		margin: 0;
 		font-family: var(--r-font-reading);
+		font-size: var(--r-text-base);
 		font-weight: var(--r-weight-title);
+		line-height: var(--r-leading-tight);
 		color: var(--r-ink);
 	}
 	.title span {
@@ -245,14 +251,14 @@
 	.btn:hover {
 		background: color-mix(in oklab, var(--r-bg), var(--r-ink) 6%);
 	}
-	.title b,
+	.title .book-title,
 	.part,
 	.chapter {
 		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: nowrap;
 	}
-	.title b,
+	.title .book-title,
 	.title .where {
 		max-width: 100%;
 	}

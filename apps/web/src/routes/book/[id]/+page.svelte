@@ -138,12 +138,16 @@
 	}
 	.crumbs {
 		display: flex;
+		align-items: center;
 		gap: 0.5rem;
 		font-size: var(--r-text-sm);
-		margin-bottom: 0.75rem;
+		margin-bottom: 0.5rem;
 		color: var(--r-text-muted);
 	}
 	.crumbs a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 1.75rem;
 		color: var(--r-text-muted);
 		text-decoration: none;
 	}
@@ -198,7 +202,15 @@
 		gap: 0.25rem;
 	}
 	.files a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 1.75rem;
 		text-underline-offset: 0.2em;
+	}
+	@media (pointer: coarse) {
+		.files a {
+			min-height: var(--r-target);
+		}
 	}
 	.files .size {
 		color: var(--r-text-muted);

@@ -23,10 +23,13 @@
 		const { here, other } = splitPositions(item.positions);
 		const p = here?.percent ?? 0;
 		const tick = other && Math.abs(other.percent - p) >= 2 ? other : null;
-		const unavailable = connection().offline && !onDevice().has(item.book.id);
+		const offline = connection().offline;
+		const unavailable = offline && !onDevice().has(item.book.id);
 		const name = [
-			`${item.book.title}, ${p}%`,
-			tick ? `${deviceName(tick)} at ${tick.percent}%` : '',
+			`${item.book.title}, ${Math.round(p)}%`,
+			tick
+				? `${deviceName(tick)} ${offline ? 'last seen at' : 'at'} ${Math.round(tick.percent)}%`
+				: '',
 			unavailable ? 'Needs a connection' : ''
 		]
 			.filter(Boolean)

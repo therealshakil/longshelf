@@ -208,6 +208,12 @@
 		color: var(--r-text-muted);
 		text-align: right;
 	}
+	.t.own,
+	.t.out {
+		display: inline-block;
+		min-height: 1.75rem;
+		padding-block: 0.15rem;
+	}
 	.t.own {
 		font-weight: var(--r-weight-title);
 		color: var(--r-ink);

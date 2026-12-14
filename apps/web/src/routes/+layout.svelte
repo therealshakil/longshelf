@@ -84,11 +84,39 @@
 </svelte:head>
 
 {#if framed}
+	<a class="skip-link" href="#main">Skip to main content</a>
 	<div class="mx-auto max-w-[90rem] px-[clamp(1rem,4vw,3.5rem)]">
 		<AppHeader {current} {sync} {info} query={page.url.searchParams.get('q') ?? ''} />
-		{@render children()}
+		<div id="main" tabindex="-1" class="skip-target">
+			{@render children()}
+		</div>
 		<SiteFooter {info} />
 	</div>
 {:else}
 	{@render children()}
 {/if}
+
+<style>
+	.skip-link {
+		position: fixed;
+		top: 0.75rem;
+		left: 0.75rem;
+		z-index: 60;
+		display: inline-flex;
+		align-items: center;
+		min-height: var(--r-target);
+		padding: 0 1.1rem;
+		border-radius: var(--r-radius-pill);
+		background: var(--r-action);
+		color: var(--r-on-accent);
+		font-weight: var(--r-weight-strong);
+		text-decoration: none;
+		transform: translateY(-200%);
+	}
+	.skip-link:focus-visible {
+		transform: translateY(0);
+	}
+	.skip-target:focus {
+		outline: none;
+	}
+</style>

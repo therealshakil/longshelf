@@ -191,8 +191,8 @@
 	.remove {
 		display: inline-grid;
 		place-items: center;
-		min-width: 1.5rem;
-		min-height: 1.5rem;
+		min-width: 2rem;
+		min-height: 2rem;
 		border-radius: 0.75rem;
 		color: var(--r-accent);
 		cursor: pointer;
@@ -224,7 +224,7 @@
 		display: none;
 	}
 	.notice button {
-		min-height: 1.5rem;
+		min-height: var(--r-target);
 		font-weight: var(--r-weight-strong);
 		color: var(--r-accent);
 		text-decoration: underline;

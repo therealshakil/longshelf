@@ -10,31 +10,38 @@
 	let {
 		device,
 		chapter,
+		percent,
 		onGo,
 		onStay
 	}: {
 		device: string;
 		chapter: string;
+		percent?: number;
 		onGo: () => void;
 		onStay: () => void;
 	} = $props();
+
+	const detail = $derived(
+		[chapter, percent != null ? `${Math.round(percent)}%` : ''].filter(Boolean).join(', ')
+	);
 </script>
 
 <div class="notice" role="status">
 	<RefreshCw class="size-4 shrink-0 text-accent" aria-hidden="true" />
 	<span class="msg"
-		><b>{device} is further on</b>
-		{#if chapter}<span class="detail">· {chapter}</span>{/if}</span
+		><b>{device} is further on</b>{#if detail}<span class="detail"> · {detail}</span>{/if}</span
 	>
-	<button type="button" class="go" onclick={onGo}>Go there</button>
-	<button type="button" class="stay" onclick={onStay}>Stay</button>
+	<span class="acts">
+		<button type="button" class="go" onclick={onGo}>Go there</button>
+		<button type="button" class="stay" onclick={onStay}>Stay</button>
+	</span>
 </div>
 
 <style>
 	.notice {
 		display: flex;
 		align-items: center;
-		gap: 0.6rem;
+		gap: 0.5rem 0.6rem;
 		padding: 0.25rem 0.35rem 0.25rem 0.75rem;
 		border: 1px solid var(--r-border);
 		border-radius: var(--r-radius-pill);
@@ -48,19 +55,26 @@
 	}
 	.detail {
 		color: var(--r-text-muted);
+		font-variant-numeric: tabular-nums;
+	}
+	.acts {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.25rem;
+		flex: none;
 	}
 	button {
 		font: inherit;
 		border: 0;
 		cursor: pointer;
-		min-height: 1.75rem;
+		min-height: 2rem;
 		border-radius: var(--r-radius-pill);
 	}
 	.go {
 		background: var(--r-action);
 		color: var(--r-on-accent);
 		font-weight: var(--r-weight-strong);
-		padding: 0.3rem 0.8rem;
+		padding: 0.3rem 0.85rem;
 	}
 	.go:hover {
 		background: var(--r-accent);
@@ -69,22 +83,30 @@
 		background: transparent;
 		color: var(--r-text-muted);
 		font-weight: var(--r-weight-strong);
-		padding: 0.3rem 0.5rem;
+		padding: 0.3rem 0.6rem;
 	}
 	.stay:hover {
 		color: var(--r-ink);
 	}
-	@media (max-width: 52rem) {
-		.detail {
-			display: none;
+	@media (pointer: coarse) {
+		button {
+			min-height: var(--r-target);
+			padding-inline: 0.9rem;
 		}
 	}
-	@media (max-width: 40rem) {
+	@media (max-width: 48rem) {
 		.notice {
-			justify-content: space-between;
+			flex-wrap: wrap;
+			white-space: normal;
+			border-radius: var(--r-radius-md);
+			padding: 0.45rem 0.65rem;
 		}
 		.msg {
-			margin-right: auto;
+			flex: 1 1 12rem;
+			min-width: 0;
+		}
+		.acts {
+			margin-inline-start: auto;
 		}
 	}
 </style>
