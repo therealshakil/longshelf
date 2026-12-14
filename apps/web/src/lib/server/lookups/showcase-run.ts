@@ -100,7 +100,14 @@ export async function runShowcaseLookups(
 	) as Record<string, WriterReview>;
 	const reviewKey = fingerprint(JSON.stringify(reviews));
 	const reviewSeen = await (await env.bucket.get(REVIEW_MARKER))?.text();
-	let changed = (await forgetGone(db)) || reviewSeen !== reviewKey;
+	// Writers looked up before the server needed their published text get it on the next run (spec 016).
+	const unsaved = await db
+		.prepare(
+			`SELECT 1 FROM author_detail
+			WHERE state = 'matched' AND details IS NOT NULL AND published IS NULL LIMIT 1`
+		)
+		.first();
+	let changed = (await forgetGone(db)) || reviewSeen !== reviewKey || !!unsaved;
 
 	const inLibrary = new Set(Object.values(env.writers).map((w) => w.qid));
 	for (const writer of await due(db, env.writers, start)) {
