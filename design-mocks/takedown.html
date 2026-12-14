@@ -1,0 +1,167 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Takedown page and footer · Longshelf (design mock)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400..700&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Review sheet (2026-12-14): the public library's takedown page and the footer link to it (spec 008).
+   Type, column and address box as About and the feed page. Tokens copied from tokens.css. Not app code. */
+:root{--bg:oklch(0.976 0.003 106);--ink:oklch(0.214 0.002 68);--text:oklch(0.314 0.008 85);--muted:oklch(0.491 0.011 78);--border:oklch(0.894 0.008 91);--control:oklch(0.600 0.011 82);--accent:oklch(0.413 0.106 13);--accent-surface:oklch(0.934 0.012 17)}
+:root:has(#t-dark:checked){--bg:oklch(0.227 0.004 85);--ink:oklch(0.938 0.010 82);--text:oklch(0.874 0.013 82);--muted:oklch(0.708 0.016 81);--border:oklch(0.330 0.011 85);--control:oklch(0.564 0.015 82);--accent:oklch(0.759 0.087 11);--accent-surface:oklch(0.294 0.031 9)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--text);font:400 1rem/1.5 'Atkinson Hyperlegible Next',system-ui,sans-serif}
+::selection{background:var(--accent-surface);color:var(--ink)}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:.25rem}
+
+/* Review chrome (dashed): not product UI */
+.review{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px dashed var(--control);padding:.6rem clamp(1rem,4vw,3.5rem);display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;align-items:center;font-size:.8125rem;color:var(--muted)}
+.review fieldset{border:0;display:flex;gap:.25rem;align-items:center;flex-wrap:wrap}
+.review legend{float:left;margin-right:.4rem}
+.review label{padding:.3rem .6rem;border:1px dashed var(--control);border-radius:.4rem;cursor:pointer}
+.review label:has(:checked){background:var(--accent-surface);color:var(--ink);border-style:solid;font-weight:650}
+.review input{position:absolute;opacity:0}
+.review label:has(:focus-visible){outline:3px solid var(--accent);outline-offset:1px}
+.notes{max-width:80rem;margin:0 auto;padding:1rem clamp(1rem,4vw,3.5rem) 0;color:var(--muted);font-size:.9375rem}
+.notes p{max-width:46rem}.notes p+p{margin-top:.4rem}.notes b{color:var(--ink);font-weight:650}
+.cap{max-width:80rem;margin:2.5rem auto 0;padding:0 clamp(1rem,4vw,3.5rem);font-size:.8125rem;color:var(--muted);border-top:1px dashed var(--control);padding-top:.6rem}
+.stage{max-width:80rem;margin:0 auto}
+:root:has(#w-phone:checked) .stage{max-width:24.375rem;margin:1rem auto;border:1px dashed var(--control);border-radius:1rem;overflow:hidden}
+
+/* Header, as live */
+.hdr{display:flex;align-items:center;gap:2.5rem;padding:1.25rem clamp(1rem,4vw,3.5rem)}
+.brand{display:flex;align-items:center;gap:.6rem;font:600 1.5rem/1 Literata,serif;color:var(--ink);text-decoration:none}
+.brand svg{width:1.75rem;height:1.75rem}.brand .shelf{fill:var(--ink)}.brand .book{fill:var(--accent)}
+.hdr nav{display:flex;gap:1.5rem;font-weight:650}
+.hdr nav a{color:var(--muted);text-decoration:none;padding-bottom:.3rem}
+.hdr nav a[aria-current]{color:var(--ink);border-bottom:2px solid var(--accent)}
+.search{margin-left:auto;width:20rem;height:2.75rem;border:1px solid var(--control);border-radius:999px;display:flex;align-items:center;gap:.6rem;padding:0 1rem;color:var(--muted)}
+:root:has(#w-phone:checked) .hdr{flex-wrap:wrap;gap:1rem 1.5rem}
+:root:has(#w-phone:checked) .search{order:3;width:100%;margin:0}
+
+/* About: one column, the numbers first */
+.doc{max-width:52rem;padding:1.5rem clamp(1rem,4vw,3.5rem) 4rem;box-sizing:content-box}
+.doc>p,.doc>h2,.doc>ul{max-width:40rem}
+.doc h1{font:600 clamp(2rem,4.5vw,3rem)/1.08 Literata,serif;color:var(--ink);letter-spacing:-.01em;text-wrap:balance}
+/* The library in four figures: one typeset line, figures bold, words beside them. Not tiles. */
+.figs{display:flex;flex-wrap:wrap;gap:.25rem 2rem;width:max-content;max-width:100%;margin:1.25rem 0 0;padding:1rem 0;border-block:1px solid var(--border);font:400 1.25rem/1.3 Literata,serif;color:var(--muted)}
+.figs div{display:flex;align-items:baseline;gap:.45rem}
+.figs dd{font-weight:700;font-size:1.75rem;color:var(--ink);font-variant-numeric:lining-nums tabular-nums;order:-1}
+.figs dt{order:0}
+:root:has(#w-phone:checked) .figs{gap:.5rem 1.5rem}
+:root:has(#w-phone:checked) .figs dd{font-size:1.5rem}
+.doc h2{font:600 1.375rem/1.25 Literata,serif;color:var(--ink);margin:2.75rem 0 .75rem}
+.doc p{font-size:1.0625rem;line-height:1.65;text-wrap:pretty}
+.doc p+p{margin-top:.9rem}
+.doc a{color:var(--ink);font-weight:650;text-decoration-color:var(--accent)}
+.doc a:hover{color:var(--accent)}
+.doc i{font-style:italic}
+.srcs{list-style:none;margin:1rem 0 0;border-top:1px solid var(--border)}
+.srcs li{display:grid;grid-template-columns:minmax(0,13rem) 1fr;gap:.25rem 1.5rem;padding:1rem 0;border-bottom:1px solid var(--border)}
+.srcs b a{font:600 1.0625rem/1.35 Literata,serif;text-decoration:none}
+.srcs span{line-height:1.55}
+:root:has(#w-phone:checked) .srcs li{grid-template-columns:1fr}
+
+/* Footer: one credit sentence, one row of links (research: NN/g footers; library sites) */
+.foot{border-top:1px solid var(--border);padding:2rem clamp(1rem,4vw,3.5rem) 2.5rem;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem 3rem;align-items:baseline}
+.foot .credit{max-width:38rem;font:400 1.0625rem/1.5 Literata,serif;color:var(--text)}
+.foot .credit a{color:var(--ink);font-weight:600;text-decoration-color:var(--accent)}
+.foot nav{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;font-size:.9375rem}
+.foot nav a{color:var(--muted);text-decoration:none;min-height:2.75rem;display:inline-flex;align-items:center}
+.foot nav a:hover{color:var(--ink);text-decoration:underline}
+.foot .fine{grid-column:1/-1;font-size:.875rem;color:var(--muted)}
+:root:has(#w-phone:checked) .foot{grid-template-columns:1fr;gap:.75rem}
+:root:has(#w-phone:checked) .foot nav{gap:0 1.25rem}
+.srcs{list-style:none;margin:1rem 0 0;border-top:1px solid var(--border)}
+.srcs li{display:grid;grid-template-columns:minmax(0,13rem) 1fr;gap:.25rem 1.5rem;padding:1rem 0;border-bottom:1px solid var(--border)}
+.srcs b a{font:600 1.0625rem/1.35 Literata,serif;text-decoration:none}
+.srcs span{line-height:1.55}
+:root:has(#w-phone:checked) .srcs li{grid-template-columns:1fr}
+.addr{margin:1.75rem 0 0;max-width:40rem}
+.addr dt{font-size:.9375rem;font-weight:650;color:var(--ink)}
+.addr dd{margin-top:.4rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;padding:.9rem 1.1rem;border:1px solid var(--control);border-radius:.75rem;background:var(--bg)}
+.addr code{font:600 1.0625rem/1.4 'Atkinson Hyperlegible Next',system-ui,sans-serif;min-width:0;color:var(--ink);user-select:all;-webkit-user-select:all;overflow-wrap:anywhere;cursor:text}
+.addr dd{flex-wrap:nowrap;justify-content:space-between}
+.copy{flex:none;width:2.75rem;height:2.75rem;display:grid;place-items:center;border:0;border-radius:.5rem;background:none;color:var(--muted);cursor:pointer}
+.copy:hover{color:var(--ink);background:var(--accent-surface)}
+.copy svg{width:1.25rem;height:1.25rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;grid-area:1/1}
+.copy .i-done,.copy.done .i-copy{display:none}.copy.done .i-done{display:block;color:var(--accent)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (max-width:40rem){.hdr{flex-wrap:wrap;gap:1rem 1.5rem}.search{order:3;width:100%;margin:0}.foot{grid-template-columns:1fr;gap:.75rem}.foot nav{gap:0 1.25rem}.addr code{font-size:1rem}.addr dd{padding:.6rem .5rem .6rem .9rem;gap:.25rem}}
+:root:has(#w-phone:checked) .addr code{font-size:1rem}:root:has(#w-phone:checked) .addr dd{padding:.6rem .5rem .6rem .9rem;gap:.25rem}
+.addr code{overflow-wrap:normal;word-break:normal}
+
+/* Takedown: the address leads; the rest answers what comes next */
+.doc .lead{font-size:1.1875rem;line-height:1.55;margin-top:1rem}
+.addr dd{width:fit-content}.addr dd a{font-size:1.0625rem;color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);min-height:2.75rem;display:inline-flex;align-items:center}
+.ask{list-style:none;border-top:1px solid var(--border)}
+.ask li{display:grid;grid-template-columns:minmax(0,11rem) 1fr;gap:.25rem 1.5rem;padding:.9rem 0;border-bottom:1px solid var(--border);line-height:1.55}
+.ask b{font:600 1.0625rem/1.45 Literata,serif;color:var(--ink)}
+:root:has(#w-phone:checked) .ask li{grid-template-columns:1fr}
+.doc .addr a{font-weight:650;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:.2em}
+.doc .also{margin-top:2.75rem;padding-top:1.25rem;border-top:1px solid var(--border)}
+:root:has(#w-phone:checked) .doc h1{font-size:2rem}
+/* Five links hold one row from 360px */
+:root:has(#w-phone:checked) .foot nav.five{gap:0 .9rem}
+.foot nav a[aria-current]{color:var(--ink)}
+@media (max-width:40rem){.hdr{flex-wrap:wrap;gap:1rem 1.5rem}.search{order:3;width:100%;margin:0}.ask li{grid-template-columns:1fr}.foot{grid-template-columns:1fr;gap:.75rem}.foot nav{gap:0 1.25rem}.foot nav.five{gap:0 .9rem}}
+</style></head>
+<body>
+<form class="review" aria-label="Mock controls (not product UI)">
+  <fieldset><legend>Theme</legend><label><input type="radio" name="t" id="t-light" checked>Light</label><label><input type="radio" name="t" id="t-dark">Dark</label></fieldset>
+  <fieldset><legend>Width</legend><label><input type="radio" name="w" id="w-wide" checked>Desktop</label><label><input type="radio" name="w" id="w-phone">Phone (390)</label></fieldset>
+</form>
+<div class="notes">
+  <p><b>The page:</b> opened from “Takedown” in the footer. The address comes first, so a worried visitor doesn’t have to read to find it. Tapping it opens an email with the three headings already in it.</p>
+  <p><b>The footer:</b> Takedown joins the row. “Source code” leaves it, because “Longshelf” in the sentence goes to the same place. Five links then fit on one row on most phones.</p>
+</div>
+<div class="stage">
+<header class="hdr">
+  <a class="brand" href="https://diaspora.longshelf.org/"><svg viewBox="0 0 256 256" aria-hidden="true"><path class="shelf" d="M16 16H64V192H240V240H16Z"/><path class="book" d="M117.27 176.00L186.82 157.37L149.55 18.27L80.00 36.91Z"/></svg>Longshelf Diaspora</a>
+  <nav aria-label="Main"><a href="https://diaspora.longshelf.org/">Library</a><a href="https://diaspora.longshelf.org/about">About</a></nav>
+  <span class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>Search</span>
+</header>
+<main class="doc">
+  <h1>Ask for a book to be taken down</h1>
+  <p class="lead">If you hold the rights to a book here, or think one shouldn’t be here, write to this address.</p>
+  <dl class="addr">
+    <dt>Email</dt>
+    <dd><a href="mailto:takedown@longshelf.org?subject=Takedown%20request&amp;body=Book%3A%20%0A%0AWhy%3A%20%0A%0AHow%20I%E2%80%99m%20connected%20to%20it%3A%20%0A">takedown@longshelf.org</a><button type="button" class="copy" aria-label="Copy the address"><svg class="i-copy" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg class="i-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button><span class="sr" role="status"></span></dd>
+  </dl>
+
+  <h2>What to say</h2>
+  <ul class="ask">
+    <li><b>Which book</b><span>Its title, or a link to its page.</span></li>
+    <li><b>Why</b><span>In your own words. If it’s about copyright, say which country.</span></li>
+    <li><b>Your connection</b><span>You hold the rights, you’re family, or you’re a reader who noticed something.</span></li>
+  </ul>
+
+  <h2>What happens next</h2>
+  <p>If you hold the rights, the book comes down while your request is checked. Anything else is read first, then decided.</p>
+  <p>You’ll get a reply either way. One person looks after this library, so it can take a little while.</p>
+
+  <h2>What taking it down does</h2>
+  <p>The book leaves this library, its search and its feed. Copies people have already downloaded stay with them. The edition also stays at its source, such as Project Gutenberg, which takes its own requests.</p>
+
+  <p class="also">Found a mistake instead? A wrong date, name or credit can go to the same address.</p>
+</main>
+<footer class="foot">
+  <p class="credit">Longshelf Diaspora runs on <a href="https://github.com/therealshakil/longshelf">Longshelf</a>, an open-source reader for <a href="https://calibre-ebook.com/">Calibre</a> libraries. You can <a href="https://github.com/therealshakil/longshelf/blob/main/docs/DEPLOY.md">run one for your own books</a>.</p>
+  <nav class="five" aria-label="Footer"><a href="https://diaspora.longshelf.org/">Library</a><a href="https://diaspora.longshelf.org/about">About</a><a href="https://diaspora.longshelf.org/about#privacy">Privacy</a><a href="#" aria-current="page">Takedown</a><a href="https://diaspora.longshelf.org/opds-feed">OPDS feed</a></nav>
+</footer>
+</div>
+<p class="cap">The footer today, for comparison. On a phone, “Source code” drops to a row of its own.</p>
+<div class="stage">
+<footer class="foot">
+  <p class="credit">Longshelf Diaspora runs on <a href="https://github.com/therealshakil/longshelf">Longshelf</a>, an open-source reader for <a href="https://calibre-ebook.com/">Calibre</a> libraries. You can <a href="https://github.com/therealshakil/longshelf/blob/main/docs/DEPLOY.md">run one for your own books</a>.</p>
+  <nav aria-label="Footer today"><a href="https://diaspora.longshelf.org/">Library</a><a href="https://diaspora.longshelf.org/about">About</a><a href="https://diaspora.longshelf.org/about#privacy">Privacy</a><a href="https://diaspora.longshelf.org/opds-feed">OPDS feed</a><a href="https://github.com/therealshakil/longshelf">Source code</a></nav>
+</footer>
+</div>
+<script>
+document.querySelector('.copy').addEventListener('click', async (e) => {
+  const b = e.currentTarget, live = document.querySelector('.addr .sr');
+  await navigator.clipboard.writeText(document.querySelector('.addr a').textContent);
+  b.classList.add('done'); live.textContent = 'Copied';
+  setTimeout(() => { b.classList.remove('done'); live.textContent = ''; }, 2000);
+});
+</script>
+</body></html>
