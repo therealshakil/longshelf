@@ -313,4 +313,4 @@ data stays for the next one. Migrations are applied to the preview database befo
 ## Local development
 
 `pnpm dev` and the e2e tests reach Workers AI through Access with the same service token, read
-from the CLI config. See `CLAUDE.md` for every command.
+from the CLI config. See `AGENTS.md` for every command.

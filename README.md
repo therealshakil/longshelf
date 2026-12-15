@@ -25,9 +25,9 @@ pnpm dev:calibre    # your local Calibre library, read-only, AI off
 pnpm test           # unit tests
 ```
 
-Every command is listed in [CLAUDE.md](CLAUDE.md). The architecture is in
+Every command is listed in [AGENTS.md](AGENTS.md). The architecture is in
 [docs/DESIGN.md](docs/DESIGN.md), the roadmap in [docs/PLAN.md](docs/PLAN.md), and decisions in
 [docs/decisions/](docs/decisions/).
 
-Longshelf is built on [calm](https://github.com/therealshakil/calm), and takes its voice and its
-command-line conventions. The look and the rules are Longshelf's own.
+Longshelf is built on [calm](https://github.com/therealshakil/calm). It takes calm's method, voice
+and command-line conventions. The look and the rules are Longshelf's own.

@@ -40,7 +40,7 @@ In both, Calibre on the owner's desktop stays the only place books are managed.
 - Only books that are public domain in the US go in the public library, and only where the person is the author, not an editor or translator (DR-0011).
 - Follows the system light/dark and reduced-motion settings. Sizes are in `rem`, so browser zoom and text size work everywhere.
 - Not built: editing metadata, accounts for visitors, replacing Calibre's device driver. In-app appearance settings are deferred.
-- Stack and architecture: `docs/DESIGN.md` and `CLAUDE.md`.
+- Stack and architecture: `docs/DESIGN.md` and `AGENTS.md`.
 
 ## Brand Commitments
 - Name: Longshelf. The public library is **Longshelf Diaspora**, with the line "Writers of African descent, in the public domain" (owner, 2026-11-30).
