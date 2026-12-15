@@ -1,6 +1,7 @@
 /**
  * A page's title, summary, one address and link preview (spec 016 R7, contracts/pages.md). Each
  * carries `data-page`, so the app can take them away once the reader has moved to another page.
+ * `data-page` comes last: WhatsApp's preview reader skipped tags that opened with it (T026).
  */
 import type { LibraryInfo } from '#lib/library/info.ts';
 import { esc, type Page } from './text.ts';
@@ -23,11 +24,11 @@ export function headTags(page: Page, info: LibraryInfo, origin: string): string 
 	const url = origin + page.path;
 	const title = page.title ? `${page.title} · ${info.name}` : info.name;
 	const meta = (key: 'name' | 'property', name: string, content: string) =>
-		`<meta data-page ${key}="${name}" content="${esc(content)}" />`;
+		`<meta ${key}="${name}" content="${esc(content)}" data-page />`;
 	return [
 		`<title>${esc(title)}</title>`,
 		meta('name', 'description', page.summary),
-		`<link data-page rel="canonical" href="${esc(url)}" />`,
+		`<link rel="canonical" href="${esc(url)}" data-page />`,
 		meta('property', 'og:title', page.title || info.name),
 		meta('property', 'og:description', page.summary),
 		meta('property', 'og:url', url),
