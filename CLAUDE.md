@@ -39,6 +39,7 @@ Run from the repo root (pnpm 12 via corepack, Node 24):
 - `pnpm typecheck`: svelte-check / tsc
 - `pnpm longshelf library [--dry-run]`: upload the Calibre library to the mirror; `pnpm longshelf config set|show` (spec 003)
 - `pnpm --filter web test:access <url>`: live probe that nothing is readable without signing in (spec 003 SC-004)
+- `pnpm --filter web test:previews <url> [--only /path]`: every sitemap page asked for as WhatsApp, against Meta's link-preview rules (spec 016 SC-005). On demand
 - `pnpm run deploy`: build, apply D1 migrations remotely, deploy the Worker and the lookups Worker (DR-0010, DR-0014). Not `pnpm deploy`, which is a pnpm built-in. Setup steps: `docs/DEPLOY.md` (spec 003)
 
 SvelteKit 3 uses `#lib/...` imports (package.json `imports`), not `$lib`.
