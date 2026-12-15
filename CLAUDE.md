@@ -6,6 +6,13 @@ two-way reading-progress sync. Single user per deployment.
 Read `docs/DESIGN.md` before making architectural changes. `docs/PLAN.md` indexes the specs and holds the spike log;
 record spike findings there. Per-feature tasks live in `specs/NNN-name/tasks.md`.
 
+## Built on calm
+Longshelf is built on [calm](https://github.com/therealshakil/calm). It takes two layers from calm:
+the voice (`docs/calm-language.md`, `docs/specs/002-calm-markdown.md`) and the mechanics
+(`docs/specs/007-cli-conventions.md`). Everything else is Longshelf's own: the workflow (Spec Kit and
+its constitution), the principles below, and the look (`apps/web/DESIGN.md`). calm's Constitution
+doesn't bind Longshelf beyond those two layers.
+
 ## Principles (in priority order)
 1. Ease of long-term maintenance: few moving parts, few dependencies, web standards over plugins.
 2. Calibre is the source of truth. Never write to `metadata.db` directly; writes go through `calibredb`.
