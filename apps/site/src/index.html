@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="text-scale" content="scale" />
+		<title>Longshelf · A private cloud mirror and offline web reader for Calibre</title>
+		<!-- prettier-ignore -->
+		<meta name="description" content="Open-source private cloud mirror and offline web reader for Calibre libraries. One owner per deployment, $0 on Cloudflare, built by Shakil on calm." />
+		<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f7f5" />
+		<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1d1c1a" />
+		<link rel="canonical" href="https://longshelf.org/" />
+		<link rel="icon" href="/favicon.ico" sizes="48x48" />
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<!-- prettier-ignore -->
+		<meta property="og:type" content="website" />
+		<!-- prettier-ignore -->
+		<meta property="og:site_name" content="Longshelf" />
+		<!-- prettier-ignore -->
+		<meta property="og:url" content="https://longshelf.org/" />
+		<!-- prettier-ignore -->
+		<meta property="og:title" content="Longshelf · A private cloud mirror and offline web reader for Calibre" />
+		<!-- prettier-ignore -->
+		<meta property="og:description" content="Open-source private cloud mirror and offline web reader for Calibre libraries. One owner per deployment, $0 on Cloudflare, built by Shakil on calm." />
+		<!-- prettier-ignore -->
+		<meta property="og:image" content="https://longshelf.org/og-image.png" />
+		<!-- prettier-ignore -->
+		<meta property="og:image:width" content="1200" />
+		<!-- prettier-ignore -->
+		<meta property="og:image:height" content="630" />
+		<!-- prettier-ignore -->
+		<meta property="og:image:alt" content="Longshelf: A private cloud mirror and offline web reader for Calibre" />
+		<!-- prettier-ignore -->
+		<meta name="twitter:card" content="summary_large_image" />
+		<link rel="stylesheet" href="/tokens.css" />
+		<link rel="stylesheet" href="/styles.css" />
+	</head>
+	<body>
+		<a class="skip-link" href="#main">Skip to main content</a>
+
+		<div class="page">
+			<header class="site-header">
+				<div class="brand-group">
+					<a class="brand" href="/" id="top">
+						<svg viewBox="0 0 256 256" aria-hidden="true">
+							<path class="shelf" d="M16 16H64V192H240V240H16Z" />
+							<path class="book" d="M117.27 176.00L186.82 157.37L149.55 18.27L80.00 36.91Z" />
+						</svg>
+						<span>Longshelf</span>
+					</a>
+					<span class="domain-note">longshelf.org</span>
+				</div>
+
+				<nav class="site-nav" aria-label="Primary">
+					<a href="https://github.com/therealshakil/longshelf">Source</a>
+					<a href="#case-study">Case study</a>
+					<a href="#calm">calm</a>
+					<a href="#shakil">Shakil</a>
+				</nav>
+			</header>
+
+			<main id="main">
+				<section class="hero" aria-labelledby="hero-title">
+					<h1 id="hero-title">A private cloud mirror and offline web reader for Calibre</h1>
+					<p class="hero-lead">
+						One person per deployment, $0 on Cloudflare's free tier, designed for low-sensory
+						reading. Built by Shakil.
+					</p>
+					<div class="hero-actions">
+						<a class="btn btn-primary" href="https://github.com/therealshakil/longshelf"
+							>View source on GitHub</a
+						>
+						<a class="btn btn-outline" href="https://diaspora.longshelf.org/"
+							>Try live example: Diaspora</a
+						>
+					</div>
+				</section>
+
+				<section class="pipeline" aria-label="System overview">
+					<div class="pillar">
+						<h2>Desktop stays truth</h2>
+						<p>
+							Calibre and a Node 24 CLI. Opens metadata.db read-only and uploads changed books by
+							SHA-256.
+						</p>
+					</div>
+					<div class="pillar">
+						<h2>Free-tier cloud mirror</h2>
+						<p>
+							Cloudflare Workers, D1, R2, and Access. Measured under 10 ms warm CPU; fails closed.
+						</p>
+					</div>
+					<div class="pillar">
+						<h2>Calm offline reader</h2>
+						<p>Svelte 5 PWA and foliate-js. Offline book cache, six reading fonts, WCAG 2.2 AA.</p>
+					</div>
+				</section>
+
+				<section class="case-study" id="case-study" aria-labelledby="case-study-title">
+					<div class="case-copy">
+						<h2 id="case-study-title">Live case study: Longshelf Diaspora</h2>
+						<p>
+							The same codebase runs open to the public as Longshelf Diaspora: public-domain books
+							by writers of African descent in multiple languages, mirrored from Calibre with no
+							accounts, no cookies, writer pages, and an OPDS 1.2 feed.
+						</p>
+						<div class="case-links">
+							<a class="text-link" href="https://diaspora.longshelf.org/"
+								>Open diaspora.longshelf.org</a
+							>
+							<a class="text-link-quiet" href="https://diaspora.longshelf.org/about"
+								>About the collection</a
+							>
+						</div>
+					</div>
+
+					<figure class="cover-shelf">
+						<ul class="cover-row">
+							<li>
+								<a
+									href="https://diaspora.longshelf.org/"
+									aria-label="Browse The Souls of Black Folk by W. E. B. Du Bois on Longshelf Diaspora"
+								>
+									<img
+										src="/covers/cover-dubois.png"
+										width="242"
+										height="363"
+										alt="The Souls of Black Folk by W. E. B. Du Bois"
+									/>
+								</a>
+							</li>
+							<li>
+								<a
+									href="https://diaspora.longshelf.org/"
+									aria-label="Browse Narrative of the Life of Frederick Douglass on Longshelf Diaspora"
+								>
+									<img
+										src="/covers/cover-douglass.png"
+										width="242"
+										height="363"
+										alt="Narrative of the Life of Frederick Douglass"
+									/>
+								</a>
+							</li>
+							<li>
+								<a
+									href="https://diaspora.longshelf.org/"
+									aria-label="Browse Quicksand by Nella Larsen on Longshelf Diaspora"
+								>
+									<img
+										src="/covers/cover-larsen.png"
+										width="242"
+										height="363"
+										alt="Quicksand by Nella Larsen"
+									/>
+								</a>
+							</li>
+							<li>
+								<a
+									href="https://diaspora.longshelf.org/"
+									aria-label="Browse Not Without Laughter by Langston Hughes on Longshelf Diaspora"
+								>
+									<img
+										src="/covers/cover-hughes.png"
+										width="242"
+										height="363"
+										alt="Not Without Laughter by Langston Hughes"
+									/>
+								</a>
+							</li>
+							<li>
+								<a
+									href="https://diaspora.longshelf.org/"
+									aria-label="Browse Cane by Jean Toomer on Longshelf Diaspora"
+								>
+									<img
+										src="/covers/cover-toomer.png"
+										width="242"
+										height="363"
+										alt="Cane by Jean Toomer"
+									/>
+								</a>
+							</li>
+						</ul>
+						<figcaption class="cover-caption">
+							Public-domain covers from Standard Ebooks, alongside editions from Project Gutenberg
+							and Documenting the American South.
+						</figcaption>
+					</figure>
+				</section>
+
+				<section class="band" id="architecture" aria-labelledby="architecture-title">
+					<div class="band-intro">
+						<h2 id="architecture-title">How it's built</h2>
+						<p>
+							Built for long-term maintenance: few moving parts, plain SQL without an ORM,
+							TypeScript throughout, and every deployment constraint verified by measurement before
+							building.
+						</p>
+						<div class="band-links">
+							<a
+								class="text-link"
+								href="https://github.com/therealshakil/longshelf/blob/main/docs/DESIGN.md"
+								>Read docs/DESIGN.md</a
+							>
+							<a
+								class="text-link-quiet"
+								href="https://github.com/therealshakil/longshelf/blob/main/docs/PLAN.md"
+								>Spike log and specs</a
+							>
+							<a
+								class="text-link-quiet"
+								href="https://github.com/therealshakil/longshelf/tree/main/docs/decisions"
+								>Architecture decisions (ADRs)</a
+							>
+							<a
+								class="text-link-quiet"
+								href="https://github.com/therealshakil/longshelf/blob/main/docs/DEPLOY.md"
+								>Deployment guide</a
+							>
+						</div>
+					</div>
+
+					<dl class="ledger">
+						<div class="ledger-row">
+							<dt>Calibre stays truth</dt>
+							<dd>
+								The desktop library is the only place books are managed. A Node 24 CLI using
+								built-in <code>node:sqlite</code> reads <code>metadata.db</code> read-only, hashes
+								files with SHA-256, and uploads only what changed.
+							</dd>
+						</div>
+						<div class="ledger-row">
+							<dt>Free-tier budget</dt>
+							<dd>
+								A SvelteKit Cloudflare Worker paired with D1, R2, and a scheduled
+								<code>longshelf-lookups</code> Cron Worker runs inside Cloudflare's free allowances
+								($0/month). Search runs in the browser and server-side routes were measured under 10
+								ms warm CPU.
+							</dd>
+						</div>
+						<div class="ledger-row">
+							<dt>Fail-closed access</dt>
+							<dd>
+								Private libraries sit behind Cloudflare Access (email login for the browser, service
+								token for the CLI) and verify the JWT inside the Worker itself, refusing
+								unauthenticated requests.
+							</dd>
+						</div>
+						<div class="ledger-row">
+							<dt>Offline-first reading</dt>
+							<dd>
+								A native service worker caches the shell and covers; downloaded EPUB, KEPUB, and PDF
+								files live in Cache Storage and open in a pinned foliate-js adapter with six
+								self-hosted reading fonts and page scrubbing.
+							</dd>
+						</div>
+						<div class="ledger-row">
+							<dt>Public mode &amp; OPDS</dt>
+							<dd>
+								Deploying the same codebase with public reading enabled adds an Atom OPDS 1.2
+								catalogue for e-readers, writer biographies sourced from Wikidata and Wikipedia, and
+								server-injected search and chat previews.
+							</dd>
+						</div>
+						<div class="ledger-row">
+							<dt>Accessibility &amp; rigor</dt>
+							<dd>
+								Tested against WCAG 2.2 AA with Playwright and axe across light and dark modes,
+								rem-based sizing for text zoom, visible 3px focus rings, and locked Spec Kit
+								specifications backed by ADRs.
+							</dd>
+						</div>
+						<div class="ledger-row">
+							<dt>Deliberate boundaries</dt>
+							<dd>
+								One owner per private deployment. No visitor accounts, no tracking beyond basic
+								visit counts, no in-browser metadata editing, and no attempt to replace Calibre on
+								the desktop.
+							</dd>
+						</div>
+					</dl>
+				</section>
+
+				<section class="band" id="calm" aria-labelledby="calm-title">
+					<div class="band-intro">
+						<h2 id="calm-title">Built on calm</h2>
+						<p>
+							Longshelf is shaped by calm, an open-source method for building quiet,
+							neurodivergent-friendly software that respects attention.
+						</p>
+						<div class="band-links">
+							<a class="text-link" href="https://github.com/therealshakil/calm"
+								>Explore calm on GitHub</a
+							>
+						</div>
+					</div>
+
+					<div>
+						<div class="prose">
+							<p>
+								Software doesn't need urgency badges, noisy cards, or constant prompts to do serious
+								work. <strong>calm</strong> sets a quiet baseline: write specifications before code,
+								keep copy plain and honest, subtract before adding, and leave people in control of
+								their pace.
+							</p>
+							<p>
+								Longshelf inherits three layers from calm while keeping its own visual design system
+								(the Bedside Page) and engineering rules.
+							</p>
+						</div>
+
+						<dl class="ledger">
+							<div class="ledger-row">
+								<dt>Method</dt>
+								<dd>
+									Specs first, research-backed decisions, and explicit owner sign-off before
+									irreversible changes.
+								</dd>
+							</div>
+							<div class="ledger-row">
+								<dt>Voice</dt>
+								<dd>
+									Plain language with no hype, no guilt counters, no exclamation, and honest
+									statements of scope.
+								</dd>
+							</div>
+							<div class="ledger-row">
+								<dt>Mechanics</dt>
+								<dd>
+									Clean, predictable tooling and command-line conventions built for low-maintenance
+									daily use.
+								</dd>
+							</div>
+						</dl>
+					</div>
+				</section>
+
+				<section class="band" id="shakil" aria-labelledby="shakil-title">
+					<div class="band-intro">
+						<h2 id="shakil-title">Built by Shakil</h2>
+					</div>
+
+					<div class="prose">
+						<p>
+							Built by Shakil as a personal reading home and an example of calm, durable web
+							engineering, from Calibre sync and Cloudflare edge constraints down to typography and
+							accessibility testing.
+						</p>
+
+						<div class="profile-links" aria-label="Links to Shakil">
+							<a class="text-link" href="https://github.com/therealshakil">GitHub</a>
+							<a class="text-link-quiet" href="https://github.com/therealshakil/longshelf"
+								>Longshelf source</a
+							>
+							<a class="text-link-quiet" href="https://github.com/therealshakil/calm">calm</a>
+						</div>
+					</div>
+				</section>
+			</main>
+
+			<footer class="site-footer">
+				<p class="footer-credit">
+					Longshelf is open-source reading software for Calibre libraries.
+				</p>
+				<div class="footer-nav">
+					<a href="https://diaspora.longshelf.org/">Longshelf Diaspora</a>
+					<a href="https://github.com/therealshakil/longshelf">Source code</a>
+					<a href="https://github.com/therealshakil/calm">calm</a>
+					<button class="theme-toggle" type="button" id="theme-toggle" hidden>Dark theme</button>
+				</div>
+			</footer>
+		</div>
+
+		<script>
+			(function () {
+				var btn = document.getElementById('theme-toggle');
+				if (!btn) return;
+				btn.hidden = false;
+				function currentTheme() {
+					var explicit = document.documentElement.dataset.theme;
+					if (explicit === 'dark' || explicit === 'light') return explicit;
+					return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+				}
+				function syncLabel() {
+					btn.textContent = currentTheme() === 'dark' ? 'Light theme' : 'Dark theme';
+				}
+				btn.addEventListener('click', function () {
+					var next = currentTheme() === 'dark' ? 'light' : 'dark';
+					document.documentElement.dataset.theme = next;
+					syncLabel();
+				});
+				syncLabel();
+			})();
+		</script>
+	</body>
+</html>

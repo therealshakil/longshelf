@@ -244,6 +244,38 @@ pnpm exec wrangler d1 execute longshelf-diaspora --remote -c wrangler.showcase.j
 
 The CLI never does this itself.
 
+## Public promo site (`longshelf.org`, spec 017)
+
+`apps/site` is a standalone, scriptless Cloudflare Workers Static Assets site at `https://longshelf.org/`.
+It shares Bedside Page tokens (`packages/shared/src/tokens`), fonts, and favicons (`apps/web/static/`) at build time, with zero Worker invocations ($0/month, unlimited static requests) and complete isolation from `library.longshelf.app` and `diaspora.longshelf.org`.
+
+1. **Preview and check locally:**
+
+   ```sh
+   pnpm --filter site build
+   pnpm --filter site test
+   pnpm --filter site preview
+   pnpm --filter site test:e2e
+   ```
+
+2. **Pre-deploy DNS & repo checks:** confirm `https://github.com/therealshakil/longshelf` is public, and confirm the `longshelf.org` Cloudflare zone has no conflicting apex `A`/`AAAA`/`CNAME` record beside Email Routing's MX/TXT records (`takedown@longshelf.org`).
+
+3. **Deploy from `main`:**
+
+   ```sh
+   pnpm run deploy:site
+   ```
+
+4. **Verify live:**
+
+   ```sh
+   pnpm --filter web test:previews https://longshelf.org
+   pnpm --filter site test:live https://longshelf.org
+   pnpm --filter web test:access https://library.longshelf.app
+   ```
+
+   Also open `https://diaspora.longshelf.org/` and send one test email to `takedown@longshelf.org` to confirm Email Routing and both libraries are unaffected.
+
 ## 7. PR previews and GitHub checks (DR-0012)
 
 Every pull request is checked (lint, types, unit tests, build). Pull requests from branches in

@@ -1,0 +1,964 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Longshelf · A private cloud mirror and offline web reader for Calibre</title>
+	<meta name="description" content="Open-source cloud mirror and offline-first web reader for Calibre libraries. One person per deployment, $0 on Cloudflare's free tier, built by Shakil on calm.">
+	<script>
+		(function () {
+			var h = location.hash;
+			if (h === '#dark' || h === '#light') {
+				document.documentElement.dataset.theme = h.slice(1);
+			}
+		})();
+	</script>
+	<style>
+		@font-face {
+			font-family: 'Literata';
+			src: url('fonts/Literata-var.woff2') format('woff2');
+			font-weight: 200 900;
+			font-style: normal;
+			font-display: swap;
+		}
+		@font-face {
+			font-family: 'Literata';
+			src: url('fonts/Literata-Italic-var.woff2') format('woff2');
+			font-weight: 200 900;
+			font-style: italic;
+			font-display: swap;
+		}
+		@font-face {
+			font-family: 'Atkinson Hyperlegible Next';
+			src: url('fonts/AtkinsonHyperlegibleNext-var.woff2') format('woff2');
+			font-weight: 200 800;
+			font-style: normal;
+			font-display: swap;
+		}
+
+		/* Longshelf Bedside Page semantic tokens (from apps/web/src/lib/styles/tokens.css) */
+		:root {
+			--r-font-ui: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+			--r-font-reading: 'Literata', Georgia, serif;
+			--r-text-xs: 0.8125rem;
+			--r-text-sm: 0.875rem;
+			--r-text-base: 1rem;
+			--r-text-lg: 1.25rem;
+			--r-text-xl: 1.5rem;
+			--r-text-heading: 1.75rem;
+			--r-text-page: 2.25rem;
+			--r-text-display: clamp(2rem, 1.4rem + 1.8vw, 3rem);
+			--r-leading-display: 1.05;
+			--r-leading-tight: 1.25;
+			--r-leading-body: 1.5;
+			--r-weight-regular: 400;
+			--r-weight-title: 600;
+			--r-weight-strong: 650;
+			--r-space-1: 0.25rem;
+			--r-space-2: 0.5rem;
+			--r-space-3: 0.75rem;
+			--r-space-4: 1rem;
+			--r-space-6: 1.5rem;
+			--r-space-8: 2rem;
+			--r-space-12: 3rem;
+			--r-space-16: 4rem;
+			--r-target: 2.75rem;
+			--r-measure: 66ch;
+			--r-radius-cover: 0.125rem;
+			--r-radius-sm: 0.375rem;
+			--r-radius-md: 0.75rem;
+			--r-radius-pill: 999rem;
+			--r-focus-width: 3px;
+			--r-focus-offset: 2px;
+			--r-bg: oklch(0.976 0.003 106);
+			--r-surface: oklch(0.940 0.004 91);
+			--r-raised: oklch(0.986 0.002 90);
+			--r-ink: oklch(0.214 0.002 68);
+			--r-text: oklch(0.314 0.008 85);
+			--r-text-muted: oklch(0.491 0.011 78);
+			--r-border: oklch(0.894 0.008 91);
+			--r-control: oklch(0.600 0.011 82);
+			--r-accent: oklch(0.413 0.106 13);
+			--r-accent-surface: oklch(0.934 0.012 17);
+			--r-action: oklch(0.235 0.004 85);
+			--r-on-accent: oklch(0.982 0.003 85);
+			--r-focus: oklch(0.413 0.106 13);
+			--r-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+			--r-shadow-tile: 0 1px 1px #0001, 0 8px 14px -10px #0006;
+			--r-shadow-cover: 0 1px 2px #0002, 0 18px 30px -14px #0007;
+			--r-gutter: clamp(1rem, 3.5vw, 3.5rem);
+			color-scheme: light dark;
+		}
+
+		@media (prefers-color-scheme: dark) {
+			:root:not([data-theme='light']) {
+				--r-bg: oklch(0.227 0.004 85);
+				--r-surface: oklch(0.281 0.006 92);
+				--r-raised: oklch(0.260 0.006 92);
+				--r-ink: oklch(0.938 0.010 82);
+				--r-text: oklch(0.874 0.013 82);
+				--r-text-muted: oklch(0.708 0.016 81);
+				--r-border: oklch(0.330 0.011 85);
+				--r-control: oklch(0.564 0.015 82);
+				--r-accent: oklch(0.759 0.087 11);
+				--r-accent-surface: oklch(0.294 0.031 9);
+				--r-action: oklch(0.938 0.010 82);
+				--r-on-accent: oklch(0.227 0.004 85);
+				--r-focus: oklch(0.759 0.087 11);
+				--r-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+				--r-shadow-tile: 0 1px 1px #0004, 0 8px 14px -10px #000a;
+				--r-shadow-cover: 0 1px 2px #0006, 0 18px 30px -14px #000c;
+			}
+		}
+
+		:root[data-theme='dark'] {
+			--r-bg: oklch(0.227 0.004 85);
+			--r-surface: oklch(0.281 0.006 92);
+			--r-raised: oklch(0.260 0.006 92);
+			--r-ink: oklch(0.938 0.010 82);
+			--r-text: oklch(0.874 0.013 82);
+			--r-text-muted: oklch(0.708 0.016 81);
+			--r-border: oklch(0.330 0.011 85);
+			--r-control: oklch(0.564 0.015 82);
+			--r-accent: oklch(0.759 0.087 11);
+			--r-accent-surface: oklch(0.294 0.031 9);
+			--r-action: oklch(0.938 0.010 82);
+			--r-on-accent: oklch(0.227 0.004 85);
+			--r-focus: oklch(0.759 0.087 11);
+			--r-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+			--r-shadow-tile: 0 1px 1px #0004, 0 8px 14px -10px #000a;
+			--r-shadow-cover: 0 1px 2px #0006, 0 18px 30px -14px #000c;
+			color-scheme: dark;
+		}
+
+		:root[data-theme='light'] {
+			color-scheme: light;
+		}
+
+		*, *::before, *::after {
+			box-sizing: border-box;
+		}
+
+		html {
+			background: var(--r-bg) var(--r-grain);
+			color: var(--r-text);
+			font-family: var(--r-font-ui);
+			font-size: 100%;
+			font-weight: var(--r-weight-regular);
+			line-height: var(--r-leading-body);
+			-webkit-font-smoothing: antialiased;
+			-webkit-text-size-adjust: 100%;
+			scrollbar-color: var(--r-control) transparent;
+			accent-color: var(--r-accent);
+			caret-color: var(--r-accent);
+		}
+
+		body {
+			margin: 0;
+			min-height: 100vh;
+		}
+
+		::selection {
+			background: var(--r-accent);
+			color: var(--r-on-accent);
+		}
+
+		:focus-visible {
+			outline: var(--r-focus-width) solid var(--r-focus);
+			outline-offset: var(--r-focus-offset);
+			border-radius: var(--r-space-1);
+		}
+
+		.skip-link {
+			position: absolute;
+			left: -9999px;
+			top: var(--r-space-3);
+			background: var(--r-action);
+			color: var(--r-on-accent);
+			padding: 0 var(--r-space-6);
+			min-height: var(--r-target);
+			display: inline-flex;
+			align-items: center;
+			border-radius: var(--r-radius-pill);
+			font-weight: var(--r-weight-strong);
+			text-decoration: none;
+			z-index: 40;
+		}
+
+		.skip-link:focus {
+			left: var(--r-gutter);
+		}
+
+		.page {
+			max-width: 90rem;
+			margin: 0 auto;
+			padding: 0 var(--r-gutter);
+		}
+
+		/* Header */
+		.site-header {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: var(--r-space-4) var(--r-space-8);
+			padding: var(--r-space-6) 0 var(--r-space-4);
+			border-bottom: 1px solid var(--r-control);
+		}
+
+		.brand-group {
+			display: flex;
+			align-items: baseline;
+			gap: var(--r-space-4);
+			min-width: 0;
+		}
+
+		.brand {
+			display: inline-flex;
+			align-items: center;
+			gap: var(--r-space-2);
+			font-family: var(--r-font-reading);
+			font-weight: var(--r-weight-title);
+			font-size: var(--r-text-xl);
+			line-height: 1;
+			letter-spacing: -0.01em;
+			color: var(--r-ink);
+			text-decoration: none;
+			min-height: var(--r-target);
+		}
+
+		.brand svg {
+			width: 1.625rem;
+			height: 1.625rem;
+			flex: none;
+		}
+
+		.brand .shelf {
+			fill: var(--r-ink);
+		}
+
+		.brand .book {
+			fill: var(--r-accent);
+		}
+
+		.domain-note {
+			font-size: var(--r-text-sm);
+			line-height: var(--r-leading-body);
+			color: var(--r-text-muted);
+			white-space: nowrap;
+		}
+
+		.site-nav {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: var(--r-space-1) var(--r-space-8);
+		}
+
+		.site-nav a {
+			color: var(--r-ink);
+			text-decoration: none;
+			font-size: var(--r-text-base);
+			font-weight: var(--r-weight-regular);
+			min-height: var(--r-target);
+			display: inline-flex;
+			align-items: center;
+		}
+
+		.site-nav a:hover {
+			color: var(--r-accent);
+			text-decoration: underline;
+			text-underline-offset: 0.22em;
+			text-decoration-thickness: 1.5px;
+		}
+
+		/* Opening hero */
+		.hero {
+			padding: clamp(2.75rem, 5.5vw, 4rem) 0 clamp(2.5rem, 4.5vw, 3.25rem);
+		}
+
+		.hero h1 {
+			margin: 0;
+			font-family: var(--r-font-reading);
+			font-weight: var(--r-weight-title);
+			font-size: var(--r-text-display);
+			line-height: var(--r-leading-display);
+			letter-spacing: -0.015em;
+			color: var(--r-ink);
+			max-width: 24ch;
+			text-wrap: balance;
+		}
+
+		.hero-lead {
+			margin: var(--r-space-6) 0 0;
+			font-size: var(--r-text-lg);
+			line-height: var(--r-leading-body);
+			color: var(--r-text);
+			max-width: 54ch;
+			text-wrap: pretty;
+			font-variant-numeric: tabular-nums;
+		}
+
+		.hero-actions {
+			margin-top: var(--r-space-8);
+			display: flex;
+			flex-wrap: wrap;
+			gap: var(--r-space-3);
+			align-items: center;
+		}
+
+		.btn {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			min-height: var(--r-target);
+			padding: 0 1.4rem;
+			border-radius: var(--r-radius-pill);
+			font-family: var(--r-font-ui);
+			font-size: var(--r-text-base);
+			font-weight: var(--r-weight-strong);
+			line-height: 1;
+			text-decoration: none;
+			border: 1px solid transparent;
+			cursor: pointer;
+			white-space: nowrap;
+		}
+
+		.btn-primary {
+			background: var(--r-action);
+			color: var(--r-on-accent);
+		}
+
+		.btn-primary:hover {
+			background: var(--r-accent);
+			color: var(--r-on-accent);
+		}
+
+		.btn-outline {
+			background: transparent;
+			color: var(--r-ink);
+			border-color: var(--r-control);
+			padding: 0 1.25rem;
+		}
+
+		.btn-outline:hover {
+			border-color: var(--r-ink);
+			background: var(--r-surface);
+		}
+
+		/* Three-part system pipeline */
+		.pipeline {
+			display: grid;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			border-top: 1px solid var(--r-control);
+			border-bottom: 1px solid var(--r-control);
+		}
+
+		.pillar {
+			padding: var(--r-space-8) var(--r-space-8) 2.5rem;
+		}
+
+		.pillar:first-child {
+			padding-left: 0;
+		}
+
+		.pillar:last-child {
+			padding-right: 0;
+		}
+
+		.pillar + .pillar {
+			border-left: 1px solid var(--r-control);
+		}
+
+		.pillar h2 {
+			margin: 0;
+			font-family: var(--r-font-reading);
+			font-weight: var(--r-weight-title);
+			font-size: var(--r-text-xl);
+			line-height: var(--r-leading-tight);
+			color: var(--r-ink);
+		}
+
+		.pillar p {
+			margin: var(--r-space-3) 0 0;
+			font-size: var(--r-text-base);
+			line-height: var(--r-leading-body);
+			color: var(--r-text);
+			font-variant-numeric: tabular-nums;
+			max-width: 38ch;
+		}
+
+		/* Live case study: Longshelf Diaspora */
+		.case-study {
+			display: grid;
+			grid-template-columns: minmax(0, 28rem) minmax(0, 1fr);
+			gap: var(--r-space-8) var(--r-space-12);
+			align-items: start;
+			padding: var(--r-space-12) 0 var(--r-space-16);
+		}
+
+		.case-copy h2 {
+			margin: 0;
+			font-family: var(--r-font-reading);
+			font-weight: var(--r-weight-title);
+			font-size: var(--r-text-xl);
+			line-height: var(--r-leading-tight);
+			color: var(--r-ink);
+			text-wrap: balance;
+		}
+
+		.case-copy p {
+			margin: var(--r-space-3) 0 0;
+			font-size: var(--r-text-base);
+			line-height: var(--r-leading-body);
+			color: var(--r-text);
+			text-wrap: pretty;
+		}
+
+		.case-links {
+			margin-top: var(--r-space-4);
+			display: flex;
+			flex-wrap: wrap;
+			gap: var(--r-space-2) var(--r-space-6);
+			align-items: center;
+		}
+
+		.text-link {
+			color: var(--r-accent);
+			font-weight: var(--r-weight-strong);
+			font-size: var(--r-text-base);
+			text-decoration: underline;
+			text-decoration-color: var(--r-accent);
+			text-underline-offset: 0.24em;
+			text-decoration-thickness: 1.5px;
+			min-height: var(--r-target);
+			display: inline-flex;
+			align-items: center;
+		}
+
+		.text-link:hover {
+			color: var(--r-ink);
+			text-decoration-color: var(--r-ink);
+		}
+
+		.text-link-quiet {
+			color: var(--r-text);
+			font-weight: var(--r-weight-regular);
+			font-size: var(--r-text-sm);
+			text-decoration: underline;
+			text-decoration-color: var(--r-control);
+			text-underline-offset: 0.24em;
+			text-decoration-thickness: 1px;
+			min-height: var(--r-target);
+			display: inline-flex;
+			align-items: center;
+		}
+
+		.text-link-quiet:hover {
+			color: var(--r-accent);
+			text-decoration-color: var(--r-accent);
+		}
+
+		.cover-shelf {
+			margin: 0;
+			min-width: 0;
+		}
+
+		.cover-row {
+			list-style: none;
+			margin: 0;
+			padding: 0;
+			max-width: 100%;
+			display: grid;
+			grid-template-columns: repeat(5, minmax(0, 1fr));
+			gap: var(--r-space-4);
+		}
+
+		.cover-row a {
+			display: block;
+			border-radius: var(--r-radius-cover);
+		}
+
+		.cover-row img {
+			display: block;
+			width: 100%;
+			height: auto;
+			aspect-ratio: 2 / 3;
+			object-fit: cover;
+			border-radius: var(--r-radius-cover);
+			background: var(--r-surface);
+			box-shadow: var(--r-shadow-tile);
+		}
+
+		.cover-row a:hover img {
+			box-shadow: var(--r-shadow-cover);
+		}
+
+		.cover-caption {
+			margin-top: var(--r-space-4);
+			font-size: var(--r-text-xs);
+			line-height: var(--r-leading-body);
+			color: var(--r-text-muted);
+		}
+
+		/* Editorial bands below the fold */
+		.band {
+			display: grid;
+			grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+			gap: var(--r-space-6) var(--r-space-16);
+			align-items: start;
+			padding: var(--r-space-16) 0;
+			border-top: 1px solid var(--r-border);
+		}
+
+		.band-intro h2 {
+			margin: 0;
+			font-family: var(--r-font-reading);
+			font-weight: var(--r-weight-title);
+			font-size: var(--r-text-heading);
+			line-height: var(--r-leading-tight);
+			color: var(--r-ink);
+		}
+
+		.band-intro p {
+			margin: var(--r-space-4) 0 0;
+			font-size: var(--r-text-base);
+			line-height: var(--r-leading-body);
+			color: var(--r-text);
+			max-width: 34ch;
+			text-wrap: pretty;
+		}
+
+		.band-links {
+			margin-top: var(--r-space-4);
+			display: flex;
+			flex-direction: column;
+			align-items: flex-start;
+		}
+
+		/* Unified ledger pattern for How it's built and Built on calm */
+		.ledger {
+			margin: 0;
+			border-top: 1px solid var(--r-border);
+		}
+
+		.prose + .ledger {
+			margin-top: var(--r-space-6);
+			max-width: var(--r-measure);
+		}
+
+		.ledger-row {
+			display: grid;
+			grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
+			gap: var(--r-space-1) var(--r-space-8);
+			padding: var(--r-space-4) 0;
+			border-bottom: 1px solid var(--r-border);
+			align-items: baseline;
+		}
+
+		.ledger dt {
+			font-family: var(--r-font-ui);
+			font-weight: var(--r-weight-strong);
+			font-size: var(--r-text-base);
+			line-height: var(--r-leading-body);
+			color: var(--r-ink);
+		}
+
+		.ledger dd {
+			margin: 0;
+			font-size: var(--r-text-base);
+			line-height: var(--r-leading-body);
+			color: var(--r-text);
+			font-variant-numeric: tabular-nums;
+			max-width: var(--r-measure);
+			text-wrap: pretty;
+		}
+
+		.ledger code {
+			font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+			font-size: var(--r-text-sm);
+		}
+
+		/* Prose column for Built on calm and Colophon */
+		.prose p {
+			margin: 0;
+			font-size: var(--r-text-base);
+			line-height: var(--r-leading-body);
+			color: var(--r-text);
+			max-width: var(--r-measure);
+			text-wrap: pretty;
+		}
+
+		.prose p + p {
+			margin-top: var(--r-space-4);
+		}
+
+		.prose strong {
+			color: var(--r-ink);
+			font-weight: var(--r-weight-strong);
+		}
+
+		.profile-links {
+			margin-top: var(--r-space-6);
+			display: flex;
+			flex-wrap: wrap;
+			gap: var(--r-space-1) var(--r-space-6);
+			align-items: center;
+		}
+
+		/* Footer */
+		.site-footer {
+			border-top: 1px solid var(--r-border);
+			padding: var(--r-space-8) 0 var(--r-space-12);
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			justify-content: space-between;
+			gap: var(--r-space-4) var(--r-space-8);
+		}
+
+		.footer-credit {
+			margin: 0;
+			font-family: var(--r-font-ui);
+			font-size: var(--r-text-sm);
+			line-height: var(--r-leading-body);
+			color: var(--r-text-muted);
+		}
+
+		.footer-nav {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: var(--r-space-1) var(--r-space-6);
+		}
+
+		.footer-nav a {
+			color: var(--r-text-muted);
+			text-decoration: none;
+			font-size: var(--r-text-sm);
+			min-height: var(--r-target);
+			display: inline-flex;
+			align-items: center;
+		}
+
+		.footer-nav a:hover {
+			color: var(--r-accent);
+			text-decoration: underline;
+			text-underline-offset: 0.22em;
+		}
+
+		.theme-toggle {
+			background: transparent;
+			border: 1px solid var(--r-control);
+			border-radius: var(--r-radius-pill);
+			color: var(--r-ink);
+			font-family: var(--r-font-ui);
+			font-size: var(--r-text-sm);
+			font-weight: var(--r-weight-regular);
+			min-height: var(--r-target);
+			padding: 0 var(--r-space-4);
+			cursor: pointer;
+		}
+
+		.theme-toggle:hover {
+			border-color: var(--r-ink);
+			background: var(--r-surface);
+		}
+
+		/* Responsive */
+		@media (max-width: 64rem) {
+			.case-study {
+				grid-template-columns: 1fr;
+				gap: var(--r-space-8);
+			}
+
+			.band {
+				grid-template-columns: 1fr;
+				gap: var(--r-space-6);
+				padding: var(--r-space-12) 0;
+			}
+
+			.band-intro p {
+				max-width: var(--r-measure);
+			}
+		}
+
+		@media (max-width: 50rem) {
+			.pipeline {
+				grid-template-columns: 1fr;
+			}
+
+			.pillar {
+				padding: var(--r-space-6) 0;
+			}
+
+			.pillar + .pillar {
+				border-left: 0;
+				border-top: 1px solid var(--r-control);
+			}
+
+			.ledger-row {
+				grid-template-columns: 1fr;
+				gap: var(--r-space-1);
+			}
+		}
+
+		@media (max-width: 40rem) {
+			.site-header {
+				flex-wrap: wrap;
+				padding: var(--r-space-4) 0;
+				gap: var(--r-space-2) var(--r-space-4);
+			}
+
+			.domain-note {
+				display: none;
+			}
+
+			.site-nav {
+				width: 100%;
+				gap: 0 var(--r-space-6);
+			}
+
+			.hero {
+				padding: var(--r-space-8) 0;
+			}
+
+			.hero h1 {
+				max-width: none;
+			}
+
+			.hero-actions .btn {
+				width: 100%;
+			}
+
+			.cover-row {
+				grid-auto-flow: column;
+				grid-template-columns: none;
+				grid-auto-columns: 7.5rem;
+				overflow-x: auto;
+				scroll-snap-type: x mandatory;
+				padding-bottom: var(--r-space-2);
+			}
+
+			.cover-row li {
+				scroll-snap-align: start;
+			}
+		}
+	</style>
+</head>
+<body>
+	<a class="skip-link" href="#main">Skip to main content</a>
+
+	<div class="page">
+		<header class="site-header">
+			<div class="brand-group">
+				<a class="brand" href="#top" id="top">
+					<svg viewBox="0 0 256 256" aria-hidden="true">
+						<path class="shelf" d="M16 16H64V192H240V240H16Z" />
+						<path class="book" d="M117.27 176.00L186.82 157.37L149.55 18.27L80.00 36.91Z" />
+					</svg>
+					<span>Longshelf</span>
+				</a>
+				<span class="domain-note">longshelf.org</span>
+			</div>
+
+			<nav class="site-nav" aria-label="Primary">
+				<a href="https://github.com/therealshakil/longshelf">Source</a>
+				<a href="#case-study">Case study</a>
+				<a href="#calm">calm</a>
+				<a href="#shakil">Shakil</a>
+			</nav>
+		</header>
+
+		<main id="main">
+			<section class="hero" aria-labelledby="hero-title">
+				<h1 id="hero-title">A private cloud mirror and offline web reader for Calibre</h1>
+				<p class="hero-lead">One person per deployment, $0 on Cloudflare's free tier, designed for low-sensory reading. Built by Shakil.</p>
+				<div class="hero-actions">
+					<a class="btn btn-primary" href="https://github.com/therealshakil/longshelf">View source on GitHub</a>
+					<a class="btn btn-outline" href="https://diaspora.longshelf.org/">Try live example: Diaspora</a>
+				</div>
+			</section>
+
+			<section class="pipeline" aria-label="System overview">
+				<div class="pillar">
+					<h2>Desktop stays truth</h2>
+					<p>Calibre and a Node 24 CLI. Opens metadata.db read-only and uploads changed books by SHA-256.</p>
+				</div>
+				<div class="pillar">
+					<h2>Free-tier cloud mirror</h2>
+					<p>Cloudflare Workers, D1, R2, and Access. Measured under 10 ms warm CPU; fails closed.</p>
+				</div>
+				<div class="pillar">
+					<h2>Calm offline reader</h2>
+					<p>Svelte 5 PWA and foliate-js. Offline book cache, six reading fonts, WCAG 2.2 AA.</p>
+				</div>
+			</section>
+
+			<section class="case-study" id="case-study" aria-labelledby="case-study-title">
+				<div class="case-copy">
+					<h2 id="case-study-title">Live case study: Longshelf Diaspora</h2>
+					<p>The same codebase runs open to the public as Longshelf Diaspora: public-domain books by writers of African descent in multiple languages, mirrored from Calibre with no accounts, no cookies, writer pages, and an OPDS 1.2 feed.</p>
+					<div class="case-links">
+						<a class="text-link" href="https://diaspora.longshelf.org/">Open diaspora.longshelf.org</a>
+						<a class="text-link-quiet" href="https://diaspora.longshelf.org/about">About the collection</a>
+					</div>
+				</div>
+
+				<figure class="cover-shelf">
+					<ul class="cover-row">
+						<li>
+							<a href="https://diaspora.longshelf.org/" aria-label="Browse The Souls of Black Folk by W. E. B. Du Bois on Longshelf Diaspora">
+								<img src="promo-covers/cover-dubois.png" width="242" height="363" alt="The Souls of Black Folk by W. E. B. Du Bois">
+							</a>
+						</li>
+						<li>
+							<a href="https://diaspora.longshelf.org/" aria-label="Browse Narrative of the Life of Frederick Douglass on Longshelf Diaspora">
+								<img src="promo-covers/cover-douglass.png" width="242" height="363" alt="Narrative of the Life of Frederick Douglass">
+							</a>
+						</li>
+						<li>
+							<a href="https://diaspora.longshelf.org/" aria-label="Browse Quicksand by Nella Larsen on Longshelf Diaspora">
+								<img src="promo-covers/cover-larsen.png" width="242" height="363" alt="Quicksand by Nella Larsen">
+							</a>
+						</li>
+						<li>
+							<a href="https://diaspora.longshelf.org/" aria-label="Browse Not Without Laughter by Langston Hughes on Longshelf Diaspora">
+								<img src="promo-covers/cover-hughes.png" width="242" height="363" alt="Not Without Laughter by Langston Hughes">
+							</a>
+						</li>
+						<li>
+							<a href="https://diaspora.longshelf.org/" aria-label="Browse Cane by Jean Toomer on Longshelf Diaspora">
+								<img src="promo-covers/cover-toomer.png" width="242" height="363" alt="Cane by Jean Toomer">
+							</a>
+						</li>
+					</ul>
+					<figcaption class="cover-caption">Public-domain covers from Standard Ebooks, alongside editions from Project Gutenberg and Documenting the American South.</figcaption>
+				</figure>
+			</section>
+
+			<section class="band" id="architecture" aria-labelledby="architecture-title">
+				<div class="band-intro">
+					<h2 id="architecture-title">How it's built</h2>
+					<p>Built for long-term maintenance: few moving parts, plain SQL without an ORM, TypeScript throughout, and every deployment constraint verified by measurement before building.</p>
+					<div class="band-links">
+						<a class="text-link" href="https://github.com/therealshakil/longshelf/blob/main/docs/DESIGN.md">Read docs/DESIGN.md</a>
+						<a class="text-link-quiet" href="https://github.com/therealshakil/longshelf/blob/main/docs/PLAN.md">Spike log and specs</a>
+						<a class="text-link-quiet" href="https://github.com/therealshakil/longshelf/tree/main/docs/decisions">Architecture decisions (ADRs)</a>
+						<a class="text-link-quiet" href="https://github.com/therealshakil/longshelf/blob/main/docs/DEPLOY.md">Deployment guide</a>
+					</div>
+				</div>
+
+				<dl class="ledger">
+					<div class="ledger-row">
+						<dt>Calibre stays truth</dt>
+						<dd>The desktop library is the only place books are managed. A Node 24 CLI using built-in <code>node:sqlite</code> reads <code>metadata.db</code> read-only, hashes files with SHA-256, and uploads only what changed.</dd>
+					</div>
+					<div class="ledger-row">
+						<dt>Free-tier budget</dt>
+						<dd>A SvelteKit Cloudflare Worker paired with D1, R2, and a scheduled <code>longshelf-lookups</code> Cron Worker runs inside Cloudflare's free allowances ($0/month). Search runs in the browser and server-side routes were measured under 10 ms warm CPU.</dd>
+					</div>
+					<div class="ledger-row">
+						<dt>Fail-closed access</dt>
+						<dd>Private libraries sit behind Cloudflare Access (email login for the browser, service token for the CLI) and verify the JWT inside the Worker itself, refusing unauthenticated requests.</dd>
+					</div>
+					<div class="ledger-row">
+						<dt>Offline-first reading</dt>
+						<dd>A native service worker caches the shell and covers; downloaded EPUB, KEPUB, and PDF files live in Cache Storage and open in a pinned foliate-js adapter with six self-hosted reading fonts and page scrubbing.</dd>
+					</div>
+					<div class="ledger-row">
+						<dt>Public mode &amp; OPDS</dt>
+						<dd>Deploying the same codebase with public reading enabled adds an Atom OPDS 1.2 catalogue for e-readers, writer biographies sourced from Wikidata and Wikipedia, and server-injected search and chat previews.</dd>
+					</div>
+					<div class="ledger-row">
+						<dt>Accessibility &amp; rigor</dt>
+						<dd>Tested against WCAG 2.2 AA with Playwright and axe across light and dark modes, rem-based sizing for text zoom, visible 3px focus rings, and locked Spec Kit specifications backed by ADRs.</dd>
+					</div>
+					<div class="ledger-row">
+						<dt>Deliberate boundaries</dt>
+						<dd>One owner per private deployment. No visitor accounts, no tracking beyond basic visit counts, no in-browser metadata editing, and no attempt to replace Calibre on the desktop.</dd>
+					</div>
+				</dl>
+			</section>
+
+			<section class="band" id="calm" aria-labelledby="calm-title">
+				<div class="band-intro">
+					<h2 id="calm-title">Built on calm</h2>
+					<p>Longshelf is shaped by calm, an open-source method for building quiet, neurodivergent-friendly software that respects attention.</p>
+					<div class="band-links">
+						<a class="text-link" href="https://github.com/therealshakil/calm">Explore calm on GitHub</a>
+					</div>
+				</div>
+
+				<div>
+					<div class="prose">
+						<p>Software doesn't need urgency badges, noisy cards, or constant prompts to do serious work. <strong>calm</strong> sets a quiet baseline: write specifications before code, keep copy plain and honest, subtract before adding, and leave people in control of their pace.</p>
+						<p>Longshelf inherits three layers from calm while keeping its own visual design system (the Bedside Page) and engineering rules.</p>
+					</div>
+
+					<dl class="ledger">
+						<div class="ledger-row">
+							<dt>Method</dt>
+							<dd>Specs first, research-backed decisions, and explicit owner sign-off before irreversible changes.</dd>
+						</div>
+						<div class="ledger-row">
+							<dt>Voice</dt>
+							<dd>Plain language with no hype, no guilt counters, no exclamation, and honest statements of scope.</dd>
+						</div>
+						<div class="ledger-row">
+							<dt>Mechanics</dt>
+							<dd>Clean, predictable tooling and command-line conventions built for low-maintenance daily use.</dd>
+						</div>
+					</dl>
+				</div>
+			</section>
+
+			<section class="band" id="shakil" aria-labelledby="shakil-title">
+				<div class="band-intro">
+					<h2 id="shakil-title">Built by Shakil</h2>
+				</div>
+
+				<div class="prose">
+					<p>Built by Shakil as a personal reading home and an example of calm, durable web engineering, from Calibre sync and Cloudflare edge constraints down to typography and accessibility testing.</p>
+
+					<div class="profile-links" aria-label="Links to Shakil">
+						<a class="text-link" href="https://github.com/therealshakil">GitHub</a>
+						<a class="text-link-quiet" href="https://github.com/therealshakil/longshelf">Longshelf source</a>
+						<a class="text-link-quiet" href="https://github.com/therealshakil/calm">calm</a>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<footer class="site-footer">
+			<p class="footer-credit">Longshelf is open-source reading software for Calibre libraries.</p>
+			<div class="footer-nav">
+				<a href="https://diaspora.longshelf.org/">Longshelf Diaspora</a>
+				<a href="https://github.com/therealshakil/longshelf">Source code</a>
+				<a href="https://github.com/therealshakil/calm">calm</a>
+				<button class="theme-toggle" type="button" id="theme-toggle">Dark theme</button>
+			</div>
+		</footer>
+	</div>
+
+	<script>
+		(function () {
+			var btn = document.getElementById('theme-toggle');
+			if (!btn) return;
+			function currentTheme() {
+				var explicit = document.documentElement.dataset.theme;
+				if (explicit === 'dark' || explicit === 'light') return explicit;
+				return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+			}
+			function syncLabel() {
+				btn.textContent = currentTheme() === 'dark' ? 'Light theme' : 'Dark theme';
+			}
+			btn.addEventListener('click', function () {
+				var next = currentTheme() === 'dark' ? 'light' : 'dark';
+				document.documentElement.dataset.theme = next;
+				syncLabel();
+			});
+			syncLabel();
+		})();
+	</script>
+</body>
+</html>

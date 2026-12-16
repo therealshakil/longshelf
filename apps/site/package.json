@@ -1,0 +1,38 @@
+{
+	"name": "site",
+	"version": "0.0.1",
+	"private": true,
+	"type": "module",
+	"engines": {
+		"node": ">=24"
+	},
+	"scripts": {
+		"build": "node scripts/build.ts",
+		"preview": "node scripts/build.ts && wrangler dev --port 4174",
+		"deploy": "node scripts/build.ts && wrangler deploy",
+		"test": "node scripts/build.ts && vitest --run scripts",
+		"test:e2e": "playwright test",
+		"test:live": "node scripts/test-live.ts",
+		"gen:og": "node scripts/gen-og-image.ts",
+		"lint": "prettier --check . && eslint .",
+		"format": "prettier --write .",
+		"typecheck": "tsc --noEmit"
+	},
+	"dependencies": {
+		"@longshelf/shared": "workspace:*"
+	},
+	"devDependencies": {
+		"@axe-core/playwright": "^4.14.0",
+		"@eslint/js": "^10.0.1",
+		"@playwright/test": "^1.60.0",
+		"@types/node": "^24",
+		"eslint": "^10.4.1",
+		"eslint-config-prettier": "^10.1.8",
+		"globals": "^17.6.0",
+		"prettier": "^3.8.3",
+		"typescript": "^6.0.3",
+		"typescript-eslint": "^8.60.1",
+		"vitest": "^4.1.12",
+		"wrangler": "^4.97.0"
+	}
+}
