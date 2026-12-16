@@ -58,7 +58,7 @@
 **Independent Test**: Verify the case-study section in `apps/site/src/index.html` loads all five real Standard Ebooks covers without overflow, links cleanly to `diaspora.longshelf.org`, `/about`, and `docs/DEPLOY.md`, and (in Stage 2 after live launch) confirm `diaspora.longshelf.org`'s footer links "Longshelf" to `https://longshelf.org/` while keeping "Source code" linked to GitHub.
 
 - [X] T011 [US2] Verify and lock the `Live case study: Longshelf Diaspora` section in `apps/site/src/index.html` (five `/covers/cover-*.png` public-domain Standard Ebooks covers, attribution naming Standard Ebooks, Project Gutenberg, and Documenting the American South, links to `https://diaspora.longshelf.org/`, `https://diaspora.longshelf.org/about`, and `docs/DEPLOY.md`, zero frozen counts) and add Playwright assertions in `apps/site/tests/promo-site.spec.ts` verifying all five cover `<img>` elements render with `naturalWidth > 0`, unclipped `2:3` aspect ratio, and contained horizontal scrolling on `390px`
-- [ ] T012 [US2] **Stage 2 (blocked until T020 confirms `https://longshelf.org/` is live):** Update `apps/web/src/lib/components/SiteFooter.svelte` public branch (`{#if info}`) so "Longshelf" links to `https://longshelf.org/` and `<nav aria-label="Footer">` includes `Source code` (`https://github.com/therealshakil/longshelf`), leaving the private branch unchanged; verify 390 px mobile wrapping and existing `apps/web` tests, merge via PR to `main`, and run `pnpm run deploy:showcase`
+- [X] T012 [US2] **Stage 2 (blocked until T020 confirms `https://longshelf.org/` is live):** Update `apps/web/src/lib/components/SiteFooter.svelte` public branch (`{#if info}`) so "Longshelf" links to `https://longshelf.org/` and `<nav aria-label="Footer">` includes `Source code` (`https://github.com/therealshakil/longshelf`), leaving the private branch unchanged; verify 390 px mobile wrapping and existing `apps/web` tests, merge via PR to `main`, and run `pnpm run deploy:showcase`
 
 **Checkpoint**: Both P1 reader and hiring-lead journeys work end to end; Stage 2 Diaspora footer update is clearly gated behind live launch.
 
@@ -88,7 +88,7 @@
 
 - [X] T018 [P] [US4] Document `longshelf.org` local preview, checks, DNS verification, and `pnpm run deploy:site` in `docs/DEPLOY.md` and add `deploy:site` to `AGENTS.md`
 - [X] T019 [P] [US4] Implement live verification script in `apps/site/scripts/test-live.ts` checking `/` (`200`), `/nonexistent` (`404` with link back to `/`), `/favicon.ico`, `/favicon.svg`, `/apple-touch-icon.png`, `/og-image.png`, `/robots.txt`, `/sitemap.xml` (`200`), and every outbound `https://` link on `/` returning `2xx`/`3xx` (including public reachability of `https://github.com/therealshakil/longshelf`)
-- [ ] T020 [US4] Branch cleanly onto `017-promo-site` (off `main` once `calm-link` lands), open and merge PR #1 to `main`, confirm `https://github.com/therealshakil/longshelf` is public and `longshelf.org` apex DNS has no conflicting `A`/`AAAA`/`CNAME` record beside Email Routing MX/TXT, run `pnpm run deploy:site`, and verify live with `pnpm --filter web test:previews https://longshelf.org` and `node apps/site/scripts/test-live.ts https://longshelf.org`
+- [X] T020 [US4] Branch cleanly onto `017-promo-site` (off `main` once `calm-link` lands), open and merge PR #1 to `main`, confirm `https://github.com/therealshakil/longshelf` is public and `longshelf.org` apex DNS has no conflicting `A`/`AAAA`/`CNAME` record beside Email Routing MX/TXT, run `pnpm run deploy:site`, and verify live with `pnpm --filter web test:previews https://longshelf.org` and `node apps/site/scripts/test-live.ts https://longshelf.org`
 - [ ] T021 [US4] Run post-cutover isolation and human verification (SC-001, SC-006): confirm `https://diaspora.longshelf.org/` loads cleanly, run `pnpm --filter web test:access https://library.longshelf.app`, send a test email to `takedown@longshelf.org`, inspect a live chat-app preview of `https://longshelf.org/`, and run the 10-second comprehension check (then unblock Stage 2 **T012**)
 
 **Checkpoint**: `https://longshelf.org/` is live, isolated, verified, and unblocks Stage 2 (`T012`).
@@ -100,7 +100,7 @@
 **Purpose**: Full workspace verification and roadmap record keeping
 
 - [X] T022 [P] Run full workspace checks (`pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm --filter site test:e2e`) and confirm zero regressions across `packages/shared`, `apps/site`, and `apps/web`
-- [ ] T023 Update `docs/PLAN.md` row `017` (and `design-mocks/README.md` with approved `promo-site.html` record) with deploy status, task completion count, and Stage 2 (`T012`) outcome
+- [X] T023 Update `docs/PLAN.md` row `017` (and `design-mocks/README.md` with approved `promo-site.html` record) with deploy status, task completion count, and Stage 2 (`T012`) outcome
 
 ---
 
