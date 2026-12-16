@@ -6,7 +6,7 @@ export * from './types.ts';
 export { ACCENT_HUE } from './color.ts';
 export { pairs, type Pair } from './pairs.ts';
 export { contrast, inSrgbGamut, parseOklch } from './contrast.ts';
-export { tokensToCss } from './to-css.ts';
+export { tokensToCss, tokensToPlainCss, type TokensCssOptions } from './to-css.ts';
 
 export const tokens: Token[] = [
 	...color,

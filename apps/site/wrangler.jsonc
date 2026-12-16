@@ -1,0 +1,14 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	// Spec 017: standalone public promo site at longshelf.org.
+	// Scriptless Cloudflare Workers Static Assets ($0/month, unlimited static requests).
+	// Isolated from library.longshelf.app, diaspora.longshelf.org, and longshelf.org Email Routing.
+	"name": "longshelf-site",
+	"compatibility_date": "2026-11-14",
+	"assets": {
+		"directory": "./dist",
+		"not_found_handling": "404-page"
+	},
+	"routes": [{ "pattern": "longshelf.org", "custom_domain": true }],
+	"workers_dev": false
+}
