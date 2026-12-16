@@ -1,5 +1,5 @@
 <!--
-	The one wrapper around foliate-js (CLAUDE.md stack, research R2). It opens a book, applies the
+	The one wrapper around foliate-js (AGENTS.md stack, research R2). It opens a book, applies the
 	text settings, reports where you are, and reports taps by zone: the middle third toggles the
 	bars, the edges turn pages in page mode.
 -->
